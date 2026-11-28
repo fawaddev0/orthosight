@@ -11,16 +11,16 @@ interface QuickDashQuestionnaireProps {
 
 const QUICKDASH_ITEMS: QuickDashItem[] = [
   { id: 1, text: 'Open a tight or new jar.' },
-  { id: 2, text: 'Do heavy household tasks.' },
-  { id: 3, text: 'Reach overhead.' },
+  { id: 2, text: 'Do heavy household chores (e.g., wash walls, floors).' },
+  { id: 3, text: 'Carry a shopping bag or briefcase.' },
   { id: 4, text: 'Wash your back.' },
-  { id: 5, text: 'Write.' },
-  { id: 6, text: 'Turn a key.' },
-  { id: 7, text: 'How severe is your arm, shoulder, or hand pain?' },
-  { id: 8, text: 'How much pain do you have during activity?' },
-  { id: 9, text: 'How much tingling or numbness do you feel?' },
-  { id: 10, text: 'How much does pain disrupt your sleep?' },
-  { id: 11, text: 'How much does your condition interfere with social or other activities?' },
+  { id: 5, text: 'Use a knife to cut food.' },
+  { id: 6, text: 'Recreational activities in which you take some force or impact through your arm, shoulder or hand.' },
+  { id: 7, text: 'Extent arm, shoulder or hand problem interfered with normal social activities.' },
+  { id: 8, text: 'Limitation in work or other regular daily activities.' },
+  { id: 9, text: 'Arm, shoulder or hand pain severity.' },
+  { id: 10, text: 'Tingling (pins and needles) in arm, shoulder or hand.' },
+  { id: 11, text: 'Difficulty sleeping because of pain in arm, shoulder or hand.' },
 ]
 
 const ACTIVITY_LABELS = [
@@ -43,8 +43,8 @@ const IMPACT_LABELS = [
 
 function labelsForItem(itemId: number): readonly string[] {
   if (itemId <= 6) return ACTIVITY_LABELS
-  if (itemId <= 9) return SYMPTOM_LABELS
-  return IMPACT_LABELS
+  if (itemId <= 8 || itemId === 11) return IMPACT_LABELS
+  return SYMPTOM_LABELS
 }
 
 export function QuickDashQuestionnaire({

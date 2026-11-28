@@ -1,10 +1,7 @@
 """Read-only loader and lookup interface for the four decision tree layers."""
 
 import re
-from collections.abc import Mapping
 from pathlib import Path
-from types import MappingProxyType
-from typing import ClassVar
 
 from pydantic import ValidationError
 
@@ -15,12 +12,18 @@ from .exceptions import (
     NodeNotFoundError,
 )
 from .models import (
+    BodyMapNode,
     DiagnosisNode,
+    InfoNode,
     Layer,
     Node,
+    Option,
+    PatientProfileNode,
     QuestionnaireEvalNode,
     QuestionNode,
+    RouterNode,
     ScreeningNode,
+    SelfTestNode,
 )
 from .scoring import calculate_fabq_scores, calculate_quickdash_score
 
@@ -28,36 +31,16 @@ from .scoring import calculate_fabq_scores, calculate_quickdash_score
 class DecisionTree:
     """Load and validate all layers without retaining patient state."""
 
-    _BRIDGES: ClassVar[Mapping[str, str]] = MappingProxyType(
-        {
-            "400": "2000",
-            "2910": "3000",
-            "2920": "3000",
-            "2930": "3000",
-            "2940": "3000",
-            "2950": "3000",
-            "2960": "3000",
-            "3910": "4100",  # Adhesive capsulitis -> FABQ evaluation
-            "3920": "4400",  # Full-thickness tear -> suspected tear evaluation
-            "3930": "4200",  # Partial tear -> QuickDASH evaluation
-            "3940": "4200",  # Impingement -> QuickDASH evaluation
-            "3950": "4300",  # Indeterminate -> general recovery evaluation
-            "3960": "4200",  # AC joint -> QuickDASH evaluation
-            "3970": "4200",  # Labral tear -> QuickDASH evaluation
-            "3980": "4200",  # Instability -> QuickDASH evaluation
-            "3990": "4100",  # GH OA -> FABQ evaluation
-        }
-    )
-
-
     def __init__(self, data_dir: Path | None = None) -> None:
         directory = data_dir or Path(__file__).resolve().parents[3] / "data"
         layers: dict[int, Layer] = {}
         nodes: dict[str, Node] = {}
         node_layers: dict[str, int] = {}
 
-        for layer_id in range(1, 5):
+        for layer_id in range(5):
             path = directory / f"layer{layer_id}.json"
+            if layer_id == 0 and (directory / "layer0_intake.json").exists():
+                path = directory / "layer0_intake.json"
             try:
                 layer = Layer.model_validate_json(path.read_text(encoding="utf-8"))
             except (OSError, UnicodeError, ValidationError) as exc:
@@ -76,6 +59,7 @@ class DecisionTree:
                 node_layers[node_id] = layer_id
             layers[layer_id] = layer
 
+        self.patient_context: dict[str, str | list[str]] = {}
         self._layers = layers
         self._nodes = nodes
         self._node_layers = node_layers
@@ -95,7 +79,7 @@ class DecisionTree:
         except KeyError as exc:
             raise InvalidLayerError(layer_id) from exc
 
-    def get_root_node(self, layer_id: int = 1) -> Node:
+    def get_root_node(self, layer_id: int = 0) -> Node:
         """Return the root node for a layer."""
         layer = self.get_layer(layer_id)
         return self.get_node(layer.root_node_id)
@@ -105,41 +89,114 @@ class DecisionTree:
         node_id: str,
         answer: str | None = None,
         eval_scores: dict[str, float] | None = None,
+        profile: dict[str, str | list[str]] | None = None,
+        selected_red_flags: list[str] | None = None,
+        patient_context: dict[str, str | list[str]] | None = None,
     ) -> Node | None:
-        """Resolve an answer or diagnosis bridge to the next node."""
+        """Resolve one edge, retaining context in the provided session."""
+        context = self.patient_context if patient_context is None else patient_context
         node = self.get_node(node_id)
-        target_node_id: str | None
-        if isinstance(node, ScreeningNode):
+        target: str | None = None
+        if isinstance(node, BodyMapNode):
             if answer is None:
                 return None
-            if answer == "none":
-                target_node_id = node.default_next_node_id
-            else:
-                flag = next((flag for flag in node.red_flags if flag.id == answer), None)
-                if flag is None:
-                    raise InvalidChoiceError(node_id, answer)
-                target_node_id = flag.next_node_id
-        elif isinstance(node, QuestionNode):
-            if answer is None:
-                return None
-            option = next((option for option in node.options if option.value == answer), None)
-            if option is None:
+            hotspot = next((item for item in node.hotspots if item.value == answer), None)
+            if hotspot is None:
                 raise InvalidChoiceError(node_id, answer)
-            target_node_id = option.next_node_id
-        elif isinstance(node, QuestionnaireEvalNode):
-            if node.rules is not None:
-                target_node_id = self._resolve_questionnaire_rule(node, answer, eval_scores)
-            else:
-                target_node_id = self._resolve_questionnaire_options(node, answer, eval_scores)
-            if target_node_id is None:
+            context[node.save_to] = answer
+            target = hotspot.next_node_id
+        elif isinstance(node, PatientProfileNode):
+            if profile is None:
                 return None
-        else:
+            fields = {field.key: field for field in node.fields}
+            if set(profile) - fields.keys():
+                raise InvalidChoiceError(node_id, "unknown profile field")
+            for field in node.fields:
+                value = profile.get(field.key)
+                if value is None or value == "" or value == []:
+                    if field.required:
+                        raise InvalidChoiceError(node_id, f"missing {field.key}")
+                    continue
+                valid = {option.value for option in field.options}
+                if field.input_type == "single_select":
+                    if not isinstance(value, str) or value not in valid:
+                        raise InvalidChoiceError(node_id, field.key)
+                elif not isinstance(value, list) or not all(item in valid for item in value):
+                    raise InvalidChoiceError(node_id, field.key)
+            context.update(profile)
+            target = node.next_node_id
+        elif isinstance(node, ScreeningNode):
+            flags = selected_red_flags if selected_red_flags is not None else ([answer] if answer and answer != "none" else [])
+            if selected_red_flags is None and answer is None:
+                return None
+            lookup = {flag.id: flag.next_node_id for flag in node.red_flags}
+            if any(flag not in lookup for flag in flags):
+                raise InvalidChoiceError(node_id, ", ".join(flags))
+            target = lookup[flags[0]] if flags else node.default_next_node_id
+        elif isinstance(node, (QuestionNode, SelfTestNode)):
+            if answer is None:
+                return None
+            target = self._option_target(node.id, node.options, answer)
+        elif isinstance(node, RouterNode):
+            if answer is not None and node.options is not None:
+                target = self._option_target(node.id, node.options, answer)
+            else:
+                for rule in node.rules:
+                    result = self._evaluate_condition(rule.condition, context)
+                    if result is None:
+                        return None
+                    if result:
+                        target = rule.next_node_id
+                        break
+        elif isinstance(node, QuestionnaireEvalNode):
+            if answer is not None and node.options is not None:
+                target = self._option_target(node.id, node.options, answer)
+            elif eval_scores is None:
+                return None
+            elif node.rules is not None:
+                target = self._resolve_questionnaire_rule(node, answer, eval_scores)
+            else:
+                target = self._resolve_questionnaire_options(node, answer, eval_scores)
+        elif isinstance(node, DiagnosisNode):
             if answer is not None or eval_scores is not None:
                 raise InvalidChoiceError(node_id, answer or "unexpected evaluation scores")
-            target_node_id = self._BRIDGES.get(node.id)
-            if target_node_id is None:
-                return None
-        return self.get_node(target_node_id)
+            target = node.handoff.next_node_id if node.handoff else None
+        elif isinstance(node, InfoNode):
+            return None
+        return self.get_node(target) if target is not None else None
+
+    @staticmethod
+    def _option_target(node_id: str, options: tuple[Option, ...], answer: str) -> str:
+        for option in options:
+            if option.value == answer:
+                return option.next_node_id
+        raise InvalidChoiceError(node_id, answer)
+
+    @staticmethod
+    def _evaluate_condition(condition: str, context: dict[str, str | list[str]]) -> bool | None:
+        """Evaluate a restricted expression with three-valued missing-key logic."""
+        if condition.strip() == "default":
+            return True
+        disjunction: list[bool | None] = []
+        for group in condition.split("||"):
+            conjunction: list[bool | None] = []
+            for raw in group.split("&&"):
+                atom = raw.strip()
+                comparison = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)\s*(==|!=)\s*'([^']*)'", atom)
+                membership = re.fullmatch(r"'([^']*)'\s+in\s+([A-Za-z_][A-Za-z0-9_]*)", atom)
+                if comparison:
+                    key, operator, value = comparison.groups()
+                    current = context.get(key)
+                    result = None if current is None else (current == value if operator == "==" else current != value)
+                elif membership:
+                    value, key = membership.groups()
+                    current = context.get(key)
+                    result = None if current is None else isinstance(current, list) and value in current
+                else:
+                    raise InvalidTreeError(f"Invalid context condition {condition!r}")
+                conjunction.append(result)
+            disjunction.append(False if False in conjunction else None if None in conjunction else True)
+        return True if True in disjunction else None if None in disjunction else False
 
     @staticmethod
     def _resolve_questionnaire_rule(
@@ -262,46 +319,42 @@ class DecisionTree:
     def _validate_graph(self) -> None:
         for layer_id, layer in self._layers.items():
             for node in layer.nodes.values():
+                targets: list[str] = []
+                choices: list[str] = []
                 if isinstance(node, ScreeningNode):
                     targets = [node.default_next_node_id, *(flag.next_node_id for flag in node.red_flags)]
                     choices = [flag.id for flag in node.red_flags]
-                elif isinstance(node, QuestionNode):
+                elif isinstance(node, BodyMapNode):
+                    targets = [item.next_node_id for item in node.hotspots]
+                    choices = [item.value for item in node.hotspots]
+                elif isinstance(node, PatientProfileNode):
+                    targets = [node.next_node_id]
+                    choices = [field.key for field in node.fields]
+                elif isinstance(node, (QuestionNode, SelfTestNode)):
                     targets = [option.next_node_id for option in node.options]
                     choices = [option.value for option in node.options]
-                elif isinstance(node, QuestionnaireEvalNode):
-                    if node.rules is not None:
-                        targets = [rule.next_node_id for rule in node.rules]
-                        choices = [rule.condition for rule in node.rules]
-                    elif node.options is not None:
-                        targets = [option.next_node_id for option in node.options]
-                        choices = [option.value for option in node.options]
-                    else:
-                        raise InvalidTreeError(f"Node {node.id!r} has no routing rules")
-                else:
-                    continue
-
+                elif isinstance(node, (RouterNode, QuestionnaireEvalNode)):
+                    targets = [rule.next_node_id for rule in node.rules or ()]
+                    targets += [option.next_node_id for option in node.options or ()]
+                    choices = [rule.condition for rule in node.rules or ()]
+                    if len({option.value for option in node.options or ()}) != len(node.options or ()):
+                        raise InvalidTreeError(f"Node {node.id!r} has duplicate choices")
+                    if isinstance(node, RouterNode):
+                        for rule in node.rules:
+                            self._evaluate_condition(rule.condition, {})
+                elif isinstance(node, DiagnosisNode) and node.handoff:
+                    target = node.handoff.next_node_id
+                    if target not in self._nodes or self._node_layers[target] != int(node.handoff.next_layer):
+                        raise InvalidTreeError(f"Node {node.id!r} has invalid handoff {target!r}")
+                    if int(node.handoff.next_layer) != layer_id + 1:
+                        raise InvalidTreeError(f"Node {node.id!r} handoff skips a layer")
                 if len(choices) != len(set(choices)):
                     raise InvalidTreeError(f"Node {node.id!r} has duplicate choices")
                 for target in targets:
                     if target not in self._nodes:
                         raise InvalidTreeError(f"Node {node.id!r} references missing node {target!r}")
                     if self._node_layers[target] != layer_id:
-                        raise InvalidTreeError(f"Node {node.id!r} crosses layers without a bridge")
-
-        for source, target in self._BRIDGES.items():
-            source_node = self._nodes.get(source)
-            target_node = self._nodes.get(target)
-            if not isinstance(source_node, DiagnosisNode):
-                raise InvalidTreeError(f"Bridge source {source!r} is not a diagnosis node")
-            if not isinstance(target_node, (QuestionNode, QuestionnaireEvalNode)):
-                raise InvalidTreeError(f"Bridge target {target!r} is not a routable node")
-            if self._node_layers[target] != self._node_layers[source] + 1:
-                raise InvalidTreeError(f"Bridge {source!r} to {target!r} skips a layer")
-
-        for layer_id in (2, 3):
-            for node in self._layers[layer_id].nodes.values():
-                if isinstance(node, DiagnosisNode) and node.id not in self._BRIDGES:
-                    raise InvalidTreeError(f"Layer {layer_id} diagnosis {node.id!r} has no bridge")
+                        raise InvalidTreeError(f"Node {node.id!r} crosses layers without a handoff")
 
 def evaluate_step(
     tree: DecisionTree,
@@ -309,63 +362,29 @@ def evaluate_step(
     answer: str | None = None,
     fabq_answers: dict[int, int] | None = None,
     quickdash_answers: dict[int, int] | None = None,
-    session_state: dict[str, str | bool] | None = None,
+    session_state: dict[str, str | list[str]] | None = None,
+    profile: dict[str, str | list[str]] | None = None,
+    selected_red_flags: list[str] | None = None,
 ) -> Node | None:
-    """Evaluate one decision tree step, including questionnaire scores."""
-    current_node = tree.get_node(current_node_id)
-    if isinstance(current_node, QuestionnaireEvalNode):
-        questionnaire_id = (current_node.questionnaire_id or "").upper()
-        # The current tree data omits questionnaireId on its questionnaire
-        # nodes. In that case, infer the calculator from the one answer set
-        # the client submitted; explicit IDs still take precedence.
-        if questionnaire_id == "FABQ" or (
-            not questionnaire_id
-            and fabq_answers is not None
-            and quickdash_answers is None
-        ):
-            if fabq_answers is None:
-                raise InvalidChoiceError(current_node_id, "missing FABQ answers")
-            eval_scores = calculate_fabq_scores(fabq_answers)
-        elif questionnaire_id == "QUICKDASH" or (
-            not questionnaire_id
-            and quickdash_answers is not None
-            and fabq_answers is None
-        ):
-            if quickdash_answers is None:
-                raise InvalidChoiceError(current_node_id, "missing QuickDASH answers")
-            eval_scores = calculate_quickdash_score(quickdash_answers)
-        elif not questionnaire_id and fabq_answers is not None and quickdash_answers is not None:
-            raise InvalidChoiceError(current_node_id, "submit only the answers for this questionnaire")
-        elif not questionnaire_id:
-            raise InvalidChoiceError(current_node_id, "missing questionnaire answers")
+    """Evaluate a step and automatically follow context routing nodes."""
+    node = tree.get_node(current_node_id)
+    scores: dict[str, float] | None = None
+    if isinstance(node, QuestionnaireEvalNode) and (fabq_answers is not None or quickdash_answers is not None):
+        questionnaire_id = (node.questionnaire_id or "").upper()
+        if fabq_answers is not None and quickdash_answers is None and questionnaire_id in ("", "FABQ"):
+            scores = calculate_fabq_scores(fabq_answers)
+        elif quickdash_answers is not None and fabq_answers is None and questionnaire_id in ("", "QUICKDASH"):
+            scores = calculate_quickdash_score(quickdash_answers)
         else:
-            raise InvalidChoiceError(
-                current_node_id,
-                f"unsupported questionnaire {questionnaire_id!r}",
-            )
-        return tree.get_next_node(current_node_id, eval_scores=eval_scores)
-
-    active_session_state = session_state if session_state is not None else {}
-    if answer is not None:
-        if current_node_id == "2010":
-            active_session_state["age_group"] = answer
-        elif current_node_id == "2020":
-            active_session_state["prior_dislocation"] = answer == "1"
-        elif current_node_id == "2030":
-            active_session_state["overhead_activity"] = answer == "1"
-
-    next_node = tree.get_next_node(current_node_id, answer=answer)
-    if isinstance(next_node, DiagnosisNode):
-        bridge_target = tree.get_next_node(next_node.id)
-        if bridge_target is not None:
-            if bridge_target.id == "3000":
-                return tree.get_node(get_layer3_entry_node(active_session_state))
-            return bridge_target
+            raise InvalidChoiceError(node.id, "incorrect questionnaire answers")
+    next_node = tree.get_next_node(current_node_id, answer, scores, profile, selected_red_flags, session_state)
+    seen: set[str] = set()
+    while isinstance(next_node, RouterNode):
+        if next_node.id in seen:
+            raise InvalidTreeError("Context routing cycle")
+        seen.add(next_node.id)
+        routed = tree.get_next_node(next_node.id, patient_context=session_state)
+        if routed is None:
+            break
+        next_node = routed
     return next_node
-
-
-def get_layer3_entry_node(session_state: dict[str, str | bool]) -> str:
-    """Select Layer 3 entry using recorded Layer 2 history."""
-    if session_state.get("prior_dislocation") is True and session_state.get("age_group") == "1":
-        return "3520"
-    return "3000"

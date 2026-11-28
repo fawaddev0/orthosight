@@ -7,7 +7,7 @@
     "max": 6,
     "labels": {
       "0": "Completely disagree",
-      "1": "Unsure",
+      "3": "Unsure",
       "6": "Completely agree"
     }
   },

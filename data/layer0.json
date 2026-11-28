@@ -1,0 +1,239 @@
+{
+  "id": "0",
+  "version": "1.0.0",
+  "rootNodeId": "0100",
+  "nodes": {
+    "0100": {
+      "id": "0100",
+      "type": "body_map",
+      "title": "Where does it hurt?",
+      "patientText": "Tap the area on the body where you feel the most pain or stiffness.",
+      "media": {
+        "views": ["front", "back"],
+        "asset": "assets/body_map_full.svg"
+      },
+      "saveTo": "primaryRegion",
+      "hotspots": [
+        {
+          "value": "shoulder",
+          "label": "Shoulder",
+          "svgRegionId": "region_shoulder",
+          "enabled": true,
+          "nextNodeId": "0110"
+        },
+        {
+          "value": "neck",
+          "label": "Neck / Upper Back (Coming Soon)",
+          "svgRegionId": "region_neck",
+          "enabled": false,
+          "nextNodeId": "0900"
+        },
+        {
+          "value": "lower_back",
+          "label": "Lower Back (Coming Soon)",
+          "svgRegionId": "region_lower_back",
+          "enabled": false,
+          "nextNodeId": "0900"
+        },
+        {
+          "value": "knee",
+          "label": "Knee (Coming Soon)",
+          "svgRegionId": "region_knee",
+          "enabled": false,
+          "nextNodeId": "0900"
+        }
+      ]
+    },
+    "0110": {
+      "id": "0110",
+      "type": "body_map",
+      "title": "Pinpoint Your Shoulder Pain",
+      "patientText": "Tap the spot on your shoulder that bothers you the most.",
+      "media": {
+        "views": ["front", "side", "back"],
+        "asset": "assets/shoulder_zoom_map.svg"
+      },
+      "saveTo": "painSubRegion",
+      "hotspots": [
+        {
+          "value": "outer_arm",
+          "label": "Outer shoulder or side of upper arm",
+          "svgRegionId": "shoulder_outer",
+          "clinicalHint": "rotator_cuff_or_frozen",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "front_shoulder",
+          "label": "Front of the shoulder",
+          "svgRegionId": "shoulder_front",
+          "clinicalHint": "biceps_or_anterior_cuff",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "top_shoulder",
+          "label": "Right on top of the shoulder bone",
+          "svgRegionId": "shoulder_top",
+          "clinicalHint": "ac_joint",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "deep_all_around",
+          "label": "Deep inside or stiff all around",
+          "svgRegionId": "shoulder_deep",
+          "clinicalHint": "frozen_shoulder_or_joint",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "neck_to_arm",
+          "label": "Starts in my neck and travels down my arm",
+          "svgRegionId": "shoulder_neck_arm",
+          "clinicalHint": "cervical_referral",
+          "nextNodeId": "0200"
+        }
+      ]
+    },
+    "0200": {
+      "id": "0200",
+      "type": "patient_profile",
+      "title": "About You",
+      "patientText": "These basics help narrow down common causes, since some shoulder problems happen much more often at certain ages.",
+      "fields": [
+        {
+          "key": "ageGroup",
+          "label": "Age group",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "under_30", "label": "Under 30" },
+            { "value": "30_to_39", "label": "30 to 39" },
+            { "value": "40_to_60", "label": "40 to 60" },
+            { "value": "over_60", "label": "Over 60" }
+          ]
+        },
+        {
+          "key": "sex",
+          "label": "Biological sex",
+          "helperText": "Asked only because conditions like frozen shoulder occur at different rates by sex.",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "female", "label": "Female" },
+            { "value": "male", "label": "Male" },
+            { "value": "prefer_not_to_say", "label": "Prefer not to say" }
+          ]
+        },
+        {
+          "key": "affectedSide",
+          "label": "Which side hurts?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "right", "label": "Right" },
+            { "value": "left", "label": "Left" },
+            { "value": "both", "label": "Both sides" }
+          ]
+        },
+        {
+          "key": "dominantHand",
+          "label": "Is this your dominant arm?",
+          "inputType": "single_select",
+          "required": false,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        }
+      ],
+      "nextNodeId": "0210"
+    },
+    "0210": {
+      "id": "0210",
+      "type": "patient_profile",
+      "title": "Your Pain Story & Health History",
+      "patientText": "Tell us how your pain started and any background that could be linked to it.",
+      "fields": [
+        {
+          "key": "onsetType",
+          "label": "How did the pain start?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "sudden", "label": "Sudden injury (fall, heavy lift, or quick pull)" },
+            { "value": "gradual", "label": "Started slowly with no single injury" }
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "How long have you had this pain?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "under_6w", "label": "Less than 6 weeks" },
+            { "value": "6_to_12w", "label": "6 to 12 weeks" },
+            { "value": "over_12w", "label": "More than 12 weeks" }
+          ]
+        },
+        {
+          "key": "nightPain",
+          "label": "Does pain wake you up at night or stop you from sleeping on that side?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "yes", "label": "Yes" },
+            { "value": "no", "label": "No" }
+          ]
+        },
+        {
+          "key": "healthHistory",
+          "label": "Do any of these apply to you? (Select all that apply)",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            { "value": "diabetes", "label": "Diabetes or prediabetes" },
+            { "value": "thyroid", "label": "Thyroid condition" },
+            { "value": "prior_injury", "label": "Past shoulder dislocation or surgery" },
+            { "value": "overhead_load", "label": "Regular overhead work, lifting, or sports" },
+            { "value": "none", "label": "None of these" }
+          ]
+        }
+      ],
+      "nextNodeId": "0300"
+    },
+    "0300": {
+      "id": "0300",
+      "type": "router",
+      "title": "Route by Selected Body Region",
+      "rules": [
+        {
+          "condition": "primaryRegion == 'shoulder'",
+          "nextNodeId": "0800"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "0900"
+        }
+      ]
+    },
+    "0800": {
+      "id": "0800",
+      "type": "diagnosis",
+      "title": "Shoulder Assessment Ready",
+      "patientTitle": "Ready for Your Shoulder Safety Check",
+      "primaryDiagnosis": "Thanks for sharing your details. Before trying any simple movements, we will run a quick safety check to make sure self-guided exercises are right for you.",
+      "clinicalName": "Shoulder Intake Complete",
+      "differentials": [],
+      "confidenceScore": 100,
+      "handoff": {
+        "nextLayer": "1",
+        "nextNodeId": "100"
+      }
+    },
+    "0900": {
+      "id": "0900",
+      "type": "info",
+      "title": "Area Not Yet Supported",
+      "patientTitle": "We Currently Support Shoulder Pain Only",
+      "patientText": "Right now this app is designed for everyday shoulder problems. More joints and muscle areas are coming soon—please check in with a local physiotherapist for this area."
+    }
+  }
+}

@@ -1,31 +1,31 @@
 {
   "id": "4",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "rootNodeId": "4100",
   "nodes": {
     "4100": {
       "id": "4100",
       "type": "questionnaire_eval",
-      "title": "Daily Function Assessment (Frozen Shoulder)",
+      "title": "Daily Function Check (Frozen Shoulder)",
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
+      "questionnaire_id": "QuickDASH",
       "options": [
         {
           "value": "1",
-          "label": "Low limitation: minor disruption to daily tasks.",
+          "label": "Mild difficulty with everyday tasks.",
           "nextNodeId": "4110"
         },
         {
           "value": "2",
-          "label": "Moderate limitation: noticeable difficulty with daily chores or reaching.",
+          "label": "Moderate difficulty with chores or reaching.",
           "nextNodeId": "4110"
         },
         {
           "value": "3",
-          "label": "High limitation: severe difficulty carrying out routine tasks or self-care.",
+          "label": "Severe difficulty with routine daily tasks or dressing.",
           "nextNodeId": "4920"
         }
       ],
-      "questionnaire_id": "QuickDASH",
       "rules": [
         {
           "condition": "score > 50",
@@ -44,17 +44,17 @@
     "4110": {
       "id": "4110",
       "type": "question",
-      "title": "Symptom Duration & Past Self-Care",
-      "questionText": "How long have you been managing these shoulder stiffness symptoms?",
+      "title": "Past Home Stretching",
+      "questionText": "How long have you been trying gentle stretching for this stiffness?",
       "options": [
         {
           "value": "1",
-          "label": "Under 6 months of guided home stretching and light exercise.",
+          "label": "Less than 6 months (or I have not started regular exercises yet).",
           "nextNodeId": "4810"
         },
         {
           "value": "2",
-          "label": "6 months or more with persistent stiffness despite regular gentle exercise.",
+          "label": "6 months or more of regular gentle exercise with little improvement.",
           "nextNodeId": "4920"
         }
       ]
@@ -62,26 +62,26 @@
     "4200": {
       "id": "4200",
       "type": "questionnaire_eval",
-      "title": "Daily Function Assessment (Tendon / Impingement)",
+      "title": "Daily Function Check (Tendon Strain / Pinching)",
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
+      "questionnaire_id": "QuickDASH",
       "options": [
         {
           "value": "1",
-          "label": "Low limitation: minor disruption to daily tasks.",
+          "label": "Mild difficulty with everyday tasks.",
           "nextNodeId": "4210"
         },
         {
           "value": "2",
-          "label": "Moderate limitation: noticeable difficulty with lifting or reaching.",
+          "label": "Moderate difficulty with lifting or reaching.",
           "nextNodeId": "4210"
         },
         {
           "value": "3",
-          "label": "High limitation: severe difficulty carrying out routine tasks.",
+          "label": "Severe difficulty with routine daily tasks.",
           "nextNodeId": "4920"
         }
       ],
-      "questionnaire_id": "QuickDASH",
       "rules": [
         {
           "condition": "score > 50",
@@ -95,22 +95,22 @@
           "condition": "default",
           "nextNodeId": "4210"
         }
-      ]     
+      ]
     },
     "4210": {
       "id": "4210",
       "type": "question",
       "title": "Response to Home Exercise",
-      "questionText": "How has your shoulder responded to rest and targeted exercise so far?",
+      "questionText": "How has your shoulder responded to rest and home exercises so far?",
       "options": [
         {
           "value": "1",
-          "label": "Less than 12 weeks of home exercises, or symptoms are gradually improving.",
+          "label": "I have not tried 12 weeks of exercises yet, or it is slowly improving.",
           "nextNodeId": "4820"
         },
         {
           "value": "2",
-          "label": "Severe pain or weakness continues despite 12 weeks of consistent home exercises.",
+          "label": "Pain or weakness is still strong after 12 weeks of consistent exercises.",
           "nextNodeId": "4920"
         }
       ]
@@ -118,26 +118,26 @@
     "4300": {
       "id": "4300",
       "type": "questionnaire_eval",
-      "title": "Daily Function Assessment (General)",
+      "title": "Daily Function Check (General Shoulder)",
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
+      "questionnaire_id": "QuickDASH",
       "options": [
         {
           "value": "1",
-          "label": "Low limitation: minor disruption to daily tasks.",
+          "label": "Mild difficulty with everyday tasks.",
           "nextNodeId": "4830"
         },
         {
           "value": "2",
-          "label": "Moderate limitation: noticeable difficulty with daily tasks.",
+          "label": "Moderate difficulty with everyday tasks.",
           "nextNodeId": "4830"
         },
         {
           "value": "3",
-          "label": "High limitation: severe difficulty carrying out routine tasks.",
+          "label": "Severe difficulty with routine daily tasks.",
           "nextNodeId": "4920"
         }
       ],
-      "questionnaire_id": "QuickDASH",
       "rules": [
         {
           "condition": "score > 50",
@@ -156,26 +156,26 @@
     "4400": {
       "id": "4400",
       "type": "questionnaire_eval",
-      "title": "Daily Function Assessment (Suspected Tear)",
+      "title": "Daily Function Check (Possible Major Tear)",
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
+      "questionnaire_id": "QuickDASH",
       "options": [
         {
           "value": "1",
-          "label": "Low limitation: minor disruption to daily tasks.",
+          "label": "Mild difficulty with everyday tasks.",
           "nextNodeId": "4910"
         },
         {
           "value": "2",
-          "label": "Moderate limitation: noticeable difficulty with daily tasks.",
+          "label": "Moderate difficulty with everyday tasks.",
           "nextNodeId": "4910"
         },
         {
           "value": "3",
-          "label": "High limitation: severe difficulty carrying out routine tasks.",
+          "label": "Severe difficulty with routine daily tasks.",
           "nextNodeId": "4910"
         }
       ],
-      "questionnaire_id": "QuickDASH",
       "rules": [
         {
           "condition": "score > 50",
@@ -195,43 +195,73 @@
       "id": "4810",
       "type": "diagnosis",
       "title": "Home Exercise Plan: Frozen Shoulder",
-      "primaryDiagnosis": "Structured home exercise program for frozen shoulder: focus on daily gentle mobility and self-stretching (such as pendulum movements and passive wall climbs). Avoid aggressive or painful forcing into extreme ranges. Re-evaluate progress after 6 to 12 weeks.",
-      "differentials": [
-        "Persistent stiffness requiring in-person physiotherapy",
-        "Rotator cuff tendon irritation"
+      "patientTitle": "Your Plan: Gentle Mobility for Frozen Shoulder",
+      "primaryDiagnosis": "Daily gentle stretching is the safest starting point for mild-to-moderate frozen shoulder. Focus on relaxing the joint rather than forcing it.",
+      "clinicalName": "Conservative Home Program - Adhesive Capsulitis",
+      "nextSteps": [
+        "Start with daily pendulum swings, wall finger-walks, and gentle broomstick turns.",
+        "Stretch only to a mild pull—avoid forcing into sharp pain.",
+        "Warmth (like a warm shower) before stretching can help loosen stiffness.",
+        "Check in with a physiotherapist if stiffness has not improved after 6 to 12 weeks."
       ],
-      "confidenceScore": 70
+      "differentials": [
+        "Persistent stiffness needing hands-on physio",
+        "Mild rotator cuff tendon irritation"
+      ],
+      "confidenceScore": 75
     },
     "4820": {
       "id": "4820",
       "type": "diagnosis",
-      "title": "Home Exercise Plan: Tendon Strain / Impingement",
-      "primaryDiagnosis": "Structured home exercise program for shoulder tendon strain or pinching: progressive strengthening of rotator cuff muscles, shoulder blade stability exercises, and short-term activity adjustments to avoid repetitive overhead loading.",
+      "title": "Home Exercise Plan: Tendon Strain / Pinching",
+      "patientTitle": "Your Plan: Gradual Strengthening for Shoulder Tendon Strain",
+      "primaryDiagnosis": "Mild-to-moderate shoulder tendon strains and pinching respond best to gradual strengthening and easing off heavy overhead lifting for a few weeks.",
+      "clinicalName": "Conservative Home Program - Rotator Cuff / Biceps Tendinopathy",
+      "nextSteps": [
+        "Ease back on painful overhead lifting or heavy pulling for 2 to 3 weeks.",
+        "Begin light resistance-band strengthening for your rotator cuff and shoulder blade muscles.",
+        "Keep exercise discomfort mild (no more than 3 out of 10) and make sure it settles within 24 hours.",
+        "See a physiotherapist if pain or weakness persists after 8 to 12 weeks."
+      ],
       "differentials": [
         "Partial tendon tear",
-        "Joint inflammation"
+        "Mild joint inflammation"
       ],
-      "confidenceScore": 75
+      "confidenceScore": 80
     },
     "4830": {
       "id": "4830",
       "type": "diagnosis",
       "title": "Home Exercise Plan: General Recovery",
-      "primaryDiagnosis": "General shoulder recovery program: gradual mobility exercises, light strengthening, and posture awareness. If severe pain or functional limitations persist past 12 weeks of consistent exercise, seek an in-person physical examination.",
-      "differentials": [
-        "Unresolved tendon strain",
-        "Early frozen shoulder"
+      "patientTitle": "Your Plan: Gentle Shoulder Recovery",
+      "primaryDiagnosis": "Your daily limitation is mild to moderate with no red flags. Start with light mobility, posture breaks, and easy band exercises while monitoring how your shoulder responds.",
+      "clinicalName": "Conservative Home Program - General Shoulder Recovery",
+      "nextSteps": [
+        "Do gentle daily range-of-motion drills and shoulder blade squeezes.",
+        "Avoid sudden heavy overhead lifting until movements feel smooth.",
+        "Book an in-person physiotherapy visit if pain worsens or does not improve within 6 to 12 weeks."
       ],
-      "confidenceScore": 60
+      "differentials": [
+        "Mild tendon strain",
+        "Early shoulder stiffness"
+      ],
+      "confidenceScore": 65
     },
     "4910": {
       "id": "4910",
       "type": "diagnosis",
       "title": "Evaluation Notice: Significant Tendon Tear",
-      "primaryDiagnosis": "Findings indicate a potential full-thickness rotator cuff tendon tear. While gentle home exercise helps maintain joint movement, significant tendon tears benefit from a professional medical scan (such as an MRI or ultrasound) to confirm tear size and guide recovery.",
+      "patientTitle": "Recommended Next Step: Doctor or Physio Exam for Possible Tear",
+      "primaryDiagnosis": "Your movement checks suggest a possible major rotator cuff tear. While very gentle range movement can keep the joint from stiffening, an in-person exam—and likely an ultrasound or MRI—is the best next step before heavy strengthening.",
+      "clinicalName": "Specialist Referral - Suspected Full-Thickness Rotator Cuff Tear",
+      "nextSteps": [
+        "Schedule an appointment with a doctor or physiotherapist.",
+        "Avoid heavy lifting or forceful pushing with the sore arm until evaluated.",
+        "Keep the shoulder gently moving only within a comfortable, pain-free range."
+      ],
       "differentials": [
-        "Partial-thickness rotator cuff tear",
-        "Severe rotator cuff tendinopathy"
+        "Partial rotator cuff tear",
+        "Severe tendon inflammation"
       ],
       "confidenceScore": 90
     },
@@ -239,11 +269,18 @@
       "id": "4920",
       "type": "diagnosis",
       "title": "Clinical Recommendation: Specialist Evaluation",
-      "primaryDiagnosis": "An in-person evaluation by a physical therapist or healthcare specialist is recommended based on the high level of difficulty reported with everyday arm activities.",
+      "patientTitle": "Recommended Next Step: In-Person Physiotherapy Evaluation",
+      "primaryDiagnosis": "Because your symptoms are significantly affecting daily life, have lasted a long time, or fall outside simple home-rehab patterns, an in-person physiotherapist or doctor should guide your treatment.",
+      "clinicalName": "In-Person Clinical Evaluation Recommended",
+      "nextSteps": [
+        "Book an in-person assessment with a physiotherapist or healthcare provider.",
+        "Share your symptom history and daily activity score from this app at your visit.",
+        "Avoid exercises that trigger sharp pain, clicking, or slipping while waiting."
+      ],
       "differentials": [
         "Advanced frozen shoulder",
-        "Structural rotator cuff tear",
-        "Joint wear and tear"
+        "Structural tendon or joint cartilage issue",
+        "Shoulder joint wear and tear"
       ],
       "confidenceScore": 85
     }

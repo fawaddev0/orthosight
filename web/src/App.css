@@ -409,3 +409,63 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.header-note { color: #6b6b6b; font-size: 12px; }
+.back-link { display: inline-flex; align-items: center; gap: 7px; color: #555; background: none; border: 0; cursor: pointer; }
+.question-area:focus { outline: none; }
+.step-intro { max-width: 610px; margin: 18px 0 0; color: #595959; line-height: 1.75; }
+.step-question { margin: 30px 0 0; color: #242424; font-size: 19px; line-height: 1.5; font-weight: 650; }
+.body-map-card { margin-top: 30px; padding: 20px 24px 12px; border: 1px solid #e5e8e5; border-radius: 18px; background: #f5f7f4; }
+.map-caption { display: flex; justify-content: space-between; color: #49594f; font-size: 12px; font-weight: 700; }
+.map-caption span { color: #68766d; font-weight: 400; }
+.body-map { display: block; width: min(100%, 240px); height: 280px; margin: 0 auto; overflow: visible; }
+.body-outline { fill: #dce4dc; stroke: #9cafa0; stroke-width: 2; }
+.map-region { fill: #568873; fill-opacity: .8; stroke: white; stroke-width: 2; cursor: pointer; transition: fill 150ms ease; }
+.map-region.coming-soon { fill: #9caaa0; stroke-dasharray: 3 2; }
+.map-region:hover, .map-region:focus { fill: #204f3e; outline: none; stroke: #143c2e; stroke-width: 4; }
+.map-options, .profile-options { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+.map-option, .profile-option { display: inline-flex; align-items: center; gap: 10px; padding: 11px 15px; border: 1px solid #d7ded8; border-radius: 10px; background: white; color: #263c30; font-size: 13px; line-height: 1.4; cursor: pointer; text-align: left; }
+.map-option span { margin-left: auto; color: #65816e; }
+.map-option.coming-soon { color: #5b625d; background: #f5f5f3; border-style: dashed; }
+.map-option:hover, .profile-option:hover { border-color: #6b967a; background: #f4f8f4; }
+.profile-fields { display: grid; gap: 28px; margin-top: 32px; }
+.profile-field { min-width: 0; padding: 0; border: 0; }
+.profile-field legend { font-size: 15px; font-weight: 700; }
+.required-label { margin-left: 6px; color: #777; font-size: 11px; font-weight: 400; }
+.field-helper { margin: 6px 0 0; color: #6a6a6a; font-size: 13px; line-height: 1.55; }
+.profile-option.is-selected, .check-card.is-selected { border-color: #43765b; background: #edf5ef; }
+.profile-option input, .check-card input { accent-color: #305c45; flex: none; }
+.primary-action { display: flex; width: 100%; min-height: 54px; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; padding: 14px 20px; border: 0; border-radius: 10px; background: #203e2e; color: white; font-weight: 650; text-align: left; cursor: pointer; }
+.primary-action:hover:not(:disabled) { background: #315b43; }
+.primary-action:disabled { opacity: .5; cursor: not-allowed; }
+.secondary-action { margin-top: 22px; padding: 12px 17px; border: 1px solid #aebbb0; border-radius: 9px; background: white; color: #203e2e; font-weight: 650; cursor: pointer; }
+.red-flag-list { max-height: none; gap: 10px; overflow: visible; padding: 0; }
+.check-card { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border: 1px solid #e1e5e1; border-radius: 10px; color: #414b43; line-height: 1.6; cursor: pointer; }
+.check-card input { margin-top: 5px; }
+.safety-cue { margin-top: 24px; padding: 15px 18px; border-left: 3px solid #b98b46; border-radius: 5px; background: #fcf6e9; color: #604d2b; font-size: 14px; line-height: 1.6; }
+.safety-cue p { margin: 4px 0 0; }
+.movement-card { display: grid; min-height: 190px; justify-items: center; align-content: center; margin-top: 22px; padding: 20px; border-radius: 16px; background: #f2f6f2; color: #52675a; text-align: center; font-size: 13px; }
+.movement-card svg { width: 150px; fill: #d2e2d5; stroke: #52745c; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.movement-card .movement-arrow { fill: none; stroke: #a7814e; stroke-width: 3; }
+.movement-card img { max-width: 100%; max-height: 300px; object-fit: contain; }
+.movement-card p { margin: 12px 0 0; }
+.answer-card { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 18px; border: 1px solid #dce2dd; border-radius: 10px; background: white; color: #26382c; line-height: 1.55; text-align: left; cursor: pointer; }
+.answer-card:hover { background: #f3f8f3; border-color: #799682; }
+.answer-card span { flex: none; }
+.questionnaire-list { display: grid; gap: 16px; margin-top: 28px; }
+.questionnaire-item { padding: 16px; border: 1px solid #dedede; border-radius: 12px; }
+.questionnaire-item legend { padding: 0 4px; font-size: 14px; }
+.rating-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.rating-button { width: 42px; height: 42px; border: 1px solid #d3dad4; border-radius: 9px; background: white; cursor: pointer; }
+.rating-button.is-selected { background: #203e2e; color: white; }
+.next-steps { display: grid; gap: 14px; padding: 0; list-style: none; }
+.next-steps li { display: flex; gap: 12px; color: #414b43; line-height: 1.6; }
+.next-steps li span { color: #3d7957; font-weight: bold; }
+.clinical-details { margin-top: 28px; padding: 16px 0; border-top: 1px solid #e4e8e4; border-bottom: 1px solid #e4e8e4; color: #555; font-size: 14px; }
+.clinical-details summary { color: #344d3c; font-weight: 650; cursor: pointer; }
+.clinical-details ul { padding-left: 22px; list-style: disc; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #477f5a; outline-offset: 3px; }
+@media (max-width: 640px) { .header-note { display: none; } .body-map-card { padding: 16px; } .map-options { display: grid; } .profile-option { flex: 1 1 auto; } }
+
+.map-region.is-active { fill: #204f3e; stroke: #143c2e; stroke-width: 4; }
+.map-option.is-active { border-color: #6b967a; background: #f4f8f4; }

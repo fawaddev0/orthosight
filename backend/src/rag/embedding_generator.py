@@ -8,7 +8,7 @@ import re
 import uuid
 from collections.abc import Callable, Iterator
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 import numpy as np
 from numpy.typing import NDArray
@@ -28,6 +28,16 @@ ACTIVE_COLLECTION = "physio_v3"
 
 class EmbeddingModel(Protocol):
     def encode(self, texts: list[str], *, normalize_embeddings: bool) -> NDArray[np.float32]: ...
+
+
+class Tokenizer(Protocol):
+    def encode(self, text: str, *, add_special_tokens: bool) -> list[int]: ...
+
+
+@runtime_checkable
+class TokenLimitedModel(Protocol):
+    tokenizer: Tokenizer
+    max_seq_length: int
 
 
 class CloudflareEmbeddingModel:
@@ -124,7 +134,14 @@ def index_sections(
         model = CloudflareEmbeddingModel()
 
     name = collection_name(version)
-    records = prepare_sections(path)
+    if isinstance(model, TokenLimitedModel):
+        records = prepare_sections(
+            path,
+            count_tokens=lambda text: len(model.tokenizer.encode(text, add_special_tokens=True)),
+            max_tokens=model.max_seq_length,
+        )
+    else:
+        records = prepare_sections(path)
     if client is None:
         client = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ.get("QDRANT_API_KEY"))
     if client.collection_exists(name):

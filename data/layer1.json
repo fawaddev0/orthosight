@@ -1,181 +1,129 @@
 {
   "id": "1",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "rootNodeId": "100",
   "nodes": {
     "100": {
       "id": "100",
       "type": "screening",
-      "title": "Please tell us if any of the following apply to you.",
+      "title": "Safety Check 1 of 4: Recent Accidents",
+      "patientText": "Before any movement tests, check if any of these happened to you recently. Leave blank if none apply.",
       "redFlags": [
         {
           "id": "101",
-          "text": "Unsteady walking, loss of balance, or sudden difficulty staying upright.",
+          "text": "A hard fall, car accident, or direct heavy hit to your shoulder or neck.",
           "nextNodeId": "999"
         },
         {
           "id": "102",
-          "text": "Sudden loss of bowel or bladder control, leaking urine, or inability to pass urine.",
+          "text": "A new visible bump, dip, or the shoulder or collarbone looks out of place.",
           "nextNodeId": "999"
         },
         {
           "id": "103",
-          "text": "Dropping objects frequently or struggling with fine finger tasks like buttoning shirts or turning keys.",
+          "text": "Sharp pain or grinding when gently pressing directly on your collarbone or spine.",
           "nextNodeId": "999"
         },
         {
           "id": "104",
-          "text": "Uncontrolled muscle twitching, jumping, or sudden spasms in your arms or legs.",
+          "text": "A sudden pop or tear during an injury, followed by not being able to lift your arm at all.",
           "nextNodeId": "999"
         },
         {
           "id": "105",
-          "text": "Frequent tripping or feeling like your feet catch on the floor when walking.",
+          "text": "Pain, numbness, or weakness shooting from your neck into your arm right after an accident.",
           "nextNodeId": "999"
-        },
-        {
-          "id": "106",
-          "text": "Rapid, rhythmic, uncontrollable shaking in your foot or ankle when resting.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "107",
-          "text": "Sudden weakness when twisting jar lids or turning doorknobs.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "108",
-          "text": "Hand feels heavy, clumsy, or unable to make a tight fist.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "109",
-          "text": "Numbness, tingling, or pins-and-needles spreading through your whole hand or fingers.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "110",
-          "text": "Noticeable weakness in an entire arm or leg.",
-          "nextNodeId": "999"
-        },
+        }
+      ],
+      "defaultNextNodeId": "110"
+    },
+    "110": {
+      "id": "110",
+      "type": "screening",
+      "title": "Safety Check 2 of 4: Nerves, Balance & Strength",
+      "patientText": "Select any symptom you are experiencing right now. Leave blank if none apply.",
+      "redFlags": [
         {
           "id": "111",
-          "text": "Unusual heaviness in both legs while walking.",
+          "text": "Unsteady walking, frequent tripping, or unusual heaviness in both legs.",
           "nextNodeId": "999"
         },
         {
           "id": "112",
-          "text": "Overall muscle strength getting steadily worse over days or weeks.",
+          "text": "Sudden trouble controlling your bladder or bowels.",
           "nextNodeId": "999"
         },
         {
           "id": "113",
-          "text": "Arm weakness getting steadily worse over time.",
+          "text": "Dropping objects often, clumsy fingers (struggling with buttons or keys), or sudden trouble twisting jar lids.",
           "nextNodeId": "999"
         },
         {
           "id": "114",
-          "text": "Numbness or weakness that is severe or rapidly spreading.",
+          "text": "Numbness, pins-and-needles, or weakness spreading through your whole hand, an entire arm, or both arms.",
           "nextNodeId": "999"
         },
         {
           "id": "115",
-          "text": "Severe pain that never stops, even when resting or taking over-the-counter pain relievers.",
+          "text": "Arm or leg strength getting steadily worse over days or weeks.",
           "nextNodeId": "999"
         },
         {
           "id": "116",
-          "text": "Fever or chills alongside your shoulder or neck pain.",
+          "text": "Uncontrolled muscle spasms or rhythmic shaking in your foot or ankle at rest.",
           "nextNodeId": "999"
         },
         {
           "id": "117",
-          "text": "Drenching night sweats.",
+          "text": "Hand weakness paired with a droopy eyelid or smaller pupil on the same side of your face.",
           "nextNodeId": "999"
-        },
-        {
-          "id": "118",
-          "text": "Unexplained weight loss without dieting.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "119",
-          "text": "Weakened immune system (due to illness, chemotherapy, or immunosuppressive medication).",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "120",
-          "text": "Constant, intense pain that stays severe even when lying completely flat.",
-          "nextNodeId": "999"
-        },
+        }
+      ],
+      "defaultNextNodeId": "120"
+    },
+    "120": {
+      "id": "120",
+      "type": "screening",
+      "title": "Safety Check 3 of 4: General Health",
+      "patientText": "Check if any of these apply along with your shoulder pain. Leave blank if none apply.",
+      "redFlags": [
         {
           "id": "121",
-          "text": "Sharp pain when pressing directly on the bones of your spine.",
+          "text": "Fever, chills, or drenching night sweats.",
           "nextNodeId": "999"
         },
         {
           "id": "122",
-          "text": "Pain, numbness, or weakness shooting from neck into arm right after a fall or accident.",
+          "text": "Unexplained weight loss without dieting.",
           "nextNodeId": "999"
         },
         {
           "id": "123",
-          "text": "Sharp bone pain or grinding directly over your collarbone when moving your arm.",
+          "text": "A history of cancer, or medicines/illness that weaken your immune system.",
           "nextNodeId": "999"
         },
         {
           "id": "124",
-          "text": "Inability to move arm after a hard blow or fall onto shoulder blade.",
+          "text": "Severe, nonstop pain that never eases—even when lying completely flat or taking pain relievers.",
           "nextNodeId": "999"
-        },
-        {
-          "id": "125",
-          "text": "A popping or tearing feeling near shoulder blade during an injury, followed by inability to lift arm.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "126",
-          "text": "Hand or arm turns pale, cold, or bluish when lifting your arm overhead or reaching backward.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "127",
-          "text": "Tingling or numbness in arm overhead, combined with cold hands or skin color changes.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "128",
-          "text": "Hand weakness combined with a droopy eyelid or smaller pupil on the same side of your face.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "129",
-          "text": "Symptoms (numbness, pain, or weakness) affecting both arms or legs simultaneously.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "130",
-          "text": "Widespread pain, numbness, and weakness across neck, shoulder blade, arm, and hand after an injury.",
-          "nextNodeId": "999"
-        },
+        }
+      ],
+      "defaultNextNodeId": "130"
+    },
+    "130": {
+      "id": "130",
+      "type": "screening",
+      "title": "Safety Check 4 of 4: Heart & Circulation",
+      "patientText": "Check if you notice any of these symptoms. Leave blank if none apply.",
+      "redFlags": [
         {
           "id": "131",
-          "text": "History of cancer.",
+          "text": "Chest pressure, tightness, shortness of breath, jaw pain, or nausea alongside your shoulder pain.",
           "nextNodeId": "999"
         },
         {
           "id": "132",
-          "text": "Recent severe fall, car accident, or direct high-impact injury.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "133",
-          "text": "Severe pain when pressing on a specific bone in shoulder or upper back.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "134",
-          "text": "Visible bump, gap, or sudden structural change in collarbone, shoulder, or neck.",
+          "text": "Your hand or arm turns pale, cold, or bluish when you lift your arm overhead or reach behind you.",
           "nextNodeId": "999"
         }
       ],
@@ -184,18 +132,19 @@
     "200": {
       "id": "200",
       "type": "question",
-      "title": "Neck vs. Shoulder Origin",
-      "questionText": "Does neck movement send pain down your arm?",
-      "patientText": "Does tilting your head backward or turning your neck toward your sore side cause sharp pain, numbness, or tingling to shoot down your arm?",
+      "title": "Quick Neck Check",
+      "questionText": "Does moving your neck send pain down your arm?",
+      "patientText": "Gently tilt your head back and turn slightly toward your sore side. Does that send sharp pain, numbness, or tingling shooting down your arm?",
+      "safetyCue": "Move slowly and stop right away if you feel sharp shooting pain.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, neck movement sends pain or numbness down my arm.",
+          "label": "Yes, moving my neck sends sharp pain or tingling down my arm.",
           "nextNodeId": "300"
         },
         {
           "value": "2",
-          "label": "No, neck movement does not send pain down my arm.",
+          "label": "No, moving my neck does not shoot pain down my arm.",
           "nextNodeId": "210"
         }
       ]
@@ -203,35 +152,23 @@
     "210": {
       "id": "210",
       "type": "question",
-      "title": "Pain Location and Spread",
-      "questionText": "Where do you feel the pain, and where does it spread?",
+      "title": "How Far Does the Pain Travel?",
+      "questionText": "Does the pain go past your elbow or cause tingling?",
+      "patientText": "Think about where your pain usually sits during the day.",
       "options": [
         {
           "value": "1",
-          "label": "Pain starts in the neck and spreads past the elbow, with weakness, numbness, or loss of feeling.",
-          "nextNodeId": "300"
-        },
-        {
-          "value": "2",
-          "label": "Pain stays at outer shoulder, top of shoulder, or front of upper arm, and does not pass elbow.",
-          "nextNodeId": "220"
-        }
-      ]
-    },
-    "220": {
-      "id": "220",
-      "type": "question",
-      "title": "Night Pain",
-      "questionText": "Does pain wake you at night or disturb your sleep?",
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes, I have pain at night or my sleep is disturbed.",
+          "label": "It stays around my shoulder or upper arm (does not go past my elbow).",
           "nextNodeId": "400"
         },
         {
           "value": "2",
-          "label": "No, I do not have night pain.",
+          "label": "It travels past my elbow into my forearm or hand with tingling or numbness.",
+          "nextNodeId": "300"
+        },
+        {
+          "value": "3",
+          "label": "Both my neck and shoulder ache equally, and it is hard to tell which is worse.",
           "nextNodeId": "500"
         }
       ]
@@ -240,8 +177,14 @@
       "id": "300",
       "type": "diagnosis",
       "title": "Neck origin favored",
-      "primaryDiagnosis": "Symptoms indicate nerve irritation originating in the neck (cervical radiculopathy). Requires neck-focused evaluation.",
+      "patientTitle": "Your Pain Likely Starts in Your Neck",
+      "primaryDiagnosis": "Your symptoms point toward an irritated nerve in the neck rather than a typical shoulder tendon or joint issue. Because neck-related nerve pain needs a different approach, please see a physiotherapist or doctor before doing shoulder exercises.",
+      "clinicalName": "Suspected Cervical Radiculopathy",
       "differentials": [
+        "Pinched nerve in the neck",
+        "Nerve irritation between neck and shoulder"
+      ],
+      "clinicalDifferentials": [
         "Cervical nerve root compression",
         "Thoracic outlet syndrome",
         "Peripheral nerve entrapment"
@@ -252,22 +195,39 @@
       "id": "400",
       "type": "diagnosis",
       "title": "Shoulder origin favored",
-      "primaryDiagnosis": "Symptoms indicate pain originating inside the shoulder joint.",
+      "patientTitle": "Your Pain Points to the Shoulder Itself",
+      "primaryDiagnosis": "Your answers point toward a common shoulder joint or tendon issue, and no urgent warning signs came up. Next, we will factor in your history and guide you through a few simple shoulder checks.",
+      "clinicalName": "Intrinsic Shoulder Pathology Favored",
       "differentials": [
+        "Shoulder tendon strain",
+        "Frozen shoulder",
+        "Shoulder joint irritation"
+      ],
+      "clinicalDifferentials": [
         "Rotator cuff disorder",
         "Adhesive capsulitis",
         "Glenohumeral joint pathology"
       ],
-      "confidenceScore": 85
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "2",
+        "nextNodeId": "2000"
+      }
     },
     "500": {
       "id": "500",
       "type": "diagnosis",
       "title": "Origin indeterminate",
-      "primaryDiagnosis": "Symptoms do not clearly isolate neck or shoulder origin. Medical or physiotherapy evaluation recommended before structured shoulder exercise.",
+      "patientTitle": "Mixed Neck & Shoulder Pain",
+      "primaryDiagnosis": "Because both your neck and shoulder are equally involved, an in-person physiotherapist check is the safest way to pinpoint the exact source before starting a home shoulder routine.",
+      "clinicalName": "Indeterminate Neck vs. Shoulder Origin",
       "differentials": [
-        "Coexisting neck and shoulder issues",
-        "Myofascial pain"
+        "Combined neck and shoulder muscle tightness",
+        "Referred pain from the upper back or neck"
+      ],
+      "clinicalDifferentials": [
+        "Coexisting cervical and shoulder pathology",
+        "Myofascial pain syndrome"
       ],
       "confidenceScore": 50
     },
@@ -275,12 +235,19 @@
       "id": "999",
       "type": "diagnosis",
       "title": "Urgent Medical Care Required",
-      "primaryDiagnosis": "You have selected a red flag symptom that requires medical evaluation before starting any self-directed physiotherapy exercises.",
+      "patientTitle": "Please See a Doctor Before Trying Exercises",
+      "primaryDiagnosis": "You checked a warning sign that should be evaluated in person by a doctor or urgent care clinic. Do not attempt home stretching or strengthening until a medical professional clears you.",
+      "clinicalName": "Red Flag Positive - Medical Referral Required",
       "differentials": [
+        "Possible bone injury or joint shift",
+        "Possible nerve or circulation issue",
+        "General medical cause needing a doctor's exam"
+      ],
+      "clinicalDifferentials": [
         "Spinal cord compression",
         "Fracture or dislocation",
-        "Nerve damage",
-        "Vascular involvement"
+        "Vascular or cardiac referral",
+        "Systemic pathology"
       ],
       "confidenceScore": 100
     }

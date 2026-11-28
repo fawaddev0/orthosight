@@ -10,6 +10,7 @@ from .exceptions import (
 )
 from .models import (
     DiagnosisNode,
+    InfoNode,
     Layer,
     Node,
     Option,
@@ -26,6 +27,7 @@ __all__ = [
     "evaluate_step",
     "DecisionTreeError",
     "DiagnosisNode",
+    "InfoNode",
     "InvalidChoiceError",
     "InvalidLayerError",
     "InvalidTreeError",
