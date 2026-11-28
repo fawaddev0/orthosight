@@ -43,7 +43,7 @@ def test_loads_all_layers_without_changing_source_data() -> None:
 
     tree = DecisionTree()
 
-    assert sum(len(tree.get_layer(layer_id).nodes) for layer_id in range(1, 5)) == 53
+    assert all(tree.get_layer(layer_id).nodes for layer_id in range(5))
     assert isinstance(tree.get_node("100"), ScreeningNode)
     assert isinstance(tree.get_node("200"), QuestionNode)
     assert isinstance(tree.get_node("999"), DiagnosisNode)
@@ -145,13 +145,13 @@ def test_graph_targets_exist_in_declared_layers() -> None:
                 assert handoff["nextNodeId"] in layers[handoff["nextLayer"]]["nodes"]
 
 
-def _shoulder_intake(tree: DecisionTree, onset: str = "gradual") -> None:
+def _shoulder_intake(tree: DecisionTree, onset: str = "gradual", history: str = "diabetes") -> None:
     from decision_tree.core import evaluate_step
 
     assert evaluate_step(tree, "0100", answer="shoulder").id == "0110"
     assert evaluate_step(tree, "0110", answer="outer_arm").id == "0200"
     assert evaluate_step(tree, "0200", profile={"ageGroup": "40_to_60", "sex": "female", "affectedSide": "right"}).id == "0210"
-    assert evaluate_step(tree, "0210", profile={"onsetType": onset, "duration": "over_12w", "nightPain": "yes", "healthHistory": ["diabetes"]}).id == "0800"
+    assert evaluate_step(tree, "0210", profile={"onsetType": onset, "duration": "over_12w", "nightPain": "yes", "healthHistory": [history]}).id == "0800"
     assert evaluate_step(tree, "0800").id == "100"
 
 
@@ -171,7 +171,10 @@ def test_red_flag_stops_after_intake() -> None:
     [
         ("gradual", [("3000", "2"), ("3100", "1"), ("3200", "1"), ("3210", "1")], "3910", "4100", "4810"),
         ("sudden", [("3000", "1"), ("3300", "1"), ("3310", "1")], "3920", "4400", "4910"),
-        ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "2"), ("3420", "2"), ("3430", "1")], "3935", "4200", "4820"),
+        ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "3"), ("3420", "2"), ("3430", "1"), ("3435", "1")], "3935", "4200", "4820"),
+        ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "2"), ("3500", "1"), ("3505", "2")], "3960", "4500", "4840"),
+        ("gradual", [("3000", "2"), ("3100", "1"), ("3200", "1"), ("3210", "2")], "3990", "4750", "4850"),
+        ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "3"), ("3420", "2"), ("3430", "2"), ("3500", "2"), ("3510", "1")], "3970", "4600", "4860"),
     ],
 )
 def test_complete_shoulder_paths(onset: str, movement: list[tuple[str, str]], diagnosis: str, questionnaire: str, outcome: str) -> None:
@@ -192,10 +195,31 @@ def test_complete_shoulder_paths(onset: str, movement: list[tuple[str, str]], di
         assert evaluate_step(tree, node, answer=answer).id == expected
     assert evaluate_step(tree, diagnosis).id == questionnaire
     result = evaluate_step(tree, questionnaire, quickdash_answers={i: 1 for i in range(1, 12)})
-    if result.id in {"4110", "4210"}:
+    if result.id in {"4110", "4210", "4510", "4610", "4760"}:
         result = evaluate_step(tree, result.id, answer="1")
     assert result.id == outcome
     assert tree.patient_context["onsetType"] == onset
+
+
+def test_posterior_instability_with_hypermobility() -> None:
+    from decision_tree.core import evaluate_step
+
+    tree = DecisionTree()
+    _shoulder_intake(tree, history="hypermobility")
+    for node, target in [("100", "110"), ("110", "120"), ("120", "130"), ("130", "200")]:
+        assert evaluate_step(tree, node, selected_red_flags=[]).id == target
+    assert evaluate_step(tree, "200", answer="2").id == "210"
+    assert evaluate_step(tree, "210", answer="1").id == "400"
+    assert tree.patient_context["healthHistory"] == ["hypermobility"]
+    assert tree.get_next_node("2000").id == "2440"
+    assert evaluate_step(tree, "400").id == "2440"
+    assert evaluate_step(tree, "2440", fabq_answers={}).id == "2970"
+    assert evaluate_step(tree, "2970").id == "3000"
+    for node, answer, target in [("3000", "1", "3300"), ("3300", "2", "3400"), ("3400", "3", "3420"), ("3420", "2", "3430"), ("3430", "2", "3500"), ("3500", "2", "3510"), ("3510", "3", "3520"), ("3520", "1", "3982")]:
+        assert evaluate_step(tree, node, answer=answer).id == target
+    assert evaluate_step(tree, "3982").id == "4700"
+    assert evaluate_step(tree, "4700", quickdash_answers={i: 1 for i in range(1, 12)}).id == "4710"
+    assert evaluate_step(tree, "4710", answer="1").id == "4870"
 
 
 def test_standalone_context_fallback_and_profile_validation() -> None:

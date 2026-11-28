@@ -1,6 +1,6 @@
 {
   "id": "3",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "rootNodeId": "3000",
   "nodes": {
     "3000": {
@@ -17,7 +17,7 @@
       },
       "clinicalMeta": {
         "testName": "Active Shoulder Flexion ROM",
-        "purpose": "Screens active elevation deficit"
+        "purpose": "Screens active elevation deficit and pseudoparalysis"
       },
       "options": [
         {
@@ -46,7 +46,7 @@
       },
       "clinicalMeta": {
         "testName": "Self-Assisted Passive Flexion (Active-Passive Discordance)",
-        "purpose": "Separates true capsular stiffness from weakness or pain inhibition"
+        "purpose": "Separates true joint stiffness from weakness or pain inhibition"
       },
       "options": [
         {
@@ -75,12 +75,12 @@
       },
       "clinicalMeta": {
         "testName": "Self-Assisted Passive External Rotation",
-        "purpose": "Primary clinical marker for adhesive capsulitis"
+        "purpose": "Primary marker for adhesive capsulitis and glenohumeral OA"
       },
       "options": [
         {
           "value": "1",
-          "label": "Yes, it stops much sooner than my good side and feels blocked or frozen.",
+          "label": "Yes, it stops much sooner than my good side and feels blocked or stiff.",
           "nextNodeId": "3210"
         },
         {
@@ -93,18 +93,18 @@
     "3210": {
       "id": "3210",
       "type": "question",
-      "title": "Joint Grinding Check",
-      "questionText": "Do you feel hard bone-on-bone grinding when turning your shoulder?",
-      "patientText": "As you move or turn your stiff shoulder, does it feel smoothly tight, or do you feel hard crunching/grinding deep inside the joint?",
+      "title": "Joint Grinding vs. Smooth Stiffness Check",
+      "questionText": "Do you feel hard bone-on-bone grinding deep in the joint when moving your shoulder?",
+      "patientText": "Compare how the stiffness feels as you gently rotate or lift your arm.",
       "options": [
         {
           "value": "1",
-          "label": "Mostly tight, stiff, and achy—no hard grinding.",
+          "label": "Smoothly tight, stiff, and achy—no hard grinding or crunching.",
           "nextNodeId": "3910"
         },
         {
           "value": "2",
-          "label": "Clear hard grinding or crunching inside the joint.",
+          "label": "Clear hard grinding, crunching, or deep bone-like blocking (often lasting over 3 months).",
           "nextNodeId": "3990"
         }
       ]
@@ -123,7 +123,7 @@
       },
       "clinicalMeta": {
         "testName": "Modified Full-Can Strength Screen",
-        "purpose": "Screens supraspinatus weakness without awkward partner resistance"
+        "purpose": "Screens supraspinatus weakness"
       },
       "options": [
         {
@@ -180,17 +180,22 @@
         "alt": "Person raising arm out to the side from waist to overhead"
       },
       "clinicalMeta": {
-        "testName": "Painful Arc Test (60-120 degrees abduction)",
-        "purpose": "Screens subacromial impingement and rotator cuff tendinopathy"
+        "testName": "Painful Arc Test (60-120 degrees abduction vs high arc)",
+        "purpose": "Separates mid-arc rotator cuff irritation from high-arc AC joint pain"
       },
       "options": [
         {
           "value": "1",
-          "label": "Yes, it pinches or aches between waist and head height (and may ease near the top).",
+          "label": "Yes, it pinches on the outside of my shoulder halfway up (and eases near the very top).",
           "nextNodeId": "3410"
         },
         {
           "value": "2",
+          "label": "It mainly hurts right on top of my shoulder near the very top of the lift.",
+          "nextNodeId": "3500"
+        },
+        {
+          "value": "3",
           "label": "No halfway pinch when lifting out to the side.",
           "nextNodeId": "3420"
         }
@@ -209,13 +214,13 @@
         "alt": "Person resting hand on opposite shoulder and lifting elbow gently"
       },
       "clinicalMeta": {
-        "testName": "Self-Administered Hawkins-Kennedy / Internal Impingement Provocation",
-        "purpose": "Confirms rotator cuff tendon irritation cluster with Painful Arc"
+        "testName": "Self-Administered Hawkins-Kennedy Provocation",
+        "purpose": "Confirms rotator cuff tendinopathy cluster with Painful Arc"
       },
       "options": [
         {
           "value": "1",
-          "label": "Yes, lifting my elbow pinches or reproduces my shoulder pain.",
+          "label": "Yes, lifting my elbow pinches or reproduces my outer shoulder pain.",
           "nextNodeId": "3930"
         },
         {
@@ -238,13 +243,13 @@
         "alt": "Person resting hand on opposite shoulder and lifting elbow gently"
       },
       "clinicalMeta": {
-        "testName": "Self-Administered Hawkins-Kennedy / Internal Impingement Provocation",
+        "testName": "Self-Administered Hawkins-Kennedy Provocation",
         "purpose": "Screens tendon pinching when painful arc is absent"
       },
       "options": [
         {
           "value": "1",
-          "label": "Yes, lifting my elbow pinches my shoulder.",
+          "label": "Yes, lifting my elbow pinches my outer shoulder.",
           "nextNodeId": "3940"
         },
         {
@@ -268,13 +273,13 @@
       },
       "clinicalMeta": {
         "testName": "Modified Speed's Test",
-        "purpose": "Screens long head of biceps tendon strain"
+        "purpose": "Screens long head of biceps tendon strain and biceps-labrum complex"
       },
       "options": [
         {
           "value": "1",
           "label": "Yes, I feel a clear ache right at the front of my shoulder.",
-          "nextNodeId": "3935"
+          "nextNodeId": "3435"
         },
         {
           "value": "2",
@@ -283,12 +288,31 @@
         }
       ]
     },
+    "3435": {
+      "id": "3435",
+      "type": "question",
+      "title": "Front Tendon vs. Deep Joint Feeling",
+      "questionText": "Does it feel mostly tender at the front crease, or do you also get deep clicking or a 'dead arm' feeling when throwing/reaching?",
+      "patientText": "Think about what bothers you most during lifting or overhead sports.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Mostly an ache or tender spot right at the front of my shoulder—no deep catching.",
+          "nextNodeId": "3935"
+        },
+        {
+          "value": "2",
+          "label": "Deep popping, clicking, or a tired 'dead arm' feeling inside the joint during overhead moves.",
+          "nextNodeId": "3510"
+        }
+      ]
+    },
     "3500": {
       "id": "3500",
       "type": "self_test",
-      "title": "Cross-Body Hug Check",
-      "questionText": "Does hugging your sore arm across your chest hurt right on top of your shoulder?",
-      "patientText": "Raise your sore arm to chest height and gently pull it straight across your chest toward your opposite shoulder.",
+      "title": "Cross-Body Hug & Top-Bump Check",
+      "questionText": "Does hugging your sore arm across your chest hurt right on top of the shoulder bone?",
+      "patientText": "Raise your sore arm to chest height and gently pull it straight across your chest toward your opposite shoulder. Also press gently with one fingertip on the bony bump right on top of your shoulder.",
       "safetyCue": "Pull gently and stop if you feel sharp pain on top of the shoulder bone.",
       "media": {
         "type": "animation",
@@ -296,42 +320,124 @@
         "alt": "Person pulling one arm horizontally across their chest"
       },
       "clinicalMeta": {
-        "testName": "Cross-Body Adduction Test",
-        "purpose": "Screens acromioclavicular (AC) joint irritation"
+        "testName": "Cross-Body Adduction + Focal AC Palpation Cluster",
+        "purpose": "Screens acromioclavicular (AC) joint osteoarthritis and low-grade sprain"
       },
       "options": [
         {
           "value": "1",
-          "label": "Yes, pain sits right on the bony bump on top of my shoulder.",
-          "nextNodeId": "3960"
+          "label": "Yes, pain sits right on the bony bump on top of my shoulder (and may hurt with bench pressing or pushing).",
+          "nextNodeId": "3505"
         },
         {
           "value": "2",
-          "label": "No pain on top of my shoulder.",
+          "label": "No pain right on top of my shoulder bone.",
+          "nextNodeId": "3510"
+        }
+      ]
+    },
+    "3505": {
+      "id": "3505",
+      "type": "question",
+      "title": "Top-of-Shoulder Injury vs. Gradual Wear",
+      "questionText": "Did this top-of-shoulder pain start right after a fall/bump, or build up gradually over time?",
+      "patientText": "This helps separate a mild collarbone-joint sprain from everyday joint wear.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Started after a fall onto my shoulder or direct bump (tender, without a major step-off bump).",
+          "nextNodeId": "3962"
+        },
+        {
+          "value": "2",
+          "label": "Built up gradually over weeks or months—often with heavy pushing, lifting, or past shoulder wear.",
+          "nextNodeId": "3960"
+        }
+      ]
+    },
+    "3510": {
+      "id": "3510",
+      "type": "self_test",
+      "title": "Thumb-Down vs. Palm-Up Reach Check",
+      "questionText": "Does pressing down on your angled arm cause deep pain or clicking with thumb down that eases with palm up?",
+      "patientText": "Hold your sore arm straight out at chest height, angle it slightly across your chest, and point your thumb straight down. Press down lightly on your wrist with your other hand. Now flip your palm up and press lightly again.",
+      "safetyCue": "Press lightly with just two fingers—stop right away if it feels sharp.",
+      "media": {
+        "type": "animation",
+        "asset": "assets/tests/shoulder_obrien_self.gif",
+        "alt": "Person holding arm angled across chest comparing thumb down versus palm up"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Adapted O'Brien Active Compression Test",
+        "purpose": "Differentiates deep superior labral (SLAP) irritation from AC joint pain"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Hurts deep inside the shoulder or clicks with thumb down, and feels better with palm up.",
+          "nextNodeId": "3970"
+        },
+        {
+          "value": "2",
+          "label": "Hurts right on the bony bump on top of my shoulder with thumb down.",
+          "nextNodeId": "3505"
+        },
+        {
+          "value": "3",
+          "label": "No deep clicking or thumb-down pain.",
           "nextNodeId": "3520"
         }
       ]
     },
     "3520": {
       "id": "3520",
-      "type": "question",
-      "title": "Slipping or Deep Catching Check",
-      "questionText": "Does your shoulder ever feel loose, like it might slip out, or catch deeply inside?",
-      "patientText": "Think about reaching overhead, behind you, or putting on a jacket.",
+      "type": "self_test",
+      "title": "Pushing & Heavy-Bag Stability Check",
+      "questionText": "Does your shoulder ache or clunk in the back when pushing forward, or feel loose in multiple directions?",
+      "patientText": "Think about pushing open a heavy door, doing a wall push-up, or carrying a heavy shopping bag down at your side.",
+      "safetyCue": "Do not force your shoulder into any position where it feels like it might pop out.",
+      "media": {
+        "type": "animation",
+        "asset": "assets/tests/shoulder_stability_check.gif",
+        "alt": "Person doing a gentle wall push-up and holding a light bag at their side"
+      },
+      "clinicalMeta": {
+        "testName": "Functional Posterior Provocation & Self-Sulcus Screen",
+        "purpose": "Separates posterior shoulder instability from multidirectional instability (MDI)"
+      },
       "options": [
         {
           "value": "1",
-          "label": "It feels loose or like it might slip out of its socket.",
-          "nextNodeId": "3980"
+          "label": "The back of my shoulder aches, clunks, or feels unsteady when pushing forward (push-ups, bench press, doors) or reaching across my body.",
+          "nextNodeId": "3982"
         },
         {
           "value": "2",
-          "label": "I feel a deep painful click or catch inside the joint.",
-          "nextNodeId": "3970"
+          "label": "My shoulder feels loose in more than one direction—such as feeling pulled down when carrying a bag AND loose overhead or behind me.",
+          "nextNodeId": "3980"
         },
         {
           "value": "3",
-          "label": "None of these.",
+          "label": "No pushing clunk or feeling of looseness.",
+          "nextNodeId": "3530"
+        }
+      ]
+    },
+    "3530": {
+      "id": "3530",
+      "type": "question",
+      "title": "Deep Grinding & Morning Stiffness Check",
+      "questionText": "Have you had a deep ache inside the joint for over 3 months with noticeable crunching or morning stiffness?",
+      "patientText": "Early shoulder joint wear can cause deep grinding and morning stiffness before full stiffness sets in.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, deep joint ache for over 3 months with crunching/grinding or morning stiffness.",
+          "nextNodeId": "3990"
+        },
+        {
+          "value": "2",
+          "label": "No, none of these match my symptoms.",
           "nextNodeId": "3950"
         }
       ]
@@ -341,15 +447,15 @@
       "type": "diagnosis",
       "title": "Frozen Shoulder (Adhesive Capsulitis)",
       "patientTitle": "Likely Frozen Shoulder (Stiff Shoulder Joint)",
-      "primaryDiagnosis": "Your shoulder feels equally stiff whether you lift it yourself or get help—especially when turning your forearm outward. That is the classic pattern of frozen shoulder.",
+      "primaryDiagnosis": "Your shoulder feels equally stiff whether you lift it yourself or get help—especially when turning your forearm outward—without hard bone-on-bone grinding. That is the classic pattern of frozen shoulder.",
       "clinicalName": "Adhesive Capsulitis (Frozen Shoulder)",
       "differentials": [
-        "Shoulder joint stiffness",
+        "Early shoulder joint wear and tear",
         "Rotator cuff tendon irritation"
       ],
       "clinicalDifferentials": [
-        "Rotator cuff disorder",
         "Glenohumeral osteoarthritis",
+        "Rotator cuff disorder",
         "Calcific tendinitis"
       ],
       "confidenceScore": 80,
@@ -407,18 +513,18 @@
       "type": "diagnosis",
       "title": "Biceps Tendon Strain",
       "patientTitle": "Likely Front-of-Shoulder (Biceps) Tendon Strain",
-      "primaryDiagnosis": "A clear ache at the front of your shoulder when lifting a light weight palm-up points to an irritated or strained biceps tendon where it attaches into the shoulder.",
-      "clinicalName": "Long Head of Biceps Tendinopathy / Strain",
+      "primaryDiagnosis": "A clear ache right at the front of your shoulder when lifting a light weight palm-up—without deep catching—points to an irritated or strained biceps tendon where it meets the shoulder.",
+      "clinicalName": "Long Head of Biceps Tendinopathy",
       "differentials": [
         "Rotator cuff tendon strain",
-        "Front shoulder joint irritation"
+        "Deep shoulder cushion (SLAP) irritation"
       ],
       "clinicalDifferentials": [
         "Anterior rotator cuff tendinopathy",
         "SLAP lesion",
         "Subcoracoid impingement"
       ],
-      "confidenceScore": 75,
+      "confidenceScore": 80,
       "handoff": {
         "nextLayer": "4",
         "nextNodeId": "4200"
@@ -451,7 +557,7 @@
       "type": "diagnosis",
       "title": "Physical Exam Indeterminate",
       "patientTitle": "No Single Classic Pattern Found",
-      "primaryDiagnosis": "Your shoulder passed the main stiffness and tendon checks without one standout pattern. Gentle mobility work is fine if pain is mild, or book a quick check with a physiotherapist for a hands-on look.",
+      "primaryDiagnosis": "Your shoulder passed the main stiffness, tendon, joint, and stability checks without one standout pattern. Gentle mobility work is fine if pain is mild, or book a quick check with a physiotherapist for a hands-on look.",
       "clinicalName": "Indeterminate Shoulder Presentation",
       "differentials": [
         "Mild muscle or tendon strain",
@@ -472,86 +578,132 @@
     "3960": {
       "id": "3960",
       "type": "diagnosis",
-      "title": "Collarbone / AC Joint Strain",
-      "patientTitle": "Likely Top-of-Shoulder (Collarbone Joint) Strain",
-      "primaryDiagnosis": "Pain focused right on top of the shoulder bone when hugging your arm across your chest points to the small joint where your collarbone meets your shoulder.",
-      "clinicalName": "Acromioclavicular (AC) Joint Sprain / Arthropathy",
+      "title": "AC Joint Wear and Tear (Osteoarthritis)",
+      "patientTitle": "Likely Top-of-Shoulder (AC Joint) Irritation or Wear",
+      "primaryDiagnosis": "Gradual pain right on the bony bump on top of your shoulder—made worse by hugging your arm across your chest or pushing—points to wear and irritation in the small joint connecting your collarbone to your shoulder.",
+      "clinicalName": "Acromioclavicular (AC) Joint Osteoarthritis",
       "differentials": [
-        "Shoulder tendon pinching",
-        "Neck or upper trap tension"
+        "Mild AC joint sprain",
+        "Shoulder tendon pinching"
       ],
       "clinicalDifferentials": [
-        "AC joint osteoarthritis or sprain",
+        "Distal clavicle osteolysis",
+        "Low-grade AC joint sprain",
         "Subacromial impingement"
       ],
       "confidenceScore": 80,
       "handoff": {
         "nextLayer": "4",
-        "nextNodeId": "4300"
+        "nextNodeId": "4500"
+      }
+    },
+    "3962": {
+      "id": "3962",
+      "type": "diagnosis",
+      "title": "Mild AC Joint Sprain (Low-Grade Separation)",
+      "patientTitle": "Likely Mild Top-of-Shoulder (AC Joint) Sprain",
+      "primaryDiagnosis": "Tenderness right on the top bony bump after a fall or bump—without a major visible step-off—points to a mild (Grade I–II) sprain of the ligaments holding your collarbone to your shoulder.",
+      "clinicalName": "Low-Grade Acromioclavicular (AC) Joint Separation (Type I-II)",
+      "differentials": [
+        "AC joint irritation or wear",
+        "Rotator cuff bruise or strain"
+      ],
+      "clinicalDifferentials": [
+        "AC joint osteoarthritis",
+        "Occult distal clavicle fracture (if focal bone pain worsens)"
+      ],
+      "confidenceScore": 80,
+      "handoff": {
+        "nextLayer": "4",
+        "nextNodeId": "4500"
       }
     },
     "3970": {
       "id": "3970",
       "type": "diagnosis",
-      "title": "Labral / Deep Joint Tear",
-      "patientTitle": "Possible Deep Shoulder Cushion Irritation",
-      "primaryDiagnosis": "Deep painful clicking or catching inside the shoulder can point to irritation in the cartilage rim of the socket. Because this needs a tailored hands-on exam, we recommend seeing a physiotherapist.",
-      "clinicalName": "Suspected Glenoid Labral Pathology",
+      "title": "SLAP / Deep Shoulder Cushion Irritation",
+      "patientTitle": "Likely Deep Shoulder Cushion (SLAP / Labral) Irritation",
+      "primaryDiagnosis": "Deep clicking, aching, or a tired 'dead arm' feeling inside the shoulder—worse with thumb down and easier with palm up—points to irritation where your biceps tendon anchors to the socket cushion. Most mild-to-moderate cases start with targeted physiotherapy rather than surgery.",
+      "clinicalName": "Suspected Superior Labrum Anterior-to-Posterior (SLAP) Lesion",
       "differentials": [
-        "Front-of-shoulder tendon irritation",
-        "Shoulder looseness"
+        "Front-of-shoulder biceps tendon strain",
+        "Rotator cuff tendon strain"
       ],
       "clinicalDifferentials": [
-        "SLAP tear",
-        "Biceps anchor pathology",
-        "Micro-instability"
+        "Long head biceps tendinopathy",
+        "Internal impingement",
+        "Subtle shoulder micro-instability"
       ],
-      "confidenceScore": 75,
+      "confidenceScore": 70,
       "handoff": {
         "nextLayer": "4",
-        "nextNodeId": "4920"
+        "nextNodeId": "4600"
       }
     },
     "3980": {
       "id": "3980",
       "type": "diagnosis",
-      "title": "Shoulder Instability / Looseness",
-      "patientTitle": "Possible Shoulder Looseness",
-      "primaryDiagnosis": "A sensation that the shoulder wants to slip out of place needs a hands-on stability assessment by a physiotherapist before starting self-guided routines.",
-      "clinicalName": "Suspected Glenohumeral Instability",
+      "title": "Multidirectional Shoulder Instability (MDI)",
+      "patientTitle": "Likely General Shoulder Looseness (Multidirectional Instability)",
+      "primaryDiagnosis": "Feeling looseness in more than one direction—such as a pulling ache carrying bags plus unsteadiness overhead—suggests the ligaments around your shoulder socket are naturally extra stretchy. Guided stability strengthening is the #1 first-line treatment.",
+      "clinicalName": "Multidirectional Glenohumeral Instability (MDI)",
       "differentials": [
-        "Deep shoulder cushion irritation",
-        "Naturally loose ligaments"
+        "Posterior shoulder looseness",
+        "Secondary rotator cuff overwork"
       ],
       "clinicalDifferentials": [
-        "Labral tear",
-        "Multidirectional instability"
+        "Posterior glenohumeral instability",
+        "Generalized joint hypermobility",
+        "Secondary subacromial impingement"
       ],
-      "confidenceScore": 85,
+      "confidenceScore": 80,
       "handoff": {
         "nextLayer": "4",
-        "nextNodeId": "4920"
+        "nextNodeId": "4700"
+      }
+    },
+    "3982": {
+      "id": "3982",
+      "type": "diagnosis",
+      "title": "Posterior Shoulder Instability",
+      "patientTitle": "Likely Back-of-Shoulder Looseness (Posterior Instability)",
+      "primaryDiagnosis": "Back-of-shoulder aching, clunking, or unsteadiness during pushing tasks (like push-ups, bench press, or heavy doors) points to reduced stability at the back of the shoulder joint. Most non-dislocating cases respond well to targeted control and strengthening exercises.",
+      "clinicalName": "Posterior Glenohumeral Instability (PSI)",
+      "differentials": [
+        "General shoulder looseness (MDI)",
+        "Back-of-shoulder labral or cuff strain"
+      ],
+      "clinicalDifferentials": [
+        "Posterior labral tear (Kim lesion)",
+        "Multidirectional instability",
+        "Posterior rotator cuff tendinopathy"
+      ],
+      "confidenceScore": 80,
+      "handoff": {
+        "nextLayer": "4",
+        "nextNodeId": "4700"
       }
     },
     "3990": {
       "id": "3990",
       "type": "diagnosis",
-      "title": "Shoulder Joint Wear and Tear (Osteoarthritis)",
-      "patientTitle": "Possible Shoulder Joint Wear and Tear",
-      "primaryDiagnosis": "Stiffness paired with noticeable hard grinding inside the joint often reflects joint surface wear. An in-person assessment helps confirm this and set safe exercise limits.",
-      "clinicalName": "Suspected Glenohumeral Osteoarthritis",
+      "title": "Shoulder Joint Wear and Tear (Glenohumeral Osteoarthritis)",
+      "patientTitle": "Likely Shoulder Joint Wear and Tear (Osteoarthritis)",
+      "primaryDiagnosis": "Long-standing deep shoulder aching and stiffness paired with noticeable hard crunching or grinding points toward wear in the smooth joint surface. Gentle movement helps keep it comfortable, and a doctor can confirm it with a simple X-ray.",
+      "clinicalName": "Suspected Glenohumeral Joint Osteoarthritis (GHOA)",
       "differentials": [
         "Frozen shoulder",
         "Long-standing rotator cuff wear"
       ],
       "clinicalDifferentials": [
         "Adhesive capsulitis",
-        "Rotator cuff tear arthropathy"
+        "Rotator cuff tear arthropathy",
+        "AC joint osteoarthritis"
       ],
       "confidenceScore": 80,
       "handoff": {
         "nextLayer": "4",
-        "nextNodeId": "4920"
+        "nextNodeId": "4750"
       }
     }
   }

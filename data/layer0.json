@@ -1,6 +1,6 @@
 {
   "id": "0",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "rootNodeId": "0100",
   "nodes": {
     "0100": {
@@ -77,10 +77,17 @@
           "nextNodeId": "0200"
         },
         {
+          "value": "back_shoulder",
+          "label": "Back of the shoulder",
+          "svgRegionId": "shoulder_back",
+          "clinicalHint": "posterior_instability_or_cuff",
+          "nextNodeId": "0200"
+        },
+        {
           "value": "deep_all_around",
           "label": "Deep inside or stiff all around",
           "svgRegionId": "shoulder_deep",
-          "clinicalHint": "frozen_shoulder_or_joint",
+          "clinicalHint": "frozen_oa_or_slap",
           "nextNodeId": "0200"
         },
         {
@@ -96,7 +103,7 @@
       "id": "0200",
       "type": "patient_profile",
       "title": "About You",
-      "patientText": "These basics help narrow down common causes, since some shoulder problems happen much more often at certain ages.",
+      "patientText": "These basics help narrow down common causes, since different shoulder problems occur much more often at certain ages.",
       "fields": [
         {
           "key": "ageGroup",
@@ -113,7 +120,7 @@
         {
           "key": "sex",
           "label": "Biological sex",
-          "helperText": "Asked only because conditions like frozen shoulder occur at different rates by sex.",
+          "helperText": "Asked only because some shoulder conditions occur at different rates by sex.",
           "inputType": "single_select",
           "required": true,
           "options": [
@@ -191,8 +198,10 @@
           "options": [
             { "value": "diabetes", "label": "Diabetes or prediabetes" },
             { "value": "thyroid", "label": "Thyroid condition" },
-            { "value": "prior_injury", "label": "Past shoulder dislocation or surgery" },
-            { "value": "overhead_load", "label": "Regular overhead work, lifting, or sports" },
+            { "value": "prior_injury", "label": "Past shoulder dislocation, separation, or surgery" },
+            { "value": "hypermobility", "label": "Very flexible or 'double-jointed' joints" },
+            { "value": "overhead_load", "label": "Regular overhead sports (throwing, tennis, swimming) or overhead work" },
+            { "value": "heavy_pushing", "label": "Regular heavy pushing (bench press, push-ups, dips, heavy doors)" },
             { "value": "none", "label": "None of these" }
           ]
         }

@@ -1,12 +1,12 @@
 {
   "id": "1",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "rootNodeId": "100",
   "nodes": {
     "100": {
       "id": "100",
       "type": "screening",
-      "title": "Safety Check 1 of 4: Recent Accidents",
+      "title": "Safety Check 1 of 4: Recent Accidents & Joint Shifts",
       "patientText": "Before any movement tests, check if any of these happened to you recently. Leave blank if none apply.",
       "redFlags": [
         {
@@ -16,7 +16,7 @@
         },
         {
           "id": "102",
-          "text": "A new visible bump, dip, or the shoulder or collarbone looks out of place.",
+          "text": "A new visible step-off bump, dip, or the collarbone or shoulder looks out of place.",
           "nextNodeId": "999"
         },
         {
@@ -32,6 +32,11 @@
         {
           "id": "105",
           "text": "Pain, numbness, or weakness shooting from your neck into your arm right after an accident.",
+          "nextNodeId": "999"
+        },
+        {
+          "id": "106",
+          "text": "Your shoulder feels suddenly locked in place and cannot turn outward at all after a fall, electric shock, or seizure.",
           "nextNodeId": "999"
         }
       ],
@@ -76,6 +81,11 @@
         {
           "id": "117",
           "text": "Hand weakness paired with a droopy eyelid or smaller pupil on the same side of your face.",
+          "nextNodeId": "999"
+        },
+        {
+          "id": "118",
+          "text": "A numb patch on the outside of your upper shoulder right after a fall or shoulder slip.",
           "nextNodeId": "999"
         }
       ],
@@ -123,7 +133,7 @@
         },
         {
           "id": "132",
-          "text": "Your hand or arm turns pale, cold, or bluish when you lift your arm overhead or reach behind you.",
+          "text": "Your hand or arm turns pale, cold, swollen, or bluish—especially when lifting overhead or reaching behind you.",
           "nextNodeId": "999"
         }
       ],
@@ -153,17 +163,17 @@
       "id": "210",
       "type": "question",
       "title": "How Far Does the Pain Travel?",
-      "questionText": "Does the pain go past your elbow or cause tingling?",
-      "patientText": "Think about where your pain usually sits during the day.",
+      "questionText": "Does the pain go past your elbow or ease when you rest your hand on top of your head?",
+      "patientText": "Think about where your pain usually sits, and try resting your sore hand gently on top of your head for a few seconds.",
       "options": [
         {
           "value": "1",
-          "label": "It stays around my shoulder or upper arm (does not go past my elbow).",
+          "label": "It stays around my shoulder or upper arm (does not shoot past my elbow).",
           "nextNodeId": "400"
         },
         {
           "value": "2",
-          "label": "It travels past my elbow into my forearm or hand with tingling or numbness.",
+          "label": "It travels past my elbow with tingling/numbness, or feels noticeably better with my hand resting on my head.",
           "nextNodeId": "300"
         },
         {
@@ -196,17 +206,18 @@
       "type": "diagnosis",
       "title": "Shoulder origin favored",
       "patientTitle": "Your Pain Points to the Shoulder Itself",
-      "primaryDiagnosis": "Your answers point toward a common shoulder joint or tendon issue, and no urgent warning signs came up. Next, we will factor in your history and guide you through a few simple shoulder checks.",
+      "primaryDiagnosis": "Your answers point toward a common shoulder joint, tendon, or stability issue, and no urgent warning signs came up. Next, we will factor in your history and guide you through a few simple shoulder checks.",
       "clinicalName": "Intrinsic Shoulder Pathology Favored",
       "differentials": [
-        "Shoulder tendon strain",
-        "Frozen shoulder",
-        "Shoulder joint irritation"
+        "Rotator cuff or biceps tendon strain",
+        "Frozen shoulder or joint wear",
+        "AC joint irritation or shoulder looseness"
       ],
       "clinicalDifferentials": [
         "Rotator cuff disorder",
         "Adhesive capsulitis",
-        "Glenohumeral joint pathology"
+        "AC joint or glenohumeral OA",
+        "SLAP lesion or glenohumeral instability"
       ],
       "confidenceScore": 85,
       "handoff": {
@@ -239,14 +250,14 @@
       "primaryDiagnosis": "You checked a warning sign that should be evaluated in person by a doctor or urgent care clinic. Do not attempt home stretching or strengthening until a medical professional clears you.",
       "clinicalName": "Red Flag Positive - Medical Referral Required",
       "differentials": [
-        "Possible bone injury or joint shift",
+        "Possible bone injury, dislocation, or high-grade joint separation",
         "Possible nerve or circulation issue",
         "General medical cause needing a doctor's exam"
       ],
       "clinicalDifferentials": [
         "Spinal cord compression",
-        "Fracture or dislocation",
-        "Vascular or cardiac referral",
+        "Fracture, locked dislocation, or high-grade AC separation",
+        "Neurovascular or cardiac referral",
         "Systemic pathology"
       ],
       "confidenceScore": 100
