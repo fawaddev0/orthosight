@@ -1,6 +1,6 @@
 {
   "id": "1",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "rootNodeId": "100",
   "nodes": {
     "100": {
@@ -115,6 +115,11 @@
         {
           "id": "124",
           "text": "Severe, nonstop pain that never eases—even when lying completely flat or taking pain relievers.",
+          "nextNodeId": "999"
+        },
+        {
+          "id": "125",
+          "text": "Age 50 or older with new aching and stiffness in BOTH shoulders (and sometimes hips) that feels worst in the morning.",
           "nextNodeId": "999"
         }
       ],
@@ -258,7 +263,8 @@
         "Spinal cord compression",
         "Fracture, locked dislocation, or high-grade AC separation",
         "Neurovascular or cardiac referral",
-        "Systemic pathology"
+        "Systemic pathology",
+        "Polymyalgia rheumatica (PMR)"
       ],
       "confidenceScore": 100
     }

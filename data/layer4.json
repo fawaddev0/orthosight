@@ -1,6 +1,6 @@
 {
   "id": "4",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "rootNodeId": "4100",
   "nodes": {
     "4100": {
@@ -72,6 +72,21 @@
         { "condition": "score > 50", "nextNodeId": "4920" },
         { "condition": "score >= 20", "nextNodeId": "4830" },
         { "condition": "default", "nextNodeId": "4830" }
+      ]
+    },
+    "4350": {
+      "id": "4350",
+      "type": "questionnaire_eval",
+      "title": "Daily Function Check (Postural Muscle Tension)",
+      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
+      "questionnaire_id": "QuickDASH",
+      "options": [
+        { "value": "1", "label": "Mild or moderate difficulty with everyday tasks.", "nextNodeId": "4835" },
+        { "value": "2", "label": "Severe difficulty with routine daily tasks.", "nextNodeId": "4920" }
+      ],
+      "rules": [
+        { "condition": "score > 50", "nextNodeId": "4920" },
+        { "condition": "default", "nextNodeId": "4835" }
       ]
     },
     "4400": {
@@ -255,6 +270,23 @@
       ],
       "confidenceScore": 65
     },
+    "4835": {
+      "id": "4835",
+      "type": "diagnosis",
+      "title": "Your Plan: Relieving Desk & Posture Shoulder Tension",
+      "patientTitle": "Your Plan: Relieving Desk & Posture Shoulder Tension",
+      "primaryDiagnosis": "Gentle movement and regular breaks may help relieve upper-shoulder and shoulder-blade muscle tension.",
+      "clinicalName": "Conservative Home Program - Postural Muscle Tension",
+      "nextSteps": [
+        "Take regular posture and movement breaks during desk work, driving, or screen use.",
+        "Place your screen at eye level and adjust your workspace for comfort.",
+        "Try gentle shoulder-blade squeezes and upper-shoulder stretches without forcing movement.",
+        "Apply a warm pack for comfort, protecting your skin from excessive heat.",
+        "Seek an in-person assessment if symptoms worsen or do not improve."
+      ],
+      "differentials": ["Neck-related pain", "Shoulder tendon strain"],
+      "confidenceScore": 70
+    },
     "4840": {
       "id": "4840",
       "type": "diagnosis",
@@ -315,12 +347,13 @@
     "4870": {
       "id": "4870",
       "type": "diagnosis",
-      "title": "Home Exercise Plan: Shoulder Stability Control (Posterior / MDI)",
+      "title": "Home Exercise Plan: Anterior, Posterior & Multidirectional Shoulder Stability",
       "patientTitle": "Your Plan: Building Shoulder Stability & Control",
-      "primaryDiagnosis": "Targeted stability training for 3 to 6 months is the #1 recommended first-line treatment for shoulder looseness and non-dislocating posterior instability—strengthening the muscles that keep the ball centered in the socket.",
-      "clinicalName": "Conservative Home Program - Posterior / Multidirectional Shoulder Instability",
+      "primaryDiagnosis": "Targeted stability training can strengthen the muscles that help keep the shoulder centered for anterior, posterior, and multidirectional instability.",
+      "clinicalName": "Conservative Home Program - Anterior / Posterior / Multidirectional Shoulder Instability",
       "nextSteps": [
         "Avoid passive stretching or hanging from bars—your joint needs control, not extra stretch.",
+        "Avoid forced overhead-and-back positions, such as a high-five position, if they make the shoulder feel unstable.",
         "Pause heavy bench press, deep push-ups, or carrying very heavy bags with a relaxed arm.",
         "Practice daily shoulder-blade control drills (scapular clocks, wall slides) and slow rotator cuff band strengthening in mid-range positions.",
         "Book an in-person physiotherapist if the shoulder slips frequently or has not stabilized after 12 weeks."

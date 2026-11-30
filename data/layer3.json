@@ -1,6 +1,6 @@
 {
   "id": "3",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "rootNodeId": "3000",
   "nodes": {
     "3000": {
@@ -392,9 +392,9 @@
     "3520": {
       "id": "3520",
       "type": "self_test",
-      "title": "Pushing & Heavy-Bag Stability Check",
-      "questionText": "Does your shoulder ache or clunk in the back when pushing forward, or feel loose in multiple directions?",
-      "patientText": "Think about pushing open a heavy door, doing a wall push-up, or carrying a heavy shopping bag down at your side.",
+      "title": "Shoulder Stability & Anterior Apprehension Check",
+      "questionText": "Does your shoulder feel like it slips forward when reaching overhead and back, clunk when pushing, or feel loose in multiple directions?",
+      "patientText": "Think about reaching toward a car's back seat or a throwing position, pushing a door, or carrying a bag. Do not force any position.",
       "safetyCue": "Do not force your shoulder into any position where it feels like it might pop out.",
       "media": {
         "type": "animation",
@@ -402,23 +402,28 @@
         "alt": "Person doing a gentle wall push-up and holding a light bag at their side"
       },
       "clinicalMeta": {
-        "testName": "Functional Posterior Provocation & Self-Sulcus Screen",
-        "purpose": "Separates posterior shoulder instability from multidirectional instability (MDI)"
+        "testName": "Functional Anterior Apprehension, Posterior Provocation & Self-Sulcus Screen",
+        "purpose": "Screens for anterior, posterior, and multidirectional shoulder instability"
       },
       "options": [
         {
           "value": "1",
+          "label": "My shoulder feels like it slips forward when reaching overhead and back, such as in a throwing position or reaching into a car's back seat.",
+          "nextNodeId": "3984"
+        },
+        {
+          "value": "2",
           "label": "The back of my shoulder aches, clunks, or feels unsteady when pushing forward (push-ups, bench press, doors) or reaching across my body.",
           "nextNodeId": "3982"
         },
         {
-          "value": "2",
+          "value": "3",
           "label": "My shoulder feels loose in more than one direction—such as feeling pulled down when carrying a bag AND loose overhead or behind me.",
           "nextNodeId": "3980"
         },
         {
-          "value": "3",
-          "label": "No pushing clunk or feeling of looseness.",
+          "value": "4",
+          "label": "No slipping, pushing clunk, or feeling of looseness.",
           "nextNodeId": "3530"
         }
       ]
@@ -426,9 +431,9 @@
     "3530": {
       "id": "3530",
       "type": "question",
-      "title": "Deep Grinding & Morning Stiffness Check",
-      "questionText": "Have you had a deep ache inside the joint for over 3 months with noticeable crunching or morning stiffness?",
-      "patientText": "Early shoulder joint wear can cause deep grinding and morning stiffness before full stiffness sets in.",
+      "title": "Joint Stiffness & Muscle Tension Check",
+      "questionText": "Do you have a deep joint ache with grinding or stiffness, or muscle tension after prolonged activities?",
+      "patientText": "Consider whether the ache feels deep inside the joint or across the muscles around your shoulders and shoulder blades.",
       "options": [
         {
           "value": "1",
@@ -437,7 +442,12 @@
         },
         {
           "value": "2",
-          "label": "No, none of these match my symptoms.",
+          "label": "Dull, tight ache or knots across the top of my shoulders or shoulder blades, worse after desk work, driving, or screens.",
+          "nextNodeId": "3955"
+        },
+        {
+          "value": "3",
+          "label": "Neither of these matches my symptoms.",
           "nextNodeId": "3950"
         }
       ]
@@ -575,6 +585,18 @@
         "nextNodeId": "4300"
       }
     },
+    "3955": {
+      "id": "3955",
+      "type": "diagnosis",
+      "title": "Likely Posture & Upper-Shoulder Muscle Tension",
+      "patientTitle": "Likely Posture & Upper-Shoulder Muscle Tension",
+      "primaryDiagnosis": "A tight ache or knots across the upper shoulders and shoulder blades after prolonged activities may reflect muscle tension or strain.",
+      "clinicalName": "Postural / Myofascial Upper Trapezius & Periscapular Strain",
+      "differentials": ["Neck-related pain", "Shoulder tendon strain"],
+      "clinicalDifferentials": ["Cervical referred pain", "Rotator cuff tendinopathy"],
+      "confidenceScore": 70,
+      "handoff": { "nextLayer": "4", "nextNodeId": "4350" }
+    },
     "3960": {
       "id": "3960",
       "type": "diagnosis",
@@ -683,6 +705,18 @@
         "nextLayer": "4",
         "nextNodeId": "4700"
       }
+    },
+    "3984": {
+      "id": "3984",
+      "type": "diagnosis",
+      "title": "Likely Front-of-Shoulder Looseness (Anterior Instability)",
+      "patientTitle": "Likely Front-of-Shoulder Looseness (Anterior Instability)",
+      "primaryDiagnosis": "A feeling that the shoulder may slip forward when reaching overhead and back may indicate reduced stability at the front of the shoulder.",
+      "clinicalName": "Anterior Glenohumeral Instability",
+      "differentials": ["General shoulder looseness", "Shoulder labral injury"],
+      "clinicalDifferentials": ["Multidirectional instability", "Anterior labral injury"],
+      "confidenceScore": 80,
+      "handoff": { "nextLayer": "4", "nextNodeId": "4700" }
     },
     "3990": {
       "id": "3990",

@@ -215,11 +215,45 @@ def test_posterior_instability_with_hypermobility() -> None:
     assert evaluate_step(tree, "400").id == "2440"
     assert evaluate_step(tree, "2440", fabq_answers={}).id == "2970"
     assert evaluate_step(tree, "2970").id == "3000"
-    for node, answer, target in [("3000", "1", "3300"), ("3300", "2", "3400"), ("3400", "3", "3420"), ("3420", "2", "3430"), ("3430", "2", "3500"), ("3500", "2", "3510"), ("3510", "3", "3520"), ("3520", "1", "3982")]:
+    for node, answer, target in [("3000", "1", "3300"), ("3300", "2", "3400"), ("3400", "3", "3420"), ("3420", "2", "3430"), ("3430", "2", "3500"), ("3500", "2", "3510"), ("3510", "3", "3520"), ("3520", "2", "3982")]:
         assert evaluate_step(tree, node, answer=answer).id == target
     assert evaluate_step(tree, "3982").id == "4700"
     assert evaluate_step(tree, "4700", quickdash_answers={i: 1 for i in range(1, 12)}).id == "4710"
     assert evaluate_step(tree, "4710", answer="1").id == "4870"
+
+
+def test_pmr_safety_flag_routes_to_urgent_care() -> None:
+    from decision_tree.core import evaluate_step
+
+    tree = DecisionTree()
+    assert evaluate_step(tree, "120", selected_red_flags=["125"]).id == "999"
+    diagnosis = tree.get_node("999")
+    assert isinstance(diagnosis, DiagnosisNode)
+    assert diagnosis.clinical_differentials is not None
+    assert "Polymyalgia rheumatica (PMR)" in diagnosis.clinical_differentials
+
+
+def test_anterior_instability_routes_to_stability_plan_or_evaluation() -> None:
+    from decision_tree.core import evaluate_step
+
+    tree = DecisionTree()
+    assert evaluate_step(tree, "3520", answer="1").id == "3984"
+    assert evaluate_step(tree, "3984").id == "4700"
+    assert evaluate_step(tree, "4700", quickdash_answers={i: 1 for i in range(1, 12)}).id == "4710"
+    assert evaluate_step(tree, "4710", answer="1").id == "4870"
+    assert evaluate_step(tree, "4710", answer="2").id == "4920"
+
+
+def test_postural_muscle_tension_routes_to_dedicated_plan() -> None:
+    from decision_tree.core import evaluate_step
+
+    tree = DecisionTree()
+    assert evaluate_step(tree, "3520", answer="4").id == "3530"
+    assert evaluate_step(tree, "3530", answer="2").id == "3955"
+    assert evaluate_step(tree, "3530", answer="3").id == "3950"
+    assert evaluate_step(tree, "3955").id == "4350"
+    assert evaluate_step(tree, "4350", quickdash_answers={i: 1 for i in range(1, 12)}).id == "4835"
+    assert evaluate_step(tree, "4350", quickdash_answers={i: 5 for i in range(1, 12)}).id == "4920"
 
 
 def test_standalone_context_fallback_and_profile_validation() -> None:
