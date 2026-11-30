@@ -1,0 +1,24 @@
+import * as SQLite from 'expo-sqlite';
+import * as SecureStore from 'expo-secure-store';
+import { deleteSnapshot, saveSnapshot } from '../../src/storage/repository';
+import cases from '../fixtures/decision-cases.json';
+import type { Snapshot } from '../../src/storage/repository';
+import type { Node } from '../../src/api/contracts';
+const execute = jest.fn();
+const query = jest.fn();
+const exec = jest.fn();
+const close = jest.fn();
+jest.mock('expo-sqlite', () => ({openDatabaseAsync:jest.fn(), deleteDatabaseAsync:jest.fn()}));
+jest.mock('expo-secure-store', () => ({getItemAsync:jest.fn(), setItemAsync:jest.fn(), deleteItemAsync:jest.fn()}));
+jest.mock('expo-crypto', () => ({getRandomBytesAsync:jest.fn()}));
+test('serializes snapshot writes before discard and binds patient data', async () => {
+  jest.mocked(SQLite.openDatabaseAsync).mockResolvedValue({getFirstAsync:query, execAsync:exec, runAsync:execute, closeAsync:close} as unknown as SQLite.SQLiteDatabase);
+  jest.mocked(SecureStore.getItemAsync).mockResolvedValue('a'.repeat(64));
+  query.mockResolvedValue({cipher_version:'4.0'}); exec.mockResolvedValue(undefined); execute.mockResolvedValue(undefined);
+  const snapshot: Snapshot = {version:1, origin:'https://orthosight.vercel.app/api', step:{node:cases.cases[0]!.response.node as Node, context:{}, answers:[], questionnaires:[]}, history:[], draft:{profile:{note:'private'}, flags:[], ratings:{}}, plan:null};
+  await Promise.all([saveSnapshot(snapshot), deleteSnapshot()]);
+  expect(execute).toHaveBeenCalledTimes(2);
+  expect(execute.mock.calls[0]?.[0]).toBe('INSERT OR REPLACE INTO assessment (id, snapshot) VALUES (1, ?)');
+  expect(execute.mock.calls[0]?.[1]).toContain('private');
+  expect(execute.mock.calls[1]?.[0]).toBe('DELETE FROM assessment WHERE id = 1');
+});

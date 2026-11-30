@@ -1,0 +1,21 @@
+import React from 'react';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import Index from '../../src/app/index';
+import { useAssessment } from '../../src/features/assessment/useAssessment';
+import type { Node } from '../../src/api/contracts';
+jest.mock('../../src/features/assessment/useAssessment');
+jest.mock('react-native-safe-area-context', () => { const ReactNative = jest.requireActual<typeof import('react-native')>('react-native'); return {SafeAreaView: ReactNative.View}; });
+const profileNode: Node = {id:'0210', type:'patient_profile', title:'History', nextNodeId:'0800', fields:[{key:'healthHistory', label:'Health history', required:true, inputType:'multi_select', options:[{value:'none', label:'None'}, {value:'diabetes', label:'Diabetes'}]}]};
+const initial = {step:{node:profileNode, context:{}, answers:[], questionnaires:[]}, history:[], draft:{profile:{},flags:[],ratings:{}}, plan:null, saved:null, hydrating:false, busy:false, error:null, storageError:false, saveError:null, canRetry:false, retry:jest.fn(), retrySave:jest.fn(), start:jest.fn(), recoverStorage:jest.fn(), resume:jest.fn(), advance:jest.fn(), back:jest.fn(), setDraft:jest.fn(), loadPlan:jest.fn()};
+test('requires a profile answer and keeps none exclusive', async () => {
+  const setDraft = jest.fn();
+  jest.mocked(useAssessment).mockReturnValue({...initial, setDraft});
+  const view = await render(<Index/>);
+  expect(screen.getByRole('button', {name:'Continue  →'}).props.accessibilityState.disabled).toBe(true);
+  await fireEvent.press(screen.getByRole('checkbox', {name:'○  None'}));
+  expect(setDraft).toHaveBeenCalledWith({profile:{healthHistory:['none']}, flags:[], ratings:{}});
+  jest.mocked(useAssessment).mockReturnValue({...initial, setDraft, draft:{...initial.draft, profile:{healthHistory:['none']}}});
+  await view.rerender(<Index/>);
+  await fireEvent.press(screen.getByRole('checkbox', {name:'○  Diabetes'}));
+  expect(setDraft).toHaveBeenLastCalledWith({profile:{healthHistory:['diabetes']}, flags:[], ratings:{}});
+});
