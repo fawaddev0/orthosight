@@ -1,0 +1,200 @@
+{
+  "cases": [
+    {
+      "request": {},
+      "response": {
+        "node": {
+          "id": "0100",
+          "type": "body_map",
+          "title": "Where does it hurt?",
+          "patientText": "Tap the area on the body where you feel the most pain or stiffness.",
+          "media": {
+            "views": [
+              "front",
+              "back"
+            ],
+            "asset": "assets/body_map_full.svg",
+            "type": null,
+            "alt": null
+          },
+          "saveTo": "primaryRegion",
+          "hotspots": [
+            {
+              "value": "shoulder",
+              "label": "Shoulder",
+              "svgRegionId": "region_shoulder",
+              "enabled": true,
+              "clinicalHint": null,
+              "nextNodeId": "0110"
+            },
+            {
+              "value": "neck",
+              "label": "Neck / Upper Back (Coming Soon)",
+              "svgRegionId": "region_neck",
+              "enabled": false,
+              "clinicalHint": null,
+              "nextNodeId": "0900"
+            },
+            {
+              "value": "lower_back",
+              "label": "Lower Back (Coming Soon)",
+              "svgRegionId": "region_lower_back",
+              "enabled": false,
+              "clinicalHint": null,
+              "nextNodeId": "0900"
+            },
+            {
+              "value": "knee",
+              "label": "Knee (Coming Soon)",
+              "svgRegionId": "region_knee",
+              "enabled": false,
+              "clinicalHint": null,
+              "nextNodeId": "0900"
+            }
+          ]
+        },
+        "nextNode": null,
+        "route": null,
+        "diagnosis": null,
+        "complete": false,
+        "patientContext": {}
+      }
+    },
+    {
+      "request": {
+        "nodeId": "0100",
+        "value": "shoulder",
+        "patientContext": {}
+      },
+      "response": {
+        "node": {
+          "id": "0100",
+          "type": "body_map",
+          "title": "Where does it hurt?",
+          "patientText": "Tap the area on the body where you feel the most pain or stiffness.",
+          "media": {
+            "views": [
+              "front",
+              "back"
+            ],
+            "asset": "assets/body_map_full.svg",
+            "type": null,
+            "alt": null
+          },
+          "saveTo": "primaryRegion",
+          "hotspots": [
+            {
+              "value": "shoulder",
+              "label": "Shoulder",
+              "svgRegionId": "region_shoulder",
+              "enabled": true,
+              "clinicalHint": null,
+              "nextNodeId": "0110"
+            },
+            {
+              "value": "neck",
+              "label": "Neck / Upper Back (Coming Soon)",
+              "svgRegionId": "region_neck",
+              "enabled": false,
+              "clinicalHint": null,
+              "nextNodeId": "0900"
+            },
+            {
+              "value": "lower_back",
+              "label": "Lower Back (Coming Soon)",
+              "svgRegionId": "region_lower_back",
+              "enabled": false,
+              "clinicalHint": null,
+              "nextNodeId": "0900"
+            },
+            {
+              "value": "knee",
+              "label": "Knee (Coming Soon)",
+              "svgRegionId": "region_knee",
+              "enabled": false,
+              "clinicalHint": null,
+              "nextNodeId": "0900"
+            }
+          ]
+        },
+        "nextNode": {
+          "id": "0110",
+          "type": "body_map",
+          "title": "Pinpoint Your Shoulder Pain",
+          "patientText": "Tap the spot on your shoulder that bothers you the most.",
+          "media": {
+            "views": [
+              "front",
+              "side",
+              "back"
+            ],
+            "asset": "assets/shoulder_zoom_map.svg",
+            "type": null,
+            "alt": null
+          },
+          "saveTo": "painSubRegion",
+          "hotspots": [
+            {
+              "value": "outer_arm",
+              "label": "Outer shoulder or side of upper arm",
+              "svgRegionId": "shoulder_outer",
+              "enabled": null,
+              "clinicalHint": "rotator_cuff_or_frozen",
+              "nextNodeId": "0200"
+            },
+            {
+              "value": "front_shoulder",
+              "label": "Front of the shoulder",
+              "svgRegionId": "shoulder_front",
+              "enabled": null,
+              "clinicalHint": "biceps_or_anterior_cuff",
+              "nextNodeId": "0200"
+            },
+            {
+              "value": "top_shoulder",
+              "label": "Right on top of the shoulder bone",
+              "svgRegionId": "shoulder_top",
+              "enabled": null,
+              "clinicalHint": "ac_joint",
+              "nextNodeId": "0200"
+            },
+            {
+              "value": "back_shoulder",
+              "label": "Back of the shoulder",
+              "svgRegionId": "shoulder_back",
+              "enabled": null,
+              "clinicalHint": "posterior_instability_or_cuff",
+              "nextNodeId": "0200"
+            },
+            {
+              "value": "deep_all_around",
+              "label": "Deep inside or stiff all around",
+              "svgRegionId": "shoulder_deep",
+              "enabled": null,
+              "clinicalHint": "frozen_oa_or_slap",
+              "nextNodeId": "0200"
+            },
+            {
+              "value": "neck_to_arm",
+              "label": "Starts in my neck and travels down my arm",
+              "svgRegionId": "shoulder_neck_arm",
+              "enabled": null,
+              "clinicalHint": "cervical_referral",
+              "nextNodeId": "0200"
+            }
+          ]
+        },
+        "route": {
+          "sourceNodeId": "0100",
+          "answer": "shoulder",
+          "targetNodeId": "0110"
+        },
+        "diagnosis": null,
+        "complete": false,
+        "patientContext": {
+          "primaryRegion": "shoulder"
+        }
+      }
+    }
+  ]
+}
