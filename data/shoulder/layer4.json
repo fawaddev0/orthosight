@@ -10,14 +10,31 @@
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
-        { "value": "1", "label": "Mild difficulty with everyday tasks.", "nextNodeId": "4110" },
-        { "value": "2", "label": "Moderate difficulty with chores or reaching.", "nextNodeId": "4110" },
-        { "value": "3", "label": "Severe difficulty with routine daily tasks or dressing.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks.",
+          "nextNodeId": "4110"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with chores or reaching.",
+          "nextNodeId": "4110"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks or dressing.",
+          "nextNodeId": "4920"
+        }
       ],
       "rules": [
-        { "condition": "score > 50", "nextNodeId": "4920" },
-        { "condition": "score >= 20", "nextNodeId": "4110" },
-        { "condition": "default", "nextNodeId": "4110" }
+        {
+          "condition": "score > 50",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4110"
+        }
       ]
     },
     "4110": {
@@ -26,8 +43,16 @@
       "title": "Past Home Stretching",
       "questionText": "How long have you been trying gentle stretching for this stiffness?",
       "options": [
-        { "value": "1", "label": "Less than 6 months (or I have not started regular exercises yet).", "nextNodeId": "4810" },
-        { "value": "2", "label": "6 months or more of regular gentle exercise with little improvement.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Less than 6 months (or I have not started regular exercises yet).",
+          "nextNodeId": "4810"
+        },
+        {
+          "value": "2",
+          "label": "6 months or more of regular gentle exercise with little improvement.",
+          "nextNodeId": "4920"
+        }
       ]
     },
     "4200": {
@@ -37,14 +62,31 @@
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
-        { "value": "1", "label": "Mild difficulty with everyday tasks.", "nextNodeId": "4210" },
-        { "value": "2", "label": "Moderate difficulty with lifting or reaching.", "nextNodeId": "4210" },
-        { "value": "3", "label": "Severe difficulty with routine daily tasks.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks.",
+          "nextNodeId": "4210"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with lifting or reaching.",
+          "nextNodeId": "4210"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "4920"
+        }
       ],
       "rules": [
-        { "condition": "score > 50", "nextNodeId": "4920" },
-        { "condition": "score >= 20", "nextNodeId": "4210" },
-        { "condition": "default", "nextNodeId": "4210" }
+        {
+          "condition": "score > 50",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4210"
+        }
       ]
     },
     "4210": {
@@ -53,8 +95,16 @@
       "title": "Response to Home Exercise",
       "questionText": "How has your shoulder responded to rest and home exercises so far?",
       "options": [
-        { "value": "1", "label": "I have not tried 12 weeks of exercises yet, or it is slowly improving.", "nextNodeId": "4820" },
-        { "value": "2", "label": "Pain or weakness is still strong after 12 weeks of consistent exercises.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "I have not tried 12 weeks of exercises yet, or it is slowly improving.",
+          "nextNodeId": "4820"
+        },
+        {
+          "value": "2",
+          "label": "Pain or weakness is still strong after 12 weeks of consistent exercises.",
+          "nextNodeId": "4920"
+        }
       ]
     },
     "4300": {
@@ -64,14 +114,31 @@
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
-        { "value": "1", "label": "Mild difficulty with everyday tasks.", "nextNodeId": "4830" },
-        { "value": "2", "label": "Moderate difficulty with everyday tasks.", "nextNodeId": "4830" },
-        { "value": "3", "label": "Severe difficulty with routine daily tasks.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks.",
+          "nextNodeId": "4310"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with everyday tasks.",
+          "nextNodeId": "4310"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "4920"
+        }
       ],
       "rules": [
-        { "condition": "score > 50", "nextNodeId": "4920" },
-        { "condition": "score >= 20", "nextNodeId": "4830" },
-        { "condition": "default", "nextNodeId": "4830" }
+        {
+          "condition": "score > 50",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4310"
+        }
       ]
     },
     "4350": {
@@ -81,12 +148,26 @@
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
-        { "value": "1", "label": "Mild or moderate difficulty with everyday tasks.", "nextNodeId": "4835" },
-        { "value": "2", "label": "Severe difficulty with routine daily tasks.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Mild or moderate difficulty with everyday tasks.",
+          "nextNodeId": "4835"
+        },
+        {
+          "value": "2",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "4920"
+        }
       ],
       "rules": [
-        { "condition": "score > 50", "nextNodeId": "4920" },
-        { "condition": "default", "nextNodeId": "4835" }
+        {
+          "condition": "score > 50",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4835"
+        }
       ]
     },
     "4400": {
@@ -96,14 +177,35 @@
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
-        { "value": "1", "label": "Mild difficulty with everyday tasks.", "nextNodeId": "4910" },
-        { "value": "2", "label": "Moderate difficulty with everyday tasks.", "nextNodeId": "4910" },
-        { "value": "3", "label": "Severe difficulty with routine daily tasks.", "nextNodeId": "4910" }
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks.",
+          "nextNodeId": "4910"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with everyday tasks.",
+          "nextNodeId": "4910"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "4910"
+        }
       ],
       "rules": [
-        { "condition": "score > 50", "nextNodeId": "4910" },
-        { "condition": "score >= 20", "nextNodeId": "4910" },
-        { "condition": "default", "nextNodeId": "4910" }
+        {
+          "condition": "score > 50",
+          "nextNodeId": "4910"
+        },
+        {
+          "condition": "score >= 20",
+          "nextNodeId": "4910"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4910"
+        }
       ]
     },
     "4500": {
@@ -113,14 +215,31 @@
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
-        { "value": "1", "label": "Mild difficulty with everyday tasks.", "nextNodeId": "4510" },
-        { "value": "2", "label": "Moderate difficulty with lifting or reaching across chest.", "nextNodeId": "4510" },
-        { "value": "3", "label": "Severe difficulty with routine daily tasks.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks.",
+          "nextNodeId": "4510"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with lifting or reaching across chest.",
+          "nextNodeId": "4510"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "4920"
+        }
       ],
       "rules": [
-        { "condition": "score > 50", "nextNodeId": "4920" },
-        { "condition": "score >= 20", "nextNodeId": "4510" },
-        { "condition": "default", "nextNodeId": "4510" }
+        {
+          "condition": "score > 50",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4510"
+        }
       ]
     },
     "4510": {
@@ -129,8 +248,16 @@
       "title": "Past Rest & Activity Changes (AC Joint)",
       "questionText": "Have you already rested painful pushing/overhead exercises for 12 weeks without relief?",
       "options": [
-        { "value": "1", "label": "No, this is recent or I have not tried 12 weeks of load adjustment and rehab yet.", "nextNodeId": "4840" },
-        { "value": "2", "label": "Yes, top-of-shoulder pain stays strong even after 12 weeks of rest and rehab.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "No, this is recent or I have not tried 12 weeks of load adjustment and rehab yet.",
+          "nextNodeId": "4840"
+        },
+        {
+          "value": "2",
+          "label": "Yes, top-of-shoulder pain stays strong even after 12 weeks of rest and rehab.",
+          "nextNodeId": "4920"
+        }
       ]
     },
     "4600": {
@@ -140,14 +267,31 @@
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
-        { "value": "1", "label": "Mild difficulty with everyday tasks.", "nextNodeId": "4610" },
-        { "value": "2", "label": "Moderate difficulty with overhead moves or lifting.", "nextNodeId": "4610" },
-        { "value": "3", "label": "Severe difficulty with routine daily tasks.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks.",
+          "nextNodeId": "4610"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with overhead moves or lifting.",
+          "nextNodeId": "4610"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "4920"
+        }
       ],
       "rules": [
-        { "condition": "score > 50", "nextNodeId": "4920" },
-        { "condition": "score >= 20", "nextNodeId": "4610" },
-        { "condition": "default", "nextNodeId": "4610" }
+        {
+          "condition": "score > 50",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4610"
+        }
       ]
     },
     "4610": {
@@ -156,8 +300,16 @@
       "title": "Locking & Past Rehab Check (SLAP / Labrum)",
       "questionText": "Does your shoulder lock up painfully, or has it failed 12 weeks of structured physiotherapy?",
       "options": [
-        { "value": "1", "label": "No painful locking, and I have not tried 12 weeks of targeted rehab yet.", "nextNodeId": "4860" },
-        { "value": "2", "label": "Yes, my shoulder locks painfully or has not improved after 12 weeks of rehab.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "No painful locking, and I have not tried 12 weeks of targeted rehab yet.",
+          "nextNodeId": "4860"
+        },
+        {
+          "value": "2",
+          "label": "Yes, my shoulder locks painfully or has not improved after 12 weeks of rehab.",
+          "nextNodeId": "4920"
+        }
       ]
     },
     "4700": {
@@ -167,14 +319,31 @@
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
-        { "value": "1", "label": "Mild difficulty with everyday tasks.", "nextNodeId": "4710" },
-        { "value": "2", "label": "Moderate difficulty with pushing or carrying.", "nextNodeId": "4710" },
-        { "value": "3", "label": "Severe difficulty with routine daily tasks.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks.",
+          "nextNodeId": "4710"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with pushing or carrying.",
+          "nextNodeId": "4710"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "4920"
+        }
       ],
       "rules": [
-        { "condition": "score > 50", "nextNodeId": "4920" },
-        { "condition": "score >= 20", "nextNodeId": "4710" },
-        { "condition": "default", "nextNodeId": "4710" }
+        {
+          "condition": "score > 50",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4710"
+        }
       ]
     },
     "4710": {
@@ -183,8 +352,16 @@
       "title": "Dislocation History & Stability Rehab Check",
       "questionText": "Have you had repeated full shoulder dislocations, or no improvement after 12+ weeks of stability exercises?",
       "options": [
-        { "value": "1", "label": "No repeated full dislocations, and I am ready to try stability strengthening.", "nextNodeId": "4870" },
-        { "value": "2", "label": "Yes, I have repeated full dislocations or still feel unstable after 12+ weeks of rehab.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "No repeated full dislocations, and I am ready to try stability strengthening.",
+          "nextNodeId": "4870"
+        },
+        {
+          "value": "2",
+          "label": "Yes, I have repeated full dislocations or still feel unstable after 12+ weeks of rehab.",
+          "nextNodeId": "4920"
+        }
       ]
     },
     "4750": {
@@ -194,14 +371,31 @@
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
-        { "value": "1", "label": "Mild difficulty with everyday tasks.", "nextNodeId": "4760" },
-        { "value": "2", "label": "Moderate difficulty with reaching or chores.", "nextNodeId": "4760" },
-        { "value": "3", "label": "Severe difficulty with routine daily tasks.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks.",
+          "nextNodeId": "4760"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with reaching or chores.",
+          "nextNodeId": "4760"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "4920"
+        }
       ],
       "rules": [
-        { "condition": "score > 50", "nextNodeId": "4920" },
-        { "condition": "score >= 20", "nextNodeId": "4760" },
-        { "condition": "default", "nextNodeId": "4760" }
+        {
+          "condition": "score > 50",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4760"
+        }
       ]
     },
     "4760": {
@@ -210,8 +404,16 @@
       "title": "Daily Comfort & Imaging Check (Shoulder OA)",
       "questionText": "Is your pain manageable enough to try gentle daily motion exercises?",
       "options": [
-        { "value": "1", "label": "Yes, my daily pain is manageable with gentle movement.", "nextNodeId": "4850" },
-        { "value": "2", "label": "No, grinding pain or night pain is worsening despite gentle care.", "nextNodeId": "4920" }
+        {
+          "value": "1",
+          "label": "Yes, my daily pain is manageable with gentle movement.",
+          "nextNodeId": "4850"
+        },
+        {
+          "value": "2",
+          "label": "No, grinding pain or night pain is worsening despite gentle care.",
+          "nextNodeId": "4920"
+        }
       ]
     },
     "4810": {
@@ -231,7 +433,11 @@
         "Persistent stiffness needing hands-on physio",
         "Mild rotator cuff tendon irritation"
       ],
-      "confidenceScore": 75
+      "confidenceScore": 75,
+      "clinicalDifferentials": [
+        "Persistent stiffness needing hands-on physio",
+        "Mild rotator cuff tendon irritation"
+      ]
     },
     "4820": {
       "id": "4820",
@@ -250,7 +456,11 @@
         "Partial tendon tear",
         "Mild joint inflammation"
       ],
-      "confidenceScore": 80
+      "confidenceScore": 80,
+      "clinicalDifferentials": [
+        "Partial tendon tear",
+        "Mild joint inflammation"
+      ]
     },
     "4830": {
       "id": "4830",
@@ -268,7 +478,11 @@
         "Mild tendon strain",
         "Early shoulder stiffness"
       ],
-      "confidenceScore": 65
+      "confidenceScore": 65,
+      "clinicalDifferentials": [
+        "Mild tendon strain",
+        "Early shoulder stiffness"
+      ]
     },
     "4835": {
       "id": "4835",
@@ -284,8 +498,15 @@
         "Apply a warm pack for comfort, protecting your skin from excessive heat.",
         "Seek an in-person assessment if symptoms worsen or do not improve."
       ],
-      "differentials": ["Neck-related pain", "Shoulder tendon strain"],
-      "confidenceScore": 70
+      "differentials": [
+        "Neck-related pain",
+        "Shoulder tendon strain"
+      ],
+      "confidenceScore": 70,
+      "clinicalDifferentials": [
+        "Neck-related pain",
+        "Shoulder tendon strain"
+      ]
     },
     "4840": {
       "id": "4840",
@@ -304,7 +525,11 @@
         "Rotator cuff tendon pinching",
         "Persistent AC joint inflammation"
       ],
-      "confidenceScore": 80
+      "confidenceScore": 80,
+      "clinicalDifferentials": [
+        "Rotator cuff tendon pinching",
+        "Persistent AC joint inflammation"
+      ]
     },
     "4850": {
       "id": "4850",
@@ -323,7 +548,11 @@
         "Frozen shoulder",
         "Chronic rotator cuff wear"
       ],
-      "confidenceScore": 75
+      "confidenceScore": 75,
+      "clinicalDifferentials": [
+        "Frozen shoulder",
+        "Chronic rotator cuff wear"
+      ]
     },
     "4860": {
       "id": "4860",
@@ -342,7 +571,11 @@
         "Front biceps tendon strain",
         "Subtle shoulder looseness"
       ],
-      "confidenceScore": 75
+      "confidenceScore": 75,
+      "clinicalDifferentials": [
+        "Front biceps tendon strain",
+        "Subtle shoulder looseness"
+      ]
     },
     "4870": {
       "id": "4870",
@@ -362,7 +595,11 @@
         "Back-of-shoulder labral irritation",
         "Secondary rotator cuff fatigue"
       ],
-      "confidenceScore": 80
+      "confidenceScore": 80,
+      "clinicalDifferentials": [
+        "Back-of-shoulder labral irritation",
+        "Secondary rotator cuff fatigue"
+      ]
     },
     "4910": {
       "id": "4910",
@@ -380,7 +617,11 @@
         "Partial rotator cuff tear",
         "Severe tendon inflammation"
       ],
-      "confidenceScore": 90
+      "confidenceScore": 90,
+      "clinicalDifferentials": [
+        "Partial rotator cuff tear",
+        "Severe tendon inflammation"
+      ]
     },
     "4920": {
       "id": "4920",
@@ -399,7 +640,39 @@
         "Structural rotator cuff, labral, or ligament injury",
         "Persistent AC joint pathology"
       ],
-      "confidenceScore": 85
+      "confidenceScore": 85,
+      "clinicalDifferentials": [
+        "Advanced frozen shoulder or joint osteoarthritis",
+        "Structural rotator cuff, labral, or ligament injury",
+        "Persistent AC joint pathology"
+      ]
+    },
+    "4310": {
+      "id": "4310",
+      "type": "context_eval",
+      "title": "Check Shoulder Symptom Duration",
+      "rules": [
+        {
+          "condition": "duration == 'over_12w'",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "4830"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "More than 12 weeks",
+          "nextNodeId": "4920"
+        },
+        {
+          "value": "2",
+          "label": "12 weeks or less",
+          "nextNodeId": "4830"
+        }
+      ]
     }
   }
 }

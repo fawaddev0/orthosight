@@ -71,6 +71,8 @@ export interface components {
         /** AnswerRequest */
         AnswerRequest: {
             diagnosis: components["schemas"]["DiagnosisNode"];
+            /** Rehab Phase */
+            rehab_phase?: ("protection" | "controlled_motion" | "return_to_function") | null;
             /** Patient History */
             patient_history: string;
             /** Questionnaire */
@@ -127,7 +129,7 @@ export interface components {
             } | null;
             /** Patientcontext */
             patientContext?: {
-                [key: string]: string | string[];
+                [key: string]: string | string[] | boolean;
             };
             /** Layer */
             layer?: number | null;
@@ -155,7 +157,7 @@ export interface components {
             complete: boolean;
             /** Patientcontext */
             patientContext: {
-                [key: string]: string | string[];
+                [key: string]: string | string[] | boolean;
             };
         };
         /**
@@ -197,6 +199,7 @@ export interface components {
             clinicalDifferentials?: string[] | null;
             /** Nextsteps */
             nextSteps?: string[] | null;
+            contextUpdates?: { [key: string]: string | boolean } | null;
             handoff?: components["schemas"]["Handoff"] | null;
         };
         /** Exercise */
@@ -312,6 +315,23 @@ export interface components {
             status: "ready" | "insufficient_evidence";
             /** Exercises */
             exercises: components["schemas"]["Exercise"][];
+            /** Precautions */
+            precautions?: components["schemas"]["Precaution"][];
+        };
+        /** Precaution */
+        Precaution: {
+            /** Text */
+            text: string;
+            /** Source Section Id */
+            source_section_id: string;
+            /** Source Book */
+            source_book: string;
+            /** Source Page Start */
+            source_page_start: number;
+            /** Source Page End */
+            source_page_end: number;
+            /** Evidence Quote */
+            evidence_quote: string;
         };
         /** ProfileField */
         ProfileField: {
@@ -357,6 +377,7 @@ export interface components {
             safetyCue?: string | null;
             /** Options */
             options: components["schemas"]["Option"][];
+            clinicalMeta?: components["schemas"]["ClinicalMeta"] | null;
         };
         /** QuestionnaireEvalNode */
         QuestionnaireEvalNode: {

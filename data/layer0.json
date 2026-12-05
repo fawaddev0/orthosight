@@ -1,6 +1,6 @@
 {
   "id": "0",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "rootNodeId": "0100",
   "nodes": {
     "0100": {
@@ -9,7 +9,10 @@
       "title": "Where does it hurt?",
       "patientText": "Tap the area on the body where you feel the most pain or stiffness.",
       "media": {
-        "views": ["front", "back"],
+        "views": [
+          "front",
+          "back"
+        ],
         "asset": "assets/body_map_full.svg"
       },
       "saveTo": "primaryRegion",
@@ -20,6 +23,20 @@
           "svgRegionId": "region_shoulder",
           "enabled": true,
           "nextNodeId": "0110"
+        },
+        {
+          "value": "elbow",
+          "label": "Elbow",
+          "svgRegionId": "region_elbow",
+          "enabled": true,
+          "nextNodeId": "0120"
+        },
+        {
+          "value": "wrist",
+          "label": "Wrist / Hand",
+          "svgRegionId": "region_wrist",
+          "enabled": true,
+          "nextNodeId": "0130"
         },
         {
           "value": "neck",
@@ -50,7 +67,11 @@
       "title": "Pinpoint Your Shoulder Pain",
       "patientText": "Tap the spot on your shoulder that bothers you the most.",
       "media": {
-        "views": ["front", "side", "back"],
+        "views": [
+          "front",
+          "side",
+          "back"
+        ],
         "asset": "assets/shoulder_zoom_map.svg"
       },
       "saveTo": "painSubRegion",
@@ -99,11 +120,62 @@
         }
       ]
     },
+    "0120": {
+      "id": "0120",
+      "type": "body_map",
+      "title": "Pinpoint Your Elbow Pain",
+      "patientText": "Tap the spot on your elbow that bothers you the most.",
+      "media": {
+        "views": [
+          "front",
+          "back"
+        ],
+        "asset": "assets/elbow_zoom_map.svg"
+      },
+      "saveTo": "painSubRegion",
+      "hotspots": [
+        {
+          "value": "outer_elbow",
+          "label": "Outside bony bump of the elbow (thumb side)",
+          "svgRegionId": "elbow_outer",
+          "clinicalHint": "lateral_epicondylitis",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "inner_elbow",
+          "label": "Inside bony bump of the elbow (pinky side)",
+          "svgRegionId": "elbow_inner",
+          "clinicalHint": "medial_epicondylitis",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "front_elbow",
+          "label": "Front crease of the elbow",
+          "svgRegionId": "elbow_front",
+          "clinicalHint": "distal_biceps_or_anterior",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "back_elbow",
+          "label": "Back bony tip of the elbow",
+          "svgRegionId": "elbow_back",
+          "clinicalHint": "triceps_or_olecranon",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "elbow_to_fingers",
+          "label": "Starts in my neck or shoots tingling into my fingers",
+          "svgRegionId": "elbow_nerve_referral",
+          "clinicalHint": "cervical_or_nerve_entrapment",
+          "nextNodeId": "0200"
+        }
+      ]
+    },
     "0200": {
       "id": "0200",
       "type": "patient_profile",
       "title": "About You",
-      "patientText": "These basics help narrow down common causes, since different shoulder problems occur much more often at certain ages.",
+      "patientText": "These basics help narrow down common causes, since different joint and tendon problems occur much more often at certain ages.",
       "fields": [
         {
           "key": "ageGroup",
@@ -111,22 +183,47 @@
           "inputType": "single_select",
           "required": true,
           "options": [
-            { "value": "under_30", "label": "Under 30" },
-            { "value": "30_to_39", "label": "30 to 39" },
-            { "value": "40_to_60", "label": "40 to 60" },
-            { "value": "over_60", "label": "Over 60" }
+            {
+              "value": "under_18",
+              "label": "Under 18"
+            },
+            {
+              "value": "18_to_29",
+              "label": "18 to 29"
+            },
+            {
+              "value": "30_to_39",
+              "label": "30 to 39"
+            },
+            {
+              "value": "40_to_60",
+              "label": "40 to 60"
+            },
+            {
+              "value": "over_60",
+              "label": "Over 60"
+            }
           ]
         },
         {
           "key": "sex",
           "label": "Biological sex",
-          "helperText": "Asked only because some shoulder conditions occur at different rates by sex.",
+          "helperText": "Asked only because some joint and tendon conditions occur at different rates by sex.",
           "inputType": "single_select",
           "required": true,
           "options": [
-            { "value": "female", "label": "Female" },
-            { "value": "male", "label": "Male" },
-            { "value": "prefer_not_to_say", "label": "Prefer not to say" }
+            {
+              "value": "female",
+              "label": "Female"
+            },
+            {
+              "value": "male",
+              "label": "Male"
+            },
+            {
+              "value": "prefer_not_to_say",
+              "label": "Prefer not to say"
+            }
           ]
         },
         {
@@ -135,9 +232,18 @@
           "inputType": "single_select",
           "required": true,
           "options": [
-            { "value": "right", "label": "Right" },
-            { "value": "left", "label": "Left" },
-            { "value": "both", "label": "Both sides" }
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "both",
+              "label": "Both sides"
+            }
           ]
         },
         {
@@ -146,8 +252,18 @@
           "inputType": "single_select",
           "required": false,
           "options": [
-            { "value": "yes", "label": "Yes" },
-            { "value": "no", "label": "No" }
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "one_of_them",
+              "label": "One of them is"
+            }
           ]
         }
       ],
@@ -165,8 +281,14 @@
           "inputType": "single_select",
           "required": true,
           "options": [
-            { "value": "sudden", "label": "Sudden injury (fall, heavy lift, or quick pull)" },
-            { "value": "gradual", "label": "Started slowly with no single injury" }
+            {
+              "value": "sudden",
+              "label": "Sudden injury or sharp flare-up after a heavy lift, pull, or burst of activity"
+            },
+            {
+              "value": "gradual",
+              "label": "Started slowly with no single injury"
+            }
           ]
         },
         {
@@ -175,9 +297,18 @@
           "inputType": "single_select",
           "required": true,
           "options": [
-            { "value": "under_6w", "label": "Less than 6 weeks" },
-            { "value": "6_to_12w", "label": "6 to 12 weeks" },
-            { "value": "over_12w", "label": "More than 12 weeks" }
+            {
+              "value": "under_6w",
+              "label": "Less than 6 weeks"
+            },
+            {
+              "value": "6_to_12w",
+              "label": "6 to 12 weeks"
+            },
+            {
+              "value": "over_12w",
+              "label": "More than 12 weeks"
+            }
           ]
         },
         {
@@ -186,8 +317,14 @@
           "inputType": "single_select",
           "required": true,
           "options": [
-            { "value": "yes", "label": "Yes" },
-            { "value": "no", "label": "No" }
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
           ]
         },
         {
@@ -196,13 +333,46 @@
           "inputType": "multi_select",
           "required": true,
           "options": [
-            { "value": "diabetes", "label": "Diabetes or prediabetes" },
-            { "value": "thyroid", "label": "Thyroid condition" },
-            { "value": "prior_injury", "label": "Past shoulder dislocation, separation, or surgery" },
-            { "value": "hypermobility", "label": "Very flexible or 'double-jointed' joints" },
-            { "value": "overhead_load", "label": "Regular overhead sports (throwing, tennis, swimming) or overhead work" },
-            { "value": "heavy_pushing", "label": "Regular heavy pushing (bench press, push-ups, dips, heavy doors)" },
-            { "value": "none", "label": "None of these" }
+            {
+              "value": "diabetes",
+              "label": "Diabetes or prediabetes"
+            },
+            {
+              "value": "thyroid",
+              "label": "Thyroid condition"
+            },
+            {
+              "value": "prior_injury",
+              "label": "Past dislocation, separation, fracture, or surgery on this arm"
+            },
+            {
+              "value": "hypermobility",
+              "label": "Very flexible or 'double-jointed' joints"
+            },
+            {
+              "value": "overhead_load",
+              "label": "Regular overhead sports (throwing, tennis, swimming) or overhead work"
+            },
+            {
+              "value": "heavy_pushing",
+              "label": "Regular heavy pushing (bench press, push-ups, dips, heavy doors)"
+            },
+            {
+              "value": "repetitive_grip",
+              "label": "Repetitive gripping, forearm twisting, heavy lifting, typing, or vibrating tools"
+            },
+            {
+              "value": "smoking",
+              "label": "Current or past smoking history"
+            },
+            {
+              "value": "pregnancy_postpartum",
+              "label": "Currently pregnant, gave birth within the last 12 months, or frequent infant lifting/carrying"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
+            }
           ]
         }
       ],
@@ -216,6 +386,14 @@
         {
           "condition": "primaryRegion == 'shoulder'",
           "nextNodeId": "0800"
+        },
+        {
+          "condition": "primaryRegion == 'elbow'",
+          "nextNodeId": "0810"
+        },
+        {
+          "condition": "primaryRegion == 'wrist'",
+          "nextNodeId": "0820"
         },
         {
           "condition": "default",
@@ -235,14 +413,96 @@
       "handoff": {
         "nextLayer": "1",
         "nextNodeId": "100"
-      }
+      },
+      "clinicalDifferentials": []
+    },
+    "0810": {
+      "id": "0810",
+      "type": "diagnosis",
+      "title": "Elbow Assessment Ready",
+      "patientTitle": "Ready for Your Elbow Safety Check",
+      "primaryDiagnosis": "Thanks for sharing your details. Before trying any simple movements, we will run a quick safety check to make sure self-guided exercises are right for you.",
+      "clinicalName": "Elbow Intake Complete",
+      "differentials": [],
+      "confidenceScore": 100,
+      "handoff": {
+        "nextLayer": "elbow_1",
+        "nextNodeId": "E100"
+      },
+      "clinicalDifferentials": []
     },
     "0900": {
       "id": "0900",
       "type": "info",
       "title": "Area Not Yet Supported",
-      "patientTitle": "We Currently Support Shoulder Pain Only",
-      "patientText": "Right now this app is designed for everyday shoulder problems. More joints and muscle areas are coming soon—please check in with a local physiotherapist for this area."
+      "patientTitle": "We Currently Support Shoulder, Elbow & Wrist Pain",
+      "patientText": "Right now this app is designed for everyday shoulder, elbow, and wrist problems. More joints and muscle areas are coming soon—please check in with a local physiotherapist for this area."
+    },
+    "0130": {
+      "id": "0130",
+      "type": "body_map",
+      "title": "Pinpoint Your Wrist Pain",
+      "patientText": "Tap the spot on your wrist or hand that bothers you the most.",
+      "media": {
+        "views": [
+          "front",
+          "back"
+        ],
+        "asset": "assets/wrist_zoom_map.svg"
+      },
+      "saveTo": "painSubRegion",
+      "hotspots": [
+        {
+          "value": "palm_wrist_fingers",
+          "label": "Palm side of wrist or tingling in thumb, index, or middle fingers",
+          "svgRegionId": "wrist_palm_median",
+          "clinicalHint": "carpal_tunnel",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "thumb_side_wrist",
+          "label": "Thumb-side bony edge of the wrist",
+          "svgRegionId": "wrist_radial_thumb",
+          "clinicalHint": "de_quervains",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "pinky_side_wrist",
+          "label": "Pinky-side edge of the wrist",
+          "svgRegionId": "wrist_ulnar",
+          "clinicalHint": "ulnar_wrist_out_of_scope",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "back_center_wrist",
+          "label": "Center back of the wrist",
+          "svgRegionId": "wrist_dorsal_center",
+          "clinicalHint": "dorsal_wrist_out_of_scope",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "wrist_neck_referral",
+          "label": "Starts in my neck or shoots tingling down my whole arm",
+          "svgRegionId": "wrist_neck_arm",
+          "clinicalHint": "cervical_or_nerve_referral",
+          "nextNodeId": "0200"
+        }
+      ]
+    },
+    "0820": {
+      "id": "0820",
+      "type": "diagnosis",
+      "title": "Wrist Assessment Ready",
+      "patientTitle": "Ready for Your Wrist Safety Check",
+      "primaryDiagnosis": "Thanks for sharing your details. Before trying any simple hand or wrist checks, we will run a quick safety check to make sure self-guided exercises are right for you.",
+      "clinicalName": "Wrist Intake Complete",
+      "differentials": [],
+      "clinicalDifferentials": [],
+      "confidenceScore": 100,
+      "handoff": {
+        "nextLayer": "wrist_1",
+        "nextNodeId": "W100"
+      }
     }
   }
 }

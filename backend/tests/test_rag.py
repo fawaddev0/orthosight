@@ -518,3 +518,122 @@ def test_answer_prioritizes_home_exercise_evidence_over_background() -> None:
 
     evidence = json.loads(generator.prompt)["evidence"]
     assert evidence[0]["section_id"] == "home-exercise"
+
+
+def test_retrieval_queries_vary_by_explicit_phase_and_preserve_legacy() -> None:
+    from rag.retriever import CONDITION_QUERIES, build_retrieval_query
+
+    legacy = build_retrieval_query("4810", None)
+    assert legacy == CONDITION_QUERIES["4810"]
+    queries = {build_retrieval_query("4810", phase) for phase in (
+        "protection", "controlled_motion", "return_to_function"
+    )}
+    assert len(queries) == 3
+    assert legacy not in queries
+    with pytest.raises(ValueError, match="Unsupported diagnosis"):
+        build_retrieval_query("unknown", "protection")
+
+
+def test_answer_passes_explicit_phase_to_default_retrieval(monkeypatch: pytest.MonkeyPatch) -> None:
+    from rag import response_generator
+
+    seen: list[str | None] = []
+
+    def recorded(condition: str, *, rehab_phase: str | None = None) -> list[RetrievedSection]:
+        assert condition == "4820"
+        seen.append(rehab_phase)
+        return [_exercise_hit()]
+
+    monkeypatch.setattr(response_generator, "retrieve", recorded)
+    request = _answer_request().model_copy(update={"rehab_phase": "controlled_motion"})
+    generator = _Generator({"exercises": []})
+    response_generator.generate_plan(request, generator=generator)
+    assert seen == ["controlled_motion"]
+    assert '"rehab_phase": "controlled_motion"' in generator.prompt
+
+
+def test_plan_returns_only_source_supported_precautions() -> None:
+    hit = _exercise_hit()
+    section = hit.section.model_copy(update={"text": "Rotator cuff. Pendulum exercise: move arm gently. Avoid weights during pendulum exercises."})
+    evidence = RetrievedSection(section=section, score=hit.score)
+    generator = _Generator({
+        "exercises": [{"name": "Pendulum exercise", "sets": None, "reps": None,
+                       "instructions": "", "source_section_id": "exercise-1",
+                       "evidence_quote": "Pendulum exercise: move arm gently."}],
+        "precautions": [
+            {"text": "Avoid weights during pendulum exercises.", "source_section_id": "exercise-1",
+             "evidence_quote": "Avoid weights during pendulum exercises."},
+            {"text": "Use weights during pendulum exercises.", "source_section_id": "exercise-1",
+             "evidence_quote": "Avoid weights during pendulum exercises."},
+            {"text": "Avoid weights during pendulum exercises.", "source_section_id": "unknown",
+             "evidence_quote": "Avoid weights during pendulum exercises."},
+        ],
+    })
+    plan = generate_plan(_answer_request(), retrieve_sections=lambda condition: [evidence], generator=generator)
+    assert len(plan.precautions) == 1
+    precaution = plan.precautions[0]
+    assert precaution.text == "Avoid weights during pendulum exercises."
+    assert precaution.source_section_id == "exercise-1"
+    assert precaution.source_book == "shoulder_rotatory_cuff"
+    assert precaution.evidence_quote == precaution.text
+
+
+def test_legacy_plan_response_has_empty_precautions() -> None:
+    from rag.response_generator import PlanResponse
+
+    response = PlanResponse(condition_id="4810", status="insufficient_evidence", exercises=[])
+    assert response.precautions == []
+
+
+def test_later_phase_queries_do_not_anchor_on_protection_exercises() -> None:
+    from rag.retriever import build_retrieval_query
+
+    for phase in ("controlled_motion", "return_to_function"):
+        query = build_retrieval_query("4820", phase)
+        assert "pendulum" not in query
+        assert "multiple-angle muscle setting" not in query
+        assert "rotator cuff" in query.casefold()
+
+
+def test_passive_joint_mobilization_is_not_returned_as_home_exercise() -> None:
+    hit = _exercise_hit()
+    section = hit.section.model_copy(update={"text": "Rotator cuff. Passive joint mobilization techniques. Stretch grades (grade III sustained or grade III and IV oscillation) are used."})
+    evidence = RetrievedSection(section=section, score=hit.score)
+    generator = _Generator({"exercises": [{"name": "Passive joint mobilization techniques", "sets": None,
+        "reps": None, "instructions": "", "source_section_id": "exercise-1",
+        "evidence_quote": "Passive joint mobilization techniques."}]})
+    plan = generate_plan(_answer_request(), retrieve_sections=lambda condition: [evidence], generator=generator)
+    assert plan.status == "insufficient_evidence"
+    assert plan.exercises == []
+
+
+def test_self_mobilization_remains_eligible() -> None:
+    hit = _exercise_hit()
+    section = hit.section.model_copy(update={"text": "Rotator cuff. Self-mobilization: gently shift body weight."})
+    evidence = RetrievedSection(section=section, score=hit.score)
+    generator = _Generator({"exercises": [{"name": "Self-mobilization", "sets": None,
+        "reps": None, "instructions": "", "source_section_id": "exercise-1",
+        "evidence_quote": "Self-mobilization: gently shift body weight."}]})
+    plan = generate_plan(_answer_request(), retrieve_sections=lambda condition: [evidence], generator=generator)
+    assert plan.status == "ready"
+
+
+def test_supported_precaution_survives_when_no_exercise_is_supported() -> None:
+    hit = _exercise_hit()
+    section = hit.section.model_copy(update={"text": "Rotator cuff. Avoid weights during pendulum exercises."})
+    evidence = RetrievedSection(section=section, score=hit.score)
+    generator = _Generator({"exercises": [], "precautions": [{
+        "text": "Avoid weights during pendulum exercises.", "source_section_id": "exercise-1",
+        "evidence_quote": "Avoid weights during pendulum exercises."
+    }]})
+    plan = generate_plan(_answer_request(), retrieve_sections=lambda condition: [evidence], generator=generator)
+    assert plan.status == "insufficient_evidence"
+    assert len(plan.precautions) == 1
+
+
+def test_protection_query_retains_acute_conservative_evidence_terms() -> None:
+    from rag.retriever import build_retrieval_query
+
+    query = build_retrieval_query("4820", "protection").casefold()
+    assert "pendulum exercises without weights" in query
+    assert "multiple-angle muscle setting" in query

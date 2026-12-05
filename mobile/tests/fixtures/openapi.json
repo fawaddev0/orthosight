@@ -114,6 +114,22 @@
           "diagnosis": {
             "$ref": "#/components/schemas/DiagnosisNode"
           },
+          "rehab_phase": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "protection",
+                  "controlled_motion",
+                  "return_to_function"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rehab Phase"
+          },
           "patient_history": {
             "type": "string",
             "minLength": 1,
@@ -331,6 +347,9 @@
                     "type": "string"
                   },
                   "type": "array"
+                },
+                {
+                  "type": "boolean"
                 }
               ]
             },
@@ -522,6 +541,9 @@
                     "type": "string"
                   },
                   "type": "array"
+                },
+                {
+                  "type": "boolean"
                 }
               ]
             },
@@ -677,6 +699,27 @@
                 "type": "null"
               }
             ]
+          },
+          "contextUpdates": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contextupdates"
           }
         },
         "additionalProperties": false,
@@ -776,7 +819,7 @@
         "properties": {
           "nextLayer": {
             "type": "string",
-            "pattern": "^[0-4]$",
+            "pattern": "^(?:[0-4]|(?:elbow|wrist)_[1-4])$",
             "title": "Nextlayer"
           },
           "nextNodeId": {
@@ -1036,6 +1079,13 @@
             },
             "type": "array",
             "title": "Exercises"
+          },
+          "precautions": {
+            "items": {
+              "$ref": "#/components/schemas/Precaution"
+            },
+            "type": "array",
+            "title": "Precautions"
           }
         },
         "additionalProperties": false,
@@ -1046,6 +1096,45 @@
           "exercises"
         ],
         "title": "PlanResponse"
+      },
+      "Precaution": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "source_section_id": {
+            "type": "string",
+            "title": "Source Section Id"
+          },
+          "source_book": {
+            "type": "string",
+            "title": "Source Book"
+          },
+          "source_page_start": {
+            "type": "integer",
+            "title": "Source Page Start"
+          },
+          "source_page_end": {
+            "type": "integer",
+            "title": "Source Page End"
+          },
+          "evidence_quote": {
+            "type": "string",
+            "title": "Evidence Quote"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "source_section_id",
+          "source_book",
+          "source_page_start",
+          "source_page_end",
+          "evidence_quote"
+        ],
+        "title": "Precaution"
       },
       "ProfileField": {
         "properties": {
@@ -1169,6 +1258,16 @@
             "type": "array",
             "minItems": 1,
             "title": "Options"
+          },
+          "clinicalMeta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClinicalMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,

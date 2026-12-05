@@ -7,13 +7,14 @@ import logging
 import os
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Protocol
+from typing import Literal, Protocol
 
 import numpy as np
 from numpy.typing import NDArray
 from qdrant_client import QdrantClient, models
 
-from rag.cloudflare_ai import RERANKER_MODEL, rerank as cloudflare_rerank
+from rag.cloudflare_ai import RERANKER_MODEL
+from rag.cloudflare_ai import rerank as cloudflare_rerank
 from rag.embedding_generator import (
     ACTIVE_ALIAS,
     ACTIVE_COLLECTION,
@@ -48,6 +49,28 @@ CONDITION_QUERIES = {
 }
 
 
+RehabPhase = Literal["protection", "controlled_motion", "return_to_function"]
+PHASE_CONDITIONS = {
+    "4810": "Frozen shoulder adhesive capsulitis conservative rehabilitation home exercise",
+    "4820": "Rotator cuff tendinopathy subacromial impingement conservative rehabilitation home exercise",
+}
+PHASE_INTENTS: dict[RehabPhase, str] = {
+    "protection": "protection phase pain-free gentle protected motion inflammation precautions",
+    "controlled_motion": "controlled motion phase progressive mobility stabilization strengthening precautions",
+    "return_to_function": "return to function phase progressive functional training strength endurance precautions",
+}
+
+
+def build_retrieval_query(condition_id: str, rehab_phase: RehabPhase | None) -> str:
+    if condition_id not in CONDITION_QUERIES:
+        raise ValueError(f"Unsupported diagnosis: {condition_id}")
+    query = CONDITION_QUERIES[condition_id]
+    if rehab_phase is None:
+        return query
+    base = query if rehab_phase == "protection" else PHASE_CONDITIONS[condition_id]
+    return f"{base} {PHASE_INTENTS[rehab_phase]}"
+
+
 class QueryEmbedder(Protocol):
     def encode(self, text: str, *, normalize_embeddings: bool) -> NDArray[np.float32]: ...
 
@@ -62,7 +85,7 @@ class CloudflareQueryEmbedder:
 
     def encode(self, text: str, *, normalize_embeddings: bool) -> NDArray[np.float32]:
         vectors = self.model.encode([text], normalize_embeddings=normalize_embeddings)
-        return vectors[0]
+        return np.asarray(vectors[0], dtype=np.float32)
 
 
 class CloudflareReranker:
@@ -134,6 +157,7 @@ def retrieve(
     condition_id: str,
     *,
     client: QdrantClient | None = None,
+    rehab_phase: RehabPhase | None = None,
     embedder: QueryEmbedder | None = None,
     reranker: Reranker | None = None,
 ) -> list[RetrievedSection]:
@@ -147,7 +171,7 @@ def retrieve(
     if reranker is None:
         reranker = _load_reranker()
 
-    query = CONDITION_QUERIES[condition_id]
+    query = build_retrieval_query(condition_id, rehab_phase)
     vector = embedder.encode(BGE_QUERY_PREFIX + query, normalize_embeddings=True).tolist()
     book_filter = models.Filter(must=[
         models.FieldCondition(key="book", match=models.MatchAny(any=list(ALLOWED_BOOKS)))

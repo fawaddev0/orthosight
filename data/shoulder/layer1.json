@@ -204,7 +204,11 @@
         "Thoracic outlet syndrome",
         "Peripheral nerve entrapment"
       ],
-      "confidenceScore": 85
+      "confidenceScore": 85,
+      "nextSteps": [
+        "Arrange an in-person assessment with a healthcare professional.",
+        "Avoid movements that worsen symptoms until assessed."
+      ]
     },
     "400": {
       "id": "400",
@@ -245,7 +249,11 @@
         "Coexisting cervical and shoulder pathology",
         "Myofascial pain syndrome"
       ],
-      "confidenceScore": 50
+      "confidenceScore": 50,
+      "nextSteps": [
+        "Arrange an in-person assessment with a healthcare professional.",
+        "Avoid movements that worsen symptoms until assessed."
+      ]
     },
     "999": {
       "id": "999",
@@ -266,7 +274,11 @@
         "Systemic pathology",
         "Polymyalgia rheumatica (PMR)"
       ],
-      "confidenceScore": 100
+      "confidenceScore": 100,
+      "nextSteps": [
+        "Seek urgent same-day medical assessment.",
+        "Seek emergency care for severe symptoms or rapidly worsening weakness."
+      ]
     }
   }
 }

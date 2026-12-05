@@ -1,0 +1,874 @@
+{
+  "cases": [
+    {
+      "id": "TC-04",
+      "phase": "protection",
+      "original_phase": "Stage 1 (Pre-Freezing) and Stage 2 (Freezing)",
+      "source_reference": {
+        "chapter": 17,
+        "pages": [
+          547,
+          548
+        ],
+        "pdf_pages": [
+          43,
+          44
+        ],
+        "section": "Idiopathic frozen shoulder / Management-Protection Phase"
+      },
+      "request": {
+        "diagnosis": {
+          "id": "4810",
+          "type": "diagnosis",
+          "title": "Home Exercise Plan: Frozen Shoulder",
+          "primaryDiagnosis": "Daily gentle stretching is the safest starting point for mild-to-moderate frozen shoulder. Focus on relaxing the joint rather than forcing it.",
+          "differentials": [
+            "Persistent stiffness needing hands-on physio",
+            "Mild rotator cuff tendon irritation"
+          ],
+          "confidenceScore": 75,
+          "icdCode": null,
+          "patientTitle": "Your Plan: Gentle Mobility for Frozen Shoulder",
+          "clinicalName": "Conservative Home Program - Adhesive Capsulitis",
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "handoff": null
+        },
+        "patient_history": "Patient reports shoulder symptoms and is in the protection rehabilitation phase.",
+        "questionnaire": [
+          {
+            "question_id": "phase",
+            "question": "What is the rehabilitation phase?",
+            "answer": "protection"
+          }
+        ],
+        "rehab_phase": "protection"
+      },
+      "assertions": [
+        {
+          "id": "TC-04-exercise-01",
+          "kind": "exercise",
+          "original": "Pain-free passive ROM (PROM) and gentle active-assistive ROM (A-AROM) within protected ranges",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-04-exercise-02",
+          "kind": "exercise",
+          "original": "Table-top ball rolling or rag sliding in flexion, abduction, and circular patterns",
+          "status": "verified",
+          "reason": "The source offers ball rolling or rag sliding as alternatives in flexion, abduction, and circular movements, progressed as pain decreases.",
+          "concepts": [
+            {
+              "id": "activity",
+              "relation": "any",
+              "members": [
+                "ball rolling",
+                "rag sliding"
+              ]
+            },
+            {
+              "id": "movement",
+              "relation": "all",
+              "members": [
+                "flexion",
+                "abduction",
+                "circular motions"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 548,
+              "pdf_page": 43,
+              "indexed_book": "Kisner Ch16-17",
+              "section_ids": [
+                "Kisner Ch16-17|p490|113"
+              ],
+              "excerpt": "rolling a small ball",
+              "qualification": "Progression as pain decreases; alternatives and movement directions are part of one source passage."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 548,
+              "pdf_page": 43,
+              "indexed_book": "Kisner Ch16-17",
+              "section_ids": [
+                "Kisner Ch16-17|p490|113"
+              ],
+              "excerpt": "sliding a rag",
+              "qualification": "Progression as pain decreases; alternatives and movement directions are part of one source passage."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 548,
+              "pdf_page": 43,
+              "indexed_book": "Kisner Ch16-17",
+              "section_ids": [
+                "Kisner Ch16-17|p490|113"
+              ],
+              "excerpt": "flexion, abduction, and circular",
+              "qualification": "Progression as pain decreases; alternatives and movement directions are part of one source passage."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 548,
+              "pdf_page": 43,
+              "indexed_book": "Kisner Ch16-17",
+              "section_ids": [
+                "Kisner Ch16-17|p490|113"
+              ],
+              "excerpt": "table top",
+              "qualification": "Progression as pain decreases; alternatives and movement directions are part of one source passage."
+            }
+          ]
+        },
+        {
+          "id": "TC-04-exercise-03",
+          "kind": "exercise",
+          "original": "Codman's pendulum exercises without weights using small, gentle body-sway motions",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-04-exercise-04",
+          "kind": "exercise",
+          "original": "Gentle rhythmic muscle setting of shoulder, cervical, and elbow musculature",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-04-exercise-05",
+          "kind": "exercise",
+          "original": "Active/passive cervical ROM and active distal elbow, forearm, wrist, and hand exercises (including ball squeezing)",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-04-precaution-01",
+          "kind": "precaution",
+          "original": "Avoid aggressive stretching during Stages 1 and 2, as inappropriately aggressive therapy during the prolonged inflammatory stage prolongs symptoms",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-04-precaution-02",
+          "kind": "precaution",
+          "original": "Do not add weights to pendulum exercises",
+          "status": "verified",
+          "reason": "Protection-phase passage explicitly states no weight is used for pendulum exercises.",
+          "evidence": [
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 548,
+              "pdf_page": 43,
+              "indexed_book": "Kisner Ch16-17",
+              "section_ids": [
+                "Kisner Ch16-17|p490|113"
+              ],
+              "excerpt": "Pendulum (Codman\u2019s) exercises",
+              "qualification": "Fragments apply together in the protection-phase pendulum passage."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 548,
+              "pdf_page": 43,
+              "indexed_book": "Kisner Ch16-17",
+              "section_ids": [
+                "Kisner Ch16-17|p490|113"
+              ],
+              "excerpt": "No weight is used during this phase of treatment",
+              "qualification": "Fragments apply together in the protection-phase pendulum passage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "phase": "controlled_motion",
+      "original_phase": "Stage 3 (Frozen Stage)",
+      "source_reference": {
+        "chapter": 17,
+        "pages": [
+          547,
+          548,
+          549,
+          550,
+          551
+        ],
+        "pdf_pages": [
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "section": "Idiopathic frozen shoulder / Management-Controlled Motion Phase"
+      },
+      "request": {
+        "diagnosis": {
+          "id": "4810",
+          "type": "diagnosis",
+          "title": "Home Exercise Plan: Frozen Shoulder",
+          "primaryDiagnosis": "Daily gentle stretching is the safest starting point for mild-to-moderate frozen shoulder. Focus on relaxing the joint rather than forcing it.",
+          "differentials": [
+            "Persistent stiffness needing hands-on physio",
+            "Mild rotator cuff tendon irritation"
+          ],
+          "confidenceScore": 75,
+          "icdCode": null,
+          "patientTitle": "Your Plan: Gentle Mobility for Frozen Shoulder",
+          "clinicalName": "Conservative Home Program - Adhesive Capsulitis",
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "handoff": null
+        },
+        "patient_history": "Patient reports shoulder symptoms and is in the controlled motion rehabilitation phase.",
+        "questionnaire": [
+          {
+            "question_id": "phase",
+            "question": "What is the rehabilitation phase?",
+            "answer": "controlled motion"
+          }
+        ],
+        "rehab_phase": "controlled_motion"
+      },
+      "assertions": [
+        {
+          "id": "TC-05-exercise-01",
+          "kind": "exercise",
+          "original": "Self-assistive ROM using a wand or table hand slides up to the point of pain",
+          "status": "verified",
+          "reason": "Source describes wand exercises or table hand slides and progression up to pain.",
+          "concepts": [
+            {
+              "id": "activity",
+              "relation": "any",
+              "members": [
+                "wand exercises",
+                "hand slides on a table"
+              ]
+            },
+            {
+              "id": "limit",
+              "relation": "all",
+              "members": [
+                "up to the point of pain"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 548,
+              "pdf_page": 43,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p519|1169"
+              ],
+              "excerpt": "wand exercises",
+              "qualification": "Evidence fragments must be considered together; supervised instruction and source context remain relevant."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 548,
+              "pdf_page": 43,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p519|1169"
+              ],
+              "excerpt": "hand slides on a table",
+              "qualification": "Evidence fragments must be considered together; supervised instruction and source context remain relevant."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 548,
+              "pdf_page": 43,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p519|1169"
+              ],
+              "excerpt": "up to the point of pain",
+              "qualification": "Evidence fragments must be considered together; supervised instruction and source context remain relevant."
+            }
+          ]
+        },
+        {
+          "id": "TC-05-exercise-02",
+          "kind": "exercise",
+          "original": "Home self-mobilization glides (posterior, caudal, and anterior glides, emphasizing posterior glide to improve external rotation ROM)",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-05-exercise-03",
+          "kind": "exercise",
+          "original": "Mobilization with movement (MWM) with cane for external rotation and towel for internal rotation",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-05-exercise-04",
+          "kind": "exercise",
+          "original": "Protected wall or table weight-bearing stabilization exercises with rocking",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-05-exercise-05",
+          "kind": "exercise",
+          "original": "Movement retraining with mirror or tactile feedback to eliminate compensatory scapular elevation (hiking)",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-05-exercise-06",
+          "kind": "exercise",
+          "original": "Glenohumeral internal and external rotation strengthening and thoracic extension/cervical retraction exercises",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-05-precaution-01",
+          "kind": "precaution",
+          "original": "Monitor joint reaction closely and avoid end-range grade III/IV stretches if joint irritability increases",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "phase": "return_to_function",
+      "original_phase": "Stage 4 (Thawing Stage)",
+      "source_reference": {
+        "chapter": 17,
+        "pages": [
+          547,
+          551,
+          591,
+          592
+        ],
+        "pdf_pages": [
+          43,
+          47,
+          87,
+          88
+        ],
+        "section": "Idiopathic frozen shoulder / Management-Return to Function Phase"
+      },
+      "request": {
+        "diagnosis": {
+          "id": "4810",
+          "type": "diagnosis",
+          "title": "Home Exercise Plan: Frozen Shoulder",
+          "primaryDiagnosis": "Daily gentle stretching is the safest starting point for mild-to-moderate frozen shoulder. Focus on relaxing the joint rather than forcing it.",
+          "differentials": [
+            "Persistent stiffness needing hands-on physio",
+            "Mild rotator cuff tendon irritation"
+          ],
+          "confidenceScore": 75,
+          "icdCode": null,
+          "patientTitle": "Your Plan: Gentle Mobility for Frozen Shoulder",
+          "clinicalName": "Conservative Home Program - Adhesive Capsulitis",
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "handoff": null
+        },
+        "patient_history": "Patient reports shoulder symptoms and is in the return to function rehabilitation phase.",
+        "questionnaire": [
+          {
+            "question_id": "phase",
+            "question": "What is the rehabilitation phase?",
+            "answer": "return to function"
+          }
+        ],
+        "rehab_phase": "return_to_function"
+      },
+      "assertions": [
+        {
+          "id": "TC-06-exercise-01",
+          "kind": "exercise",
+          "original": "Progressed self-stretching exercises (table flexion/abduction slides, doorframe/table external rotation stretches, cross-chest stretch, sleeper stretch, behind-the-back towel/wand stretch)",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-06-exercise-02",
+          "kind": "exercise",
+          "original": "Multi-planar progressive resistive strengthening of the rotator cuff and scapular stabilizers",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-06-exercise-03",
+          "kind": "exercise",
+          "original": "Perturbation and dynamic stabilization exercises incorporating trunk control",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-06-exercise-04",
+          "kind": "exercise",
+          "original": "Functional overhead, outward, and behind-the-back reaching and lifting exercises",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-06-precaution-01",
+          "kind": "precaution",
+          "original": "Progress resistance and end-range stretching gradually according to tissue tolerance",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        }
+      ]
+    },
+    {
+      "id": "TC-17",
+      "phase": "protection",
+      "original_phase": "Protection Phase (Acute)",
+      "source_reference": {
+        "chapter": 17,
+        "pages": [
+          565,
+          589
+        ],
+        "pdf_pages": [
+          61,
+          85
+        ],
+        "section": "Management: Painful Shoulder Syndromes - Protection Phase"
+      },
+      "request": {
+        "diagnosis": {
+          "id": "4820",
+          "type": "diagnosis",
+          "title": "Home Exercise Plan: Tendon Strain / Pinching",
+          "primaryDiagnosis": "Mild-to-moderate rotator cuff or biceps tendon strains respond best to gradual strengthening and easing off heavy overhead lifting for a few weeks.",
+          "differentials": [
+            "Partial tendon tear",
+            "Mild joint inflammation"
+          ],
+          "confidenceScore": 80,
+          "icdCode": null,
+          "patientTitle": "Your Plan: Gradual Strengthening for Shoulder Tendon Strain",
+          "clinicalName": "Conservative Home Program - Rotator Cuff / Biceps Tendinopathy",
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "handoff": null
+        },
+        "patient_history": "Patient reports shoulder symptoms and is in the protection rehabilitation phase.",
+        "questionnaire": [
+          {
+            "question_id": "phase",
+            "question": "What is the rehabilitation phase?",
+            "answer": "protection"
+          }
+        ],
+        "rehab_phase": "protection"
+      },
+      "assertions": [
+        {
+          "id": "TC-17-exercise-01",
+          "kind": "exercise",
+          "original": "Pain-free passive, active-assistive, or self-assisted ROM (e.g., wand flexion/abduction with forearm supinated to encourage external rotation)",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-17-exercise-02",
+          "kind": "exercise",
+          "original": "Codman's pendulum exercises without weights for pain-inhibiting grade II distraction/oscillation",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-17-exercise-03",
+          "kind": "exercise",
+          "original": "Multiple-angle muscle setting and protected isometric stabilization of the rotator cuff, biceps brachii, and scapular muscles",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-17-exercise-04",
+          "kind": "exercise",
+          "original": "Postural awareness and correction exercises (cervical retraction, thoracic extension, scapular retraction)",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-17-precaution-01",
+          "kind": "precaution",
+          "original": "Avoid impingement-provoking positions such as mid-range abduction with internal rotation or placing the involved tendon on end-range stretch (e.g., hand behind back)",
+          "status": "verified",
+          "reason": "Protection-phase precaution identifies impingement positions, including abduction with internal rotation and end-range tendon stretch.",
+          "evidence": [
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 565,
+              "pdf_page": 60,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "mid-range of abduction",
+              "qualification": "Fragments must be interpreted together as a precaution; indexed section and PDF wording differ slightly."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 565,
+              "pdf_page": 60,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "with internal rotation",
+              "qualification": "Fragments must be interpreted together as a precaution; indexed section and PDF wording differ slightly."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 565,
+              "pdf_page": 60,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "an end-range position when the involved muscle is on a stretch",
+              "qualification": "Fragments must be interpreted together as a precaution; indexed section and PDF wording differ slightly."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 565,
+              "pdf_page": 60,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "putting the hand behind the back",
+              "qualification": "Fragments must be interpreted together as a precaution; indexed section and PDF wording differ slightly."
+            }
+          ]
+        },
+        {
+          "id": "TC-17-precaution-02",
+          "kind": "precaution",
+          "original": "Do not use weights with pendulum exercises during the acute phase",
+          "status": "verified",
+          "reason": "Printed protection-phase passage explicitly specifies pendulum exercises without weights.",
+          "evidence": [
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 565,
+              "pdf_page": 60,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions",
+              "qualification": "Protection phase; equivalent unweighted restriction. Indexed passage verified against recorded section text."
+            }
+          ],
+          "aliases": [
+            "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TC-18",
+      "phase": "controlled_motion",
+      "original_phase": "Controlled Motion Phase (Subacute)",
+      "source_reference": {
+        "chapter": 17,
+        "pages": [
+          566,
+          567,
+          591,
+          592,
+          601,
+          606,
+          607
+        ],
+        "pdf_pages": [
+          62,
+          63,
+          87,
+          88,
+          97,
+          102,
+          103
+        ],
+        "section": "Management: Painful Shoulder Syndromes - Controlled Motion Phase"
+      },
+      "request": {
+        "diagnosis": {
+          "id": "4820",
+          "type": "diagnosis",
+          "title": "Home Exercise Plan: Tendon Strain / Pinching",
+          "primaryDiagnosis": "Mild-to-moderate rotator cuff or biceps tendon strains respond best to gradual strengthening and easing off heavy overhead lifting for a few weeks.",
+          "differentials": [
+            "Partial tendon tear",
+            "Mild joint inflammation"
+          ],
+          "confidenceScore": 80,
+          "icdCode": null,
+          "patientTitle": "Your Plan: Gradual Strengthening for Shoulder Tendon Strain",
+          "clinicalName": "Conservative Home Program - Rotator Cuff / Biceps Tendinopathy",
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "handoff": null
+        },
+        "patient_history": "Patient reports shoulder symptoms and is in the controlled motion rehabilitation phase.",
+        "questionnaire": [
+          {
+            "question_id": "phase",
+            "question": "What is the rehabilitation phase?",
+            "answer": "controlled motion"
+          }
+        ],
+        "rehab_phase": "controlled_motion"
+      },
+      "assertions": [
+        {
+          "id": "TC-18-exercise-01",
+          "kind": "exercise",
+          "original": "Pain-free multiple-angle isometric contractions performed immediately following cross-fiber massage",
+          "status": "verified",
+          "reason": "Source describes pain-free isometrics in several positions following massage and teaching self-administration.",
+          "concepts": [
+            {
+              "id": "requirements",
+              "relation": "all",
+              "members": [
+                "cross-fiber massage",
+                "following massage",
+                "isometric contraction in several positions",
+                "pain-free",
+                "self-administered after instruction"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 566,
+              "pdf_page": 61,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "cross-fiber",
+              "qualification": "Evidence fragments must be considered together; supervised instruction and source context remain relevant."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 566,
+              "pdf_page": 61,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "following massage",
+              "qualification": "Evidence fragments must be considered together; supervised instruction and source context remain relevant."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 566,
+              "pdf_page": 61,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "several positions",
+              "qualification": "Evidence fragments must be considered together; supervised instruction and source context remain relevant."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 566,
+              "pdf_page": 61,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "should not cause pain",
+              "qualification": "Evidence fragments must be considered together; supervised instruction and source context remain relevant."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 566,
+              "pdf_page": 61,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p535|1213"
+              ],
+              "excerpt": "self-administer",
+              "qualification": "Evidence fragments must be considered together; supervised instruction and source context remain relevant."
+            }
+          ]
+        },
+        {
+          "id": "TC-18-exercise-02",
+          "kind": "exercise",
+          "original": "Self-treatment mobilization with movement (MWM): posterolateral humeral glide using a mobilization belt during active arm elevation against progressive resistance",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-18-exercise-03",
+          "kind": "exercise",
+          "original": "Stretching of shortened muscles and capsule: pectoralis major, pectoralis minor, latissimus dorsi, teres major, subscapularis, levator scapulae, and posterior GH capsule (cross-chest and sleeper stretches)",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-18-exercise-04",
+          "kind": "exercise",
+          "original": "Scapular stabilizer strengthening targeting upward rotation, posterior tilting, and retraction (serratus anterior, lower and middle trapezius, rhomboids) while practicing scapular depression during arm elevation",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-18-exercise-05",
+          "kind": "exercise",
+          "original": "Rotator cuff strengthening emphasizing external rotators (side-lying, prone 90/90, scaption) and 'full can' scapular-plane elevation",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-18-exercise-06",
+          "kind": "exercise",
+          "original": "Open-chain and closed-chain (wall, table, quadruped) alternating isometrics and rhythmic stabilization progressed to 3-minute holds",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-18-precaution-01",
+          "kind": "precaution",
+          "original": "Avoid the 'empty can' exercise (scaption with internal rotation) as it increases scapular anterior tilting and subacromial impingement",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-18-precaution-02",
+          "kind": "precaution",
+          "original": "Reduce weight-bearing load if abnormal scapular winging occurs during closed-chain exercises",
+          "status": "verified",
+          "reason": "Source instructs changing position to reduce body weight when abnormal scapular winging occurs.",
+          "evidence": [
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 566,
+              "pdf_page": 61,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p536|1216"
+              ],
+              "excerpt": "abnormal scapular winging",
+              "qualification": "Fragments together describe the conditional restriction; original context concerns therapist-provided stabilization."
+            },
+            {
+              "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+              "printed_page": 567,
+              "pdf_page": 62,
+              "indexed_book": "Kisner",
+              "section_ids": [
+                "Kisner|p536|1216"
+              ],
+              "excerpt": "position should be changed to reduce the amount of body weight",
+              "qualification": "Fragments together describe the conditional restriction; original context concerns therapist-provided stabilization."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TC-19",
+      "phase": "return_to_function",
+      "original_phase": "Return to Function Phase",
+      "source_reference": {
+        "chapter": 17,
+        "pages": [
+          567
+        ],
+        "pdf_pages": [
+          63
+        ],
+        "section": "Management: Painful Shoulder Syndromes - Return to Function Phase / Box 17.9"
+      },
+      "request": {
+        "diagnosis": {
+          "id": "4820",
+          "type": "diagnosis",
+          "title": "Home Exercise Plan: Tendon Strain / Pinching",
+          "primaryDiagnosis": "Mild-to-moderate rotator cuff or biceps tendon strains respond best to gradual strengthening and easing off heavy overhead lifting for a few weeks.",
+          "differentials": [
+            "Partial tendon tear",
+            "Mild joint inflammation"
+          ],
+          "confidenceScore": 80,
+          "icdCode": null,
+          "patientTitle": "Your Plan: Gradual Strengthening for Shoulder Tendon Strain",
+          "clinicalName": "Conservative Home Program - Rotator Cuff / Biceps Tendinopathy",
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "handoff": null
+        },
+        "patient_history": "Patient reports shoulder symptoms and is in the return to function rehabilitation phase.",
+        "questionnaire": [
+          {
+            "question_id": "phase",
+            "question": "What is the rehabilitation phase?",
+            "answer": "return to function"
+          }
+        ],
+        "rehab_phase": "return_to_function"
+      },
+      "assertions": [
+        {
+          "id": "TC-19-exercise-01",
+          "kind": "exercise",
+          "original": "Repetitive muscular endurance loading of functional movement patterns progressed from 3 minutes to 5 minutes",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-19-exercise-02",
+          "kind": "exercise",
+          "original": "High-speed stabilization and perturbation exercises to develop quick motor responses",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-19-exercise-03",
+          "kind": "exercise",
+          "original": "Open-chain and closed-chain plyometric exercises (stretch-shortening drills)",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-19-exercise-04",
+          "kind": "exercise",
+          "original": "Maximal-load eccentric strengthening exercises",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-19-exercise-05",
+          "kind": "exercise",
+          "original": "Task-specific acceleration and deceleration functional drills simulating work or sport demands",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        },
+        {
+          "id": "TC-19-precaution-01",
+          "kind": "precaution",
+          "original": "Ensure postural control and pain-free execution before increasing speed or eccentric load; precede activity with tendon massage, isometrics, and stretching",
+          "status": "unresolved",
+          "reason": "Individual source, phase and home applicability review pending."
+        }
+      ]
+    }
+  ]
+}

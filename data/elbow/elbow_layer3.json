@@ -1,0 +1,895 @@
+{
+  "id": "elbow_3",
+  "region": "elbow",
+  "conditionScope": "Lateral Elbow Tendinopathy (Tennis Elbow) & Medial Elbow Tendinopathy (Golfer's Elbow)",
+  "version": "2.0.0",
+  "rootNodeId": "E3000",
+  "nodes": {
+    "E3000": {
+      "id": "E3000",
+      "type": "self_test",
+      "title": "Phone Selfie Hold Check",
+      "questionText": "Does holding a phone out with a straight elbow, bent wrist, and pressing your thumb cause pain on the outside of your elbow?",
+      "patientText": "Hold your phone in your sore hand with your elbow straight out in front of you. Let your wrist bend slightly downward and press your thumb onto the screen or top button as if taking a selfie.",
+      "safetyCue": "Stop right away if you feel sharp pain on the outside of your elbow.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_selfie_test",
+        "alt": "Person holding a smartphone with elbow straight, wrist flexed slightly down, and thumb pressing the screen"
+      },
+      "clinicalMeta": {
+        "testName": "The Selfie Test (Factor et al., 2023)",
+        "purpose": "Validated patient-performed active screen for lateral epicondylitis (93.3% sensitivity)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, that reproduces pain on the outside of my elbow.",
+          "nextNodeId": "E3101"
+        },
+        {
+          "value": "2",
+          "label": "No pain on the outside of my elbow during the phone check.",
+          "nextNodeId": "E3100"
+        }
+      ]
+    },
+    "E3100": {
+      "id": "E3100",
+      "type": "self_test",
+      "title": "Palm-Down Water-Bottle Lift & Outer Bump Press",
+      "questionText": "Is the bony bump on the outside of your elbow tender, and does lifting a water bottle palm-down reproduce that pain?",
+      "patientText": "First, press gently with one fingertip right on and just in front of the bony bump on the outside of your elbow. Next, rest your forearm on a table with your wrist off the edge, palm facing the floor, hold a 500 ml water bottle, and lift the back of your hand upward.",
+      "safetyCue": "Use a light 500 ml bottle only and stop if pain becomes sharp.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_cozen_bottle",
+        "alt": "Person resting forearm on a table and lifting a light water bottle upward with palm facing down"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Adapted Cozen's Test & Lateral Epicondyle Palpation",
+        "purpose": "Core BESS CPG clinical diagnostic cluster (84-97% sensitivity)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, the outer elbow bump is tender AND lifting the bottle palm-down reproduces that outer elbow pain.",
+          "nextNodeId": "E3201"
+        },
+        {
+          "value": "2",
+          "label": "No tenderness on the outer bump and no pain lifting the bottle palm-down.",
+          "nextNodeId": "E3202"
+        },
+        {
+          "value": "3",
+          "label": "The outer bump is tender OR lifting hurts, but not both.",
+          "nextNodeId": "E3201"
+        }
+      ]
+    },
+    "E3200": {
+      "id": "E3200",
+      "type": "self_test",
+      "title": "Middle-Finger Press Check",
+      "questionText": "Does pressing your middle finger upward against light resistance reproduce your outer elbow pain?",
+      "patientText": "Straighten your sore arm in front of you with your palm facing the floor. Place a finger from your good hand on top of your sore middle fingernail and gently try to lift that middle finger upward against light resistance.",
+      "safetyCue": "Use light fingertip pressure only—stop once you feel familiar outer elbow pain.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_maudsley_finger",
+        "alt": "Person pressing their middle finger upward against light resistance from their opposite hand"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Administered Maudsley's Test",
+        "purpose": "Confirms ECRB / extensor digitorum communis tendinopathy (70-88% sensitivity)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, lifting my middle finger against resistance reproduces my outer elbow pain.",
+          "nextNodeId": "E3400"
+        },
+        {
+          "value": "2",
+          "label": "No outer elbow pain during the middle-finger press.",
+          "nextNodeId": "E3250"
+        }
+      ]
+    },
+    "E3250": {
+      "id": "E3250",
+      "type": "self_test",
+      "title": "Straight-Elbow Wrist-Down Stretch Check",
+      "questionText": "Does gently curling your wrist downward with a straight elbow pull painfully on the outside of your elbow?",
+      "patientText": "Hold your sore arm straight out in front of you with your palm facing down. Use your good hand to gently curl your sore wrist downward toward the floor.",
+      "safetyCue": "Stretch gently—do not force into sharp pain.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_mills_stretch",
+        "alt": "Person holding arm straight and gently bending wrist downward with opposite hand"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Administered Mill's Test",
+        "purpose": "High-specificity (100% in Saroja et al.) rule-in test when Maudsley's is negative"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, that pulls right on the sore spot on the outside of my elbow.",
+          "nextNodeId": "E3400"
+        },
+        {
+          "value": "2",
+          "label": "No outer elbow pain with this stretch.",
+          "nextNodeId": "E3401"
+        }
+      ]
+    },
+    "E3400": {
+      "id": "E3400",
+      "type": "self_test",
+      "title": "Wrist-Hold Strength & Severity Check",
+      "questionText": "Can your wrist hold steady against gentle downward pressure, or does it completely give way?",
+      "patientText": "Bend your sore elbow to 90 degrees at your side with your palm facing the floor, and pull the back of your hand upward. Press down gently on the back of your sore hand with your good hand to see if it can hold position.",
+      "safetyCue": "Stop immediately if your wrist gives way or pain becomes sharp.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_wrist_hold_check",
+        "alt": "Person holding elbow bent at 90 degrees and resisting gentle downward pressure on the back of the wrist"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Adapted Wrist Extension Hold Screen (Greene et al., 2022)",
+        "purpose": "Flags wrist-extensor give-way weakness for in-person clinical evaluation rather than home self-management"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "My wrist holds steady, even if the outer elbow aches.",
+          "nextNodeId": "E3910"
+        },
+        {
+          "value": "2",
+          "label": "My wrist completely gives way under gentle pressure.",
+          "nextNodeId": "E3940"
+        }
+      ]
+    },
+    "E3500": {
+      "id": "E3500",
+      "type": "self_test",
+      "title": "Inner Bump Press & Palm-Up Water-Bottle Curl",
+      "questionText": "Is the area just below the inner elbow bump tender, and does curling or turning a water bottle palm-up reproduce that pain?",
+      "patientText": "First, press gently with one fingertip just below and slightly toward the front of the bony bump on the inside of your elbow (about 1 cm). Next, rest your forearm on a table with your wrist off the edge, palm facing UP, hold a 500 ml water bottle, and curl your wrist upward and gently roll your palm inward.",
+      "safetyCue": "Use a light 500 ml bottle only and stop right away if pain feels sharp or zaps into your fingers.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_medial_curl",
+        "alt": "Person resting forearm on a table palm-up and curling a light water bottle upward"
+      },
+      "clinicalMeta": {
+        "testName": "Medial Epicondyle Palpation & Resisted Wrist Flexion / Forearm Pronation (Tahir et al., 2026; Adani et al., 2025)",
+        "purpose": "Primary clinical provocation cluster for common flexor-pronator tendinopathy"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, just below the inner elbow bump is tender AND curling/twisting the bottle palm-up reproduces my inner elbow pain.",
+          "nextNodeId": "E3600"
+        },
+        {
+          "value": "2",
+          "label": "No tenderness near the inner bump and no pain curling/twisting the bottle palm-up.",
+          "nextNodeId": "E3601"
+        },
+        {
+          "value": "3",
+          "label": "The inner bump is tender OR curling hurts, but not both.",
+          "nextNodeId": "E3600"
+        }
+      ]
+    },
+    "E3600": {
+      "id": "E3600",
+      "type": "self_test",
+      "title": "Gentle Self-Resisted Wrist and Forearm Check",
+      "questionText": "Does gentle wrist flexion or forearm turning against your opposite hand reproduce your inner elbow pain?",
+      "patientText": "With your elbow bent and supported, gently try to curl your wrist and turn your palm down against light resistance from your opposite hand. Keep the movement still and use only comfortable effort.",
+      "safetyCue": "Stop for sharp pain, tingling, numbness, or weakness.",
+      "clinicalMeta": {
+        "testName": "Self-resisted wrist flexion and pronation",
+        "purpose": "Gently assess whether familiar inner elbow pain occurs with flexor-pronator loading"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, gentle resistance reproduces my familiar inner elbow pain.",
+          "nextNodeId": "E3650"
+        },
+        {
+          "value": "2",
+          "label": "No familiar inner elbow pain with gentle resistance.",
+          "nextNodeId": "E3651"
+        }
+      ],
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_self_resistance",
+        "alt": "Gentle Self-Resisted Wrist and Forearm Check"
+      }
+    },
+    "E3650": {
+      "id": "E3650",
+      "type": "self_test",
+      "title": "Palm-Up Wrist-Back Stretch Check",
+      "questionText": "Does gently bending your wrist backward with a straight elbow and palm UP pull painfully on the inside of your elbow?",
+      "patientText": "Hold your sore arm straight out in front of you with your palm facing UP. Use your good hand to gently pull your fingers and wrist backward toward the floor.",
+      "safetyCue": "Stretch gently and stop right away if you feel tingling or zapping into your ring or little finger.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_medial_stretch",
+        "alt": "Person holding arm straight palm-up and gently pulling fingers downward with opposite hand"
+      },
+      "clinicalMeta": {
+        "testName": "Passive Wrist Extension Stretch for Medial Epicondylitis (Tahir et al., 2026; Adani et al., 2025)",
+        "purpose": "Assess flexor-pronator stretch response when the loading check is negative"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, it pulls right on the sore inner elbow bump (with no tingling in my ring or little finger).",
+          "nextNodeId": "E3700"
+        },
+        {
+          "value": "2",
+          "label": "It triggers zapping, tingling, or numbness into my ring or little finger.",
+          "nextNodeId": "E3990"
+        },
+        {
+          "value": "3",
+          "label": "No inner elbow pain or finger tingling with this stretch.",
+          "nextNodeId": "E3702"
+        }
+      ]
+    },
+    "E3700": {
+      "id": "E3700",
+      "type": "self_test",
+      "title": "Sustained Elbow Flexion Nerve Check",
+      "questionText": "Does bending your elbow comfortably for up to 30 to 60 seconds cause tingling or numbness in your ring or little finger?",
+      "patientText": "Gently bend your elbow as far as comfortable and hold for up to 30 to 60 seconds. Stop immediately if tingling, numbness, pain, or weakness occurs. Do not force the position.",
+      "safetyCue": "Stop immediately if symptoms occur. Do not force elbow flexion.",
+      "clinicalMeta": {
+        "testName": "Gentle sustained elbow flexion symptom screen",
+        "purpose": "Screen for symptoms consistent with ulnar nerve irritation; this does not establish a diagnosis"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "No ring or little finger tingling or numbness.",
+          "nextNodeId": "E3710"
+        },
+        {
+          "value": "2",
+          "label": "Tingling or numbness in my ring or little finger.",
+          "nextNodeId": "E3990"
+        }
+      ],
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_flexion_hold",
+        "alt": "Sustained Elbow Flexion Nerve Check"
+      }
+    },
+    "E3910": {
+      "id": "E3910",
+      "type": "diagnosis",
+      "title": "Lateral Elbow Tendinopathy (Tennis Elbow)",
+      "patientTitle": "Likely Outer Elbow Tendon Strain (Tennis Elbow)",
+      "primaryDiagnosis": "The pattern of responses suggests elbow tendon pain. Self-checks cannot confirm a diagnosis; discuss persistent or worsening symptoms with a clinician.",
+      "clinicalName": "Lateral Elbow Tendinopathy (LET / Lateral Epicondylitis)",
+      "differentials": [
+        "Early or mild outer elbow tendon overload",
+        "Forearm extensor muscle fatigue"
+      ],
+      "clinicalDifferentials": [
+        "Common extensor tendinosis (ECRB / EDC)",
+        "Mild radial tunnel irritation"
+      ],
+      "confidenceScore": 90,
+      "handoff": {
+        "nextLayer": "elbow_4",
+        "nextNodeId": "E4100"
+      }
+    },
+    "E3930": {
+      "id": "E3930",
+      "type": "diagnosis",
+      "title": "Probable Early / Mild Lateral Elbow Tendinopathy",
+      "patientTitle": "Likely Early or Mild Outer Elbow Tendon Strain",
+      "primaryDiagnosis": "The pattern of responses suggests elbow tendon pain. Self-checks cannot confirm a diagnosis; discuss persistent or worsening symptoms with a clinician.",
+      "clinicalName": "Probable Early / Mild Lateral Elbow Tendinopathy (LET)",
+      "differentials": [
+        "Mild forearm extensor muscle strain",
+        "Early common extensor tendinopathy"
+      ],
+      "clinicalDifferentials": [
+        "Early-stage ECRB tendinopathy",
+        "Myofascial forearm extensor strain"
+      ],
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "elbow_4",
+        "nextNodeId": "E4100"
+      }
+    },
+    "E3940": {
+      "id": "E3940",
+      "type": "diagnosis",
+      "title": "Significant Wrist Weakness",
+      "patientTitle": "Significant Wrist Weakness — In-Person Check Recommended",
+      "primaryDiagnosis": "Your wrist gives way under gentle resistance. A healthcare professional should assess the weakness before you start loaded exercises.",
+      "clinicalName": "Wrist Give-Way Weakness - In-Person Evaluation Recommended",
+      "differentials": [
+        "Wrist muscle or tendon weakness",
+        "Nerve-related weakness requiring assessment"
+      ],
+      "clinicalDifferentials": [
+        "Wrist flexor or extensor tendon pathology",
+        "Peripheral nerve or cervical nerve root dysfunction"
+      ],
+      "confidenceScore": 75,
+      "nextSteps": [
+        "Arrange an in-person assessment with a healthcare professional before strengthening.",
+        "Avoid movements that cause weakness, tingling, numbness, or sharp pain.",
+        "Seek urgent care for sudden or worsening weakness or spreading numbness."
+      ]
+    },
+    "E3950": {
+      "id": "E3950",
+      "type": "diagnosis",
+      "title": "Outer Elbow Exam Indeterminate",
+      "patientTitle": "No Single Classic Outer-Elbow Tendon Pattern Found",
+      "primaryDiagnosis": "Your outer elbow checks did not reproduce the classic tendon pattern. Light activity pacing is fine if pain is mild, or book a quick check with a physiotherapist to rule out subtle joint or nerve irritation.",
+      "clinicalName": "Indeterminate Lateral Elbow Presentation",
+      "differentials": [
+        "Mild forearm muscle fatigue",
+        "Subtle joint lining or nerve irritation"
+      ],
+      "clinicalDifferentials": [
+        "Early radial tunnel syndrome",
+        "Subtle synovial plica or radiocapitellar irritation",
+        "Cervical referred pain"
+      ],
+      "confidenceScore": 50,
+      "handoff": {
+        "nextLayer": "elbow_4",
+        "nextNodeId": "E4300"
+      }
+    },
+    "E3960": {
+      "id": "E3960",
+      "type": "diagnosis",
+      "title": "Inner Elbow Exam Indeterminate",
+      "patientTitle": "No Single Classic Inner-Elbow Tendon Pattern Found",
+      "primaryDiagnosis": "Your inner elbow checks did not reproduce the classic flexor-pronator tendon pattern. Gentle activity pacing is fine if discomfort is mild, or book an in-person check with a physiotherapist if aching continues.",
+      "clinicalName": "Indeterminate Medial Elbow Presentation",
+      "differentials": [
+        "Mild inner forearm muscle fatigue",
+        "Subtle nerve or joint irritation"
+      ],
+      "clinicalDifferentials": [
+        "Mild flexor-pronator muscle strain",
+        "Subtle cubital tunnel irritation",
+        "Referred cervical pain"
+      ],
+      "confidenceScore": 50,
+      "handoff": {
+        "nextLayer": "elbow_4",
+        "nextNodeId": "E4300"
+      }
+    },
+    "E3970": {
+      "id": "E3970",
+      "type": "diagnosis",
+      "title": "Medial Elbow Tendinopathy (Golfer's Elbow)",
+      "patientTitle": "Likely Inner Elbow Tendon Strain (Golfer's Elbow)",
+      "primaryDiagnosis": "The pattern of responses suggests elbow tendon pain. Self-checks cannot confirm a diagnosis; discuss persistent or worsening symptoms with a clinician.",
+      "clinicalName": "Medial Elbow Tendinopathy (Medial Epicondylitis)",
+      "differentials": [
+        "Early or mild inner elbow tendon overload",
+        "Inner forearm muscle fatigue"
+      ],
+      "clinicalDifferentials": [
+        "Common flexor-pronator tendinosis (FCR / pronator teres)",
+        "Mild myofascial forearm flexor strain"
+      ],
+      "confidenceScore": 90,
+      "handoff": {
+        "nextLayer": "elbow_4",
+        "nextNodeId": "E4400"
+      }
+    },
+    "E3980": {
+      "id": "E3980",
+      "type": "diagnosis",
+      "title": "Probable Early / Mild Medial Elbow Tendinopathy",
+      "patientTitle": "Likely Early or Mild Inner Elbow Tendon Strain",
+      "primaryDiagnosis": "The pattern of responses suggests elbow tendon pain. Self-checks cannot confirm a diagnosis; discuss persistent or worsening symptoms with a clinician.",
+      "clinicalName": "Probable Early / Mild Medial Elbow Tendinopathy (Medial Epicondylitis)",
+      "differentials": [
+        "Mild inner forearm muscle strain",
+        "Early common flexor tendinopathy"
+      ],
+      "clinicalDifferentials": [
+        "Early-stage flexor-pronator tendinopathy",
+        "Myofascial forearm flexor strain"
+      ],
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "elbow_4",
+        "nextNodeId": "E4400"
+      }
+    },
+    "E3990": {
+      "id": "E3990",
+      "type": "diagnosis",
+      "title": "Inner Elbow Pain with Possible Ulnar Nerve Irritation",
+      "patientTitle": "Inner Elbow Tendon Pain with Nerve Tingling — In-Person Check Recommended",
+      "primaryDiagnosis": "Tingling or numbness in the ring or little finger may indicate ulnar nerve irritation. Please arrange an in-person assessment before forearm loading.",
+      "clinicalName": "Medial Elbow Tendinopathy with Suspected Coexisting Ulnar Neuropathy - In-Person Evaluation Recommended",
+      "differentials": [
+        "Golfer's elbow with irritated ulnar nerve",
+        "Cubital tunnel nerve compression"
+      ],
+      "clinicalDifferentials": [
+        "Medial epicondylitis with concomitant cubital tunnel syndrome",
+        "Isolated ulnar nerve entrapment at the elbow"
+      ],
+      "confidenceScore": 70,
+      "nextSteps": [
+        "Arrange an in-person assessment with a healthcare professional before strengthening.",
+        "Avoid movements that cause weakness, tingling, numbness, or sharp pain.",
+        "Seek urgent care for sudden or worsening weakness or spreading numbness."
+      ]
+    },
+    "E3001": {
+      "id": "E3001",
+      "type": "self_test",
+      "title": "Gentle Phone Hold Check",
+      "questionText": "Does holding a phone out with a straight elbow, bent wrist, and pressing your thumb cause pain on the outside of your elbow?",
+      "patientText": "Hold your phone in your sore hand with your elbow straight out in front of you. Let your wrist bend slightly downward and press your thumb onto the screen or top button as if taking a selfie.",
+      "safetyCue": "Use the lightest comfortable effort. You may stop at any time; do not push through sharp pain.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_selfie_test",
+        "alt": "Person holding a smartphone with elbow straight, wrist flexed slightly down, and thumb pressing the screen"
+      },
+      "clinicalMeta": {
+        "testName": "The Selfie Test (Factor et al., 2023)",
+        "purpose": "Validated patient-performed active screen for lateral epicondylitis (93.3% sensitivity)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, that reproduces pain on the outside of my elbow.",
+          "nextNodeId": "E3101"
+        },
+        {
+          "value": "2",
+          "label": "No pain on the outside of my elbow during the phone check.",
+          "nextNodeId": "E3100"
+        }
+      ]
+    },
+    "E3101": {
+      "id": "E3101",
+      "type": "self_test",
+      "title": "Outer Bump and Bottle Check After Positive Phone Check",
+      "questionText": "Is the bony bump on the outside of your elbow tender, and does lifting a water bottle palm-down reproduce that pain?",
+      "patientText": "First, press gently with one fingertip right on and just in front of the bony bump on the outside of your elbow. Next, rest your forearm on a table with your wrist off the edge, palm facing the floor, hold a 500 ml water bottle, and lift the back of your hand upward.",
+      "safetyCue": "Use a light 500 ml bottle only and stop if pain becomes sharp.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_cozen_bottle",
+        "alt": "Person resting forearm on a table and lifting a light water bottle upward with palm facing down"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Adapted Cozen's Test & Lateral Epicondyle Palpation",
+        "purpose": "Core BESS CPG clinical diagnostic cluster (84-97% sensitivity)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, the outer elbow bump is tender AND lifting the bottle palm-down reproduces that outer elbow pain.",
+          "nextNodeId": "E3200"
+        },
+        {
+          "value": "2",
+          "label": "No tenderness on the outer bump and no pain lifting the bottle palm-down.",
+          "nextNodeId": "E3201"
+        },
+        {
+          "value": "3",
+          "label": "The outer bump is tender OR lifting hurts, but not both.",
+          "nextNodeId": "E3200"
+        }
+      ]
+    },
+    "E3401": {
+      "id": "E3401",
+      "type": "self_test",
+      "title": "Wrist-Hold Strength Check for Mild Presentation",
+      "questionText": "Can your wrist hold steady against gentle downward pressure, or does it completely give way?",
+      "patientText": "Bend your sore elbow to 90 degrees at your side with your palm facing the floor, and pull the back of your hand upward. Press down gently on the back of your sore hand with your good hand to see if it can hold position.",
+      "safetyCue": "Stop immediately if your wrist gives way or pain becomes sharp.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_wrist_hold_check",
+        "alt": "Person holding elbow bent at 90 degrees and resisting gentle downward pressure on the back of the wrist"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Adapted Wrist Extension Hold Screen (Greene et al., 2022)",
+        "purpose": "Flags wrist-extensor give-way weakness for in-person clinical evaluation rather than home self-management"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "My wrist holds steady, even if the outer elbow aches.",
+          "nextNodeId": "E3930"
+        },
+        {
+          "value": "2",
+          "label": "My wrist completely gives way under gentle pressure.",
+          "nextNodeId": "E3940"
+        }
+      ]
+    },
+    "E3501": {
+      "id": "E3501",
+      "type": "self_test",
+      "title": "Gentle Inner Bump and Self-Resisted Wrist Check",
+      "questionText": "Is the inner elbow bump tender, and does gentle wrist curling or turning against your other hand reproduce the pain?",
+      "patientText": "Press gently below the inner elbow bump. Support the forearm palm-up and gently try to curl your wrist or turn your palm down against your other hand.",
+      "safetyCue": "Use the lightest comfortable effort. Stop for sharp pain, tingling, numbness, or weakness.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_medial_self_resisted",
+        "alt": "Person gently pressing the inner elbow and resisting a wrist curl with the opposite hand"
+      },
+      "clinicalMeta": {
+        "testName": "Medial Epicondyle Palpation & Resisted Wrist Flexion / Forearm Pronation (Tahir et al., 2026; Adani et al., 2025)",
+        "purpose": "Primary clinical provocation cluster for common flexor-pronator tendinopathy"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Both the bump is tender and the self-resisted movement reproduces inner elbow pain.",
+          "nextNodeId": "E3600"
+        },
+        {
+          "value": "2",
+          "label": "Neither the bump nor the self-resisted movement reproduces inner elbow pain.",
+          "nextNodeId": "E3601"
+        },
+        {
+          "value": "3",
+          "label": "The bump is tender OR the self-resisted movement hurts, but not both.",
+          "nextNodeId": "E3600"
+        }
+      ]
+    },
+    "E3701": {
+      "id": "E3701",
+      "type": "self_test",
+      "title": "Sustained Elbow Flexion Nerve Check",
+      "questionText": "Does bending your elbow comfortably for up to 30 to 60 seconds cause tingling or numbness in your ring or little finger?",
+      "patientText": "Gently bend your elbow as far as comfortable and hold for up to 30 to 60 seconds. Stop immediately if tingling, numbness, pain, or weakness occurs. Do not force the position.",
+      "safetyCue": "Stop immediately if symptoms occur. Do not force elbow flexion.",
+      "clinicalMeta": {
+        "testName": "Gentle sustained elbow flexion symptom screen",
+        "purpose": "Screen for symptoms consistent with ulnar nerve irritation; this does not establish a diagnosis"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "No ring or little finger tingling or numbness.",
+          "nextNodeId": "E3711"
+        },
+        {
+          "value": "2",
+          "label": "Tingling or numbness in my ring or little finger.",
+          "nextNodeId": "E3990"
+        }
+      ],
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_flexion_hold",
+        "alt": "Sustained Elbow Flexion Nerve Check"
+      }
+    },
+    "E3710": {
+      "id": "E3710",
+      "type": "self_test",
+      "title": "Gentle Medial Wrist Strength Check",
+      "questionText": "Can your wrist hold steady when you gently resist with your other hand?",
+      "patientText": "Support your forearm palm-up. Gently try to curl your wrist while your other hand applies light opposing pressure.",
+      "safetyCue": "Stop immediately if your wrist gives way or you develop sharp pain, tingling, or numbness.",
+      "options": [
+        {
+          "value": "1",
+          "label": "My wrist holds steady.",
+          "nextNodeId": "E3970"
+        },
+        {
+          "value": "2",
+          "label": "My wrist gives way under gentle pressure.",
+          "nextNodeId": "E3940"
+        }
+      ],
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_medial_strength",
+        "alt": "Gentle Medial Wrist Strength Check"
+      }
+    },
+    "E3711": {
+      "id": "E3711",
+      "type": "self_test",
+      "title": "Gentle Medial Wrist Strength Check",
+      "questionText": "Can your wrist hold steady when you gently resist with your other hand?",
+      "patientText": "Support your forearm palm-up. Gently try to curl your wrist while your other hand applies light opposing pressure.",
+      "safetyCue": "Stop immediately if your wrist gives way or you develop sharp pain, tingling, or numbness.",
+      "options": [
+        {
+          "value": "1",
+          "label": "My wrist holds steady.",
+          "nextNodeId": "E3960"
+        },
+        {
+          "value": "2",
+          "label": "My wrist gives way under gentle pressure.",
+          "nextNodeId": "E3940"
+        }
+      ],
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_medial_strength",
+        "alt": "Gentle Medial Wrist Strength Check"
+      }
+    },
+    "E3201": {
+      "id": "E3201",
+      "type": "self_test",
+      "title": "Middle-Finger Press Check",
+      "questionText": "Does pressing your middle finger upward against light resistance reproduce your outer elbow pain?",
+      "patientText": "Straighten your sore arm in front of you with your palm facing the floor. Place a finger from your good hand on top of your sore middle fingernail and gently try to lift that middle finger upward against light resistance.",
+      "safetyCue": "Use light fingertip pressure only—stop once you feel familiar outer elbow pain.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_maudsley_finger",
+        "alt": "Person pressing their middle finger upward against light resistance from their opposite hand"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Administered Maudsley's Test",
+        "purpose": "Confirms ECRB / extensor digitorum communis tendinopathy (70-88% sensitivity)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, lifting my middle finger against resistance reproduces my outer elbow pain.",
+          "nextNodeId": "E3250"
+        },
+        {
+          "value": "2",
+          "label": "No outer elbow pain during the middle-finger press.",
+          "nextNodeId": "E3251"
+        }
+      ]
+    },
+    "E3202": {
+      "id": "E3202",
+      "type": "self_test",
+      "title": "Middle-Finger Press Check",
+      "questionText": "Does pressing your middle finger upward against light resistance reproduce your outer elbow pain?",
+      "patientText": "Straighten your sore arm in front of you with your palm facing the floor. Place a finger from your good hand on top of your sore middle fingernail and gently try to lift that middle finger upward against light resistance.",
+      "safetyCue": "Use light fingertip pressure only—stop once you feel familiar outer elbow pain.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_maudsley_finger",
+        "alt": "Person pressing their middle finger upward against light resistance from their opposite hand"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Administered Maudsley's Test",
+        "purpose": "Confirms ECRB / extensor digitorum communis tendinopathy (70-88% sensitivity)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, lifting my middle finger against resistance reproduces my outer elbow pain.",
+          "nextNodeId": "E3251"
+        },
+        {
+          "value": "2",
+          "label": "No outer elbow pain during the middle-finger press.",
+          "nextNodeId": "E3402"
+        }
+      ]
+    },
+    "E3251": {
+      "id": "E3251",
+      "type": "self_test",
+      "title": "Straight-Elbow Wrist-Down Stretch Check",
+      "questionText": "Does gently curling your wrist downward with a straight elbow pull painfully on the outside of your elbow?",
+      "patientText": "Hold your sore arm straight out in front of you with your palm facing down. Use your good hand to gently curl your sore wrist downward toward the floor.",
+      "safetyCue": "Stretch gently—do not force into sharp pain.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_mills_stretch",
+        "alt": "Person holding arm straight and gently bending wrist downward with opposite hand"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Administered Mill's Test",
+        "purpose": "High-specificity (100% in Saroja et al.) rule-in test when Maudsley's is negative"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, that pulls right on the sore spot on the outside of my elbow.",
+          "nextNodeId": "E3401"
+        },
+        {
+          "value": "2",
+          "label": "No outer elbow pain with this stretch.",
+          "nextNodeId": "E3402"
+        }
+      ]
+    },
+    "E3402": {
+      "id": "E3402",
+      "type": "self_test",
+      "title": "Wrist-Hold Strength & Severity Check",
+      "questionText": "Can your wrist hold steady against gentle downward pressure, or does it completely give way?",
+      "patientText": "Bend your sore elbow to 90 degrees at your side with your palm facing the floor, and pull the back of your hand upward. Press down gently on the back of your sore hand with your good hand to see if it can hold position.",
+      "safetyCue": "Stop immediately if your wrist gives way or pain becomes sharp.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_wrist_hold_check",
+        "alt": "Person holding elbow bent at 90 degrees and resisting gentle downward pressure on the back of the wrist"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Adapted Wrist Extension Hold Screen (Greene et al., 2022)",
+        "purpose": "Flags wrist-extensor give-way weakness for in-person clinical evaluation rather than home self-management"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "My wrist holds steady, even if the outer elbow aches.",
+          "nextNodeId": "E3950"
+        },
+        {
+          "value": "2",
+          "label": "My wrist completely gives way under gentle pressure.",
+          "nextNodeId": "E3940"
+        }
+      ]
+    },
+    "E3601": {
+      "id": "E3601",
+      "type": "self_test",
+      "title": "Gentle Self-Resisted Wrist and Forearm Check",
+      "questionText": "Does gentle wrist flexion or forearm turning against your opposite hand reproduce your inner elbow pain?",
+      "patientText": "With your elbow bent and supported, gently try to curl your wrist and turn your palm down against light resistance from your opposite hand. Keep the movement still and use only comfortable effort.",
+      "safetyCue": "Stop for sharp pain, tingling, numbness, or weakness.",
+      "clinicalMeta": {
+        "testName": "Self-resisted wrist flexion and pronation",
+        "purpose": "Gently assess whether familiar inner elbow pain occurs with flexor-pronator loading"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, gentle resistance reproduces my familiar inner elbow pain.",
+          "nextNodeId": "E3651"
+        },
+        {
+          "value": "2",
+          "label": "No familiar inner elbow pain with gentle resistance.",
+          "nextNodeId": "E3701"
+        }
+      ],
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_self_resistance",
+        "alt": "Gentle Self-Resisted Wrist and Forearm Check"
+      }
+    },
+    "E3651": {
+      "id": "E3651",
+      "type": "self_test",
+      "title": "Palm-Up Wrist-Back Stretch Check",
+      "questionText": "Does gently bending your wrist backward with a straight elbow and palm UP pull painfully on the inside of your elbow?",
+      "patientText": "Hold your sore arm straight out in front of you with your palm facing UP. Use your good hand to gently pull your fingers and wrist backward toward the floor.",
+      "safetyCue": "Stretch gently and stop right away if you feel tingling or zapping into your ring or little finger.",
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_medial_stretch",
+        "alt": "Person holding arm straight palm-up and gently pulling fingers downward with opposite hand"
+      },
+      "clinicalMeta": {
+        "testName": "Passive Wrist Extension Stretch for Medial Epicondylitis (Tahir et al., 2026; Adani et al., 2025)",
+        "purpose": "Assess flexor-pronator stretch response when the loading check is negative"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, it pulls right on the sore inner elbow bump (with no tingling in my ring or little finger).",
+          "nextNodeId": "E3702"
+        },
+        {
+          "value": "2",
+          "label": "It triggers zapping, tingling, or numbness into my ring or little finger.",
+          "nextNodeId": "E3990"
+        },
+        {
+          "value": "3",
+          "label": "No inner elbow pain or finger tingling with this stretch.",
+          "nextNodeId": "E3701"
+        }
+      ]
+    },
+    "E3702": {
+      "id": "E3702",
+      "type": "self_test",
+      "title": "Sustained Elbow Flexion Nerve Check",
+      "questionText": "Does bending your elbow comfortably for up to 30 to 60 seconds cause tingling or numbness in your ring or little finger?",
+      "patientText": "Gently bend your elbow as far as comfortable and hold for up to 30 to 60 seconds. Stop immediately if tingling, numbness, pain, or weakness occurs. Do not force the position.",
+      "safetyCue": "Stop immediately if symptoms occur. Do not force elbow flexion.",
+      "clinicalMeta": {
+        "testName": "Gentle sustained elbow flexion symptom screen",
+        "purpose": "Screen for symptoms consistent with ulnar nerve irritation; this does not establish a diagnosis"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "No ring or little finger tingling or numbness.",
+          "nextNodeId": "E3712"
+        },
+        {
+          "value": "2",
+          "label": "Tingling or numbness in my ring or little finger.",
+          "nextNodeId": "E3990"
+        }
+      ],
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_flexion_hold",
+        "alt": "Sustained Elbow Flexion Nerve Check"
+      }
+    },
+    "E3712": {
+      "id": "E3712",
+      "type": "self_test",
+      "title": "Gentle Medial Wrist Strength Check",
+      "questionText": "Can your wrist hold steady when you gently resist with your other hand?",
+      "patientText": "Support your forearm palm-up. Gently try to curl your wrist while your other hand applies light opposing pressure.",
+      "safetyCue": "Stop immediately if your wrist gives way or you develop sharp pain, tingling, or numbness.",
+      "options": [
+        {
+          "value": "1",
+          "label": "My wrist holds steady.",
+          "nextNodeId": "E3980"
+        },
+        {
+          "value": "2",
+          "label": "My wrist gives way under gentle pressure.",
+          "nextNodeId": "E3940"
+        }
+      ],
+      "media": {
+        "type": "placeholder",
+        "asset": "elbow_medial_strength",
+        "alt": "Gentle Medial Wrist Strength Check"
+      }
+    }
+  }
+}

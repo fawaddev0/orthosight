@@ -94,6 +94,7 @@ class QuestionNode(TreeModel):
     patient_text: str | None = Field(default=None, alias="patientText")
     safety_cue: str | None = Field(default=None, alias="safetyCue")
     options: tuple[Option, ...] = Field(min_length=1)
+    clinical_meta: ClinicalMeta | None = Field(default=None, alias="clinicalMeta")
 
 
 class SelfTestNode(TreeModel):
@@ -147,7 +148,7 @@ class QuestionnaireEvalNode(TreeModel):
 
 
 class Handoff(TreeModel):
-    next_layer: str = Field(alias="nextLayer", pattern=r"^[0-4]$")
+    next_layer: str = Field(alias="nextLayer", pattern=r"^(?:[0-4]|(?:elbow|wrist)_[1-4])$")
     next_node_id: str = Field(alias="nextNodeId")
 
 
@@ -161,8 +162,14 @@ class DiagnosisNode(TreeModel):
     icd_code: str | None = Field(default=None, alias="icdCode")
     patient_title: str | None = Field(default=None, alias="patientTitle")
     clinical_name: str | None = Field(default=None, alias="clinicalName")
-    clinical_differentials: tuple[str, ...] | None = Field(default=None, alias="clinicalDifferentials")
-    next_steps: tuple[str, ...] | None = Field(default=None, alias="nextSteps")
+    # HTTP clients send JSON arrays; normalize containers while retaining tuple immutability.
+    clinical_differentials: tuple[str, ...] | None = Field(
+        default=None, alias="clinicalDifferentials", strict=False
+    )
+    next_steps: tuple[str, ...] | None = Field(
+        default=None, alias="nextSteps", strict=False
+    )
+    context_updates: dict[str, str | bool] | None = Field(default=None, alias="contextUpdates")
     handoff: Handoff | None = None
 
 
@@ -182,7 +189,9 @@ Node = Annotated[
 
 
 class Layer(TreeModel):
-    id: str = Field(pattern=r"^[0-4]$")
+    region: str | None = None
+    condition_scope: str | None = Field(default=None, alias="conditionScope")
+    id: str = Field(pattern=r"^(?:[0-4]|(?:elbow|wrist)_[1-4])$")
     version: str = Field(min_length=1)
     root_node_id: str = Field(alias="rootNodeId", min_length=1)
     nodes: dict[str, Node]

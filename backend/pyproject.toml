@@ -23,6 +23,8 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
+addopts = "-m 'not rag_live'"
+markers = ["rag_live: real external RAG acceptance test"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 

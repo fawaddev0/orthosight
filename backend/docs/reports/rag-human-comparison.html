@@ -1,0 +1,252 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OrthoSight RAG human review</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#17252a;font:16px/1.55 system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:36px 24px}h1{font-size:32px;line-height:1.2}h2{margin:0}h3{margin:20px 0 10px}p{max-width:95ch}.intro,section{background:white;border:1px solid #dce4e6;border-radius:12px;padding:24px;margin:20px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.tag{display:inline-block;padding:3px 10px;background:#edf3f3;border-radius:20px;font-size:14px}.item{padding:12px 0;border-bottom:1px solid #e5eaeb}.source{font-size:13px;color:#42575e}blockquote{margin:8px 0;padding:8px 12px;background:#f4f7f8;border-left:3px solid #759b9b}textarea{width:100%;min-height:70px;border:1px solid #a8b9bf;border-radius:5px;padding:8px;font:inherit}select{font:inherit;max-width:100%;margin:8px 0}label{display:block}button{font:inherit;padding:10px 16px;cursor:pointer}details{margin:12px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}nav a{display:inline-block;margin:4px 12px 4px 0;color:#17635b}@media(max-width:760px){.cols{grid-template-columns:1fr}}@media print{body{background:white;font-size:11pt}main{padding:0}.intro,section{border-radius:0;break-before:page}section:first-of-type{break-before:auto}button,nav{display:none}.cols{grid-template-columns:1fr 1fr}textarea{min-height:60px}details[open] pre{font-size:9px}}
+</style><main><h1>RAG output versus expected output</h1><p>Human review · Six cases · Two supported conditions · Saved run: <strong>two-condition-authorized</strong></p><div class="intro"><p>Expected answers are copied from your test-case JSON. Actual answers are copied from the saved RAG responses. No AI match decisions are shown. Reference answers are not clinically verified.</p><p>Compare each expected item with the complete actual list. Lists are <strong>not paired by position</strong>. Check all qualifiers, restrictions and grouped activities before marking a full match.</p><p>Selections and notes are saved in this browser when storage is available. Use Print / Save PDF to share your review.</p><button onclick="window.print()">Print / Save PDF</button><nav><a href="#TC-04">TC-04</a><a href="#TC-05">TC-05</a><a href="#TC-06">TC-06</a><a href="#TC-17">TC-17</a><a href="#TC-18">TC-18</a><a href="#TC-19">TC-19</a></nav></div><section id="TC-04"><h2>TC-04 — Home Exercise Plan: Frozen Shoulder</h2><p>Stage 1 (Pre-Freezing) and Stage 2 (Freezing)</p><span class="tag">RAG status: ready</span><details><summary>Exact case input</summary><pre>{
+  &quot;diagnosis&quot;: {
+    &quot;id&quot;: &quot;4810&quot;,
+    &quot;type&quot;: &quot;diagnosis&quot;,
+    &quot;title&quot;: &quot;Home Exercise Plan: Frozen Shoulder&quot;,
+    &quot;primaryDiagnosis&quot;: &quot;Daily gentle stretching is the safest starting point for mild-to-moderate frozen shoulder. Focus on relaxing the joint rather than forcing it.&quot;,
+    &quot;differentials&quot;: [
+      &quot;Persistent stiffness needing hands-on physio&quot;,
+      &quot;Mild rotator cuff tendon irritation&quot;
+    ],
+    &quot;confidenceScore&quot;: 75,
+    &quot;icdCode&quot;: null,
+    &quot;patientTitle&quot;: &quot;Your Plan: Gentle Mobility for Frozen Shoulder&quot;,
+    &quot;clinicalName&quot;: &quot;Conservative Home Program - Adhesive Capsulitis&quot;,
+    &quot;clinicalDifferentials&quot;: null,
+    &quot;nextSteps&quot;: null,
+    &quot;handoff&quot;: null
+  },
+  &quot;rehab_phase&quot;: &quot;protection&quot;,
+  &quot;patient_history&quot;: &quot;Patient reports shoulder symptoms and is in the protection rehabilitation phase.&quot;,
+  &quot;questionnaire&quot;: [
+    {
+      &quot;question_id&quot;: &quot;phase&quot;,
+      &quot;question&quot;: &quot;What is the rehabilitation phase?&quot;,
+      &quot;answer&quot;: &quot;protection&quot;
+    }
+  ]
+}</pre></details><h3>Exercises</h3><div class="cols"><div><h4>Expected from test case (5)</h4><div class="item" data-assertion="TC-04-exercise-01"><strong>TC-04-exercise-01</strong><p>Pain-free passive ROM (PROM) and gentle active-assistive ROM (A-AROM) within protected ranges</p><label for="decision-TC-04-exercise-01">Human review</label><select id="decision-TC-04-exercise-01" data-save="TC-04-exercise-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-04-exercise-01">Matching actual item(s) / notes</label><textarea id="notes-TC-04-exercise-01" data-save="TC-04-exercise-01-notes"></textarea></div><div class="item" data-assertion="TC-04-exercise-02"><strong>TC-04-exercise-02</strong><p>Table-top ball rolling or rag sliding in flexion, abduction, and circular patterns</p><label for="decision-TC-04-exercise-02">Human review</label><select id="decision-TC-04-exercise-02" data-save="TC-04-exercise-02-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-04-exercise-02">Matching actual item(s) / notes</label><textarea id="notes-TC-04-exercise-02" data-save="TC-04-exercise-02-notes"></textarea></div><div class="item" data-assertion="TC-04-exercise-03"><strong>TC-04-exercise-03</strong><p>Codman&#x27;s pendulum exercises without weights using small, gentle body-sway motions</p><label for="decision-TC-04-exercise-03">Human review</label><select id="decision-TC-04-exercise-03" data-save="TC-04-exercise-03-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-04-exercise-03">Matching actual item(s) / notes</label><textarea id="notes-TC-04-exercise-03" data-save="TC-04-exercise-03-notes"></textarea></div><div class="item" data-assertion="TC-04-exercise-04"><strong>TC-04-exercise-04</strong><p>Gentle rhythmic muscle setting of shoulder, cervical, and elbow musculature</p><label for="decision-TC-04-exercise-04">Human review</label><select id="decision-TC-04-exercise-04" data-save="TC-04-exercise-04-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-04-exercise-04">Matching actual item(s) / notes</label><textarea id="notes-TC-04-exercise-04" data-save="TC-04-exercise-04-notes"></textarea></div><div class="item" data-assertion="TC-04-exercise-05"><strong>TC-04-exercise-05</strong><p>Active/passive cervical ROM and active distal elbow, forearm, wrist, and hand exercises (including ball squeezing)</p><label for="decision-TC-04-exercise-05">Human review</label><select id="decision-TC-04-exercise-05" data-save="TC-04-exercise-05-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-04-exercise-05">Matching actual item(s) / notes</label><textarea id="notes-TC-04-exercise-05" data-save="TC-04-exercise-05-notes"></textarea></div></div><div><h4>Actual returned by RAG (4)</h4><div class="item"><strong>1. Pendulum (Codman’s) exercises</strong><p>(No instructions returned.)</p><p>Sets: not specified · Repetitions: not specified</p><p class="source">Kisner Ch16-17, pages 490–490 · Kisner Ch16-17|p490|113</p><blockquote>Pendulum (Codman’s) exercises are techniques that use the effects of gravity to distract the humerus from the glenoid fossa.</blockquote></div><div class="item"><strong>2. CAUDAL GLIDE</strong><p>(No instructions returned.)</p><p>Sets: not specified · Repetitions: not specified</p><p class="source">Kisner Ch16-17, pages 491–492 · Kisner Ch16-17|p491|118</p><blockquote>CAUDAL GLIDE. Patient position and procedure: Sitting on a firm surface and grasping the fingers under the edge. The patient then leans the trunk away from the stabilized arm (Fig. 17.8).</blockquote></div><div class="item"><strong>3. ANTERIOR GLIDE</strong><p>(No instructions returned.)</p><p>Sets: not specified · Repetitions: not specified</p><p class="source">Kisner Ch16-17, pages 491–492 · Kisner Ch16-17|p491|118</p><blockquote>ANTERIOR GLIDE. Patient position and procedure: Sitting with both arms behind the body or lying supine supported on a solid surface. The patient then leans the body weight between the arms (Fig. 17.9).</blockquote></div><div class="item"><strong>4. POSTERIOR GLIDE</strong><p>(No instructions returned.)</p><p>Sets: not specified · Repetitions: not specified</p><p class="source">Kisner Ch16-17, pages 491–492 · Kisner Ch16-17|p491|118</p><blockquote>POSTERIOR GLIDE. Patient position and procedure: Prone, propped up on both elbows. The body weight shifts downward between the arms (Fig. 17.10).</blockquote></div></div></div><h3>Precautions</h3><div class="cols"><div><h4>Expected from test case (2)</h4><div class="item" data-assertion="TC-04-precaution-01"><strong>TC-04-precaution-01</strong><p>Avoid aggressive stretching during Stages 1 and 2, as inappropriately aggressive therapy during the prolonged inflammatory stage prolongs symptoms</p><label for="decision-TC-04-precaution-01">Human review</label><select id="decision-TC-04-precaution-01" data-save="TC-04-precaution-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-04-precaution-01">Matching actual item(s) / notes</label><textarea id="notes-TC-04-precaution-01" data-save="TC-04-precaution-01-notes"></textarea></div><div class="item" data-assertion="TC-04-precaution-02"><strong>TC-04-precaution-02</strong><p>Do not add weights to pendulum exercises</p><label for="decision-TC-04-precaution-02">Human review</label><select id="decision-TC-04-precaution-02" data-save="TC-04-precaution-02-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-04-precaution-02">Matching actual item(s) / notes</label><textarea id="notes-TC-04-precaution-02" data-save="TC-04-precaution-02-notes"></textarea></div></div><div><h4>Actual returned by RAG (2)</h4><div class="item"><strong>1. If there is increased pain or irritability in the joint after use of these techniques, either the dosage was too strong or the techniques should not be used at this time.</strong><p class="source">Kisner Ch16-17, pages 490–490 · Kisner Ch16-17|p490|113</p><blockquote>P R E C A U T I O N : If there is increased pain or irritability in the joint after use of these techniques, either the dosage was too strong or the techniques should not be used at this time.</blockquote></div><div class="item"><strong>2. Carefully monitor the joint reaction to the mobilization stretches; if irritability increases, vigorous stretching should not be undertaken until the chronic stage of healing.</strong><p class="source">Kisner Ch16-17, pages 491–492 · Kisner Ch16-17|p491|118</p><blockquote>P R E C A U T I O N : Carefully monitor the joint reaction to the mobilization stretches; if irritability increases, vigorous stretching should not be undertaken until the chronic stage of healing.</blockquote></div></div></div><h3>Case notes</h3><label for="case-TC-04">Overall assessment, reviewer and date</label><textarea id="case-TC-04" data-save="TC-04-overall"></textarea><details><summary>Original expected source reference</summary><pre>{
+  &quot;chapter&quot;: 17,
+  &quot;pages&quot;: [
+    547,
+    548
+  ],
+  &quot;pdf_pages&quot;: [
+    43,
+    44
+  ],
+  &quot;section&quot;: &quot;Idiopathic frozen shoulder / Management-Protection Phase&quot;
+}</pre></details></section><section id="TC-05"><h2>TC-05 — Home Exercise Plan: Frozen Shoulder</h2><p>Stage 3 (Frozen Stage)</p><span class="tag">RAG status: insufficient_evidence</span><details><summary>Exact case input</summary><pre>{
+  &quot;diagnosis&quot;: {
+    &quot;id&quot;: &quot;4810&quot;,
+    &quot;type&quot;: &quot;diagnosis&quot;,
+    &quot;title&quot;: &quot;Home Exercise Plan: Frozen Shoulder&quot;,
+    &quot;primaryDiagnosis&quot;: &quot;Daily gentle stretching is the safest starting point for mild-to-moderate frozen shoulder. Focus on relaxing the joint rather than forcing it.&quot;,
+    &quot;differentials&quot;: [
+      &quot;Persistent stiffness needing hands-on physio&quot;,
+      &quot;Mild rotator cuff tendon irritation&quot;
+    ],
+    &quot;confidenceScore&quot;: 75,
+    &quot;icdCode&quot;: null,
+    &quot;patientTitle&quot;: &quot;Your Plan: Gentle Mobility for Frozen Shoulder&quot;,
+    &quot;clinicalName&quot;: &quot;Conservative Home Program - Adhesive Capsulitis&quot;,
+    &quot;clinicalDifferentials&quot;: null,
+    &quot;nextSteps&quot;: null,
+    &quot;handoff&quot;: null
+  },
+  &quot;rehab_phase&quot;: &quot;controlled_motion&quot;,
+  &quot;patient_history&quot;: &quot;Patient reports shoulder symptoms and is in the controlled motion rehabilitation phase.&quot;,
+  &quot;questionnaire&quot;: [
+    {
+      &quot;question_id&quot;: &quot;phase&quot;,
+      &quot;question&quot;: &quot;What is the rehabilitation phase?&quot;,
+      &quot;answer&quot;: &quot;controlled motion&quot;
+    }
+  ]
+}</pre></details><h3>Exercises</h3><div class="cols"><div><h4>Expected from test case (6)</h4><div class="item" data-assertion="TC-05-exercise-01"><strong>TC-05-exercise-01</strong><p>Self-assistive ROM using a wand or table hand slides up to the point of pain</p><label for="decision-TC-05-exercise-01">Human review</label><select id="decision-TC-05-exercise-01" data-save="TC-05-exercise-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-05-exercise-01">Matching actual item(s) / notes</label><textarea id="notes-TC-05-exercise-01" data-save="TC-05-exercise-01-notes"></textarea></div><div class="item" data-assertion="TC-05-exercise-02"><strong>TC-05-exercise-02</strong><p>Home self-mobilization glides (posterior, caudal, and anterior glides, emphasizing posterior glide to improve external rotation ROM)</p><label for="decision-TC-05-exercise-02">Human review</label><select id="decision-TC-05-exercise-02" data-save="TC-05-exercise-02-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-05-exercise-02">Matching actual item(s) / notes</label><textarea id="notes-TC-05-exercise-02" data-save="TC-05-exercise-02-notes"></textarea></div><div class="item" data-assertion="TC-05-exercise-03"><strong>TC-05-exercise-03</strong><p>Mobilization with movement (MWM) with cane for external rotation and towel for internal rotation</p><label for="decision-TC-05-exercise-03">Human review</label><select id="decision-TC-05-exercise-03" data-save="TC-05-exercise-03-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-05-exercise-03">Matching actual item(s) / notes</label><textarea id="notes-TC-05-exercise-03" data-save="TC-05-exercise-03-notes"></textarea></div><div class="item" data-assertion="TC-05-exercise-04"><strong>TC-05-exercise-04</strong><p>Protected wall or table weight-bearing stabilization exercises with rocking</p><label for="decision-TC-05-exercise-04">Human review</label><select id="decision-TC-05-exercise-04" data-save="TC-05-exercise-04-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-05-exercise-04">Matching actual item(s) / notes</label><textarea id="notes-TC-05-exercise-04" data-save="TC-05-exercise-04-notes"></textarea></div><div class="item" data-assertion="TC-05-exercise-05"><strong>TC-05-exercise-05</strong><p>Movement retraining with mirror or tactile feedback to eliminate compensatory scapular elevation (hiking)</p><label for="decision-TC-05-exercise-05">Human review</label><select id="decision-TC-05-exercise-05" data-save="TC-05-exercise-05-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-05-exercise-05">Matching actual item(s) / notes</label><textarea id="notes-TC-05-exercise-05" data-save="TC-05-exercise-05-notes"></textarea></div><div class="item" data-assertion="TC-05-exercise-06"><strong>TC-05-exercise-06</strong><p>Glenohumeral internal and external rotation strengthening and thoracic extension/cervical retraction exercises</p><label for="decision-TC-05-exercise-06">Human review</label><select id="decision-TC-05-exercise-06" data-save="TC-05-exercise-06-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-05-exercise-06">Matching actual item(s) / notes</label><textarea id="notes-TC-05-exercise-06" data-save="TC-05-exercise-06-notes"></textarea></div></div><div><h4>Actual returned by RAG (0)</h4><p><strong>No exercises returned.</strong></p></div></div><h3>Precautions</h3><div class="cols"><div><h4>Expected from test case (1)</h4><div class="item" data-assertion="TC-05-precaution-01"><strong>TC-05-precaution-01</strong><p>Monitor joint reaction closely and avoid end-range grade III/IV stretches if joint irritability increases</p><label for="decision-TC-05-precaution-01">Human review</label><select id="decision-TC-05-precaution-01" data-save="TC-05-precaution-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-05-precaution-01">Matching actual item(s) / notes</label><textarea id="notes-TC-05-precaution-01" data-save="TC-05-precaution-01-notes"></textarea></div></div><div><h4>Actual returned by RAG (1)</h4><div class="item"><strong>1. If the joint is highly irritable and gliding in the direction of restriction is not tolerated, glide in the opposite direction.</strong><p class="source">Kisner Ch16-17, pages 490–491 · Kisner Ch16-17|p490|117</p><blockquote>If the joint is highly irritable and gliding in the direction of restriction is not tolerated, glide in the opposite direction.</blockquote></div></div></div><h3>Case notes</h3><label for="case-TC-05">Overall assessment, reviewer and date</label><textarea id="case-TC-05" data-save="TC-05-overall"></textarea><details><summary>Original expected source reference</summary><pre>{
+  &quot;chapter&quot;: 17,
+  &quot;pages&quot;: [
+    547,
+    548,
+    549,
+    550,
+    551
+  ],
+  &quot;pdf_pages&quot;: [
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  &quot;section&quot;: &quot;Idiopathic frozen shoulder / Management-Controlled Motion Phase&quot;
+}</pre></details></section><section id="TC-06"><h2>TC-06 — Home Exercise Plan: Frozen Shoulder</h2><p>Stage 4 (Thawing Stage)</p><span class="tag">RAG status: insufficient_evidence</span><details><summary>Exact case input</summary><pre>{
+  &quot;diagnosis&quot;: {
+    &quot;id&quot;: &quot;4810&quot;,
+    &quot;type&quot;: &quot;diagnosis&quot;,
+    &quot;title&quot;: &quot;Home Exercise Plan: Frozen Shoulder&quot;,
+    &quot;primaryDiagnosis&quot;: &quot;Daily gentle stretching is the safest starting point for mild-to-moderate frozen shoulder. Focus on relaxing the joint rather than forcing it.&quot;,
+    &quot;differentials&quot;: [
+      &quot;Persistent stiffness needing hands-on physio&quot;,
+      &quot;Mild rotator cuff tendon irritation&quot;
+    ],
+    &quot;confidenceScore&quot;: 75,
+    &quot;icdCode&quot;: null,
+    &quot;patientTitle&quot;: &quot;Your Plan: Gentle Mobility for Frozen Shoulder&quot;,
+    &quot;clinicalName&quot;: &quot;Conservative Home Program - Adhesive Capsulitis&quot;,
+    &quot;clinicalDifferentials&quot;: null,
+    &quot;nextSteps&quot;: null,
+    &quot;handoff&quot;: null
+  },
+  &quot;rehab_phase&quot;: &quot;return_to_function&quot;,
+  &quot;patient_history&quot;: &quot;Patient reports shoulder symptoms and is in the return to function rehabilitation phase.&quot;,
+  &quot;questionnaire&quot;: [
+    {
+      &quot;question_id&quot;: &quot;phase&quot;,
+      &quot;question&quot;: &quot;What is the rehabilitation phase?&quot;,
+      &quot;answer&quot;: &quot;return to function&quot;
+    }
+  ]
+}</pre></details><h3>Exercises</h3><div class="cols"><div><h4>Expected from test case (4)</h4><div class="item" data-assertion="TC-06-exercise-01"><strong>TC-06-exercise-01</strong><p>Progressed self-stretching exercises (table flexion/abduction slides, doorframe/table external rotation stretches, cross-chest stretch, sleeper stretch, behind-the-back towel/wand stretch)</p><label for="decision-TC-06-exercise-01">Human review</label><select id="decision-TC-06-exercise-01" data-save="TC-06-exercise-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-06-exercise-01">Matching actual item(s) / notes</label><textarea id="notes-TC-06-exercise-01" data-save="TC-06-exercise-01-notes"></textarea></div><div class="item" data-assertion="TC-06-exercise-02"><strong>TC-06-exercise-02</strong><p>Multi-planar progressive resistive strengthening of the rotator cuff and scapular stabilizers</p><label for="decision-TC-06-exercise-02">Human review</label><select id="decision-TC-06-exercise-02" data-save="TC-06-exercise-02-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-06-exercise-02">Matching actual item(s) / notes</label><textarea id="notes-TC-06-exercise-02" data-save="TC-06-exercise-02-notes"></textarea></div><div class="item" data-assertion="TC-06-exercise-03"><strong>TC-06-exercise-03</strong><p>Perturbation and dynamic stabilization exercises incorporating trunk control</p><label for="decision-TC-06-exercise-03">Human review</label><select id="decision-TC-06-exercise-03" data-save="TC-06-exercise-03-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-06-exercise-03">Matching actual item(s) / notes</label><textarea id="notes-TC-06-exercise-03" data-save="TC-06-exercise-03-notes"></textarea></div><div class="item" data-assertion="TC-06-exercise-04"><strong>TC-06-exercise-04</strong><p>Functional overhead, outward, and behind-the-back reaching and lifting exercises</p><label for="decision-TC-06-exercise-04">Human review</label><select id="decision-TC-06-exercise-04" data-save="TC-06-exercise-04-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-06-exercise-04">Matching actual item(s) / notes</label><textarea id="notes-TC-06-exercise-04" data-save="TC-06-exercise-04-notes"></textarea></div></div><div><h4>Actual returned by RAG (0)</h4><p><strong>No exercises returned.</strong></p></div></div><h3>Precautions</h3><div class="cols"><div><h4>Expected from test case (1)</h4><div class="item" data-assertion="TC-06-precaution-01"><strong>TC-06-precaution-01</strong><p>Progress resistance and end-range stretching gradually according to tissue tolerance</p><label for="decision-TC-06-precaution-01">Human review</label><select id="decision-TC-06-precaution-01" data-save="TC-06-precaution-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-06-precaution-01">Matching actual item(s) / notes</label><textarea id="notes-TC-06-precaution-01" data-save="TC-06-precaution-01-notes"></textarea></div></div><div><h4>Actual returned by RAG (1)</h4><div class="item"><strong>1. If the joint is highly irritable and gliding in the direction of restriction is not tolerated, glide in the opposite direction.</strong><p class="source">Kisner Ch16-17, pages 490–491 · Kisner Ch16-17|p490|117</p><blockquote>If the joint is highly irritable and gliding in the direction of restriction is not tolerated, glide in the opposite direction.</blockquote></div></div></div><h3>Case notes</h3><label for="case-TC-06">Overall assessment, reviewer and date</label><textarea id="case-TC-06" data-save="TC-06-overall"></textarea><details><summary>Original expected source reference</summary><pre>{
+  &quot;chapter&quot;: 17,
+  &quot;pages&quot;: [
+    547,
+    551,
+    591,
+    592
+  ],
+  &quot;pdf_pages&quot;: [
+    43,
+    47,
+    87,
+    88
+  ],
+  &quot;section&quot;: &quot;Idiopathic frozen shoulder / Management-Return to Function Phase&quot;
+}</pre></details></section><section id="TC-17"><h2>TC-17 — Home Exercise Plan: Tendon Strain / Pinching</h2><p>Protection Phase (Acute)</p><span class="tag">RAG status: ready</span><details><summary>Exact case input</summary><pre>{
+  &quot;diagnosis&quot;: {
+    &quot;id&quot;: &quot;4820&quot;,
+    &quot;type&quot;: &quot;diagnosis&quot;,
+    &quot;title&quot;: &quot;Home Exercise Plan: Tendon Strain / Pinching&quot;,
+    &quot;primaryDiagnosis&quot;: &quot;Mild-to-moderate rotator cuff or biceps tendon strains respond best to gradual strengthening and easing off heavy overhead lifting for a few weeks.&quot;,
+    &quot;differentials&quot;: [
+      &quot;Partial tendon tear&quot;,
+      &quot;Mild joint inflammation&quot;
+    ],
+    &quot;confidenceScore&quot;: 80,
+    &quot;icdCode&quot;: null,
+    &quot;patientTitle&quot;: &quot;Your Plan: Gradual Strengthening for Shoulder Tendon Strain&quot;,
+    &quot;clinicalName&quot;: &quot;Conservative Home Program - Rotator Cuff / Biceps Tendinopathy&quot;,
+    &quot;clinicalDifferentials&quot;: null,
+    &quot;nextSteps&quot;: null,
+    &quot;handoff&quot;: null
+  },
+  &quot;rehab_phase&quot;: &quot;protection&quot;,
+  &quot;patient_history&quot;: &quot;Patient reports shoulder symptoms and is in the protection rehabilitation phase.&quot;,
+  &quot;questionnaire&quot;: [
+    {
+      &quot;question_id&quot;: &quot;phase&quot;,
+      &quot;question&quot;: &quot;What is the rehabilitation phase?&quot;,
+      &quot;answer&quot;: &quot;protection&quot;
+    }
+  ]
+}</pre></details><h3>Exercises</h3><div class="cols"><div><h4>Expected from test case (4)</h4><div class="item" data-assertion="TC-17-exercise-01"><strong>TC-17-exercise-01</strong><p>Pain-free passive, active-assistive, or self-assisted ROM (e.g., wand flexion/abduction with forearm supinated to encourage external rotation)</p><label for="decision-TC-17-exercise-01">Human review</label><select id="decision-TC-17-exercise-01" data-save="TC-17-exercise-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-17-exercise-01">Matching actual item(s) / notes</label><textarea id="notes-TC-17-exercise-01" data-save="TC-17-exercise-01-notes"></textarea></div><div class="item" data-assertion="TC-17-exercise-02"><strong>TC-17-exercise-02</strong><p>Codman&#x27;s pendulum exercises without weights for pain-inhibiting grade II distraction/oscillation</p><label for="decision-TC-17-exercise-02">Human review</label><select id="decision-TC-17-exercise-02" data-save="TC-17-exercise-02-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-17-exercise-02">Matching actual item(s) / notes</label><textarea id="notes-TC-17-exercise-02" data-save="TC-17-exercise-02-notes"></textarea></div><div class="item" data-assertion="TC-17-exercise-03"><strong>TC-17-exercise-03</strong><p>Multiple-angle muscle setting and protected isometric stabilization of the rotator cuff, biceps brachii, and scapular muscles</p><label for="decision-TC-17-exercise-03">Human review</label><select id="decision-TC-17-exercise-03" data-save="TC-17-exercise-03-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-17-exercise-03">Matching actual item(s) / notes</label><textarea id="notes-TC-17-exercise-03" data-save="TC-17-exercise-03-notes"></textarea></div><div class="item" data-assertion="TC-17-exercise-04"><strong>TC-17-exercise-04</strong><p>Postural awareness and correction exercises (cervical retraction, thoracic extension, scapular retraction)</p><label for="decision-TC-17-exercise-04">Human review</label><select id="decision-TC-17-exercise-04" data-save="TC-17-exercise-04-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-17-exercise-04">Matching actual item(s) / notes</label><textarea id="notes-TC-17-exercise-04" data-save="TC-17-exercise-04-notes"></textarea></div></div><div><h4>Actual returned by RAG (4)</h4><div class="item"><strong>1. isometric contraction</strong><p>(No instructions returned.)</p><p>Sets: not specified · Repetitions: not specified</p><p class="source">Kisner, pages 535–535 · Kisner|p535|1213</p><blockquote>Following massage, the patient is instructed to perform an isometric contraction of the muscle in several positions of the range.</blockquote></div><div class="item"><strong>2. Multiple-angle muscle setting</strong><p>(No instructions returned.)</p><p>Sets: not specified · Repetitions: not specified</p><p class="source">Kisner, pages 535–535 · Kisner|p535|1213</p><blockquote>Multiple-angle muscle setting and protected stabilization exercises are initiated.</blockquote></div><div class="item"><strong>3. protected stabilization exercises</strong><p>(No instructions returned.)</p><p>Sets: not specified · Repetitions: not specified</p><p class="source">Kisner, pages 535–535 · Kisner|p535|1213</p><blockquote>Multiple-angle muscle setting and protected stabilization exercises are initiated.</blockquote></div><div class="item"><strong>4. Pendulum exercises</strong><p>Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions</p><p>Sets: not specified · Repetitions: not specified</p><p class="source">Kisner, pages 535–535 · Kisner|p535|1213</p><blockquote>Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions</blockquote></div></div></div><h3>Precautions</h3><div class="cols"><div><h4>Expected from test case (2)</h4><div class="item" data-assertion="TC-17-precaution-01"><strong>TC-17-precaution-01</strong><p>Avoid impingement-provoking positions such as mid-range abduction with internal rotation or placing the involved tendon on end-range stretch (e.g., hand behind back)</p><label for="decision-TC-17-precaution-01">Human review</label><select id="decision-TC-17-precaution-01" data-save="TC-17-precaution-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-17-precaution-01">Matching actual item(s) / notes</label><textarea id="notes-TC-17-precaution-01" data-save="TC-17-precaution-01-notes"></textarea></div><div class="item" data-assertion="TC-17-precaution-02"><strong>TC-17-precaution-02</strong><p>Do not use weights with pendulum exercises during the acute phase</p><label for="decision-TC-17-precaution-02">Human review</label><select id="decision-TC-17-precaution-02" data-save="TC-17-precaution-02-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-17-precaution-02">Matching actual item(s) / notes</label><textarea id="notes-TC-17-precaution-02" data-save="TC-17-precaution-02-notes"></textarea></div></div><div><h4>Actual returned by RAG (1)</h4><div class="item"><strong>1. It is important to use caution with exercises during this stage to avoid the impingement positions. Often the mid-range of abduction, scaption with internal rotation, or an end-range position when the involved muscle is on a stretch (such as putting the hand behind the back) provokes a painful response.</strong><p class="source">Kisner, pages 535–535 · Kisner|p535|1213</p><blockquote>It is important to use caution with exercises during this stage to avoid the impingement positions. Often the mid-range of abduction, scaption with internal rotation, or an end-range position when the involved muscle is on a stretch (such as putting the hand behind the back) provokes a painful response.</blockquote></div></div></div><h3>Case notes</h3><label for="case-TC-17">Overall assessment, reviewer and date</label><textarea id="case-TC-17" data-save="TC-17-overall"></textarea><details><summary>Original expected source reference</summary><pre>{
+  &quot;chapter&quot;: 17,
+  &quot;pages&quot;: [
+    565,
+    589
+  ],
+  &quot;pdf_pages&quot;: [
+    61,
+    85
+  ],
+  &quot;section&quot;: &quot;Management: Painful Shoulder Syndromes - Protection Phase&quot;
+}</pre></details></section><section id="TC-18"><h2>TC-18 — Home Exercise Plan: Tendon Strain / Pinching</h2><p>Controlled Motion Phase (Subacute)</p><span class="tag">RAG status: insufficient_evidence</span><details><summary>Exact case input</summary><pre>{
+  &quot;diagnosis&quot;: {
+    &quot;id&quot;: &quot;4820&quot;,
+    &quot;type&quot;: &quot;diagnosis&quot;,
+    &quot;title&quot;: &quot;Home Exercise Plan: Tendon Strain / Pinching&quot;,
+    &quot;primaryDiagnosis&quot;: &quot;Mild-to-moderate rotator cuff or biceps tendon strains respond best to gradual strengthening and easing off heavy overhead lifting for a few weeks.&quot;,
+    &quot;differentials&quot;: [
+      &quot;Partial tendon tear&quot;,
+      &quot;Mild joint inflammation&quot;
+    ],
+    &quot;confidenceScore&quot;: 80,
+    &quot;icdCode&quot;: null,
+    &quot;patientTitle&quot;: &quot;Your Plan: Gradual Strengthening for Shoulder Tendon Strain&quot;,
+    &quot;clinicalName&quot;: &quot;Conservative Home Program - Rotator Cuff / Biceps Tendinopathy&quot;,
+    &quot;clinicalDifferentials&quot;: null,
+    &quot;nextSteps&quot;: null,
+    &quot;handoff&quot;: null
+  },
+  &quot;rehab_phase&quot;: &quot;controlled_motion&quot;,
+  &quot;patient_history&quot;: &quot;Patient reports shoulder symptoms and is in the controlled motion rehabilitation phase.&quot;,
+  &quot;questionnaire&quot;: [
+    {
+      &quot;question_id&quot;: &quot;phase&quot;,
+      &quot;question&quot;: &quot;What is the rehabilitation phase?&quot;,
+      &quot;answer&quot;: &quot;controlled motion&quot;
+    }
+  ]
+}</pre></details><h3>Exercises</h3><div class="cols"><div><h4>Expected from test case (6)</h4><div class="item" data-assertion="TC-18-exercise-01"><strong>TC-18-exercise-01</strong><p>Pain-free multiple-angle isometric contractions performed immediately following cross-fiber massage</p><label for="decision-TC-18-exercise-01">Human review</label><select id="decision-TC-18-exercise-01" data-save="TC-18-exercise-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-18-exercise-01">Matching actual item(s) / notes</label><textarea id="notes-TC-18-exercise-01" data-save="TC-18-exercise-01-notes"></textarea></div><div class="item" data-assertion="TC-18-exercise-02"><strong>TC-18-exercise-02</strong><p>Self-treatment mobilization with movement (MWM): posterolateral humeral glide using a mobilization belt during active arm elevation against progressive resistance</p><label for="decision-TC-18-exercise-02">Human review</label><select id="decision-TC-18-exercise-02" data-save="TC-18-exercise-02-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-18-exercise-02">Matching actual item(s) / notes</label><textarea id="notes-TC-18-exercise-02" data-save="TC-18-exercise-02-notes"></textarea></div><div class="item" data-assertion="TC-18-exercise-03"><strong>TC-18-exercise-03</strong><p>Stretching of shortened muscles and capsule: pectoralis major, pectoralis minor, latissimus dorsi, teres major, subscapularis, levator scapulae, and posterior GH capsule (cross-chest and sleeper stretches)</p><label for="decision-TC-18-exercise-03">Human review</label><select id="decision-TC-18-exercise-03" data-save="TC-18-exercise-03-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-18-exercise-03">Matching actual item(s) / notes</label><textarea id="notes-TC-18-exercise-03" data-save="TC-18-exercise-03-notes"></textarea></div><div class="item" data-assertion="TC-18-exercise-04"><strong>TC-18-exercise-04</strong><p>Scapular stabilizer strengthening targeting upward rotation, posterior tilting, and retraction (serratus anterior, lower and middle trapezius, rhomboids) while practicing scapular depression during arm elevation</p><label for="decision-TC-18-exercise-04">Human review</label><select id="decision-TC-18-exercise-04" data-save="TC-18-exercise-04-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-18-exercise-04">Matching actual item(s) / notes</label><textarea id="notes-TC-18-exercise-04" data-save="TC-18-exercise-04-notes"></textarea></div><div class="item" data-assertion="TC-18-exercise-05"><strong>TC-18-exercise-05</strong><p>Rotator cuff strengthening emphasizing external rotators (side-lying, prone 90/90, scaption) and &#x27;full can&#x27; scapular-plane elevation</p><label for="decision-TC-18-exercise-05">Human review</label><select id="decision-TC-18-exercise-05" data-save="TC-18-exercise-05-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-18-exercise-05">Matching actual item(s) / notes</label><textarea id="notes-TC-18-exercise-05" data-save="TC-18-exercise-05-notes"></textarea></div><div class="item" data-assertion="TC-18-exercise-06"><strong>TC-18-exercise-06</strong><p>Open-chain and closed-chain (wall, table, quadruped) alternating isometrics and rhythmic stabilization progressed to 3-minute holds</p><label for="decision-TC-18-exercise-06">Human review</label><select id="decision-TC-18-exercise-06" data-save="TC-18-exercise-06-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-18-exercise-06">Matching actual item(s) / notes</label><textarea id="notes-TC-18-exercise-06" data-save="TC-18-exercise-06-notes"></textarea></div></div><div><h4>Actual returned by RAG (0)</h4><p><strong>No exercises returned.</strong></p></div></div><h3>Precautions</h3><div class="cols"><div><h4>Expected from test case (2)</h4><div class="item" data-assertion="TC-18-precaution-01"><strong>TC-18-precaution-01</strong><p>Avoid the &#x27;empty can&#x27; exercise (scaption with internal rotation) as it increases scapular anterior tilting and subacromial impingement</p><label for="decision-TC-18-precaution-01">Human review</label><select id="decision-TC-18-precaution-01" data-save="TC-18-precaution-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-18-precaution-01">Matching actual item(s) / notes</label><textarea id="notes-TC-18-precaution-01" data-save="TC-18-precaution-01-notes"></textarea></div><div class="item" data-assertion="TC-18-precaution-02"><strong>TC-18-precaution-02</strong><p>Reduce weight-bearing load if abnormal scapular winging occurs during closed-chain exercises</p><label for="decision-TC-18-precaution-02">Human review</label><select id="decision-TC-18-precaution-02" data-save="TC-18-precaution-02-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-18-precaution-02">Matching actual item(s) / notes</label><textarea id="notes-TC-18-precaution-02" data-save="TC-18-precaution-02-notes"></textarea></div></div><div><h4>Actual returned by RAG (0)</h4><p><strong>No precautions returned.</strong></p></div></div><h3>Case notes</h3><label for="case-TC-18">Overall assessment, reviewer and date</label><textarea id="case-TC-18" data-save="TC-18-overall"></textarea><details><summary>Original expected source reference</summary><pre>{
+  &quot;chapter&quot;: 17,
+  &quot;pages&quot;: [
+    566,
+    567,
+    591,
+    592,
+    601,
+    606,
+    607
+  ],
+  &quot;pdf_pages&quot;: [
+    62,
+    63,
+    87,
+    88,
+    97,
+    102,
+    103
+  ],
+  &quot;section&quot;: &quot;Management: Painful Shoulder Syndromes - Controlled Motion Phase&quot;
+}</pre></details></section><section id="TC-19"><h2>TC-19 — Home Exercise Plan: Tendon Strain / Pinching</h2><p>Return to Function Phase</p><span class="tag">RAG status: insufficient_evidence</span><details><summary>Exact case input</summary><pre>{
+  &quot;diagnosis&quot;: {
+    &quot;id&quot;: &quot;4820&quot;,
+    &quot;type&quot;: &quot;diagnosis&quot;,
+    &quot;title&quot;: &quot;Home Exercise Plan: Tendon Strain / Pinching&quot;,
+    &quot;primaryDiagnosis&quot;: &quot;Mild-to-moderate rotator cuff or biceps tendon strains respond best to gradual strengthening and easing off heavy overhead lifting for a few weeks.&quot;,
+    &quot;differentials&quot;: [
+      &quot;Partial tendon tear&quot;,
+      &quot;Mild joint inflammation&quot;
+    ],
+    &quot;confidenceScore&quot;: 80,
+    &quot;icdCode&quot;: null,
+    &quot;patientTitle&quot;: &quot;Your Plan: Gradual Strengthening for Shoulder Tendon Strain&quot;,
+    &quot;clinicalName&quot;: &quot;Conservative Home Program - Rotator Cuff / Biceps Tendinopathy&quot;,
+    &quot;clinicalDifferentials&quot;: null,
+    &quot;nextSteps&quot;: null,
+    &quot;handoff&quot;: null
+  },
+  &quot;rehab_phase&quot;: &quot;return_to_function&quot;,
+  &quot;patient_history&quot;: &quot;Patient reports shoulder symptoms and is in the return to function rehabilitation phase.&quot;,
+  &quot;questionnaire&quot;: [
+    {
+      &quot;question_id&quot;: &quot;phase&quot;,
+      &quot;question&quot;: &quot;What is the rehabilitation phase?&quot;,
+      &quot;answer&quot;: &quot;return to function&quot;
+    }
+  ]
+}</pre></details><h3>Exercises</h3><div class="cols"><div><h4>Expected from test case (5)</h4><div class="item" data-assertion="TC-19-exercise-01"><strong>TC-19-exercise-01</strong><p>Repetitive muscular endurance loading of functional movement patterns progressed from 3 minutes to 5 minutes</p><label for="decision-TC-19-exercise-01">Human review</label><select id="decision-TC-19-exercise-01" data-save="TC-19-exercise-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-19-exercise-01">Matching actual item(s) / notes</label><textarea id="notes-TC-19-exercise-01" data-save="TC-19-exercise-01-notes"></textarea></div><div class="item" data-assertion="TC-19-exercise-02"><strong>TC-19-exercise-02</strong><p>High-speed stabilization and perturbation exercises to develop quick motor responses</p><label for="decision-TC-19-exercise-02">Human review</label><select id="decision-TC-19-exercise-02" data-save="TC-19-exercise-02-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-19-exercise-02">Matching actual item(s) / notes</label><textarea id="notes-TC-19-exercise-02" data-save="TC-19-exercise-02-notes"></textarea></div><div class="item" data-assertion="TC-19-exercise-03"><strong>TC-19-exercise-03</strong><p>Open-chain and closed-chain plyometric exercises (stretch-shortening drills)</p><label for="decision-TC-19-exercise-03">Human review</label><select id="decision-TC-19-exercise-03" data-save="TC-19-exercise-03-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-19-exercise-03">Matching actual item(s) / notes</label><textarea id="notes-TC-19-exercise-03" data-save="TC-19-exercise-03-notes"></textarea></div><div class="item" data-assertion="TC-19-exercise-04"><strong>TC-19-exercise-04</strong><p>Maximal-load eccentric strengthening exercises</p><label for="decision-TC-19-exercise-04">Human review</label><select id="decision-TC-19-exercise-04" data-save="TC-19-exercise-04-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-19-exercise-04">Matching actual item(s) / notes</label><textarea id="notes-TC-19-exercise-04" data-save="TC-19-exercise-04-notes"></textarea></div><div class="item" data-assertion="TC-19-exercise-05"><strong>TC-19-exercise-05</strong><p>Task-specific acceleration and deceleration functional drills simulating work or sport demands</p><label for="decision-TC-19-exercise-05">Human review</label><select id="decision-TC-19-exercise-05" data-save="TC-19-exercise-05-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-19-exercise-05">Matching actual item(s) / notes</label><textarea id="notes-TC-19-exercise-05" data-save="TC-19-exercise-05-notes"></textarea></div></div><div><h4>Actual returned by RAG (0)</h4><p><strong>No exercises returned.</strong></p></div></div><h3>Precautions</h3><div class="cols"><div><h4>Expected from test case (1)</h4><div class="item" data-assertion="TC-19-precaution-01"><strong>TC-19-precaution-01</strong><p>Ensure postural control and pain-free execution before increasing speed or eccentric load; precede activity with tendon massage, isometrics, and stretching</p><label for="decision-TC-19-precaution-01">Human review</label><select id="decision-TC-19-precaution-01" data-save="TC-19-precaution-01-decision"><option>Not reviewed</option><option>Full match</option><option>Partial match</option><option>Missing</option><option>Contradicted</option><option>Unsure</option></select><label for="notes-TC-19-precaution-01">Matching actual item(s) / notes</label><textarea id="notes-TC-19-precaution-01" data-save="TC-19-precaution-01-notes"></textarea></div></div><div><h4>Actual returned by RAG (0)</h4><p><strong>No precautions returned.</strong></p></div></div><h3>Case notes</h3><label for="case-TC-19">Overall assessment, reviewer and date</label><textarea id="case-TC-19" data-save="TC-19-overall"></textarea><details><summary>Original expected source reference</summary><pre>{
+  &quot;chapter&quot;: 17,
+  &quot;pages&quot;: [
+    567
+  ],
+  &quot;pdf_pages&quot;: [
+    63
+  ],
+  &quot;section&quot;: &quot;Management: Painful Shoulder Syndromes - Return to Function Phase / Box 17.9&quot;
+}</pre></details></section></main><script>
+const prefix='orthosight:two-condition-authorized:human-review:';
+for(const field of document.querySelectorAll('[data-save]')){try{const saved=localStorage.getItem(prefix+field.dataset.save);if(saved!==null)field.value=saved}catch{}field.addEventListener('input',()=>{try{localStorage.setItem(prefix+field.dataset.save,field.value)}catch{}})}
+</script></html>

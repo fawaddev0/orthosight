@@ -24,21 +24,19 @@ SOURCE_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 def _copy_data(tmp_path: Path) -> Path:
     data_dir = tmp_path / "data"
-    data_dir.mkdir()
-    for source in SOURCE_DATA_DIR.glob("layer*.json"):
-        shutil.copyfile(source, data_dir / source.name)
+    shutil.copytree(SOURCE_DATA_DIR, data_dir)
     return data_dir
 
 
 def _change_node(data_dir: Path, layer: int, node_id: str, change: dict[str, object]) -> None:
-    path = data_dir / f"layer{layer}.json"
+    path = data_dir / "shoulder" / f"layer{layer}.json"
     payload = json.loads(path.read_text())
     payload["nodes"][node_id].update(change)
     path.write_text(json.dumps(payload))
 
 
 def test_loads_all_layers_without_changing_source_data() -> None:
-    paths = sorted(SOURCE_DATA_DIR.glob("layer*.json"))
+    paths = sorted(SOURCE_DATA_DIR.rglob("*.json"))
     before = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
 
     tree = DecisionTree()
@@ -77,7 +75,7 @@ def test_rejects_malformed_node(tmp_path: Path) -> None:
 
 def test_rejects_missing_target(tmp_path: Path) -> None:
     data_dir = _copy_data(tmp_path)
-    path = data_dir / "layer1.json"
+    path = data_dir / "shoulder" / "layer1.json"
     payload = json.loads(path.read_text())
     payload["nodes"]["200"]["options"][0]["nextNodeId"] = "missing"
     path.write_text(json.dumps(payload))
@@ -88,9 +86,9 @@ def test_rejects_missing_target(tmp_path: Path) -> None:
 
 def test_rejects_duplicate_node_ids(tmp_path: Path) -> None:
     data_dir = _copy_data(tmp_path)
-    path = data_dir / "layer2.json"
+    path = data_dir / "shoulder" / "layer2.json"
     payload = json.loads(path.read_text())
-    payload["nodes"]["100"] = json.loads((data_dir / "layer1.json").read_text())["nodes"]["100"]
+    payload["nodes"]["100"] = json.loads((data_dir / "shoulder" / "layer1.json").read_text())["nodes"]["100"]
     path.write_text(json.dumps(payload))
 
     with pytest.raises(InvalidTreeError, match="100"):
@@ -129,8 +127,8 @@ def test_intake_starts_with_body_map_and_saves_context() -> None:
 
 
 def test_graph_targets_exist_in_declared_layers() -> None:
-    paths = [SOURCE_DATA_DIR / "layer0.json", *(SOURCE_DATA_DIR / f"layer{i}.json" for i in range(1, 5))]
-    layers = {str(i): json.loads(path.read_text()) for i, path in enumerate(paths)}
+    paths = [SOURCE_DATA_DIR / "layer0.json", *sorted((SOURCE_DATA_DIR / "shoulder").glob("layer*.json")), *sorted((SOURCE_DATA_DIR / "elbow").glob("elbow_layer*.json")), *sorted((SOURCE_DATA_DIR / "wrist").glob("wrist_layer*.json"))]
+    layers = {payload["id"]: payload for path in paths if (payload := json.loads(path.read_text()))}
     for layer_id, layer in layers.items():
         for node in layer["nodes"].values():
             targets = []
@@ -172,7 +170,7 @@ def test_red_flag_stops_after_intake() -> None:
         ("gradual", [("3000", "2"), ("3100", "1"), ("3200", "1"), ("3210", "1")], "3910", "4100", "4810"),
         ("sudden", [("3000", "1"), ("3300", "1"), ("3310", "1")], "3920", "4400", "4910"),
         ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "3"), ("3420", "2"), ("3430", "1"), ("3435", "1")], "3935", "4200", "4820"),
-        ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "2"), ("3500", "1"), ("3505", "2")], "3960", "4500", "4840"),
+        ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "2"), ("3500", "1")], "3960", "4500", "4840"),
         ("gradual", [("3000", "2"), ("3100", "1"), ("3200", "1"), ("3210", "2")], "3990", "4750", "4850"),
         ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "3"), ("3420", "2"), ("3430", "2"), ("3500", "2"), ("3510", "1")], "3970", "4600", "4860"),
     ],
@@ -263,3 +261,11 @@ def test_standalone_context_fallback_and_profile_validation() -> None:
     with pytest.raises(InvalidChoiceError):
         tree.get_next_node("0200", profile={"ageGroup": "40_to_60"})
     assert tree.patient_context == {}
+
+
+def test_canonical_regions_load_and_health_history_none_is_exclusive() -> None:
+    tree = DecisionTree()
+    assert tree.get_layer("elbow_1").root_node_id == "E100"
+    assert tree.get_next_node("0810").id == "E100"
+    with pytest.raises(InvalidChoiceError):
+        tree.get_next_node("0210", profile={"onsetType": "gradual", "duration": "under_6w", "nightPain": "no", "healthHistory": ["none", "diabetes"]})

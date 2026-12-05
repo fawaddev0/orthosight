@@ -1,6 +1,4 @@
 import * as SQLite from 'expo-sqlite';
-import * as SecureStore from 'expo-secure-store';
-import * as Crypto from 'expo-crypto';
 import { isNode, parsePlan } from '../api/validation';
 import { apiBase } from '../api/client';
 import type { Context, DecisionRequest, Node, Plan } from '../api/contracts';
@@ -16,25 +14,17 @@ let queue: Promise<void> = Promise.resolve();
 async function open(): Promise<SQLite.SQLiteDatabase> {
   const db = await SQLite.openDatabaseAsync('assessment.db');
   try {
-  const cipher = await db.getFirstAsync<Record<string, string>>('PRAGMA cipher_version');
-  if (!cipher || !Object.values(cipher).some(Boolean)) throw new Error('Encrypted storage is unavailable.');
-  let key = await SecureStore.getItemAsync('assessment-database-key');
-  if (!key) {
-    // An existing encrypted database cannot be queried without its original key.
-    try { await db.getFirstAsync('SELECT count(*) FROM sqlite_master'); } catch { throw new Error('The assessment encryption key is unavailable.'); }
-    key = Array.from(await Crypto.getRandomBytesAsync(32), byte => byte.toString(16).padStart(2, '0')).join('');
-    await SecureStore.setItemAsync('assessment-database-key', key);
+    await db.execAsync('CREATE TABLE IF NOT EXISTS assessment (id INTEGER PRIMARY KEY CHECK (id = 1), snapshot TEXT NOT NULL)');
+    return db;
+  } catch (error) {
+    await db.closeAsync();
+    throw error;
   }
-  if (!/^[0-9a-f]{64}$/.test(key)) throw new Error('The assessment encryption key is invalid.');
-  await db.execAsync(`PRAGMA key = "x'${key}'"`);
-  await db.execAsync('CREATE TABLE IF NOT EXISTS assessment (id INTEGER PRIMARY KEY CHECK (id = 1), snapshot TEXT NOT NULL)');
-  return db;
-  } catch (error) { await db.closeAsync(); throw error; }
 }
 const getDb = () => database ??= open().catch(error => { database = undefined; throw error; });
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const stringArray = (value: unknown): value is string[] => Array.isArray(value) && value.every(item => typeof item === 'string');
-const contextValues = (value: unknown): boolean => object(value) && Object.values(value).every(item => typeof item === 'string' || stringArray(item));
+const contextValues = (value: unknown): boolean => object(value) && Object.values(value).every(item => typeof item === 'string' || typeof item === 'boolean' || stringArray(item));
 const records = (value: unknown): boolean => Array.isArray(value) && value.every(item => object(item) && typeof item.question_id === 'string' && typeof item.question === 'string' && typeof item.answer === 'string');
 function validStep(value: unknown): value is Step {
   if (!object(value)) return false;
@@ -43,7 +33,7 @@ function validStep(value: unknown): value is Step {
 export function parseSnapshot(value: unknown): Snapshot {
   if (!object(value) || value.version !== 1 || value.origin !== apiBase || !validStep(value.step) || !Array.isArray(value.history) || !value.history.every(validStep) || !object(value.draft)) throw new Error('Saved assessment is incompatible.');
   const d = value.draft;
-  if (!contextValues(d.profile) || !stringArray(d.flags) || !object(d.ratings) || !Object.values(d.ratings).every(v => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 6)) throw new Error('Saved assessment is invalid.');
+  if (!object(d.profile) || !Object.values(d.profile).every(item => typeof item === 'string' || stringArray(item)) || !stringArray(d.flags) || !object(d.ratings) || !Object.values(d.ratings).every(v => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 6)) throw new Error('Saved assessment is invalid.');
   const node = value.step.node;
   if (node.type === 'patient_profile' && Object.entries(d.profile as Record<string, string | string[]>).some(([key, input]) => {
     const field = node.fields.find(item => item.key === key);
@@ -81,6 +71,5 @@ export function discardUnavailableSnapshot(): Promise<void> {
   return enqueue(async () => {
     if (database) { const db = await database.catch(() => null); if (db) await db.closeAsync(); database = undefined; }
     await SQLite.deleteDatabaseAsync('assessment.db');
-    await SecureStore.deleteItemAsync('assessment-database-key');
   });
 }

@@ -1,0 +1,802 @@
+{
+  "status": "draft_unresolved",
+  "assertions": [
+    {
+      "assertion_id": "TC-04-exercise-01",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-04-exercise-02",
+      "status": "verified",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        548
+      ],
+      "candidate_pdf_pages_one_based": [
+        43
+      ],
+      "indexed_book": "Kisner Ch16-17",
+      "section_ids": [
+        "Kisner Ch16-17|p490|113"
+      ],
+      "excerpts": [
+        "rolling a small ball",
+        "sliding a rag",
+        "flexion, abduction, and circular",
+        "table top"
+      ],
+      "qualification": "Ball and rag are alternatives; directions describe the movement patterns. Progression occurs as pain decreases."
+    },
+    {
+      "assertion_id": "TC-04-exercise-03",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-04-exercise-04",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-04-exercise-05",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-04-precaution-01",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-04-precaution-02",
+      "status": "verified",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        548
+      ],
+      "candidate_pdf_pages_one_based": [
+        43
+      ],
+      "indexed_book": "Kisner Ch16-17",
+      "section_ids": [
+        "Kisner Ch16-17|p490|113"
+      ],
+      "excerpts": [
+        "Pendulum (Codman\u2019s) exercises",
+        "No weight is used during this phase of treatment"
+      ],
+      "qualification": "No weight is specified in the protection-phase pendulum passage."
+    },
+    {
+      "assertion_id": "TC-05-exercise-01",
+      "status": "verified",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        548
+      ],
+      "candidate_pdf_pages_one_based": [
+        43
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [
+        "Kisner|p519|1169"
+      ],
+      "excerpts": [
+        "wand exercises",
+        "hand slides on a table",
+        "up to the point of pain"
+      ],
+      "qualification": "Source describes wand exercises or table hand slides and progression up to pain."
+    },
+    {
+      "assertion_id": "TC-05-exercise-02",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548,
+        549,
+        550,
+        551
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-05-exercise-03",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548,
+        549,
+        550,
+        551
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-05-exercise-04",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548,
+        549,
+        550,
+        551
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-05-exercise-05",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548,
+        549,
+        550,
+        551
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-05-exercise-06",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548,
+        549,
+        550,
+        551
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-05-precaution-01",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        548,
+        549,
+        550,
+        551
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-06-exercise-01",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        551,
+        591,
+        592
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        46,
+        86,
+        87
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-06-exercise-02",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        551,
+        591,
+        592
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        46,
+        86,
+        87
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-06-exercise-03",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        551,
+        591,
+        592
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        46,
+        86,
+        87
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-06-exercise-04",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        551,
+        591,
+        592
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        46,
+        86,
+        87
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-06-precaution-01",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        547,
+        551,
+        591,
+        592
+      ],
+      "candidate_pdf_pages_one_based": [
+        42,
+        46,
+        86,
+        87
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-17-exercise-01",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        565,
+        589
+      ],
+      "candidate_pdf_pages_one_based": [
+        60,
+        84
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-17-exercise-02",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        565
+      ],
+      "candidate_pdf_pages_one_based": [
+        60
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [
+        "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions"
+      ],
+      "qualification": "PDF excerpt extracted; indexed equivalence, grouped assertion and home applicability remain under review."
+    },
+    {
+      "assertion_id": "TC-17-exercise-03",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        565,
+        589
+      ],
+      "candidate_pdf_pages_one_based": [
+        60,
+        84
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-17-exercise-04",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        565,
+        589
+      ],
+      "candidate_pdf_pages_one_based": [
+        60,
+        84
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-17-precaution-01",
+      "status": "verified",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        565
+      ],
+      "candidate_pdf_pages_one_based": [
+        60
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [
+        "Kisner|p535|1213"
+      ],
+      "excerpts": [
+        "mid-range of abduction",
+        "with internal rotation",
+        "an end-range position when the involved muscle is on a stretch",
+        "putting the hand behind the back"
+      ],
+      "qualification": "Protection-phase precaution. Indexed and PDF text agree on the combined restriction; wording differs slightly."
+    },
+    {
+      "assertion_id": "TC-17-precaution-02",
+      "status": "verified",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        565
+      ],
+      "candidate_pdf_pages_one_based": [
+        60
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [
+        "Kisner|p535|1213"
+      ],
+      "excerpts": [
+        "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions"
+      ],
+      "qualification": "Protection phase; printed passage and indexed section both specify unweighted pendulum exercises."
+    },
+    {
+      "assertion_id": "TC-18-exercise-01",
+      "status": "verified",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        566
+      ],
+      "candidate_pdf_pages_one_based": [
+        61
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [
+        "Kisner|p535|1213"
+      ],
+      "excerpts": [
+        "cross-fiber",
+        "following massage",
+        "several positions",
+        "should not cause pain",
+        "self-administer"
+      ],
+      "qualification": "Source describes pain-free isometrics in several positions following massage and teaching self-administration."
+    },
+    {
+      "assertion_id": "TC-18-exercise-02",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        566,
+        567,
+        591,
+        592,
+        601,
+        606,
+        607
+      ],
+      "candidate_pdf_pages_one_based": [
+        61,
+        62,
+        86,
+        87,
+        96,
+        101,
+        102
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-18-exercise-03",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        566,
+        567,
+        591,
+        592,
+        601,
+        606,
+        607
+      ],
+      "candidate_pdf_pages_one_based": [
+        61,
+        62,
+        86,
+        87,
+        96,
+        101,
+        102
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-18-exercise-04",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        566,
+        567,
+        591,
+        592,
+        601,
+        606,
+        607
+      ],
+      "candidate_pdf_pages_one_based": [
+        61,
+        62,
+        86,
+        87,
+        96,
+        101,
+        102
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-18-exercise-05",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        566,
+        567,
+        591,
+        592,
+        601,
+        606,
+        607
+      ],
+      "candidate_pdf_pages_one_based": [
+        61,
+        62,
+        86,
+        87,
+        96,
+        101,
+        102
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-18-exercise-06",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        566,
+        567,
+        591,
+        592,
+        601,
+        606,
+        607
+      ],
+      "candidate_pdf_pages_one_based": [
+        61,
+        62,
+        86,
+        87,
+        96,
+        101,
+        102
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-18-precaution-01",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        566,
+        567,
+        591,
+        592,
+        601,
+        606,
+        607
+      ],
+      "candidate_pdf_pages_one_based": [
+        61,
+        62,
+        86,
+        87,
+        96,
+        101,
+        102
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-18-precaution-02",
+      "status": "verified",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        566,
+        567
+      ],
+      "candidate_pdf_pages_one_based": [
+        61,
+        62
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [
+        "Kisner|p536|1216"
+      ],
+      "excerpts": [
+        "abnormal scapular winging",
+        "position should be changed to reduce the amount of body weight"
+      ],
+      "qualification": "Conditional reduction of body weight on winging; the described stabilization includes therapist assistance."
+    },
+    {
+      "assertion_id": "TC-19-exercise-01",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        567
+      ],
+      "candidate_pdf_pages_one_based": [
+        62
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-19-exercise-02",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        567
+      ],
+      "candidate_pdf_pages_one_based": [
+        62
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-19-exercise-03",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        567
+      ],
+      "candidate_pdf_pages_one_based": [
+        62
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-19-exercise-04",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        567
+      ],
+      "candidate_pdf_pages_one_based": [
+        62
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-19-exercise-05",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        567
+      ],
+      "candidate_pdf_pages_one_based": [
+        62
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    },
+    {
+      "assertion_id": "TC-19-precaution-01",
+      "status": "unresolved",
+      "document_sha256": "11faa5c2cae31c12b50e58b598029ce3946d8c5523661ae692ed759da8718c94",
+      "candidate_printed_pages": [
+        567
+      ],
+      "candidate_pdf_pages_one_based": [
+        62
+      ],
+      "indexed_book": "Kisner",
+      "section_ids": [],
+      "excerpts": [],
+      "qualification": "Candidate page mapping only; source meaning, indexed equivalence, phase and home applicability require review."
+    }
+  ]
+}

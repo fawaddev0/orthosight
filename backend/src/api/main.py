@@ -35,7 +35,7 @@ class DecisionTreeRequest(BaseModel):
     selected_red_flags: list[str] | None = Field(default=None, alias="selectedRedFlags")
     profile: dict[str, str | list[str]] | None = None
     answers: dict[str, str | list[str] | int] | None = None
-    patient_context: dict[str, str | list[str]] = Field(default_factory=dict, alias="patientContext")
+    patient_context: dict[str, str | list[str] | bool] = Field(default_factory=dict, alias="patientContext")
     layer: int | None = Field(default=None, ge=0, le=4)
     fabq_answers: dict[int, int] | None = Field(default=None, alias="fabqAnswers")
     quickdash_answers: dict[int, int] | None = Field(default=None, alias="quickdashAnswers")
@@ -61,7 +61,7 @@ class DecisionTreeResponse(BaseModel):
     route: DecisionTreeRoute | None
     diagnosis: DiagnosisNode | None
     complete: bool
-    patient_context: dict[str, str | list[str]] = Field(alias="patientContext")
+    patient_context: dict[str, str | list[str] | bool] = Field(alias="patientContext")
 
 
 app = FastAPI(title="OrthoSight API")
@@ -135,7 +135,7 @@ def get_decision_tree(request: DecisionTreeRequest) -> DecisionTreeResponse:
     diagnosis: DiagnosisNode | None = None
     if isinstance(node, DiagnosisNode) and next_node is None:
         diagnosis = node
-    elif isinstance(next_node, DiagnosisNode) and decision_tree.get_next_node(next_node.id) is None:
+    elif isinstance(next_node, DiagnosisNode) and next_node.handoff is None:
         diagnosis = next_node
 
     return DecisionTreeResponse(

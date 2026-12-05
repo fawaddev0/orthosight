@@ -12,7 +12,7 @@ class InvalidTreeError(DecisionTreeError):
 class InvalidLayerError(DecisionTreeError):
     """A requested layer does not exist."""
 
-    def __init__(self, layer_id: int) -> None:
+    def __init__(self, layer_id: int | str) -> None:
         super().__init__(f"Layer {layer_id} does not exist")
 
 
