@@ -70,3 +70,13 @@ test('ignores a decision response that arrives after restart', async () => {
   expect(result.current.step?.node.id).toBe('0100');
   expect(result.current.history).toHaveLength(0);
 });
+test('ignores a saved assessment loaded after starting over', async () => {
+  const saved = {version:1 as const, origin:'https://orthosight.vercel.app/api', step:{node:first.node, context:first.patientContext, answers:[], questionnaires:[]}, history:[], draft:{profile:{}, flags:[], ratings:{}}, plan:null};
+  let resolveLoad: (value: typeof saved) => void = () => {};
+  jest.mocked(loadSnapshot).mockImplementationOnce(() => new Promise(resolve => {resolveLoad = resolve;}));
+  const {result} = await renderHook(() => useAssessment());
+  await act(async () => {await result.current.start();});
+  await act(async () => {resolveLoad(saved);});
+  expect(result.current.step?.node.id).toBe('0100');
+  expect(result.current.saved).toBeNull();
+});

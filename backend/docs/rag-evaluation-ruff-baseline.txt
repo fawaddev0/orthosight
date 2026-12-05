@@ -1,0 +1,52 @@
+src/rag/book_preprocessor.py:1:1: EXE001 Shebang is present but file is not executable
+src/rag/book_preprocessor.py:35:1: I001 [*] Import block is un-sorted or un-formatted
+src/rag/book_preprocessor.py:43:24: F401 [*] `statistics.median` imported but unused
+src/rag/book_preprocessor.py:117:9: ISC004 Unparenthesized implicit string concatenation in collection
+src/rag/book_preprocessor.py:136:9: ISC004 Unparenthesized implicit string concatenation in collection
+src/rag/book_preprocessor.py:151:40: UP037 [*] Remove quotes from type annotation
+src/rag/book_preprocessor.py:197:81: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:242:13: SIM102 Use a single `if` statement instead of nested `if` statements
+src/rag/book_preprocessor.py:337:20: BLE001 Do not catch blind exception: `Exception`
+src/rag/book_preprocessor.py:374:20: BLE001 Do not catch blind exception: `Exception`
+src/rag/book_preprocessor.py:383:96: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:390:20: BLE001 Do not catch blind exception: `Exception`
+src/rag/book_preprocessor.py:465:74: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:482:81: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:488:17: SIM114 [*] Combine `if` branches using logical `or` operator
+src/rag/book_preprocessor.py:496:13: SIM102 Use a single `if` statement instead of nested `if` statements
+src/rag/book_preprocessor.py:510:64: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:549:68: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:644:20: RUF007 Prefer `itertools.pairwise()` over `zip()` when iterating over successive pairs
+src/rag/book_preprocessor.py:716:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+src/rag/book_preprocessor.py:716:12: BLE001 Do not catch blind exception: `Exception`
+src/rag/book_preprocessor.py:723:44: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:739:45: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:743:36: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:756:88: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:774:33: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:792:98: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:806:44: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:807:32: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:816:100: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:820:56: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:832:9: SIM102 Use a single `if` statement instead of nested `if` statements
+src/rag/book_preprocessor.py:844:13: F841 Local variable `q` is assigned to but never used
+src/rag/book_preprocessor.py:862:133: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:907:5: SIM103 Return the condition directly
+src/rag/book_preprocessor.py:917:30: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:919:76: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:920:30: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:930:113: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:969:113: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:1021:100: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:1033:44: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:1164:109: FURB167 [*] Use of regular expression alias `re.I`
+src/rag/book_preprocessor.py:1241:9: FURB122 [*] Use of `f.write` in a for loop
+src/rag/book_preprocessor.py:1250:9: FURB122 [*] Use of `f.write` in a for loop
+src/rag/book_preprocessor.py:1253:9: FURB122 [*] Use of `f.write` in a for loop
+src/rag/book_preprocessor.py:1279:13: FURB122 [*] Use of `f.write` in a for loop
+src/rag/book_preprocessor.py:1339:16: BLE001 Do not catch blind exception: `Exception`
+src/rag/cloudflare_ai.py:43:5: UP047 Generic function `_post` should use type parameters
+src/rag/retriever.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+Found 50 errors.
+[*] 34 fixable with `--fix` (6 unsafe fixes available with `--fix --unsafe-fixes`).

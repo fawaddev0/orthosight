@@ -34,7 +34,8 @@ export function useAssessment() {
   useEffect(() => {
     let active = true;
     const revisionRef = revision;
-    void loadSnapshot().then(value => { if (!active) return; if (value) { setSaved(value); setHydrating(false); } else void start(); }).catch(() => { if (active) { setHydrating(false); setStorageError(true); setError('Saved assessment could not be opened. You can discard it and start a new assessment.'); } });
+    const loadRevision = revision.current;
+    void loadSnapshot().then(value => { if (!active || revision.current !== loadRevision) return; if (value) { setSaved(value); setHydrating(false); } else void start(); }).catch(() => { if (active && revision.current === loadRevision) { setHydrating(false); setStorageError(true); setError('Saved assessment could not be opened. You can discard it and start a new assessment.'); } });
     return () => { active = false; revisionRef.current++; };
   }, [start]);
   const recoverStorage = async () => {

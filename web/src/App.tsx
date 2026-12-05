@@ -63,10 +63,22 @@ interface ExercisePlanExercise {
   evidence_quote: string
 }
 
+type RehabPhase = 'protection' | 'controlled_motion' | 'return_to_function'
+
+interface ExercisePlanPrecaution {
+  text: string
+  source_section_id: string
+  source_book: string
+  source_page_start: number
+  source_page_end: number
+  evidence_quote: string
+}
+
 interface ExercisePlanResponse {
   condition_id: string
   status: 'ready' | 'insufficient_evidence'
   exercises: ExercisePlanExercise[]
+  precautions?: ExercisePlanPrecaution[]
 }
 
 interface DecisionTreeResponse { node: DecisionNode; nextNode: DecisionNode | null; patientContext: PatientContext }
@@ -83,6 +95,7 @@ async function requestExercisePlan(
   diagnosis: DiagnosisNode,
   patientHistory: string,
   questionnaire: AnswerRecord[],
+  rehabPhase?: RehabPhase | null,
 ): Promise<ExercisePlanResponse> {
   const endpoint = `${apiBaseUrl}/api/exercise-plan`
   const response = await fetch(endpoint, {
@@ -91,6 +104,7 @@ async function requestExercisePlan(
     body: JSON.stringify({
       diagnosis,
       patient_history: patientHistory,
+      rehab_phase: rehabPhase,
       questionnaire: questionnaire.map((item) => ({
         question_id: item.questionId,
         question: item.question,

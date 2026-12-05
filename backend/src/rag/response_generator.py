@@ -14,7 +14,13 @@ from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from decision_tree.models import DiagnosisNode
-from rag.retriever import CONDITION_QUERIES, RESULT_LIMIT, RetrievedSection, retrieve
+from rag.retriever import (
+    CONDITION_QUERIES,
+    RESULT_LIMIT,
+    RehabPhase,
+    RetrievedSection,
+    retrieve,
+)
 
 logger = logging.getLogger(__name__)
 DEFAULT_MODEL_ID = "gemini-3.1-flash-lite"
@@ -57,8 +63,10 @@ SYSTEM_PROMPT = (
     "instructions, sets, and reps only when the quote states them. Use null for unavailable "
     "sets or reps and an empty string for unavailable instructions. Do not choose postoperative "
     "protocols. If evidence or patient context does not support an exercise, omit it. "
+    "Include source-supported precautions using exact source wording and quote. "
     "Return JSON only: {\"exercises\":[{\"name\":\"\",\"sets\":null,\"reps\":null,"
-    "\"instructions\":\"\",\"source_section_id\":\"\",\"evidence_quote\":\"\"}]}. "
+    "\"instructions\":\"\",\"source_section_id\":\"\",\"evidence_quote\":\"\"}],"
+    "\"precautions\":[{\"text\":\"\",\"source_section_id\":\"\",\"evidence_quote\":\"\"}]}. "
     "Return {\"exercises\":[]} when no supported exercise exists."
 )
 GEMINI_RESPONSE_SCHEMA: dict[str, object] = {
@@ -91,6 +99,24 @@ GEMINI_RESPONSE_SCHEMA: dict[str, object] = {
 }
 
 
+properties = GEMINI_RESPONSE_SCHEMA["properties"]
+if not isinstance(properties, dict):
+    raise TypeError("Invalid Gemini response schema")
+properties["precautions"] = {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {
+                "text": {"type": "string"},
+                "source_section_id": {"type": "string"},
+                "evidence_quote": {"type": "string"},
+            },
+            "required": ["text", "source_section_id", "evidence_quote"],
+        },
+}
+GEMINI_RESPONSE_SCHEMA["required"] = ["exercises", "precautions"]
+
+
 class QuestionnaireResponse(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -103,6 +129,7 @@ class AnswerRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     diagnosis: DiagnosisNode
+    rehab_phase: RehabPhase | None = None
     patient_history: str = Field(min_length=1)
     questionnaire: list[QuestionnaireResponse] = Field(min_length=1)
 
@@ -118,10 +145,19 @@ class ExerciseProposal(BaseModel):
     evidence_quote: str = Field(min_length=1)
 
 
+class PrecautionProposal(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    text: str = Field(min_length=1)
+    source_section_id: str = Field(min_length=1)
+    evidence_quote: str = Field(min_length=1)
+
+
 class ProposalBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     exercises: list[ExerciseProposal]
+    precautions: list[PrecautionProposal] = Field(default_factory=list)
 
 
 class Exercise(BaseModel):
@@ -138,12 +174,24 @@ class Exercise(BaseModel):
     evidence_quote: str
 
 
+class Precaution(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    text: str
+    source_section_id: str
+    source_book: str
+    source_page_start: int
+    source_page_end: int
+    evidence_quote: str
+
+
 class PlanResponse(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     condition_id: str
     status: Literal["ready", "insufficient_evidence"]
     exercises: list[Exercise]
+    precautions: list[Precaution] = Field(default_factory=list)
 
 
 class Generator(Protocol):
@@ -252,6 +300,9 @@ def _conservative_section(hit: RetrievedSection, condition_id: str) -> bool:
 def _support_rejection_reason(
     proposal: ExerciseProposal, source: RetrievedSection
 ) -> str | None:
+    name = _fold(proposal.name)
+    if "passive joint mobilization" in name and "self" not in name:
+        return "therapist_administered_technique"
     quote = _fold(proposal.evidence_quote)
     if len(proposal.evidence_quote) > MAX_QUOTE_CHARS:
         return "quote_too_long"
@@ -275,6 +326,7 @@ def _supported(proposal: ExerciseProposal, source: RetrievedSection) -> bool:
 def _prompt(request: AnswerRequest, hits: list[RetrievedSection]) -> str:
     return json.dumps({
         "diagnosis": request.diagnosis.model_dump(by_alias=True),
+        **({"rehab_phase": request.rehab_phase} if request.rehab_phase is not None else {}),
         "patient_history": request.patient_history,
         "questionnaire": [response.model_dump() for response in request.questionnaire],
         "evidence": [
@@ -294,14 +346,17 @@ def _prompt(request: AnswerRequest, hits: list[RetrievedSection]) -> str:
 def generate_plan(
     request: AnswerRequest,
     *,
-    retrieve_sections: Callable[[str], list[RetrievedSection]] = retrieve,
+    retrieve_sections: Callable[[str], list[RetrievedSection]] | None = None,
     generator: Generator | None = None,
 ) -> PlanResponse:
     """Use full questionnaire and accept exercises with source-verified names."""
     condition_id = request.diagnosis.id
     if condition_id not in CONDITION_QUERIES:
         raise ValueError(f"Unsupported diagnosis: {condition_id}")
-    retrieved = retrieve_sections(condition_id)
+    retrieved = (
+        retrieve(condition_id, rehab_phase=request.rehab_phase)
+        if retrieve_sections is None else retrieve_sections(condition_id)
+    )
     conservative_hits = [
         hit for hit in retrieved
         if _conservative_section(hit, condition_id)
@@ -392,7 +447,8 @@ def generate_plan(
     }, separators=(",", ":")))
     raw = generator.generate(SYSTEM_PROMPT, prompt)
     try:
-        proposals = ProposalBatch.model_validate_json(raw).exercises
+        batch = ProposalBatch.model_validate_json(raw)
+        proposals = batch.exercises
     except (ValidationError, ValueError) as exc:
         logger.info("%s", json.dumps({
             "event": "rag_gemini_output_invalid",
@@ -468,6 +524,27 @@ def generate_plan(
             source_page_end=source.section.page_end,
             evidence_quote=evidence_quote,
         ))
+    precautions: list[Precaution] = []
+    seen_precautions: set[str] = set()
+    for precaution_proposal in batch.precautions:
+        source = by_id.get(precaution_proposal.source_section_id)
+        if source is None:
+            continue
+        quote = _fold(precaution_proposal.evidence_quote)
+        text = _fold(precaution_proposal.text)
+        if (len(precaution_proposal.evidence_quote) > MAX_QUOTE_CHARS or not quote
+            or quote not in _fold(source.section.text) or text not in quote
+            or text in seen_precautions):
+            continue
+        seen_precautions.add(text)
+        precautions.append(Precaution(
+            text=precaution_proposal.text,
+            source_section_id=source.section.section_id,
+            source_book=source.section.book,
+            source_page_start=source.section.page_start,
+            source_page_end=source.section.page_end,
+            evidence_quote=precaution_proposal.evidence_quote,
+        ))
     if not exercises:
         logger.warning("%s", json.dumps({
             "event": "rag_plan_completed",
@@ -480,7 +557,7 @@ def generate_plan(
             "duplicate_proposal_count": duplicate_count,
             "exercise_count": 0,
         }, separators=(",", ":")))
-        return empty
+        return PlanResponse(condition_id=condition_id, status="insufficient_evidence", exercises=[], precautions=precautions)
     logger.info("%s", json.dumps({
         "event": "rag_plan_completed",
         "condition_id": condition_id,
@@ -492,4 +569,4 @@ def generate_plan(
         "duplicate_proposal_count": duplicate_count,
         "exercise_count": len(exercises),
     }, separators=(",", ":")))
-    return PlanResponse(condition_id=condition_id, status="ready", exercises=exercises)
+    return PlanResponse(condition_id=condition_id, status="ready", exercises=exercises, precautions=precautions)
