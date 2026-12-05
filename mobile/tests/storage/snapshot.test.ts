@@ -1,6 +1,7 @@
 import { parseSnapshot } from '../../src/storage/repository';
+import { apiBase } from '../../src/api/client';
 import cases from '../fixtures/decision-cases.json';
-const snapshot = () => ({version:1, origin:'https://orthosight.vercel.app/api', step:{node:cases.cases[0]?.response.node, context:{}, answers:[], questionnaires:[]}, history:[], draft:{profile:{}, flags:[], ratings:{}}, plan:null});
+const snapshot = () => ({version:1, origin:apiBase, step:{node:cases.cases[0]?.response.node, context:{}, answers:[], questionnaires:[]}, history:[], draft:{profile:{}, flags:[], ratings:{}}, plan:null});
 test('accepts a compatible snapshot', () => { expect(parseSnapshot(snapshot()).step.node.id).toBe('0100'); });
 test('rejects corrupt drafts and a changed API origin', () => {
   expect(() => parseSnapshot({...snapshot(), draft:{profile:{}, flags:[3], ratings:{}}})).toThrow();

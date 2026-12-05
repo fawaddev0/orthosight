@@ -12,11 +12,11 @@ from typing import Literal, Protocol
 import numpy as np
 from numpy.typing import NDArray
 from qdrant_client import QdrantClient, models
+from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
 from rag.cloudflare_ai import RERANKER_MODEL
 from rag.cloudflare_ai import rerank as cloudflare_rerank
 from rag.embedding_generator import (
-    ACTIVE_ALIAS,
     ACTIVE_COLLECTION,
     BGE_QUERY_PREFIX,
     EMBED_MODEL,
@@ -35,6 +35,11 @@ ALLOWED_BOOKS = (
     "shoulder_joint_pathologies",
     "shoulder_rotatory_cuff",
 )
+CONDITION_BOOKS = {
+    "4810": ("UCSF Adhesive Capsulitis",),
+    "4820": ("AAOS Shoulder Conditioning 2026",),
+    "4910": ("AAOS Shoulder Conditioning 2026",),
+}
 CONDITION_QUERIES = {
     "4810": (
         "Frozen shoulder adhesive capsulitis conservative home exercises stretching range of "
@@ -46,6 +51,7 @@ CONDITION_QUERIES = {
         "or self-assisted shoulder range of motion; multiple-angle muscle setting; protected "
         "stabilization exercises; rotator cuff, biceps, and scapular muscles."
     ),
+    "4910": "Rotator cuff gentle pain-free pendulum range of motion without weights before evaluation",
 }
 
 
@@ -53,6 +59,7 @@ RehabPhase = Literal["protection", "controlled_motion", "return_to_function"]
 PHASE_CONDITIONS = {
     "4810": "Frozen shoulder adhesive capsulitis conservative rehabilitation home exercise",
     "4820": "Rotator cuff tendinopathy subacromial impingement conservative rehabilitation home exercise",
+    "4910": "Rotator cuff gentle pain-free pendulum range of motion without weights",
 }
 PHASE_INTENTS: dict[RehabPhase, str] = {
     "protection": "protection phase pain-free gentle protected motion inflammation precautions",
@@ -165,7 +172,7 @@ def retrieve(
     if condition_id not in CONDITION_QUERIES:
         raise ValueError(f"Unsupported diagnosis: {condition_id}")
     if client is None:
-        client = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ.get("QDRANT_API_KEY"))
+        client = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ.get("QDRANT_API_KEY"), timeout=30)
     if embedder is None:
         embedder = _load_embedder()
     if reranker is None:
@@ -174,9 +181,9 @@ def retrieve(
     query = build_retrieval_query(condition_id, rehab_phase)
     vector = embedder.encode(BGE_QUERY_PREFIX + query, normalize_embeddings=True).tolist()
     book_filter = models.Filter(must=[
-        models.FieldCondition(key="book", match=models.MatchAny(any=list(ALLOWED_BOOKS)))
+        models.FieldCondition(key="book", match=models.MatchAny(any=list(CONDITION_BOOKS[condition_id])))
     ])
-    collection = ACTIVE_ALIAS if client.collection_exists(ACTIVE_ALIAS) else ACTIVE_COLLECTION
+    collection = ACTIVE_COLLECTION
     logger.info("%s", json.dumps({
         "event": "rag_retrieval_started",
         "condition_id": condition_id,
@@ -188,13 +195,25 @@ def retrieve(
         "qdrant_vector_payload_requested": False,
         "qdrant_limit": QDRANT_SEARCH_LIMIT,
     }, separators=(",", ":")))
-    points = client.query_points(
-        collection,
-        query=vector,
-        query_filter=book_filter,
-        limit=QDRANT_SEARCH_LIMIT,
-        with_payload=True,
-    ).points
+    for attempt in range(2):
+        try:
+            points = client.query_points(
+                collection,
+                query=vector,
+                query_filter=book_filter,
+                limit=QDRANT_SEARCH_LIMIT,
+                with_payload=True,
+                timeout=30,
+            ).points
+            break
+        except ResponseHandlingException:
+            if attempt:
+                raise
+        except UnexpectedResponse as exc:
+            if attempt or exc.status_code is None or (exc.status_code != 429 and exc.status_code < 500):
+                raise
+    else:
+        raise RuntimeError("Qdrant retry failed")
     logger.info("%s", json.dumps({
         "event": "rag_qdrant_candidates_fetched",
         "condition_id": condition_id,
@@ -204,6 +223,8 @@ def retrieve(
     sections: list[IndexedSection] = []
     seen_sections: set[str] = set()
     for point in points:
+        if condition_id == "4910" and (point.payload or {}).get("exercise_number") != 1:
+            continue
         section = _section_from_payload(dict(point.payload or {}))
         if section.section_id not in seen_sections:
             seen_sections.add(section.section_id)

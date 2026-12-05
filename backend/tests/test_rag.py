@@ -139,13 +139,13 @@ class _Reranker:
 
 def test_retrieve_reranks_full_sections_and_excludes_surgical_book() -> None:
     client = QdrantClient(":memory:")
-    client.create_collection(ACTIVE_ALIAS, vectors_config=models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE))
+    client.create_collection("physio_v3", vectors_config=models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE))
     for rank in range(6):
-        client.upsert(ACTIVE_ALIAS, points=[models.PointStruct(
+        client.upsert("physio_v3", points=[models.PointStruct(
             id=rank + 1,
             vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
             payload={
-                "book": "shoulder_rotatory_cuff",
+                "book": "AAOS Shoulder Conditioning 2026",
                 "section_id": f"section-{rank}",
                 "heading_path": ["Rotator cuff", "Exercise"],
                 "text": f"Rotator cuff home exercise. Full sentence. rank {rank}",
@@ -153,7 +153,7 @@ def test_retrieve_reranks_full_sections_and_excludes_surgical_book() -> None:
                 "page_end": 1,
             },
         )])
-    client.upsert(ACTIVE_ALIAS, points=[models.PointStruct(
+    client.upsert("physio_v3", points=[models.PointStruct(
         id=20,
         vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
         payload={
@@ -196,7 +196,7 @@ def test_section_payload_uses_complete_parent_text_and_stable_parent_id() -> Non
 
 def test_retrieve_rejects_referral_diagnosis_before_search() -> None:
     with pytest.raises(ValueError, match="Unsupported diagnosis"):
-        retrieve("4910")
+        retrieve("9999")
 
 
 def test_tendon_impingement_query_targets_conservative_exercise_evidence() -> None:
@@ -296,7 +296,7 @@ def test_answer_rejects_unsupported_or_missing_dosage(sets: int, reps: int | Non
 
 def test_answer_rejects_referral_diagnosis_before_retrieval() -> None:
     with pytest.raises(ValueError, match="Unsupported diagnosis"):
-        generate_plan(_answer_request("4910"), retrieve_sections=lambda condition: [_exercise_hit()])
+        generate_plan(_answer_request("9999"), retrieve_sections=lambda condition: [_exercise_hit()])
 
 
 def test_answer_rejects_postoperative_exercise_for_conservative_diagnosis() -> None:
@@ -637,3 +637,17 @@ def test_protection_query_retains_acute_conservative_evidence_terms() -> None:
     query = build_retrieval_query("4820", "protection").casefold()
     assert "pendulum exercises without weights" in query
     assert "multiple-angle muscle setting" in query
+
+
+def test_aaos_repetitions_label_supports_verified_dosage() -> None:
+    hit = _exercise_hit()
+    source = '1. Pendulum exercise\nRepetitions\n2 sets of 10\nTip Move gently.'
+    hit = RetrievedSection(section=hit.section.model_copy(update={'text': source}), score=hit.score)
+    generator = _Generator({'exercises': [{
+        'name': 'Pendulum exercise', 'sets': 2, 'reps': 10,
+        'instructions': '', 'source_section_id': 'exercise-1',
+        'evidence_quote': '1. Pendulum exercise\nRepetitions\n2 sets of 10',
+    }]})
+    plan = generate_plan(_answer_request(), retrieve_sections=lambda condition: [hit], generator=generator)
+    assert plan.status == 'ready'
+    assert plan.exercises[0].sets == 2 and plan.exercises[0].reps == 10

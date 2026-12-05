@@ -38,6 +38,7 @@ NON_CONSERVATIVE_TERMS = (
 CONDITION_TERMS = {
     "4810": ("adhesive capsulitis", "frozen shoulder"),
     "4820": ("rotator cuff", "subacromial impingement"),
+    "4910": ("rotator cuff",),
 }
 GENERIC_HOME_ACTIVITY_TERMS = (
     "home exercise",
@@ -60,8 +61,10 @@ SYSTEM_PROMPT = (
     "source sentence that supports the name. Never rename, "
     "summarize, or combine source activities. Return each distinct exercise stated in the "
     "evidence, up to six, but do not return alternate names for the same movement. Include "
-    "instructions, sets, and reps only when the quote states them. Use null for unavailable "
-    "sets or reps and an empty string for unavailable instructions. Do not choose postoperative "
+    "instructions, sets, and reps only when the quote states them. The quote must be an exact "
+    "contiguous excerpt including both the exercise name and any supplied sets and reps. "
+    "If that is impossible, set both sets and reps to null; never supply just one. "
+    "Use an empty string for unavailable instructions. Do not choose postoperative "
     "protocols. If evidence or patient context does not support an exercise, omit it. "
     "Include source-supported precautions using exact source wording and quote. "
     "Return JSON only: {\"exercises\":[{\"name\":\"\",\"sets\":null,\"reps\":null,"
@@ -225,7 +228,7 @@ class GeminiGenerator:
                 response_mime_type="application/json",
                 response_json_schema=GEMINI_RESPONSE_SCHEMA,
                 temperature=0.0,
-                max_output_tokens=1024,
+                max_output_tokens=4096,
             ),
         )
         if response.text is None:
@@ -240,7 +243,8 @@ def _fold(text: str) -> str:
 def _dose_pattern(sets: int, reps: int) -> re.Pattern[str]:
     return re.compile(
         rf"\b{sets}\s+sets?\s+(?:of\s+)?{reps}\s+(?:reps?|repetitions?)\b"
-        rf"|\b{sets}\s*[x×]\s*{reps}\s+(?:reps?|repetitions?)\b",
+        rf"|\b{sets}\s*[x×]\s*{reps}\s+(?:reps?|repetitions?)\b"
+        rf"|\brepetitions\s+{sets}\s+sets?\s+of\s+{reps}\b",
         re.IGNORECASE,
     )
 

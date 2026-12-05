@@ -14,6 +14,15 @@ test('loads root after storage hydration and saves it', async () => {
   expect(decision).toHaveBeenCalledWith({});
   expect(saveSnapshot).toHaveBeenCalled();
 });
+test('logs the underlying error when assessment startup fails', async () => {
+  const error = new Error('network unavailable');
+  const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+  jest.mocked(decision).mockRejectedValueOnce(error);
+  const {result} = await renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.error).toBeTruthy());
+  expect(log).toHaveBeenCalledWith('Could not start assessment:', error);
+  log.mockRestore();
+});
 test('keeps current step and draft after failed submission', async () => {
   const {result} = await renderHook(() => useAssessment());
   await waitFor(() => expect(result.current.step?.node.id).toBe('0100'));

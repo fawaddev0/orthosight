@@ -20,7 +20,7 @@ export function useAssessment() {
   const current = useRef<Snapshot | null>(null);
   const persist = useCallback((next: Snapshot) => {
     current.current = next; setSnapshot(next);
-    void saveSnapshot(next).then(() => setSaveError(null)).catch(() => setSaveError('Could not save your assessment on this device. Keep the app open and try again.'));
+    void saveSnapshot(next).then(() => setSaveError(null)).catch((error: unknown) => { console.error('Could not save assessment:', error); setSaveError('Could not save your assessment on this device. Keep the app open and try again.'); });
   }, []);
   const start = useCallback(async () => {
     const id = ++revision.current; needsVerification.current = false; setRetryRequest(null); pending.current = true; setBusy(true); setError(null); setSaved(null); current.current = null; setSnapshot(null);
@@ -28,14 +28,14 @@ export function useAssessment() {
       await deleteSnapshot();
       const result = await decision({});
       if (id === revision.current) persist({version:1, origin:apiBase, step:{node:result.node, context:result.patientContext, answers:[], questionnaires:[]}, history:[], draft:emptyDraft(), plan:null});
-    } catch { if (id === revision.current) setError('We could not start the assessment or clear saved progress. Please try again.'); }
+    } catch (error) { console.error('Could not start assessment:', error); if (id === revision.current) setError('We could not start the assessment or clear saved progress. Please try again.'); }
     finally { if (id === revision.current) { pending.current = false; setBusy(false); setHydrating(false); } }
   }, [persist]);
   useEffect(() => {
     let active = true;
     const revisionRef = revision;
     const loadRevision = revision.current;
-    void loadSnapshot().then(value => { if (!active || revision.current !== loadRevision) return; if (value) { setSaved(value); setHydrating(false); } else void start(); }).catch(() => { if (active && revision.current === loadRevision) { setHydrating(false); setStorageError(true); setError('Saved assessment could not be opened. You can discard it and start a new assessment.'); } });
+    void loadSnapshot().then(value => { if (!active || revision.current !== loadRevision) return; if (value) { setSaved(value); setHydrating(false); } else void start(); }).catch((error: unknown) => { console.error('Could not load saved assessment:', error); if (active && revision.current === loadRevision) { setHydrating(false); setStorageError(true); setError('Saved assessment could not be opened. You can discard it and start a new assessment.'); } });
     return () => { active = false; revisionRef.current++; };
   }, [start]);
   const recoverStorage = async () => {
@@ -47,7 +47,8 @@ export function useAssessment() {
       setStorageError(false);
       pending.current = false;
       await start();
-    } catch {
+    } catch (error) {
+      console.error('Could not discard saved assessment:', error);
       if (id === revision.current) setError('Could not discard the unreadable assessment. Check device storage and try again.');
     } finally { if (id === revision.current) { pending.current = false; setBusy(false); } }
   };
@@ -87,7 +88,7 @@ export function useAssessment() {
       const records = recordsFor(state.step.node, payload);
       const step: Step = {node:result.nextNode, context:result.patientContext, answers:[...state.step.answers, ...records.answers], questionnaires:[...state.step.questionnaires, ...records.questionnaires]};
       if (id === revision.current) { setRetryRequest(null); persist({...state, step, history:[...state.history, {...state.step, request:payload}], draft:emptyDraft(), plan:null}); }
-    } catch { if (id === revision.current) setError(needsVerification.current ? 'Could not verify saved progress. Retry when online; if the assessment has changed, start over.' : 'We could not load this step. Please try again.'); }
+    } catch (error) { console.error('Could not advance assessment:', error); if (id === revision.current) setError(needsVerification.current ? 'Could not verify saved progress. Retry when online; if the assessment has changed, start over.' : 'We could not load this step. Please try again.'); }
     finally { if (id === revision.current) { pending.current = false; setBusy(false); } }
   };
   const back = () => {
@@ -101,7 +102,7 @@ export function useAssessment() {
   const retrySave = () => { if (current.current) persist(current.current); };
   const loadPlan = async () => {
     const state = current.current;
-    if (!state || state.step.node.type !== 'diagnosis' || !['4810','4820'].includes(state.step.node.id) || pending.current) return;
+    if (!state || state.step.node.type !== 'diagnosis' || !['4810','4820','4910'].includes(state.step.node.id) || pending.current) return;
     const id = ++revision.current; pending.current = true; setBusy(true); setError(null);
     try {
       await verifySavedPath(state);
@@ -109,7 +110,7 @@ export function useAssessment() {
       needsVerification.current = false;
       const plan = await exercisePlan({diagnosis:state.step.node, patient_history:state.step.answers.map(item => `${item.question}: ${item.answer}`).join('\n'), questionnaire:state.step.questionnaires});
       if (id === revision.current) persist({...state, plan});
-    } catch { if (id === revision.current) setError(needsVerification.current ? 'Could not verify saved progress. Retry when online or start over.' : 'Could not find recommendations. Please try again.'); }
+    } catch (error) { console.error('Could not load recommendations:', error); if (id === revision.current) setError(needsVerification.current ? 'Could not verify saved progress. Retry when online or start over.' : 'Could not find recommendations. Please try again.'); }
     finally { if (id === revision.current) { pending.current = false; setBusy(false); } }
   };
   return {step:snapshot?.step ?? null, history:snapshot?.history ?? [], draft:snapshot?.draft ?? emptyDraft(), plan:snapshot?.plan ?? null, saved, hydrating, busy, error, storageError, saveError, canRetry: !!retryRequest, retry, retrySave, start, recoverStorage, resume, advance, back, setDraft, loadPlan};
