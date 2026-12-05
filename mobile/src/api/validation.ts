@@ -19,7 +19,7 @@ export function isNode(value: unknown): value is Node {
   }
 }
 export function parseDecisionResponse(value: unknown): DecisionResponse {
-  if (!object(value) || !isNode(value.node) || (value.nextNode !== null && !isNode(value.nextNode)) || typeof value.complete !== 'boolean' || (value.diagnosis !== null && (!isNode(value.diagnosis) || value.diagnosis.type !== 'diagnosis')) || (value.route !== null && (!object(value.route) || typeof value.route.sourceNodeId !== 'string' || typeof value.route.targetNodeId !== 'string' || !optionalString(value.route.answer))) || !object(value.patientContext) || !Object.values(value.patientContext).every((x) => typeof x === 'string' || strings(x))) throw new Error('The server returned an incompatible assessment.');
+  if (!object(value) || !isNode(value.node) || (value.nextNode !== null && !isNode(value.nextNode)) || typeof value.complete !== 'boolean' || (value.diagnosis !== null && (!isNode(value.diagnosis) || value.diagnosis.type !== 'diagnosis')) || (value.route !== null && (!object(value.route) || typeof value.route.sourceNodeId !== 'string' || typeof value.route.targetNodeId !== 'string' || !optionalString(value.route.answer))) || !object(value.patientContext) || !Object.values(value.patientContext).every((x) => typeof x === 'string' || typeof x === 'boolean' || strings(x))) throw new Error('The server returned an incompatible assessment.');
   return value as DecisionResponse;
 }
 export function parsePlan(value: unknown): import('./contracts').Plan {

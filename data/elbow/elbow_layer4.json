@@ -1,0 +1,378 @@
+{
+  "id": "elbow_4",
+  "region": "elbow",
+  "conditionScope": "Lateral Elbow Tendinopathy (Tennis Elbow) & Medial Elbow Tendinopathy (Golfer's Elbow)",
+  "version": "2.0.0",
+  "rootNodeId": "E4100",
+  "nodes": {
+    "E4100": {
+      "id": "E4100",
+      "type": "questionnaire_eval",
+      "title": "Daily Arm & Gripping Function Check (Tennis Elbow)",
+      "questionText": "Automated evaluation of overall daily arm, gripping, and elbow function (QuickDASH).",
+      "questionnaire_id": "QuickDASH",
+      "options": [
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday gripping and lifting.",
+          "nextNodeId": "E4110"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with chores, work, or lifting.",
+          "nextNodeId": "E4110"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "E4920"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "score >= 45",
+          "nextNodeId": "E4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E4110"
+        }
+      ]
+    },
+    "E4110": {
+      "id": "E4110",
+      "type": "question",
+      "title": "Past Home Exercise & Symptom Timeline (Outer Elbow)",
+      "questionText": "How long have you been doing structured forearm exercises for this outer elbow pain?",
+      "patientText": "Per the BESS Clinical Practice Guideline, most people improve within 3 months of guided exercise, while persistent pain after 6 to 12 weeks warrants an in-person physiotherapy check.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Less than 6 weeks (or I have not started a structured forearm program yet).",
+          "nextNodeId": "E4120"
+        },
+        {
+          "value": "2",
+          "label": "6 weeks or more of consistent forearm strengthening without clear improvement.",
+          "nextNodeId": "E4920"
+        }
+      ]
+    },
+    "E4400": {
+      "id": "E4400",
+      "type": "questionnaire_eval",
+      "title": "Daily Arm & Gripping Function Check (Golfer's Elbow)",
+      "questionText": "Automated evaluation of overall daily arm, gripping, and elbow function (QuickDASH).",
+      "questionnaire_id": "QuickDASH",
+      "options": [
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday gripping and lifting.",
+          "nextNodeId": "E4410"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with chores, work, or lifting.",
+          "nextNodeId": "E4410"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "E4920"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "score >= 45",
+          "nextNodeId": "E4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E4410"
+        }
+      ]
+    },
+    "E4410": {
+      "id": "E4410",
+      "type": "question",
+      "title": "Past Home Exercise & Symptom Timeline (Inner Elbow)",
+      "questionText": "How long have you been doing structured inner-forearm exercises for this pain?",
+      "patientText": "Most uncomplicated inner elbow tendon strains respond well to 3-phase conservative rehab, while persistent symptoms after 6 to 12+ weeks of consistent exercise should be reviewed in person.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Less than 6 weeks (or I have not started a structured forearm program yet).",
+          "nextNodeId": "E4420"
+        },
+        {
+          "value": "2",
+          "label": "6 weeks or more of consistent forearm strengthening without clear improvement.",
+          "nextNodeId": "E4920"
+        }
+      ]
+    },
+    "E4300": {
+      "id": "E4300",
+      "type": "questionnaire_eval",
+      "title": "Daily Arm & Gripping Function Check (General Elbow)",
+      "questionText": "Automated evaluation of overall daily arm and elbow function (QuickDASH).",
+      "questionnaire_id": "QuickDASH",
+      "options": [
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks.",
+          "nextNodeId": "E4310"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with everyday tasks.",
+          "nextNodeId": "E4310"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks.",
+          "nextNodeId": "E4920"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "score >= 45",
+          "nextNodeId": "E4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E4310"
+        }
+      ]
+    },
+    "E4810": {
+      "id": "E4810",
+      "type": "diagnosis",
+      "title": "Home Exercise Plan: Outer Elbow Tendon Strain (Tennis Elbow)",
+      "patientTitle": "Your Plan: Gradual Forearm Strengthening for Outer Elbow Tendon Strain",
+      "primaryDiagnosis": "Outer elbow tendon strain (commonly called tennis elbow, though over 90% of cases come from everyday work, DIY, or typing rather than sports) has a strong natural recovery rate—around 80 to 90% of people improve within a year, and progressive forearm strengthening speeds up pain relief and grip recovery.",
+      "clinicalName": "Conservative Home Program - Lateral Elbow Tendinopathy (BESS CPG Aligned)",
+      "nextSteps": [
+        "Modify gripping habits without total arm rest: lift bags, kettles, or pans with your palm facing UP and elbows tucked close, and take brief breaks from repetitive gripping or mouse/keyboard strain.",
+        "Progressive wrist extensor strengthening (3 sets of 8 to 15 reps, 3 to 4 times per week): start with gentle 30 to 45-second static (isometric) holds (3 to 5 reps at light-to-moderate effort) if pain flares easily, then progress to slow palm-down wrist lifts with a light weight (3 seconds lifting up, 3 seconds slowly lowering down).",
+        "Once baseline irritability settles, optionally add gentle straight-elbow wrist stretches (hold gentle downward and upward wrist stretches for 15 to 30 seconds, 3 sets) plus shoulder-blade squeezes and light rotator cuff strengthening to offload the forearm.",
+        "Keep exercise discomfort mild (no more than 3 out of 10) and make sure it settles within 24 hours.",
+        "Optional short-term relief: a forearm counterforce strap worn 2 to 3 finger-widths below the outer elbow bump during gripping tasks, or topical anti-inflammatory gel for up to 4 weeks (check with a pharmacist or doctor first). Avoid steroid (cortisone) injections, as guidelines warn they increase recurrence and delay long-term healing.",
+        "Re-evaluate after 6 to 12 weeks: book an in-person physiotherapy visit if pain or gripping weakness has not clearly improved.",
+        "Optionally use ice for 10 to 15 minutes after flares."
+      ],
+      "differentials": [
+        "Persistent tendon irritation needing hands-on physio",
+        "Mild radial tunnel irritation"
+      ],
+      "confidenceScore": 85,
+      "clinicalDifferentials": [
+        "Persistent tendon irritation needing hands-on physio",
+        "Mild radial tunnel irritation"
+      ]
+    },
+    "E4820": {
+      "id": "E4820",
+      "type": "diagnosis",
+      "title": "Home Exercise Plan: Inner Elbow Tendon Strain (Golfer's Elbow)",
+      "patientTitle": "Your Plan: 3-Phase Forearm Rehab for Inner Elbow Tendon Strain",
+      "primaryDiagnosis": "Inner elbow tendon strain (commonly called golfer's elbow, though repetitive gripping, carrying, and manual work cause most cases) usually responds well to structured 3-phase conservative rehabilitation without surgery or imaging.",
+      "clinicalName": "Conservative 3-Phase Home Program - Medial Elbow Tendinopathy",
+      "nextSteps": [
+        "Phase 1 — Calm & Protect (first 1 to 2 weeks): temporarily cut back on heavy carrying (>5 kg), forceful wrist curling, repetitive forearm twisting, and vibrating tools without completely immobilizing your arm. Optionally use ice for 10 to 15 minutes after flares, topical anti-inflammatory gel for short-term pain relief (check with a pharmacist or doctor first), and an optional counterforce elbow strap worn 2 to 3 finger-widths below the inner elbow bump during gripping tasks. Avoid routine steroid (cortisone) injections, as relief is short-lived and recurrence is common.",
+        "Phase 2 — Rebuild Tendon Strength (3 to 4 times per week): begin with gentle 30 to 45-second static (isometric) palm-up wrist holds (3 to 5 reps at light-to-moderate effort) if irritable, then progress to slow palm-up wrist curls and controlled forearm twists (pronation/supination) using a light weight (3 seconds lifting up, 3 seconds slowly lowering down, 3 sets of 8 to 15 reps). Once baseline irritability settles, optionally add gentle straight-elbow palm-up wrist stretches (15 to 30 seconds, 3 sets) and shoulder-blade/rotator cuff strengthening.",
+        "Phase 3 — Gradual Return to Full Function: once daily gripping is comfortable, reintroduce heavier lifting, gym work, or golf/racquet swings gradually with a 5-minute forearm warm-up and rest days between heavy sessions.",
+        "Keep exercise discomfort mild (no more than 3 out of 10) and settling within 24 hours. Stop and see a physiotherapist right away if you develop tingling or numbness in your ring or little fingers.",
+        "Re-evaluate after 6 to 12 weeks: book an in-person physiotherapy visit if inner elbow pain or gripping strength has not clearly improved."
+      ],
+      "differentials": [
+        "Persistent flexor-pronator irritation needing hands-on physio",
+        "Emerging ulnar nerve irritation"
+      ],
+      "confidenceScore": 85,
+      "clinicalDifferentials": [
+        "Persistent flexor-pronator irritation needing hands-on physio",
+        "Emerging ulnar nerve irritation"
+      ]
+    },
+    "E4830": {
+      "id": "E4830",
+      "type": "diagnosis",
+      "title": "Home Exercise Plan: General Elbow Pacing & Mobility",
+      "patientTitle": "Your Plan: Gentle Elbow Mobility & Load Pacing",
+      "primaryDiagnosis": "With mild daily limitation and no red flags, short-term pacing of heavy gripping and smooth daily elbow/wrist mobility drills are a safe starting point.",
+      "clinicalName": "Conservative Home Program - Unspecified Mild Elbow Pain",
+      "nextSteps": [
+        "Ease off heavy repetitive gripping, twisting, or vibrating tools for 1 to 2 weeks while keeping normal light daily arm use.",
+        "Do smooth, pain-free elbow bends, straightens, and palm-up/palm-down forearm turns daily.",
+        "Book an in-person physiotherapy visit if pain localizes sharply or does not improve within 4 to 6 weeks."
+      ],
+      "differentials": [
+        "Early outer or inner elbow tendon strain",
+        "Mild forearm muscle fatigue"
+      ],
+      "confidenceScore": 60,
+      "clinicalDifferentials": [
+        "Early outer or inner elbow tendon strain",
+        "Mild forearm muscle fatigue"
+      ]
+    },
+    "E4920": {
+      "id": "E4920",
+      "type": "diagnosis",
+      "title": "Clinical Recommendation: In-Person Elbow Evaluation",
+      "patientTitle": "Recommended Next Step: In-Person Physiotherapy Evaluation",
+      "primaryDiagnosis": "Your symptoms or level of daily limitation need an in-person assessment by a physiotherapist or doctor.",
+      "clinicalName": "In-Person Clinical Evaluation Recommended - Elbow",
+      "nextSteps": [
+        "Book an in-person assessment with a physiotherapist or healthcare provider.",
+        "Share your symptom timeline, pain location, and QuickDASH score from this app at your appointment.",
+        "Avoid exercises that trigger sharp pain, wrist give-way, or finger tingling while waiting, and avoid routine corticosteroid injections."
+      ],
+      "differentials": [
+        "Refractory lateral or medial elbow tendinopathy",
+        "Concomitant ulnar or radial nerve irritation",
+        "Structural tendon or joint pathology needing hands-on evaluation"
+      ],
+      "confidenceScore": 85,
+      "clinicalDifferentials": [
+        "Refractory lateral or medial elbow tendinopathy",
+        "Concomitant ulnar or radial nerve irritation",
+        "Structural tendon or joint pathology needing hands-on evaluation"
+      ]
+    },
+    "E4310": {
+      "id": "E4310",
+      "type": "context_eval",
+      "title": "Check Symptom Duration",
+      "rules": [
+        {
+          "condition": "duration == 'over_12w'",
+          "nextNodeId": "E4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E4830"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "More than 12 weeks",
+          "nextNodeId": "E4920"
+        },
+        {
+          "value": "2",
+          "label": "12 weeks or less",
+          "nextNodeId": "E4830"
+        }
+      ]
+    },
+    "E4120": {
+      "id": "E4120",
+      "type": "context_eval",
+      "title": "Outer Elbow Starting Guidance",
+      "rules": [
+        {
+          "condition": "highFABQ == true || acuteOverload == true || elevatedRisk == true || nightPain == 'yes' || onsetType == 'sudden'",
+          "nextNodeId": "E4811"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E4810"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Gentle starting plan",
+          "nextNodeId": "E4811"
+        },
+        {
+          "value": "2",
+          "label": "Standard plan",
+          "nextNodeId": "E4810"
+        }
+      ]
+    },
+    "E4811": {
+      "id": "E4811",
+      "type": "diagnosis",
+      "title": "Gentle Starting Plan: Outer Elbow",
+      "patientTitle": "Your Plan: Gradual Forearm Strengthening for Outer Elbow Tendon Strain",
+      "primaryDiagnosis": "Outer elbow tendon strain (commonly called tennis elbow, though over 90% of cases come from everyday work, DIY, or typing rather than sports) has a strong natural recovery rate—around 80 to 90% of people improve within a year, and progressive forearm strengthening speeds up pain relief and grip recovery.",
+      "clinicalName": "Conservative Home Program - Lateral Elbow Tendinopathy (BESS CPG Aligned)",
+      "nextSteps": [
+        "Start with light, comfortable isometric holds. Gradually build confidence and load; stop or reduce effort if symptoms increase or do not settle.",
+        "Modify gripping habits without total arm rest: lift bags, kettles, or pans with your palm facing UP and elbows tucked close, and take brief breaks from repetitive gripping or mouse/keyboard strain.",
+        "Progressive wrist extensor strengthening (3 sets of 8 to 15 reps, 3 to 4 times per week): start with gentle 30 to 45-second static (isometric) holds (3 to 5 reps at light-to-moderate effort) if pain flares easily, then progress to slow palm-down wrist lifts with a light weight (3 seconds lifting up, 3 seconds slowly lowering down).",
+        "Once baseline irritability settles, optionally add gentle straight-elbow wrist stretches (hold gentle downward and upward wrist stretches for 15 to 30 seconds, 3 sets) plus shoulder-blade squeezes and light rotator cuff strengthening to offload the forearm.",
+        "Keep exercise discomfort mild (no more than 3 out of 10) and make sure it settles within 24 hours.",
+        "Optional short-term relief: a forearm counterforce strap worn 2 to 3 finger-widths below the outer elbow bump during gripping tasks, or topical anti-inflammatory gel for up to 4 weeks (check with a pharmacist or doctor first). Avoid steroid (cortisone) injections, as guidelines warn they increase recurrence and delay long-term healing.",
+        "Re-evaluate after 6 to 12 weeks: book an in-person physiotherapy visit if pain or gripping weakness has not clearly improved.",
+        "Optionally use ice for 10 to 15 minutes after flares."
+      ],
+      "differentials": [
+        "Persistent tendon irritation needing hands-on physio",
+        "Mild radial tunnel irritation"
+      ],
+      "confidenceScore": 85,
+      "clinicalDifferentials": [
+        "Persistent tendon irritation needing hands-on physio",
+        "Mild radial tunnel irritation"
+      ]
+    },
+    "E4420": {
+      "id": "E4420",
+      "type": "context_eval",
+      "title": "Inner Elbow Starting Guidance",
+      "rules": [
+        {
+          "condition": "highFABQ == true || acuteOverload == true || elevatedRisk == true || nightPain == 'yes' || onsetType == 'sudden'",
+          "nextNodeId": "E4821"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E4820"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Gentle starting plan",
+          "nextNodeId": "E4821"
+        },
+        {
+          "value": "2",
+          "label": "Standard plan",
+          "nextNodeId": "E4820"
+        }
+      ]
+    },
+    "E4821": {
+      "id": "E4821",
+      "type": "diagnosis",
+      "title": "Gentle Starting Plan: Inner Elbow",
+      "patientTitle": "Your Plan: 3-Phase Forearm Rehab for Inner Elbow Tendon Strain",
+      "primaryDiagnosis": "Inner elbow tendon strain (commonly called golfer's elbow, though repetitive gripping, carrying, and manual work cause most cases) usually responds well to structured 3-phase conservative rehabilitation without surgery or imaging.",
+      "clinicalName": "Conservative 3-Phase Home Program - Medial Elbow Tendinopathy",
+      "nextSteps": [
+        "Start with light, comfortable isometric holds. Gradually build confidence and load; stop or reduce effort if symptoms increase or do not settle.",
+        "Phase 1 — Calm & Protect (first 1 to 2 weeks): temporarily cut back on heavy carrying (>5 kg), forceful wrist curling, repetitive forearm twisting, and vibrating tools without completely immobilizing your arm. Optionally use ice for 10 to 15 minutes after flares, topical anti-inflammatory gel for short-term pain relief (check with a pharmacist or doctor first), and an optional counterforce elbow strap worn 2 to 3 finger-widths below the inner elbow bump during gripping tasks. Avoid routine steroid (cortisone) injections, as relief is short-lived and recurrence is common.",
+        "Phase 2 — Rebuild Tendon Strength (3 to 4 times per week): begin with gentle 30 to 45-second static (isometric) palm-up wrist holds (3 to 5 reps at light-to-moderate effort) if irritable, then progress to slow palm-up wrist curls and controlled forearm twists (pronation/supination) using a light weight (3 seconds lifting up, 3 seconds slowly lowering down, 3 sets of 8 to 15 reps). Once baseline irritability settles, optionally add gentle straight-elbow palm-up wrist stretches (15 to 30 seconds, 3 sets) and shoulder-blade/rotator cuff strengthening.",
+        "Phase 3 — Gradual Return to Full Function: once daily gripping is comfortable, reintroduce heavier lifting, gym work, or golf/racquet swings gradually with a 5-minute forearm warm-up and rest days between heavy sessions.",
+        "Keep exercise discomfort mild (no more than 3 out of 10) and settling within 24 hours. Stop and see a physiotherapist right away if you develop tingling or numbness in your ring or little fingers.",
+        "Re-evaluate after 6 to 12 weeks: book an in-person physiotherapy visit if inner elbow pain or gripping strength has not clearly improved."
+      ],
+      "differentials": [
+        "Persistent flexor-pronator irritation needing hands-on physio",
+        "Emerging ulnar nerve irritation"
+      ],
+      "confidenceScore": 85,
+      "clinicalDifferentials": [
+        "Persistent flexor-pronator irritation needing hands-on physio",
+        "Emerging ulnar nerve irritation"
+      ]
+    }
+  }
+}

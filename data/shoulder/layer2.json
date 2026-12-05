@@ -197,6 +197,15 @@
       "handoff": {
         "nextLayer": "3",
         "nextNodeId": "3000"
+      },
+      "clinicalDifferentials": [
+        "Rotator cuff or biceps tendon strain",
+        "Mild AC joint sprain",
+        "Deep joint cushion (labral) irritation"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "standard"
       }
     },
     "2920": {
@@ -215,6 +224,15 @@
       "handoff": {
         "nextLayer": "3",
         "nextNodeId": "3000"
+      },
+      "clinicalDifferentials": [
+        "Rotator cuff or biceps tendon strain",
+        "Mild AC joint sprain",
+        "Deep joint cushion (labral) irritation"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "pacingTrack": "calm_first"
       }
     },
     "2930": {
@@ -233,6 +251,15 @@
       "handoff": {
         "nextLayer": "3",
         "nextNodeId": "3000"
+      },
+      "clinicalDifferentials": [
+        "Rotator cuff or biceps tendon strain",
+        "AC joint irritation or shoulder joint wear",
+        "Frozen shoulder"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "standard"
       }
     },
     "2940": {
@@ -251,6 +278,15 @@
       "handoff": {
         "nextLayer": "3",
         "nextNodeId": "3000"
+      },
+      "clinicalDifferentials": [
+        "Rotator cuff or biceps tendon strain",
+        "AC joint irritation or shoulder joint wear",
+        "Frozen shoulder"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "pacingTrack": "calm_first"
       }
     },
     "2950": {
@@ -269,6 +305,15 @@
       "handoff": {
         "nextLayer": "3",
         "nextNodeId": "3000"
+      },
+      "clinicalDifferentials": [
+        "Frozen shoulder",
+        "Rotator cuff tendon strain",
+        "Shoulder joint wear and tear"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "standard"
       }
     },
     "2960": {
@@ -287,6 +332,15 @@
       "handoff": {
         "nextLayer": "3",
         "nextNodeId": "3000"
+      },
+      "clinicalDifferentials": [
+        "Frozen shoulder",
+        "Rotator cuff tendon strain",
+        "Shoulder joint wear and tear"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "pacingTrack": "calm_first"
       }
     },
     "2970": {
@@ -305,6 +359,15 @@
       "handoff": {
         "nextLayer": "3",
         "nextNodeId": "3000"
+      },
+      "clinicalDifferentials": [
+        "Shoulder looseness (posterior or multidirectional)",
+        "Deep joint cushion (SLAP/labral) irritation",
+        "Post-injury AC or shoulder joint wear"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "standard"
       }
     },
     "2980": {
@@ -323,6 +386,15 @@
       "handoff": {
         "nextLayer": "3",
         "nextNodeId": "3000"
+      },
+      "clinicalDifferentials": [
+        "Shoulder looseness (posterior or multidirectional)",
+        "Deep joint cushion (SLAP/labral) irritation",
+        "Post-injury AC or shoulder joint wear"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "pacingTrack": "calm_first"
       }
     }
   }

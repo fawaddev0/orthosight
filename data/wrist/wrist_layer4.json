@@ -1,0 +1,619 @@
+{
+  "id": "wrist_4",
+  "region": "wrist",
+  "conditionScope": "Carpal Tunnel Syndrome (CTS) & De Quervain's Tenosynovitis (DQT)",
+  "version": "1.0.0",
+  "rootNodeId": "W4100",
+  "nodes": {
+    "W4100": {
+      "id": "W4100",
+      "type": "questionnaire_eval",
+      "title": "Daily Hand & Wrist Function Check (Carpal Tunnel)",
+      "questionText": "Automated evaluation of daily arm, wrist, and hand function (QuickDASH, referral threshold >= 45).",
+      "questionnaire_id": "QuickDASH",
+      "options": [
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday hand tasks (QuickDASH < 20).",
+          "nextNodeId": "W4110"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with chores, gripping, or sleep (QuickDASH 20 to 44).",
+          "nextNodeId": "W4115"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks (QuickDASH >= 45).",
+          "nextNodeId": "W4920"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "score >= 45",
+          "nextNodeId": "W4920"
+        },
+        {
+          "condition": "score >= 20",
+          "nextNodeId": "W4115"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W4110"
+        }
+      ]
+    },
+    "W4110": {
+      "id": "W4110",
+      "type": "question",
+      "title": "Past Wrist Splinting & Care Timeline (Mild Carpal Tunnel)",
+      "questionText": "Have you already worn a neutral wrist splint at night consistently for 6 weeks or more without clear improvement?",
+      "patientText": "Primary-care guidelines recommend trying neutral night splinting and ergonomic changes for up to 6 weeks in mild cases, then seeing a clinician if symptoms do not improve.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Less than 6 weeks (or I have not tried consistent neutral night splinting yet).",
+          "nextNodeId": "W4120"
+        },
+        {
+          "value": "2",
+          "label": "6 weeks or more of consistent night splinting without clear improvement.",
+          "nextNodeId": "W4920"
+        }
+      ]
+    },
+    "W4115": {
+      "id": "W4115",
+      "type": "question",
+      "title": "Past Wrist Splinting & Care Timeline (Moderate Carpal Tunnel)",
+      "questionText": "Have you already worn a neutral wrist splint at night consistently for 6 weeks or more without clear improvement?",
+      "patientText": "Because your hand symptoms moderately affect daily tasks, starting with calm nightly splinting and gentle nerve glides is appropriate only if you have not already completed 6 weeks without relief.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Less than 6 weeks (or I have not tried consistent neutral night splinting yet).",
+          "nextNodeId": "W4125"
+        },
+        {
+          "value": "2",
+          "label": "6 weeks or more of consistent night splinting without clear improvement.",
+          "nextNodeId": "W4920"
+        }
+      ]
+    },
+    "W4120": {
+      "id": "W4120",
+      "type": "context_eval",
+      "title": "Select Carpal Tunnel Home Plan Track (Mild)",
+      "questionText": "Uses Layer 2 systemic/FABQ/pacing flags and Layer 0 fields to tailor standard, calm-first, or systemic co-management CTS care.",
+      "rules": [
+        {
+          "condition": "systemicCtsRisk == true || affectedSide == 'both' || 'thyroid' in healthHistory || 'diabetes' in healthHistory || 'pregnancy_postpartum' in healthHistory",
+          "nextNodeId": "W4818"
+        },
+        {
+          "condition": "highFABQ == true || pacingTrack == 'calm_first' || nightPain == 'yes' || onsetType == 'sudden'",
+          "nextNodeId": "W4815"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W4810"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Bilateral, thyroid, diabetes, or pregnancy/postpartum CTS home plan + medical check note",
+          "nextNodeId": "W4818"
+        },
+        {
+          "value": "2",
+          "label": "Calm-first night-relief & graded confidence CTS home plan",
+          "nextNodeId": "W4815"
+        },
+        {
+          "value": "3",
+          "label": "Standard mild CTS home plan",
+          "nextNodeId": "W4810"
+        }
+      ]
+    },
+    "W4125": {
+      "id": "W4125",
+      "type": "context_eval",
+      "title": "Select Carpal Tunnel Home Plan Track (Moderate)",
+      "questionText": "Routes moderate CTS with bilateral/systemic risk to W4818 and others to Calm-First W4815.",
+      "rules": [
+        {
+          "condition": "systemicCtsRisk == true || affectedSide == 'both' || 'thyroid' in healthHistory || 'diabetes' in healthHistory || 'pregnancy_postpartum' in healthHistory",
+          "nextNodeId": "W4818"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W4815"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Moderate bilateral/systemic/pregnancy CTS home plan + medical check note",
+          "nextNodeId": "W4818"
+        },
+        {
+          "value": "2",
+          "label": "Moderate calm-first CTS home plan",
+          "nextNodeId": "W4815"
+        }
+      ]
+    },
+    "W4400": {
+      "id": "W4400",
+      "type": "questionnaire_eval",
+      "title": "Daily Hand & Wrist Function Check (De Quervain's)",
+      "questionText": "Automated evaluation of daily arm, wrist, and thumb function (QuickDASH, referral threshold >= 45).",
+      "questionnaire_id": "QuickDASH",
+      "options": [
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday lifting and pinching (QuickDASH < 20).",
+          "nextNodeId": "W4410"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with chores, lifting, or thumb tasks (QuickDASH 20 to 44).",
+          "nextNodeId": "W4415"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks (QuickDASH >= 45).",
+          "nextNodeId": "W4920"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "score >= 45",
+          "nextNodeId": "W4920"
+        },
+        {
+          "condition": "score >= 20",
+          "nextNodeId": "W4415"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W4410"
+        }
+      ]
+    },
+    "W4410": {
+      "id": "W4410",
+      "type": "question",
+      "title": "Past Splinting & Rehab Timeline (Mild De Quervain's)",
+      "questionText": "Have you already done 6 weeks or more of consistent thumb-spica splinting and structured thumb exercises without clear improvement?",
+      "patientText": "Most mild thumb-side tendon flares improve within 4 to 6 weeks of splinting, activity modification, and isometric loading; persistent symptoms warrant an in-person hand therapy or medical review.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Less than 6 weeks (or I have not tried a structured thumb-spica & isometric program yet).",
+          "nextNodeId": "W4420"
+        },
+        {
+          "value": "2",
+          "label": "6 weeks or more of consistent splinting and exercises without clear improvement.",
+          "nextNodeId": "W4920"
+        }
+      ]
+    },
+    "W4415": {
+      "id": "W4415",
+      "type": "question",
+      "title": "Past Splinting & Rehab Timeline (Moderate De Quervain's)",
+      "questionText": "Have you already done 6 weeks or more of consistent thumb-spica splinting and structured thumb exercises without clear improvement?",
+      "patientText": "Because thumb-side pain is moderately limiting daily tasks, starting with a 2-week calm splinting phase before isometric holds is safest if you have not already tried 6 weeks of care.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Less than 6 weeks (or I have not tried a structured thumb-spica & isometric program yet).",
+          "nextNodeId": "W4425"
+        },
+        {
+          "value": "2",
+          "label": "6 weeks or more of consistent splinting and exercises without clear improvement.",
+          "nextNodeId": "W4920"
+        }
+      ]
+    },
+    "W4420": {
+      "id": "W4420",
+      "type": "context_eval",
+      "title": "Select De Quervain's Home Plan Track (Mild)",
+      "questionText": "Uses Layer 2 persistence/FABQ/pacing flags and Layer 0 fields (diabetes, prior wrist injury, pregnancy_postpartum, nightPain, onsetType) to select standard, calm-first, or close-monitoring DQT rehab.",
+      "rules": [
+        {
+          "condition": "higherPersistenceRisk == true || 'diabetes' in healthHistory || 'prior_injury' in healthHistory",
+          "nextNodeId": "W4828"
+        },
+        {
+          "condition": "highFABQ == true || pacingTrack == 'calm_first' || nightPain == 'yes' || onsetType == 'sudden' || 'pregnancy_postpartum' in healthHistory",
+          "nextNodeId": "W4825"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W4820"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Diabetes or post-fracture DQT home plan (earlier 4-week clinician review)",
+          "nextNodeId": "W4828"
+        },
+        {
+          "value": "2",
+          "label": "Calm-first / postpartum / graded-confidence DQT home plan",
+          "nextNodeId": "W4825"
+        },
+        {
+          "value": "3",
+          "label": "Standard multimodal DQT home plan",
+          "nextNodeId": "W4820"
+        }
+      ]
+    },
+    "W4425": {
+      "id": "W4425",
+      "type": "context_eval",
+      "title": "Select De Quervain's Home Plan Track (Moderate)",
+      "questionText": "Routes moderate DQT with diabetes/post-fracture risk to W4828 and others to Calm-First W4825.",
+      "rules": [
+        {
+          "condition": "higherPersistenceRisk == true || 'diabetes' in healthHistory || 'prior_injury' in healthHistory",
+          "nextNodeId": "W4828"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W4825"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Moderate diabetes/post-fracture DQT home plan (earlier 4-week review)",
+          "nextNodeId": "W4828"
+        },
+        {
+          "value": "2",
+          "label": "Moderate calm-first DQT home plan",
+          "nextNodeId": "W4825"
+        }
+      ]
+    },
+    "W4300": {
+      "id": "W4300",
+      "type": "questionnaire_eval",
+      "title": "Daily Hand & Wrist Function Check (Unspecified Wrist)",
+      "questionText": "Automated evaluation of overall daily arm, wrist, and hand function (QuickDASH, referral threshold >= 45).",
+      "questionnaire_id": "QuickDASH",
+      "options": [
+        {
+          "value": "1",
+          "label": "Mild difficulty with everyday tasks (QuickDASH < 20).",
+          "nextNodeId": "W4310"
+        },
+        {
+          "value": "2",
+          "label": "Moderate difficulty with everyday tasks (QuickDASH 20 to 44).",
+          "nextNodeId": "W4315"
+        },
+        {
+          "value": "3",
+          "label": "Severe difficulty with routine daily tasks (QuickDASH >= 45).",
+          "nextNodeId": "W4920"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "score >= 45",
+          "nextNodeId": "W4920"
+        },
+        {
+          "condition": "score >= 20",
+          "nextNodeId": "W4315"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W4310"
+        }
+      ]
+    },
+    "W4310": {
+      "id": "W4310",
+      "type": "context_eval",
+      "title": "Symptom Duration Check (Mild Unspecified Wrist)",
+      "questionText": "Checks Layer 0 duration so chronic undiagnosed wrist pain (> 12 weeks) is referred in person instead of told to wait.",
+      "rules": [
+        {
+          "condition": "duration == 'over_12w'",
+          "nextNodeId": "W4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W4830"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Pain lasting more than 12 weeks without a clear pattern",
+          "nextNodeId": "W4920"
+        },
+        {
+          "value": "2",
+          "label": "Recent mild wrist pain (12 weeks or less)",
+          "nextNodeId": "W4830"
+        }
+      ]
+    },
+    "W4315": {
+      "id": "W4315",
+      "type": "context_eval",
+      "title": "Symptom Duration Check (Moderate Unspecified Wrist)",
+      "questionText": "Checks Layer 0 duration so moderate undiagnosed wrist pain lasting 6+ weeks is referred in person.",
+      "rules": [
+        {
+          "condition": "duration == '6_to_12w' || duration == 'over_12w'",
+          "nextNodeId": "W4920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W4830"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Moderate undiagnosed wrist pain lasting 6 weeks or longer",
+          "nextNodeId": "W4920"
+        },
+        {
+          "value": "2",
+          "label": "Recent moderate wrist pain under 6 weeks",
+          "nextNodeId": "W4830"
+        }
+      ]
+    },
+    "W4810": {
+      "id": "W4810",
+      "type": "diagnosis",
+      "title": "Home Plan: Mild Carpal Tunnel Syndrome (Standard Track)",
+      "patientTitle": "Your Plan: Neutral Night Splinting, Nerve Glides & Wrist Ergonomics",
+      "primaryDiagnosis": "Mild carpal tunnel syndrome with preserved thumb strength often responds well to first-line conservative care—especially keeping the wrist straight during sleep, adjusting hand posture at work, and performing gentle median nerve glides.",
+      "clinicalName": "Conservative Home Program - Mild Carpal Tunnel Syndrome (Standard Track)",
+      "nextSteps": [
+        "Wear a neutral-position wrist splint every night for 6 weeks: choose a brace that holds your wrist straight (not bent upward or downward) while leaving your fingers and thumb free to move.",
+        "Perform the 6-step median nerve glide cycle (slowly and smoothly without forcing into tingling): (1) wrist straight, gentle fist; (2) wrist straight, straighten fingers and thumb; (3) keep thumb alongside palm, gently extend wrist and fingers back; (4) extend thumb outward; (5) turn palm up toward you; (6) use your other hand to give the thumb a very gentle stretch. Hold each step 3 to 5 seconds, up to 5 cycles per day spaced 1 to 2 hours apart.",
+        "Optimize daily ergonomics: keep wrists straight while typing, driving, or holding a phone; take 1-to-2-minute micro-breaks every 30 to 45 minutes; reduce tight gripping and hand-arm vibration where possible.",
+        "Evidence note on pills and gadgets: clinical guidelines note that oral anti-inflammatory pills (NSAIDs), paracetamol, diuretics, and vitamin B6 have not shown reliable benefit for carpal tunnel syndrome—focus on splinting, posture, and gentle gliding instead.",
+        "Re-evaluate at 6 weeks: book an in-person doctor or hand-therapy visit if tingling has not clearly improved—or go sooner if you develop constant daytime numbness, thumb weakness, or start dropping objects."
+      ],
+      "differentials": [
+        "Persistent carpal tunnel needing clinician review",
+        "Subtle neck nerve contribution"
+      ],
+      "clinicalDifferentials": [
+        "Refractory carpal tunnel syndrome",
+        "Double crush syndrome (concomitant cervical radiculopathy)"
+      ],
+      "confidenceScore": 85
+    },
+    "W4815": {
+      "id": "W4815",
+      "type": "diagnosis",
+      "title": "Home Plan: Carpal Tunnel Syndrome (Calm-First Night-Relief & Graded Confidence Track)",
+      "patientTitle": "Your Plan: Night-First Protection & Gentle Graded Nerve Glides",
+      "primaryDiagnosis": "Because your wrist nerve is currently irritable at night, moderately affecting daily tasks, or making hand use feel daunting, starting with consistent nightly neutral splinting calms nerve swelling first before building up gentle nerve glides.",
+      "clinicalName": "Conservative Home Program - Carpal Tunnel Syndrome (Calm-First / High-Irritability or High-FABQ Track)",
+      "nextSteps": [
+        "Weeks 1 to 2 — Calm the nerve first: wear a neutral-position wrist splint every night (keeping the wrist straight with fingers free, and optionally during prolonged typing/driving flares). Gentle everyday hand use is safe—avoid both tight gripping and complete arm immobilization.",
+        "Start light median nerve glides (steps 1 to 4 first, progressing to steps 5 and 6 only when comfortable): move smoothly from a gentle neutral fist -> straight fingers -> light wrist extension -> gentle thumb extension (hold 3 seconds each, 2 to 3 easy cycles/day). Stop short of reproducing tingling.",
+        "Modify aggravating triggers: adjust keyboard/chair height so wrists stay straight, avoid resting wrists hard on desk edges, and take short shake-out/posture breaks every 30 minutes.",
+        "Skip unproven over-the-counter fixes: oral NSAIDs, vitamin B6, and diuretics have not shown meaningful benefit for carpal tunnel syndrome.",
+        "Re-evaluate at 6 weeks (or sooner): see a doctor or hand specialist if night waking persists, or immediately if numbness becomes constant all day or your thumb feels weak."
+      ],
+      "differentials": [
+        "Moderate carpal tunnel needing clinician treatment options",
+        "Coexisting neck nerve irritation"
+      ],
+      "clinicalDifferentials": [
+        "Moderate carpal tunnel syndrome (candidate for local corticosteroid injection or EDS if refractory)",
+        "Carpal tunnel syndrome with elevated fear-avoidance"
+      ],
+      "confidenceScore": 85
+    },
+    "W4818": {
+      "id": "W4818",
+      "type": "diagnosis",
+      "title": "Home Plan: Carpal Tunnel Syndrome (Bilateral / Systemic / Pregnancy Co-Management Track)",
+      "patientTitle": "Your Plan: Neutral Night Splinting + Medical Check for Underlying Causes",
+      "primaryDiagnosis": "Carpal tunnel symptoms affecting both hands—or linked with thyroid conditions, diabetes, or pregnancy/postpartum fluid retention—respond best when neutral wrist splinting is paired with a medical check of the underlying cause. Pregnancy-related cases are often reversible after childbirth.",
+      "clinicalName": "Conservative Home Program - Secondary / Bilateral Carpal Tunnel Syndrome (Systemic Co-Management Recommended)",
+      "nextSteps": [
+        "Wear a neutral-position wrist splint every night (on both wrists if both tingle) for 6 weeks—holding the wrist straight with fingers free. This is the safest first-line option during pregnancy and lactation as well.",
+        "Schedule a routine primary-care doctor check: if you have bilateral symptoms without a known cause, ask whether simple blood tests (such as thyroid function or blood sugar) are appropriate; if you already have diabetes or thyroid disease, optimizing control helps calm nerve swelling.",
+        "Add gentle 6-step median nerve glides (moving smoothly without provoking tingling, 2 to 4 short cycles/day) and neutral-wrist ergonomic adjustments during typing, driving, or infant care.",
+        "Avoid relying on oral NSAIDs or vitamin B6 (not proven effective for CTS, and oral NSAIDs should be avoided in pregnancy unless cleared by your doctor).",
+        "Seek prompt specialist review if symptoms do not improve after 6 weeks, or sooner if you notice constant numbness, thumb-pad muscle thinning, or trouble gripping small objects."
+      ],
+      "differentials": [
+        "Systemic-linked carpal tunnel syndrome (thyroid, diabetes, or gestational)",
+        "Coexisting peripheral neuropathy"
+      ],
+      "clinicalDifferentials": [
+        "Secondary bilateral carpal tunnel syndrome (hypothyroidism, diabetes mellitus, or pregnancy-related edema)",
+        "Concurrent diabetic polyneuropathy"
+      ],
+      "confidenceScore": 85
+    },
+    "W4820": {
+      "id": "W4820",
+      "type": "diagnosis",
+      "title": "Home Plan: De Quervain's Tenosynovitis (Standard Multimodal Track)",
+      "patientTitle": "Your Plan: Thumb-Spica Support, Isometric Holds & Graded Tendon Loading",
+      "primaryDiagnosis": "Mild-to-moderate De Quervain's tenosynovitis responds well to a structured multimodal program combining short-term thumb-spica rest, neutral-wrist lifting habits, and low-friction isometric thumb extension exercises.",
+      "clinicalName": "Conservative Multimodal Home Program - De Quervain's Tenosynovitis (Standard Track)",
+      "nextSteps": [
+        "Weeks 1 to 2 — Offload & calm the tendon sheath: wear a forearm-based thumb spica splint (wrist straight/neutral, thumb base supported, thumb tip joint left free) during aggravating tasks and overnight, while still using your hand lightly within comfort. Avoid forceful pinching, wringing cloths, and lifting with your wrist tilted downward.",
+        "Pain relief options: apply an ice pack wrapped in a cloth for 10 to 15 minutes after flares, and consider short-term topical anti-inflammatory gel (check with a pharmacist or doctor first). Keep gentle, pain-free wrist and thumb motion going each day.",
+        "Weeks 2 to 6 — Gradual splint wean & daily isometric thumb extension: rest your forearm on a table with your wrist straight (neutral) and thumb pointing UP. Use your opposite fingertip to apply steady, comfortable resistance against the back of your thumb—hold for 20 seconds, 5 repetitions once daily (1 minute rest between holds). Isometric holds build tendon capacity without painful sliding friction.",
+        "Progress once calm (weeks 4 to 6): introduce smooth pain-free thumb tendon gliding and light eccentric hammer-style wrist tilts (using a light weight, 3 seconds slowly lowering, 3 sets of 10 reps, 3 times/week), keeping discomfort mild (<= 3/10) and settling within 24 hours.",
+        "Protect your shoulder too: include 2 minutes of easy daily shoulder rolls and overhead reaches—research shows people with persistent thumb-side wrist pain can develop shoulder stiffness from guarding the arm.",
+        "Re-evaluate at 6 weeks: book an in-person hand-therapy or doctor visit if pain has not clearly improved (guided hands-on therapy or a targeted steroid injection can be discussed if needed)."
+      ],
+      "differentials": [
+        "Persistent De Quervain's (possible internal tendon septum)",
+        "Subtle thumb-base joint irritation"
+      ],
+      "clinicalDifferentials": [
+        "Refractory De Quervain's tenosynovitis (septated first dorsal compartment)",
+        "Early first carpometacarpal osteoarthritis"
+      ],
+      "confidenceScore": 85
+    },
+    "W4825": {
+      "id": "W4825",
+      "type": "diagnosis",
+      "title": "Home Plan: De Quervain's Tenosynovitis (Calm-First / Postpartum & Graded Confidence Track)",
+      "patientTitle": "Your Plan: Calm-First Thumb Support, Lifting Tweaks & Gentle Static Holds",
+      "primaryDiagnosis": "Because your thumb-side wrist is currently reactive, moderately limiting daily tasks, linked to pregnancy/postpartum childcare lifting, or making thumb movement feel daunting, starting with 2 weeks of consistent thumb-spica support and lifting modifications calms the sheath before adding gentle static holds.",
+      "clinicalName": "Conservative Multimodal Home Program - De Quervain's Tenosynovitis (Calm-First / Postpartum or High-FABQ Track)",
+      "nextSteps": [
+        "Weeks 1 to 2 — Consistent calm support: wear a forearm-based thumb spica splint (neutral wrist, thumb base supported, thumb tip free) as much as practical including overnight, removing it only for hygiene and gentle pain-free finger/wrist movement.",
+        "Smart lifting & childcare ergonomics: avoid scooping a baby or heavy items with your thumbs spread wide and wrists bent downward—instead keep wrists straight, tuck thumbs alongside your index fingers, and scoop with both forearms/palms (use nursing pillows to support baby's weight). Limit prolonged one-handed smartphone thumb scrolling.",
+        "Short-term comfort: apply ice for 10 to 15 minutes after flares; check with a pharmacist or doctor before using any anti-inflammatory gel or pills (especially if pregnant or breastfeeding).",
+        "Weeks 2 to 6 — Gradual splint wean & light isometric thumb holds: once sharp flares settle, perform light-effort static thumb extension holds with your wrist straight on a table (press gently against your opposite fingertip for 20 seconds, 5 reps once daily, 1-minute rest). Keep discomfort <= 3/10 and settling within 24 hours.",
+        "Keep your shoulder moving: do 2 minutes of gentle daily shoulder circles and overhead reaches so guarding your wrist does not stiffen your shoulder.",
+        "Re-evaluate at 6 weeks: book an in-person hand-therapy or doctor visit if pain has not clearly improved."
+      ],
+      "differentials": [
+        "Persistent postpartum or reactive De Quervain's",
+        "Coexisting carpal tunnel swelling"
+      ],
+      "clinicalDifferentials": [
+        "Postpartum / gestational De Quervain's tenosynovitis",
+        "De Quervain's tenosynovitis with elevated fear-avoidance"
+      ],
+      "confidenceScore": 85
+    },
+    "W4828": {
+      "id": "W4828",
+      "type": "diagnosis",
+      "title": "Home Plan: De Quervain's Tenosynovitis (Diabetes / Post-Fracture Close-Monitoring Track)",
+      "patientTitle": "Your Plan: Thumb-Spica Support & Isometric Holds (With Earlier 4-Week Check)",
+      "primaryDiagnosis": "Thumb-side tendon irritation alongside diabetes or a past wrist fracture is safe to start treating with a thumb spica splint and gentle isometric holds—however, clinical studies show conservative home care alone has a higher recurrence rate in these groups, so an earlier 4-week clinician review is smart if pain lingers.",
+      "clinicalName": "Conservative Multimodal Home Program - De Quervain's Tenosynovitis (Diabetes / Post-Distal Radius Fracture Close-Monitoring Track)",
+      "nextSteps": [
+        "Weeks 1 to 2 — Offload the tendon sheath: wear a forearm-based thumb spica splint (wrist straight/neutral, thumb base supported, thumb tip free) during daily tasks and overnight, avoiding forceful pinching, wringing, or wrist-tilted lifting.",
+        "Comfort measures: use wrapped ice for 10 to 15 minutes after flares, and check with a pharmacist or doctor before using topical or oral anti-inflammatory medications.",
+        "Weeks 2 to 4 — Daily isometric thumb extension: rest your forearm on a table with wrist straight and thumb pointing UP, press lightly against your opposite fingertip for 20 seconds (5 reps once daily, 1-minute rest), keeping discomfort <= 3/10 and settling within 24 hours. Pair with 2 minutes of gentle daily shoulder mobility.",
+        "Closer 4-week review: because diabetes and prior wrist fractures increase the chance of stubborn tendon-sheath narrowing, book an in-person hand-therapy or orthopedic review at 4 weeks (rather than waiting months) if symptoms are not clearly trending better—and note that if a steroid injection is later discussed with a doctor, diabetic patients should review temporary blood-sugar monitoring."
+      ],
+      "differentials": [
+        "Diabetic-hand or post-fracture refractory De Quervain's",
+        "Coexisting carpal tunnel or trigger finger"
+      ],
+      "clinicalDifferentials": [
+        "De Quervain's tenosynovitis in diabetes mellitus (higher conservative failure risk)",
+        "Post-traumatic De Quervain's tenosynovitis (high rate of septated EPB compartment)"
+      ],
+      "confidenceScore": 85
+    },
+    "W4830": {
+      "id": "W4830",
+      "type": "diagnosis",
+      "title": "Home Plan: General Wrist Pacing & Mobility",
+      "patientTitle": "Your Plan: Gentle Wrist Mobility & Short-Term Load Pacing",
+      "primaryDiagnosis": "With recent symptoms, no red flags, and no classic carpal tunnel or De Quervain's pattern, short-term pacing of heavy gripping/twisting and smooth daily wrist mobility drills are a safe starting point.",
+      "clinicalName": "Conservative Home Program - Recent Unspecified Mild Wrist Pain",
+      "nextSteps": [
+        "Ease off heavy gripping, twisting, vibrating tools, and weight-bearing through a bent wrist for 1 to 2 weeks while keeping normal light daily hand use.",
+        "Perform smooth, pain-free wrist bends, straightens, side-to-side tilts, and palm-up/palm-down forearm turns daily.",
+        "Book an in-person physiotherapy or hand-clinic visit if pain localizes sharply, finger tingling starts, or discomfort does not clearly improve within 2 to 4 weeks."
+      ],
+      "differentials": [
+        "Early carpal tunnel or De Quervain's irritation",
+        "Mild wrist muscle or ligament strain"
+      ],
+      "clinicalDifferentials": [
+        "Early-stage wrist tendinopathy or mild sprain",
+        "Subtle atypical CTS or radial wrist joint irritation"
+      ],
+      "confidenceScore": 60
+    },
+    "W4920": {
+      "id": "W4920",
+      "type": "diagnosis",
+      "title": "Clinical Recommendation: In-Person Wrist Evaluation",
+      "patientTitle": "Recommended Next Step: In-Person Physiotherapy or Hand Specialist Evaluation",
+      "primaryDiagnosis": "Because your wrist symptoms are significantly limiting everyday tasks (QuickDASH >= 45), have persisted despite 6+ weeks of consistent splinting/home care, or remain undiagnosed despite lasting months, an in-person clinician should guide your next phase of care.",
+      "clinicalName": "In-Person Clinical Evaluation Recommended - Persistent or High-Disability Wrist Pain",
+      "nextSteps": [
+        "Book an in-person assessment with a hand therapist, physiotherapist, or doctor (for severe or persistent CTS or De Quervain's, clinicians can discuss tailored splinting, targeted injections, nerve testing, or ultrasound).",
+        "Share your symptom timeline, pain/tingling map, and QuickDASH score from this app at your appointment.",
+        "Avoid heavy gripping, forceful twisting, or exercises that provoke sharp pain or worsening tingling while waiting."
+      ],
+      "differentials": [
+        "Refractory carpal tunnel syndrome or De Quervain's tenosynovitis",
+        "Coexisting wrist joint wear, nerve irritation, or anatomical tendon septum"
+      ],
+      "clinicalDifferentials": [
+        "Moderate-to-severe or refractory carpal tunnel syndrome",
+        "Refractory De Quervain's tenosynovitis (possible intracompartmental septum)",
+        "Concomitant CMC osteoarthritis, cervical radiculopathy, or ulnar wrist pathology"
+      ],
+      "confidenceScore": 85
+    },
+    "W4925": {
+      "id": "W4925",
+      "type": "diagnosis",
+      "title": "Clinical Recommendation: Prompt Check for Carpal Tunnel + Thumb Weakness",
+      "patientTitle": "Recommended Next Step: Prompt Evaluation for Carpal Tunnel Thumb Weakness",
+      "primaryDiagnosis": "Your checks fit carpal tunnel syndrome AND showed thumb-lift weakness or trouble pinching small objects. Motor weakness indicates more advanced median nerve compression that needs prompt in-person evaluation (such as formal nerve testing) to prevent lasting muscle loss.",
+      "clinicalName": "Prompt Specialist / Medical Evaluation Recommended - Carpal Tunnel Syndrome with Median Motor Deficit",
+      "nextSteps": [
+        "Book a prompt appointment with a primary care doctor or hand specialist (electrodiagnostic nerve studies may be recommended to measure nerve severity and guide timely treatment).",
+        "Wear a neutral-position wrist splint at night for comfort while waiting—avoid bending your wrist tightly during sleep or heavy gripping.",
+        "Do not delay evaluation if thumb weakness worsens or numbness becomes constant."
+      ],
+      "differentials": [
+        "Moderate-to-severe carpal tunnel syndrome",
+        "Combined neck nerve and wrist nerve compression"
+      ],
+      "clinicalDifferentials": [
+        "Moderate-to-severe median neuropathy at the wrist (APB motor involvement)",
+        "Double crush syndrome (cervical radiculopathy + CTS)"
+      ],
+      "confidenceScore": 85
+    },
+    "W4930": {
+      "id": "W4930",
+      "type": "diagnosis",
+      "title": "Clinical Recommendation: In-Person Check for Thumb Weakness or Back-of-Thumb Nerve Zapping",
+      "patientTitle": "Recommended Next Step: In-Person Evaluation for Thumb Weakness or Radial Nerve Irritation",
+      "primaryDiagnosis": "Your thumb-side wrist checks revealed either thumb give-way weakness in neutral or electric zapping/numbness across the back of your thumb—pointing toward high-grade tendon irritability or irritation of the superficial radial nerve running right over the tendon sheath.",
+      "clinicalName": "In-Person Clinical Evaluation Recommended - Radial Wrist Pain with Thumb Motor Give-Way or Superficial Radial Neuropathy",
+      "nextSteps": [
+        "Schedule an in-person assessment with a hand therapist, physiotherapist, or doctor.",
+        "Avoid tight watchbands, bracelets, or tight straps/splints pressing directly over the thumb-side wrist bone (which can further compress the superficial radial nerve).",
+        "Avoid heavy pinching, forceful twisting, or resisted thumb exercises until evaluated."
+      ],
+      "differentials": [
+        "De Quervain's with irritated superficial radial nerve (Wartenberg's)",
+        "High-grade thumb tendon irritation or weakness"
+      ],
+      "clinicalDifferentials": [
+        "De Quervain's tenosynovitis with concomitant superficial radial neuropathy (Wartenberg's syndrome)",
+        "Severe first dorsal compartment pathology or thumb extensor motor weakness"
+      ],
+      "confidenceScore": 85
+    }
+  }
+}

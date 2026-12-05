@@ -12,3 +12,8 @@ test('rejects malformed display and result fields at the boundary', () => {
   expect(() => parseDecisionResponse({...root, node:{id:'4810', type:'diagnosis', title:'Result', primaryDiagnosis:'x', differentials:[], confidenceScore:1, nextSteps:'invalid'}})).toThrow();
   expect(() => parseDecisionResponse({...root, route:{sourceNodeId:3}})).toThrow();
 });
+
+test('accepts boolean risk flags in patient context', () => {
+  const root = cases.cases[0]!.response;
+  expect(parseDecisionResponse({...root, patientContext:{highFABQ:true, acuteOverload:false}}).patientContext.highFABQ).toBe(true);
+});

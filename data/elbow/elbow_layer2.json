@@ -1,0 +1,593 @@
+{
+  "id": "elbow_2",
+  "region": "elbow",
+  "conditionScope": "Lateral Elbow Tendinopathy (Tennis Elbow) & Medial Elbow Tendinopathy (Golfer's Elbow)",
+  "version": "2.0.0",
+  "rootNodeId": "E2000",
+  "nodes": {
+    "E2000": {
+      "id": "E2000",
+      "type": "context_eval",
+      "title": "Evaluate Outer Elbow History & Tendon Load Profile",
+      "questionText": "Automated classification using onset type, grip/manual load, and risk factors collected during intake.",
+      "rules": [
+        {
+          "condition": "onsetType == 'sudden'",
+          "nextNodeId": "E2410"
+        },
+        {
+          "condition": "'repetitive_grip' in healthHistory || 'overhead_load' in healthHistory || 'smoking' in healthHistory || 'diabetes' in healthHistory",
+          "nextNodeId": "E2420"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E2430"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Sudden overload or activity-spike onset",
+          "nextNodeId": "E2410"
+        },
+        {
+          "value": "2",
+          "label": "Gradual onset with repetitive gripping, manual/desk work, or smoking history",
+          "nextNodeId": "E2420"
+        },
+        {
+          "value": "3",
+          "label": "Gradual onset without high repetitive grip exposure",
+          "nextNodeId": "E2430"
+        }
+      ]
+    },
+    "E2100": {
+      "id": "E2100",
+      "type": "context_eval",
+      "title": "Evaluate Inner Elbow History & Tendon Load Profile",
+      "questionText": "Automated classification for medial elbow pain using onset type, heavy gripping/lifting/twisting load, and smoking/metabolic risk factors collected during intake.",
+      "rules": [
+        {
+          "condition": "onsetType == 'sudden'",
+          "nextNodeId": "E2510"
+        },
+        {
+          "condition": "'repetitive_grip' in healthHistory || 'overhead_load' in healthHistory || 'smoking' in healthHistory || 'diabetes' in healthHistory",
+          "nextNodeId": "E2520"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E2530"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Sudden overload or heavy-lift onset",
+          "nextNodeId": "E2510"
+        },
+        {
+          "value": "2",
+          "label": "Gradual onset with repetitive gripping, heavy lifting/twisting, throwing/golf, or smoking history",
+          "nextNodeId": "E2520"
+        },
+        {
+          "value": "3",
+          "label": "Gradual onset without heavy occupational or athletic grip load",
+          "nextNodeId": "E2530"
+        }
+      ]
+    },
+    "E2410": {
+      "id": "E2410",
+      "type": "questionnaire_eval",
+      "title": "Movement Confidence Check (Outer Elbow — Sudden Overload)",
+      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
+      "questionnaire_id": "FABQ",
+      "options": [
+        {
+          "value": "1",
+          "label": "High caution or worry about using the sore arm.",
+          "nextNodeId": "E2920"
+        },
+        {
+          "value": "2",
+          "label": "Comfortable trying gentle elbow and wrist checks.",
+          "nextNodeId": "E2910"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "fabq_pa > 15",
+          "nextNodeId": "E2920"
+        },
+        {
+          "condition": "fabq_w > 34",
+          "nextNodeId": "E2920"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E2910"
+        }
+      ]
+    },
+    "E2420": {
+      "id": "E2420",
+      "type": "questionnaire_eval",
+      "title": "Movement Confidence Check (Outer Elbow — Higher Tendon Load)",
+      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
+      "questionnaire_id": "FABQ",
+      "options": [
+        {
+          "value": "1",
+          "label": "High caution or worry about using the sore arm.",
+          "nextNodeId": "E2940"
+        },
+        {
+          "value": "2",
+          "label": "Comfortable trying gentle elbow and wrist checks.",
+          "nextNodeId": "E2930"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "fabq_pa > 15",
+          "nextNodeId": "E2940"
+        },
+        {
+          "condition": "fabq_w > 34",
+          "nextNodeId": "E2940"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E2930"
+        }
+      ]
+    },
+    "E2430": {
+      "id": "E2430",
+      "type": "questionnaire_eval",
+      "title": "Movement Confidence Check (Outer Elbow — Standard Gradual)",
+      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
+      "questionnaire_id": "FABQ",
+      "options": [
+        {
+          "value": "1",
+          "label": "High caution or worry about using the sore arm.",
+          "nextNodeId": "E2960"
+        },
+        {
+          "value": "2",
+          "label": "Comfortable trying gentle elbow and wrist checks.",
+          "nextNodeId": "E2950"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "fabq_pa > 15",
+          "nextNodeId": "E2960"
+        },
+        {
+          "condition": "fabq_w > 34",
+          "nextNodeId": "E2960"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E2950"
+        }
+      ]
+    },
+    "E2510": {
+      "id": "E2510",
+      "type": "questionnaire_eval",
+      "title": "Movement Confidence Check (Inner Elbow — Sudden Overload)",
+      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
+      "questionnaire_id": "FABQ",
+      "options": [
+        {
+          "value": "1",
+          "label": "High caution or worry about using the sore arm.",
+          "nextNodeId": "E2971"
+        },
+        {
+          "value": "2",
+          "label": "Comfortable trying gentle elbow and wrist checks.",
+          "nextNodeId": "E2970"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "fabq_pa > 15",
+          "nextNodeId": "E2971"
+        },
+        {
+          "condition": "fabq_w > 34",
+          "nextNodeId": "E2971"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E2970"
+        }
+      ]
+    },
+    "E2520": {
+      "id": "E2520",
+      "type": "questionnaire_eval",
+      "title": "Movement Confidence Check (Inner Elbow — Higher Tendon Load)",
+      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
+      "questionnaire_id": "FABQ",
+      "options": [
+        {
+          "value": "1",
+          "label": "High caution or worry about using the sore arm.",
+          "nextNodeId": "E2973"
+        },
+        {
+          "value": "2",
+          "label": "Comfortable trying gentle elbow and wrist checks.",
+          "nextNodeId": "E2972"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "fabq_pa > 15",
+          "nextNodeId": "E2973"
+        },
+        {
+          "condition": "fabq_w > 34",
+          "nextNodeId": "E2973"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E2972"
+        }
+      ]
+    },
+    "E2530": {
+      "id": "E2530",
+      "type": "questionnaire_eval",
+      "title": "Movement Confidence Check (Inner Elbow — Standard Gradual)",
+      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
+      "questionnaire_id": "FABQ",
+      "options": [
+        {
+          "value": "1",
+          "label": "High caution or worry about using the sore arm.",
+          "nextNodeId": "E2975"
+        },
+        {
+          "value": "2",
+          "label": "Comfortable trying gentle elbow and wrist checks.",
+          "nextNodeId": "E2974"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "fabq_pa > 15",
+          "nextNodeId": "E2975"
+        },
+        {
+          "condition": "fabq_w > 34",
+          "nextNodeId": "E2975"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E2974"
+        }
+      ]
+    },
+    "E2910": {
+      "id": "E2910",
+      "type": "diagnosis",
+      "title": "Outer Elbow — Sudden Overload Onset, Low Fear-Avoidance",
+      "patientTitle": "Sudden Activity Spike Profile (Outer Elbow)",
+      "primaryDiagnosis": "A sudden jump in lifting, DIY, gardening, or gym work is a classic trigger for outer elbow tendon irritation. Next, a few simple wrist and finger checks will confirm the pattern. Your health history and repetitive grip exposure remain relevant even with a sudden onset; share them with your clinician.",
+      "clinicalName": "Lateral Elbow: Acute Overload Onset, Low Fear-Avoidance",
+      "differentials": [
+        "Outer elbow tendon strain (tennis elbow)",
+        "Forearm extensor muscle fatigue"
+      ],
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3000"
+      },
+      "clinicalDifferentials": [
+        "Outer elbow tendon strain (tennis elbow)",
+        "Forearm extensor muscle fatigue"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "acuteOverload": true,
+        "elevatedRisk": false
+      }
+    },
+    "E2920": {
+      "id": "E2920",
+      "type": "diagnosis",
+      "title": "Outer Elbow — Sudden Overload Onset, High Fear-Avoidance",
+      "patientTitle": "Sudden Activity Spike Profile (Take It Gently)",
+      "primaryDiagnosis": "It is completely normal to feel hesitant about gripping or lifting after a sudden elbow flare-up—and gentle, controlled movement is safe. We will keep the upcoming checks light and within comfort. Your health history and repetitive grip exposure remain relevant even with a sudden onset; share them with your clinician.",
+      "clinicalName": "Lateral Elbow: Acute Overload Onset, High Fear-Avoidance",
+      "differentials": [
+        "Outer elbow tendon strain (tennis elbow)",
+        "Forearm extensor muscle fatigue"
+      ],
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3001"
+      },
+      "clinicalDifferentials": [
+        "Outer elbow tendon strain (tennis elbow)",
+        "Forearm extensor muscle fatigue"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "acuteOverload": true,
+        "elevatedRisk": false
+      }
+    },
+    "E2930": {
+      "id": "E2930",
+      "type": "diagnosis",
+      "title": "Outer Elbow — Gradual Onset, Higher Tendon Load, Low Fear-Avoidance",
+      "patientTitle": "High-Likelihood Outer Elbow Tendon Profile",
+      "primaryDiagnosis": "Gradual outer elbow pain paired with repetitive gripping, typing, manual tasks, or smoking history strongly fits outer elbow tendon overuse (which affects non-athletes far more often than tennis players). Next, we will run 4 quick self-checks.",
+      "clinicalName": "Lateral Elbow: Gradual Onset, Elevated Mechanical/Vascular Risk, Low Fear-Avoidance",
+      "differentials": [
+        "Lateral elbow tendinopathy (tennis elbow)",
+        "Forearm extensor overload"
+      ],
+      "confidenceScore": 70,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3000"
+      },
+      "clinicalDifferentials": [
+        "Lateral elbow tendinopathy (tennis elbow)",
+        "Forearm extensor overload"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "acuteOverload": false,
+        "elevatedRisk": true
+      }
+    },
+    "E2940": {
+      "id": "E2940",
+      "type": "diagnosis",
+      "title": "Outer Elbow — Gradual Onset, Higher Tendon Load, High Fear-Avoidance",
+      "patientTitle": "High-Likelihood Outer Elbow Tendon Profile (Take It Gently)",
+      "primaryDiagnosis": "Gradual outer elbow tendon pain is very common with repetitive daily hand use—and avoiding all arm movement actually slows tendon recovery. We will guide you through gentle, low-load self-checks next.",
+      "clinicalName": "Lateral Elbow: Gradual Onset, Elevated Mechanical/Vascular Risk, High Fear-Avoidance",
+      "differentials": [
+        "Lateral elbow tendinopathy (tennis elbow)",
+        "Forearm extensor overload"
+      ],
+      "confidenceScore": 70,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3001"
+      },
+      "clinicalDifferentials": [
+        "Lateral elbow tendinopathy (tennis elbow)",
+        "Forearm extensor overload"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "acuteOverload": false,
+        "elevatedRisk": true
+      }
+    },
+    "E2950": {
+      "id": "E2950",
+      "type": "diagnosis",
+      "title": "Outer Elbow — Gradual Onset, Standard Risk, Low Fear-Avoidance",
+      "patientTitle": "Standard Gradual Outer Elbow Profile",
+      "primaryDiagnosis": "Gradual outer elbow aching often develops from everyday tasks like carrying bags, pouring kettles, or computer work—even without heavy manual labor. Next, simple wrist and finger tests will pinpoint the tendon.",
+      "clinicalName": "Lateral Elbow: Gradual Onset, Standard Risk, Low Fear-Avoidance",
+      "differentials": [
+        "Lateral elbow tendinopathy (tennis elbow)",
+        "Mild forearm muscle strain"
+      ],
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3000"
+      },
+      "clinicalDifferentials": [
+        "Lateral elbow tendinopathy (tennis elbow)",
+        "Mild forearm muscle strain"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "acuteOverload": false,
+        "elevatedRisk": false
+      }
+    },
+    "E2960": {
+      "id": "E2960",
+      "type": "diagnosis",
+      "title": "Outer Elbow — Gradual Onset, Standard Risk, High Fear-Avoidance",
+      "patientTitle": "Standard Gradual Outer Elbow Profile (Take It Gently)",
+      "primaryDiagnosis": "Outer elbow tendon pain can feel surprisingly sharp during small everyday tasks like lifting a mug, even though the tendon itself is safe to move gently. Let's run through easy, controlled self-checks.",
+      "clinicalName": "Lateral Elbow: Gradual Onset, Standard Risk, High Fear-Avoidance",
+      "differentials": [
+        "Lateral elbow tendinopathy (tennis elbow)",
+        "Mild forearm muscle strain"
+      ],
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3001"
+      },
+      "clinicalDifferentials": [
+        "Lateral elbow tendinopathy (tennis elbow)",
+        "Mild forearm muscle strain"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "acuteOverload": false,
+        "elevatedRisk": false
+      }
+    },
+    "E2970": {
+      "id": "E2970",
+      "type": "diagnosis",
+      "title": "Inner Elbow — Sudden Overload Onset, Low Fear-Avoidance",
+      "patientTitle": "Sudden Activity Spike Profile (Inner Elbow)",
+      "primaryDiagnosis": "A sudden bout of heavy carrying, pulling, weightlifting, or swinging can irritate the inner elbow tendons. Next, three quick palm-up checks will confirm whether the inner forearm flexor tendon is the source. Your health history and repetitive grip exposure remain relevant even with a sudden onset; share them with your clinician.",
+      "clinicalName": "Medial Elbow: Acute Overload Onset, Low Fear-Avoidance",
+      "differentials": [
+        "Inner elbow tendon strain (golfer's elbow)",
+        "Inner forearm muscle fatigue"
+      ],
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3500"
+      },
+      "clinicalDifferentials": [
+        "Inner elbow tendon strain (golfer's elbow)",
+        "Inner forearm muscle fatigue"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "acuteOverload": true,
+        "elevatedRisk": false
+      }
+    },
+    "E2971": {
+      "id": "E2971",
+      "type": "diagnosis",
+      "title": "Inner Elbow — Sudden Overload Onset, High Fear-Avoidance",
+      "patientTitle": "Sudden Activity Spike Profile (Take It Gently)",
+      "primaryDiagnosis": "It is natural to feel cautious after a sudden inner elbow flare-up—and light, controlled wrist movements are safe to test. We will keep the upcoming checks gentle and stop if anything feels sharp. Your health history and repetitive grip exposure remain relevant even with a sudden onset; share them with your clinician.",
+      "clinicalName": "Medial Elbow: Acute Overload Onset, High Fear-Avoidance",
+      "differentials": [
+        "Inner elbow tendon strain (golfer's elbow)",
+        "Inner forearm muscle fatigue"
+      ],
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3501"
+      },
+      "clinicalDifferentials": [
+        "Inner elbow tendon strain (golfer's elbow)",
+        "Inner forearm muscle fatigue"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "acuteOverload": true,
+        "elevatedRisk": false
+      }
+    },
+    "E2972": {
+      "id": "E2972",
+      "type": "diagnosis",
+      "title": "Inner Elbow — Gradual Onset, Higher Tendon Load, Low Fear-Avoidance",
+      "patientTitle": "High-Likelihood Inner Elbow Tendon Profile",
+      "primaryDiagnosis": "Gradual inner elbow aching paired with heavy gripping, repetitive forearm twisting, lifting, tool vibration, or smoking history closely fits inner elbow tendon overuse (often called golfer's elbow, though manual work and lifting cause most cases). Let's confirm with 3 simple self-checks.",
+      "clinicalName": "Medial Elbow: Gradual Onset, Elevated Mechanical/Vascular Risk, Low Fear-Avoidance",
+      "differentials": [
+        "Medial elbow tendinopathy (golfer's elbow)",
+        "Flexor-pronator muscle overload"
+      ],
+      "confidenceScore": 70,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3500"
+      },
+      "clinicalDifferentials": [
+        "Medial elbow tendinopathy (golfer's elbow)",
+        "Flexor-pronator muscle overload"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "acuteOverload": false,
+        "elevatedRisk": true
+      }
+    },
+    "E2973": {
+      "id": "E2973",
+      "type": "diagnosis",
+      "title": "Inner Elbow — Gradual Onset, Higher Tendon Load, High Fear-Avoidance",
+      "patientTitle": "High-Likelihood Inner Elbow Tendon Profile (Take It Gently)",
+      "primaryDiagnosis": "Gradual inner elbow tendon pain is common with repetitive gripping or lifting—and total rest can actually slow recovery. We will guide you through gentle, easy-to-control self-checks next.",
+      "clinicalName": "Medial Elbow: Gradual Onset, Elevated Mechanical/Vascular Risk, High Fear-Avoidance",
+      "differentials": [
+        "Medial elbow tendinopathy (golfer's elbow)",
+        "Flexor-pronator muscle overload"
+      ],
+      "confidenceScore": 70,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3501"
+      },
+      "clinicalDifferentials": [
+        "Medial elbow tendinopathy (golfer's elbow)",
+        "Flexor-pronator muscle overload"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "acuteOverload": false,
+        "elevatedRisk": true
+      }
+    },
+    "E2974": {
+      "id": "E2974",
+      "type": "diagnosis",
+      "title": "Inner Elbow — Gradual Onset, Standard Risk, Low Fear-Avoidance",
+      "patientTitle": "Standard Gradual Inner Elbow Profile",
+      "primaryDiagnosis": "Gradual inner elbow aching can build up from everyday carrying, suitcase lifting, or desk/hand tasks even without sports or heavy tools. Next, three simple palm-up checks will confirm the pattern.",
+      "clinicalName": "Medial Elbow: Gradual Onset, Standard Risk, Low Fear-Avoidance",
+      "differentials": [
+        "Medial elbow tendinopathy (golfer's elbow)",
+        "Mild inner forearm muscle strain"
+      ],
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3500"
+      },
+      "clinicalDifferentials": [
+        "Medial elbow tendinopathy (golfer's elbow)",
+        "Mild inner forearm muscle strain"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "acuteOverload": false,
+        "elevatedRisk": false
+      }
+    },
+    "E2975": {
+      "id": "E2975",
+      "type": "diagnosis",
+      "title": "Inner Elbow — Gradual Onset, Standard Risk, High Fear-Avoidance",
+      "patientTitle": "Standard Gradual Inner Elbow Profile (Take It Gently)",
+      "primaryDiagnosis": "Inner elbow tendon pain can feel sharp when carrying bags or turning handles, even though gentle movement is safe. We will keep the next three checks light and controlled.",
+      "clinicalName": "Medial Elbow: Gradual Onset, Standard Risk, High Fear-Avoidance",
+      "differentials": [
+        "Medial elbow tendinopathy (golfer's elbow)",
+        "Mild inner forearm muscle strain"
+      ],
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "elbow_3",
+        "nextNodeId": "E3501"
+      },
+      "clinicalDifferentials": [
+        "Medial elbow tendinopathy (golfer's elbow)",
+        "Mild inner forearm muscle strain"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "acuteOverload": false,
+        "elevatedRisk": false
+      }
+    }
+  }
+}

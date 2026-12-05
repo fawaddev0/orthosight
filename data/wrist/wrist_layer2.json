@@ -1,0 +1,545 @@
+{
+  "id": "wrist_2",
+  "region": "wrist",
+  "conditionScope": "Carpal Tunnel Syndrome (CTS) & De Quervain's Tenosynovitis (DQT)",
+  "version": "1.0.0",
+  "rootNodeId": "W2000",
+  "nodes": {
+    "W2000": {
+      "id": "W2000",
+      "type": "questionnaire_eval",
+      "title": "Movement Confidence Check (Carpal Tunnel Pathway)",
+      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score (FABQ).",
+      "questionnaire_id": "FABQ",
+      "options": [
+        {
+          "value": "1",
+          "label": "High caution or worry about using the sore wrist/hand.",
+          "nextNodeId": "W2015"
+        },
+        {
+          "value": "2",
+          "label": "Comfortable trying gentle wrist and hand checks.",
+          "nextNodeId": "W2010"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "fabq_pa > 15",
+          "nextNodeId": "W2015"
+        },
+        {
+          "condition": "fabq_w > 34",
+          "nextNodeId": "W2015"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W2010"
+        }
+      ]
+    },
+    "W2010": {
+      "id": "W2010",
+      "type": "context_eval",
+      "title": "Evaluate Carpal Tunnel Systemic, Irritability & Occupational Profile",
+      "questionText": "Classifies bilateral/systemic CTS contributors (thyroid, diabetes, pregnancy/postpartum), night-flare irritability, and occupational/demographic risk.",
+      "rules": [
+        {
+          "condition": "affectedSide == 'both' || 'thyroid' in healthHistory || 'diabetes' in healthHistory || 'pregnancy_postpartum' in healthHistory",
+          "nextNodeId": "W2918"
+        },
+        {
+          "condition": "nightPain == 'yes' || onsetType == 'sudden'",
+          "nextNodeId": "W2915"
+        },
+        {
+          "condition": "'repetitive_grip' in healthHistory || 'prior_injury' in healthHistory || ageGroup == '40_to_60' || sex == 'female'",
+          "nextNodeId": "W2912"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W2910"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Bilateral symptoms, thyroid condition, diabetes, or pregnancy/postpartum fluid-retention profile",
+          "nextNodeId": "W2918"
+        },
+        {
+          "value": "2",
+          "label": "Sleep-disturbing night symptoms or sudden wrist flare",
+          "nextNodeId": "W2915"
+        },
+        {
+          "value": "3",
+          "label": "Repetitive typing/gripping/vibration, past wrist injury, female sex, or peak age 40-60",
+          "nextNodeId": "W2912"
+        },
+        {
+          "value": "4",
+          "label": "Standard unilateral gradual presentation",
+          "nextNodeId": "W2910"
+        }
+      ]
+    },
+    "W2100": {
+      "id": "W2100",
+      "type": "questionnaire_eval",
+      "title": "Movement Confidence Check (Thumb-Side Wrist Pathway)",
+      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score (FABQ).",
+      "questionnaire_id": "FABQ",
+      "options": [
+        {
+          "value": "1",
+          "label": "High caution or worry about using the sore thumb/wrist.",
+          "nextNodeId": "W2115"
+        },
+        {
+          "value": "2",
+          "label": "Comfortable trying gentle thumb and wrist checks.",
+          "nextNodeId": "W2110"
+        }
+      ],
+      "rules": [
+        {
+          "condition": "fabq_pa > 15",
+          "nextNodeId": "W2115"
+        },
+        {
+          "condition": "fabq_w > 34",
+          "nextNodeId": "W2115"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W2110"
+        }
+      ]
+    },
+    "W2110": {
+      "id": "W2110",
+      "type": "context_eval",
+      "title": "Evaluate Thumb-Side Tendon Persistence, Postpartum & Load Profile",
+      "questionText": "Identifies diabetes or prior wrist fracture (higher conservative-failure risk), pregnancy/postpartum or acute flare irritability, and repetitive thumb/wrist load.",
+      "rules": [
+        {
+          "condition": "'diabetes' in healthHistory || 'prior_injury' in healthHistory",
+          "nextNodeId": "W2968"
+        },
+        {
+          "condition": "'pregnancy_postpartum' in healthHistory || onsetType == 'sudden' || nightPain == 'yes'",
+          "nextNodeId": "W2965"
+        },
+        {
+          "condition": "'repetitive_grip' in healthHistory || ageGroup == '30_to_39' || ageGroup == '40_to_60' || sex == 'female'",
+          "nextNodeId": "W2962"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W2960"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Diabetes or past wrist fracture/injury (closer follow-up recommended)",
+          "nextNodeId": "W2968"
+        },
+        {
+          "value": "2",
+          "label": "Pregnancy/postpartum childcare lifting, sudden activity flare, or night pain",
+          "nextNodeId": "W2965"
+        },
+        {
+          "value": "3",
+          "label": "Repetitive gripping/twisting/smartphone use, female sex, or peak age 30-60",
+          "nextNodeId": "W2962"
+        },
+        {
+          "value": "4",
+          "label": "Standard gradual thumb-side wrist pain",
+          "nextNodeId": "W2960"
+        }
+      ]
+    },
+    "W2910": {
+      "id": "W2910",
+      "type": "diagnosis",
+      "title": "Carpal Tunnel Pathway — Standard Unilateral Profile",
+      "patientTitle": "Standard Wrist Nerve Profile",
+      "primaryDiagnosis": "Unilateral tingling or palm-side wrist discomfort can develop even without heavy manual labor. Next, three quick solo position checks will confirm whether the median nerve is irritated.",
+      "clinicalName": "CTS Pathway: Unilateral Gradual Onset, Standard Risk, Low Fear-Avoidance",
+      "differentials": [
+        "Mild carpal tunnel syndrome",
+        "Positional wrist nerve irritation"
+      ],
+      "clinicalDifferentials": [
+        "Idiopathic carpal tunnel syndrome",
+        "Transient median nerve mechanosensitivity"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "standard",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": false
+      },
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3000"
+      }
+    },
+    "W2912": {
+      "id": "W2912",
+      "type": "diagnosis",
+      "title": "Carpal Tunnel Pathway — Occupational / Demographic Risk Profile",
+      "patientTitle": "High-Likelihood Carpal Tunnel Profile",
+      "primaryDiagnosis": "Repetitive keyboard/mouse work, forceful gripping, vibration, past wrist injury, or age 40–60 strongly increase pressure inside the carpal tunnel. Next, quick solo checks will confirm the pattern.",
+      "clinicalName": "CTS Pathway: Elevated Occupational / Demographic Risk, Low Fear-Avoidance",
+      "differentials": [
+        "Occupational or idiopathic carpal tunnel syndrome",
+        "Forearm flexor tendon fatigue"
+      ],
+      "clinicalDifferentials": [
+        "Work-related carpal tunnel syndrome",
+        "Idiopathic carpal tunnel syndrome"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "standard",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": false
+      },
+      "confidenceScore": 70,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3000"
+      }
+    },
+    "W2915": {
+      "id": "W2915",
+      "type": "diagnosis",
+      "title": "Carpal Tunnel Pathway — Night-Flare / Irritable Profile",
+      "patientTitle": "Irritable Night-Symptom Profile (Calm-First Pacing)",
+      "primaryDiagnosis": "Waking at night with hand tingling or a sudden wrist flare is a hallmark of median nerve swelling inside the carpal tunnel. We will keep the upcoming checks brief and prioritize nightly neutral wrist protection.",
+      "clinicalName": "CTS Pathway: Nocturnal Exacerbation or High-Irritability Profile, Low Fear-Avoidance",
+      "differentials": [
+        "Carpal tunnel syndrome with nocturnal compression",
+        "Acute wrist flexor sheath swelling"
+      ],
+      "clinicalDifferentials": [
+        "Symptomatic carpal tunnel syndrome (nocturnal paresthesia)",
+        "Subacute median nerve irritation"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "calm_first",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": false
+      },
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3000"
+      }
+    },
+    "W2918": {
+      "id": "W2918",
+      "type": "diagnosis",
+      "title": "Carpal Tunnel Pathway — Bilateral / Systemic / Pregnancy Profile",
+      "patientTitle": "Bilateral or Systemic-Linked Wrist Nerve Profile",
+      "primaryDiagnosis": "Symptoms in both hands—or a link with thyroid conditions, diabetes, or pregnancy/postpartum fluid retention—commonly contribute to carpal tunnel swelling. Alongside safe home splinting, we will include a reminder to review underlying medical factors with your doctor.",
+      "clinicalName": "CTS Pathway: Secondary / Systemic or Bilateral Risk Profile (Thyroid, Diabetes, or Pregnancy/Postpartum)",
+      "differentials": [
+        "Secondary or pregnancy-related carpal tunnel syndrome",
+        "Bilateral idiopathic carpal tunnel syndrome"
+      ],
+      "clinicalDifferentials": [
+        "Secondary carpal tunnel syndrome (hypothyroidism, diabetes mellitus, or gestational edema)",
+        "Bilateral carpal tunnel syndrome"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "calm_first",
+        "systemicCtsRisk": true,
+        "higherPersistenceRisk": true
+      },
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3000"
+      }
+    },
+    "W2920": {
+      "id": "W2920",
+      "type": "diagnosis",
+      "title": "Carpal Tunnel Pathway — High Fear-Avoidance / Graded-Confidence Profile",
+      "patientTitle": "Take-It-Gently Wrist Nerve Profile (Graded Confidence Track)",
+      "primaryDiagnosis": "It is completely normal to feel worried about using a hand that tingles or aches—and mild-to-moderate carpal tunnel responds well to gentle splinting and light nerve glides without needing surgery. We will keep the upcoming checks gentle and stop as soon as mild tingling appears.",
+      "clinicalName": "CTS Pathway: Elevated Fear-Avoidance Beliefs (FABQ-PA > 15 or FABQ-W > 34)",
+      "differentials": [
+        "Mild-to-moderate carpal tunnel syndrome",
+        "Pain-sensitized wrist nerve irritation"
+      ],
+      "clinicalDifferentials": [
+        "Carpal tunnel syndrome with elevated fear-avoidance",
+        "Nociplastic-amplified wrist neuropathic pain"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "pacingTrack": "calm_first",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": false
+      },
+      "confidenceScore": 65,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3000"
+      }
+    },
+    "W2960": {
+      "id": "W2960",
+      "type": "diagnosis",
+      "title": "Thumb-Side Wrist Pathway — Standard Gradual Profile",
+      "patientTitle": "Standard Thumb-Side Tendon Profile",
+      "primaryDiagnosis": "Gradual aching along the thumb-side edge of the wrist often builds up from everyday lifting, phone scrolling, or household chores. Next, quick active solo checks will pinpoint the tendons.",
+      "clinicalName": "DQT Pathway: Gradual Onset, Standard Risk, Low Fear-Avoidance",
+      "differentials": [
+        "De Quervain's thumb-tendon irritation",
+        "Mild radial wrist muscle fatigue"
+      ],
+      "clinicalDifferentials": [
+        "De Quervain's stenosing tenosynovitis",
+        "Mild radial extensor myofascial overload"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "standard",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": false
+      },
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3500"
+      }
+    },
+    "W2962": {
+      "id": "W2962",
+      "type": "diagnosis",
+      "title": "Thumb-Side Wrist Pathway — Overuse / Demographic Profile",
+      "patientTitle": "High-Likelihood Thumb-Side Tendon Profile",
+      "primaryDiagnosis": "Repetitive wrist twisting, pinching, typing, or age 30–60 closely matches De Quervain's thumb-tendon irritation (affecting women 3 to 6 times more often than men). Next, quick solo checks will confirm it.",
+      "clinicalName": "DQT Pathway: Elevated Mechanical / Demographic Risk, Low Fear-Avoidance",
+      "differentials": [
+        "De Quervain's tenosynovitis",
+        "Thumb extensor overuse strain"
+      ],
+      "clinicalDifferentials": [
+        "De Quervain's stenosing tenosynovitis (first dorsal compartment)",
+        "Occupational radial wrist tendinopathy"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "standard",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": false
+      },
+      "confidenceScore": 70,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3500"
+      }
+    },
+    "W2965": {
+      "id": "W2965",
+      "type": "diagnosis",
+      "title": "Thumb-Side Wrist Pathway — Postpartum / Acute Flare Profile",
+      "patientTitle": "Active Flare or Childcare-Lifting Profile (Calm-First Pacing)",
+      "primaryDiagnosis": "Pregnancy/postpartum fluid retention plus repeated infant lifting (or a sudden wrist flare) is one of the most common triggers for De Quervain's tenosynovitis—and it often settles well with thumb-spica support, lifting tweaks, and calm static holds.",
+      "clinicalName": "DQT Pathway: Postpartum / Gestational or Acute Reactive Flare Profile, Low Fear-Avoidance",
+      "differentials": [
+        "Postpartum or reactive De Quervain's tenosynovitis",
+        "Acute thumb extensor strain"
+      ],
+      "clinicalDifferentials": [
+        "Pregnancy/postpartum De Quervain's tenosynovitis",
+        "Acute reactive first dorsal compartment tenosynovitis"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "calm_first",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": false
+      },
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3500"
+      }
+    },
+    "W2968": {
+      "id": "W2968",
+      "type": "diagnosis",
+      "title": "Thumb-Side Wrist Pathway — Diabetes or Post-Fracture Close-Monitoring Profile",
+      "patientTitle": "Thumb-Side Tendon Profile (Closer Follow-Up Recommended)",
+      "primaryDiagnosis": "Both diabetes and a past wrist fracture are linked to more stubborn thumb-side tendon narrowing that can be slower to settle with home care alone. Starting with structured splinting and isometric holds is safe, and we will recommend an earlier 4-week clinician check if pain lingers.",
+      "clinicalName": "DQT Pathway: Elevated Persistence Risk (Diabetes Mellitus or Post-Distal Radius Fracture)",
+      "differentials": [
+        "Diabetic-hand or post-traumatic De Quervain's tenosynovitis",
+        "Persistent first dorsal compartment stenosis"
+      ],
+      "clinicalDifferentials": [
+        "De Quervain's tenosynovitis associated with diabetes mellitus (higher conservative failure odds)",
+        "Post-traumatic De Quervain's tenosynovitis following distal radius fracture"
+      ],
+      "contextUpdates": {
+        "highFABQ": false,
+        "pacingTrack": "calm_first",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": true
+      },
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3500"
+      }
+    },
+    "W2970": {
+      "id": "W2970",
+      "type": "diagnosis",
+      "title": "Thumb-Side Wrist Pathway — High Fear-Avoidance / Graded-Confidence Profile",
+      "patientTitle": "Take-It-Gently Thumb-Side Wrist Profile (Graded Confidence Track)",
+      "primaryDiagnosis": "Sharp pain on the thumb side of the wrist during simple tasks like lifting a mug can make you wary of moving your thumb—yet calm, static holds without tendon gliding are very safe. We will keep the upcoming checks light and build strength gradually.",
+      "clinicalName": "DQT Pathway: Elevated Fear-Avoidance Beliefs (FABQ-PA > 15 or FABQ-W > 34)",
+      "differentials": [
+        "De Quervain's tenosynovitis",
+        "Pain-sensitized thumb tendon overload"
+      ],
+      "clinicalDifferentials": [
+        "De Quervain's tenosynovitis with elevated fear-avoidance",
+        "Kinesiophobia-amplified radial wrist pain"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "pacingTrack": "calm_first",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": false
+      },
+      "confidenceScore": 65,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3500"
+      }
+    },
+    "W2928": {
+      "id": "W2928",
+      "type": "diagnosis",
+      "title": "High fear with systemic wrist risk",
+      "patientTitle": "Take-It-Gently Wrist Nerve Profile (Graded Confidence Track)",
+      "primaryDiagnosis": "Your responses suggest both caution with movement and a possible bilateral or systemic contributor. We will use gentle checks and recommend medical review of underlying factors.",
+      "clinicalName": "CTS Pathway: Elevated Fear-Avoidance Beliefs (FABQ-PA > 15 or FABQ-W > 34)",
+      "differentials": [
+        "Mild-to-moderate carpal tunnel syndrome",
+        "Pain-sensitized wrist nerve irritation"
+      ],
+      "clinicalDifferentials": [
+        "Carpal tunnel syndrome with elevated fear-avoidance",
+        "Nociplastic-amplified wrist neuropathic pain"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "pacingTrack": "calm_first",
+        "systemicCtsRisk": true,
+        "higherPersistenceRisk": true
+      },
+      "confidenceScore": 65,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3000"
+      }
+    },
+    "W2015": {
+      "id": "W2015",
+      "type": "context_eval",
+      "title": "High fear with systemic wrist risk",
+      "rules": [
+        {
+          "condition": "affectedSide == 'both' || 'thyroid' in healthHistory || 'diabetes' in healthHistory || 'pregnancy_postpartum' in healthHistory",
+          "nextNodeId": "W2928"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W2920"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Risk factor present",
+          "nextNodeId": "W2928"
+        },
+        {
+          "value": "2",
+          "label": "No listed risk factor",
+          "nextNodeId": "W2920"
+        }
+      ]
+    },
+    "W2978": {
+      "id": "W2978",
+      "type": "diagnosis",
+      "title": "High fear with tendon persistence risk",
+      "patientTitle": "Take-It-Gently Thumb-Side Wrist Profile (Graded Confidence Track)",
+      "primaryDiagnosis": "Your responses suggest caution with movement and diabetes or a past injury. We will use gentle checks and recommend closer follow-up.",
+      "clinicalName": "DQT Pathway: Elevated Fear-Avoidance Beliefs (FABQ-PA > 15 or FABQ-W > 34)",
+      "differentials": [
+        "De Quervain's tenosynovitis",
+        "Pain-sensitized thumb tendon overload"
+      ],
+      "clinicalDifferentials": [
+        "De Quervain's tenosynovitis with elevated fear-avoidance",
+        "Kinesiophobia-amplified radial wrist pain"
+      ],
+      "contextUpdates": {
+        "highFABQ": true,
+        "pacingTrack": "calm_first",
+        "systemicCtsRisk": false,
+        "higherPersistenceRisk": true
+      },
+      "confidenceScore": 65,
+      "handoff": {
+        "nextLayer": "wrist_3",
+        "nextNodeId": "W3500"
+      }
+    },
+    "W2115": {
+      "id": "W2115",
+      "type": "context_eval",
+      "title": "High fear with tendon persistence risk",
+      "rules": [
+        {
+          "condition": "'diabetes' in healthHistory || 'prior_injury' in healthHistory",
+          "nextNodeId": "W2978"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "W2970"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Risk factor present",
+          "nextNodeId": "W2978"
+        },
+        {
+          "value": "2",
+          "label": "No listed risk factor",
+          "nextNodeId": "W2970"
+        }
+      ]
+    }
+  }
+}

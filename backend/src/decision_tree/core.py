@@ -33,19 +33,20 @@ class DecisionTree:
 
     def __init__(self, data_dir: Path | None = None) -> None:
         directory = data_dir or Path(__file__).resolve().parents[3] / "data"
-        layers: dict[int, Layer] = {}
+        layers: dict[str, Layer] = {}
         nodes: dict[str, Node] = {}
-        node_layers: dict[str, int] = {}
+        node_layers: dict[str, str] = {}
 
-        for layer_id in range(5):
-            path = directory / f"layer{layer_id}.json"
-            if layer_id == 0 and (directory / "layer0_intake.json").exists():
-                path = directory / "layer0_intake.json"
+        paths = {"0": directory / "layer0.json"}
+        paths.update({str(i): directory / "shoulder" / f"layer{i}.json" for i in range(1, 5)})
+        paths.update({f"elbow_{i}": directory / "elbow" / f"elbow_layer{i}.json" for i in range(1, 5)})
+        paths.update({f"wrist_{i}": directory / "wrist" / f"wrist_layer{i}.json" for i in range(1, 5)})
+        for layer_id, path in paths.items():
             try:
                 layer = Layer.model_validate_json(path.read_text(encoding="utf-8"))
             except (OSError, UnicodeError, ValidationError) as exc:
                 raise InvalidTreeError(f"Cannot load valid layer {layer_id} from {path}") from exc
-            if layer.id != str(layer_id):
+            if layer.id != layer_id:
                 raise InvalidTreeError(f"Layer {layer_id} has ID {layer.id!r}")
             if layer.root_node_id not in layer.nodes:
                 raise InvalidTreeError(f"Layer {layer_id} root {layer.root_node_id!r} does not exist")
@@ -59,7 +60,7 @@ class DecisionTree:
                 node_layers[node_id] = layer_id
             layers[layer_id] = layer
 
-        self.patient_context: dict[str, str | list[str]] = {}
+        self.patient_context: dict[str, str | list[str] | bool] = {}
         self._layers = layers
         self._nodes = nodes
         self._node_layers = node_layers
@@ -72,14 +73,14 @@ class DecisionTree:
         except KeyError as exc:
             raise NodeNotFoundError(node_id) from exc
 
-    def get_layer(self, layer_id: int) -> Layer:
+    def get_layer(self, layer_id: int | str) -> Layer:
         """Return a copy of a validated layer or raise ``InvalidLayerError``."""
         try:
-            return self._layers[layer_id].model_copy(deep=True)
+            return self._layers[str(layer_id)].model_copy(deep=True)
         except KeyError as exc:
             raise InvalidLayerError(layer_id) from exc
 
-    def get_root_node(self, layer_id: int = 0) -> Node:
+    def get_root_node(self, layer_id: int | str = 0) -> Node:
         """Return the root node for a layer."""
         layer = self.get_layer(layer_id)
         return self.get_node(layer.root_node_id)
@@ -91,10 +92,13 @@ class DecisionTree:
         eval_scores: dict[str, float] | None = None,
         profile: dict[str, str | list[str]] | None = None,
         selected_red_flags: list[str] | None = None,
-        patient_context: dict[str, str | list[str]] | None = None,
+        patient_context: dict[str, str | list[str] | bool] | None = None,
     ) -> Node | None:
         """Resolve one edge, retaining context in the provided session."""
         context = self.patient_context if patient_context is None else patient_context
+        history_in_context = context.get("healthHistory")
+        if isinstance(history_in_context, list) and "none" in history_in_context and len(history_in_context) > 1:
+            raise InvalidChoiceError(node_id, "healthHistory")
         node = self.get_node(node_id)
         target: str | None = None
         if isinstance(node, BodyMapNode):
@@ -123,7 +127,14 @@ class DecisionTree:
                         raise InvalidChoiceError(node_id, field.key)
                 elif not isinstance(value, list) or not all(item in valid for item in value):
                     raise InvalidChoiceError(node_id, field.key)
+            history = profile.get("healthHistory")
+            if isinstance(history, list) and "none" in history and len(history) > 1:
+                raise InvalidChoiceError(node_id, "healthHistory")
             context.update(profile)
+            if node.id == "0210":
+                context["acuteOverload"] = profile.get("onsetType") == "sudden"
+                risks = {"diabetes", "smoking", "repetitive_grip", "overhead_load"}
+                context["elevatedRisk"] = isinstance(history, list) and bool(risks.intersection(history))
             target = node.next_node_id
         elif isinstance(node, ScreeningNode):
             flags = selected_red_flags if selected_red_flags is not None else ([answer] if answer and answer != "none" else [])
@@ -132,7 +143,8 @@ class DecisionTree:
             lookup = {flag.id: flag.next_node_id for flag in node.red_flags}
             if any(flag not in lookup for flag in flags):
                 raise InvalidChoiceError(node_id, ", ".join(flags))
-            target = lookup[flags[0]] if flags else node.default_next_node_id
+            targets = [lookup[flag] for flag in flags]
+            target = next((item for item in targets if item.endswith("999")), targets[0] if targets else node.default_next_node_id)
         elif isinstance(node, (QuestionNode, SelfTestNode)):
             if answer is None:
                 return None
@@ -157,9 +169,29 @@ class DecisionTree:
                 target = self._resolve_questionnaire_rule(node, answer, eval_scores)
             else:
                 target = self._resolve_questionnaire_options(node, answer, eval_scores)
+            if node.id in {"E2410", "E2420", "E2430", "E2510", "E2520", "E2530"}:
+                high_fabq_targets = {"E2920", "E2940", "E2960", "E2971", "E2973", "E2975"}
+                context["highFABQ"] = target in high_fabq_targets
         elif isinstance(node, DiagnosisNode):
             if answer is not None or eval_scores is not None:
                 raise InvalidChoiceError(node_id, answer or "unexpected evaluation scores")
+            if node.context_updates:
+                previous_acute = context.get("acuteOverload") is True
+                previous_risk = context.get("elevatedRisk") is True
+                context.update(node.context_updates)
+                if "acuteOverload" in node.context_updates:
+                    context["acuteOverload"] = previous_acute or context["acuteOverload"] is True
+                if "elevatedRisk" in node.context_updates:
+                    context["elevatedRisk"] = previous_risk or context["elevatedRisk"] is True
+                context_history = context.get("healthHistory")
+                if node.id == "W2920" and (
+                    context.get("affectedSide") == "both"
+                    or isinstance(context_history, list) and bool({"thyroid", "diabetes", "pregnancy_postpartum"}.intersection(context_history))
+                ):
+                    context["systemicCtsRisk"] = True
+                    context["higherPersistenceRisk"] = True
+                if node.id == "W2970" and isinstance(context_history, list) and {"diabetes", "prior_injury"}.intersection(context_history):
+                    context["higherPersistenceRisk"] = True
             target = node.handoff.next_node_id if node.handoff else None
         elif isinstance(node, InfoNode):
             return None
@@ -173,7 +205,7 @@ class DecisionTree:
         raise InvalidChoiceError(node_id, answer)
 
     @staticmethod
-    def _evaluate_condition(condition: str, context: dict[str, str | list[str]]) -> bool | None:
+    def _evaluate_condition(condition: str, context: dict[str, str | list[str] | bool]) -> bool | None:
         """Evaluate a restricted expression with three-valued missing-key logic."""
         if condition.strip() == "default":
             return True
@@ -182,12 +214,23 @@ class DecisionTree:
             conjunction: list[bool | None] = []
             for raw in group.split("&&"):
                 atom = raw.strip()
+                missing = re.fullmatch(r"missing\(([A-Za-z_][A-Za-z0-9_]*)\)", atom)
                 comparison = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)\s*(==|!=)\s*'([^']*)'", atom)
+                boolean_comparison = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)\s*(==|!=)\s*(true|false)", atom)
                 membership = re.fullmatch(r"'([^']*)'\s+in\s+([A-Za-z_][A-Za-z0-9_]*)", atom)
-                if comparison:
+                result: bool | None
+                if missing:
+                    result = missing.group(1) not in context
+                elif comparison:
                     key, operator, value = comparison.groups()
                     current = context.get(key)
                     result = None if current is None else (current == value if operator == "==" else current != value)
+                elif boolean_comparison:
+                    key, operator, value = boolean_comparison.groups()
+                    current = context.get(key)
+                    expected = value == "true"
+                    actual = current is True or current == "true"
+                    result = actual == expected if operator == "==" else actual != expected
                 elif membership:
                     value, key = membership.groups()
                     current = context.get(key)
@@ -344,9 +387,10 @@ class DecisionTree:
                             self._evaluate_condition(rule.condition, {})
                 elif isinstance(node, DiagnosisNode) and node.handoff:
                     target = node.handoff.next_node_id
-                    if target not in self._nodes or self._node_layers[target] != int(node.handoff.next_layer):
+                    if target not in self._nodes or self._node_layers[target] != node.handoff.next_layer:
                         raise InvalidTreeError(f"Node {node.id!r} has invalid handoff {target!r}")
-                    if int(node.handoff.next_layer) != layer_id + 1:
+                    allowed = {"0": {"1", "elbow_1", "wrist_1"}, "1": {"2"}, "2": {"3"}, "3": {"4"}, "elbow_1": {"elbow_2"}, "elbow_2": {"elbow_3"}, "elbow_3": {"elbow_4"}, "wrist_1": {"wrist_2"}, "wrist_2": {"wrist_3"}, "wrist_3": {"wrist_4"}}
+                    if node.handoff.next_layer not in allowed.get(layer_id, set()):
                         raise InvalidTreeError(f"Node {node.id!r} handoff skips a layer")
                 if len(choices) != len(set(choices)):
                     raise InvalidTreeError(f"Node {node.id!r} has duplicate choices")
@@ -362,7 +406,7 @@ def evaluate_step(
     answer: str | None = None,
     fabq_answers: dict[int, int] | None = None,
     quickdash_answers: dict[int, int] | None = None,
-    session_state: dict[str, str | list[str]] | None = None,
+    session_state: dict[str, str | list[str] | bool] | None = None,
     profile: dict[str, str | list[str]] | None = None,
     selected_red_flags: list[str] | None = None,
 ) -> Node | None:

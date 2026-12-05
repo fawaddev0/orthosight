@@ -127,7 +127,7 @@ export interface components {
             } | null;
             /** Patientcontext */
             patientContext?: {
-                [key: string]: string | string[];
+                [key: string]: string | string[] | boolean;
             };
             /** Layer */
             layer?: number | null;
@@ -155,7 +155,7 @@ export interface components {
             complete: boolean;
             /** Patientcontext */
             patientContext: {
-                [key: string]: string | string[];
+                [key: string]: string | string[] | boolean;
             };
         };
         /**
@@ -197,6 +197,7 @@ export interface components {
             clinicalDifferentials?: string[] | null;
             /** Nextsteps */
             nextSteps?: string[] | null;
+            contextUpdates?: { [key: string]: string | boolean } | null;
             handoff?: components["schemas"]["Handoff"] | null;
         };
         /** Exercise */
@@ -357,6 +358,7 @@ export interface components {
             safetyCue?: string | null;
             /** Options */
             options: components["schemas"]["Option"][];
+            clinicalMeta?: components["schemas"]["ClinicalMeta"] | null;
         };
         /** QuestionnaireEvalNode */
         QuestionnaireEvalNode: {

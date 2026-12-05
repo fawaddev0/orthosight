@@ -1,0 +1,460 @@
+{
+  "id": "elbow_1",
+  "region": "elbow",
+  "conditionScope": "Lateral Elbow Tendinopathy (Tennis Elbow) & Medial Elbow Tendinopathy (Golfer's Elbow)",
+  "version": "2.0.0",
+  "rootNodeId": "E100",
+  "nodes": {
+    "E100": {
+      "id": "E100",
+      "type": "screening",
+      "title": "Elbow Safety Check 1 of 3: Recent Accidents & Joint Locks",
+      "patientText": "Before trying any elbow movements, check if any of these apply to you. Leave blank if none apply.",
+      "redFlags": [
+        {
+          "id": "E101",
+          "text": "A recent hard fall onto your elbow or outstretched hand, especially if you now cannot straighten your elbow all the way like your good arm.",
+          "nextNodeId": "E999"
+        },
+        {
+          "id": "E102",
+          "text": "A sudden loud pop at the front or back of your elbow while lifting something heavy, followed by bruising or a visible change in muscle shape.",
+          "nextNodeId": "E999"
+        },
+        {
+          "id": "E103",
+          "text": "Your elbow looks visibly out of shape, or suddenly locks or catches and will not bend or straighten.",
+          "nextNodeId": "E999"
+        }
+      ],
+      "defaultNextNodeId": "E110"
+    },
+    "E110": {
+      "id": "E110",
+      "type": "screening",
+      "title": "Elbow Safety Check 2 of 3: Swelling, Lumps & General Health",
+      "patientText": "Select any symptom you have right now. Leave blank if none apply.",
+      "redFlags": [
+        {
+          "id": "E111",
+          "text": "Your elbow is hot, red, and noticeably swollen, or you have a fever or chills.",
+          "nextNodeId": "E999"
+        },
+        {
+          "id": "E121",
+          "text": "Sudden weakness lifting your wrist or fingers ('wrist drop'), trouble spreading/pinching your fingers, or spreading numbness through your hand.",
+          "nextNodeId": "E999"
+        },
+        {
+          "id": "E122",
+          "text": "Your hand or forearm turns pale, cold, or bluish.",
+          "nextNodeId": "E999"
+        }
+      ],
+      "defaultNextNodeId": "E120"
+    },
+    "E120": {
+      "id": "E120",
+      "type": "screening",
+      "title": "Elbow Safety Check 3 of 3: Sudden Hand Weakness & Circulation",
+      "patientText": "Check if you notice either of these warning signs. Leave blank if none apply.",
+      "redFlags": [
+        {
+          "id": "E112",
+          "text": "Pain, stiffness, or swelling in multiple joints at once (such as both elbows, wrists, or hands).",
+          "nextNodeId": "E998"
+        },
+        {
+          "id": "E113",
+          "text": "A new, firm, or rapidly growing lump near your elbow.",
+          "nextNodeId": "E998"
+        },
+        {
+          "id": "E114",
+          "text": "Severe, nonstop elbow pain even when resting completely, alongside unexplained weight loss or a history of cancer.",
+          "nextNodeId": "E998"
+        }
+      ],
+      "defaultNextNodeId": "E150"
+    },
+    "E200": {
+      "id": "E200",
+      "type": "question",
+      "title": "Quick Neck Check",
+      "questionText": "Does moving your neck shoot pain down your arm, or does resting your hand on your head ease it?",
+      "patientText": "Gently tilt your head back and slightly toward your sore side. Also check whether resting your sore hand gently on top of your head relieves your elbow ache.",
+      "safetyCue": "Move your neck slowly and stop right away if you feel sharp shooting pain.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, moving my neck shoots pain/tingling into my arm, OR resting my hand on my head relieves it.",
+          "nextNodeId": "E300"
+        },
+        {
+          "value": "2",
+          "label": "No, neck movement does not shoot pain into my arm.",
+          "nextNodeId": "E210"
+        }
+      ]
+    },
+    "E210": {
+      "id": "E210",
+      "type": "question",
+      "title": "Forearm & Finger Nerve Check",
+      "questionText": "Do you have finger tingling, numbness or clumsiness, or a predominant deep nerve-like ache below the outer elbow?",
+      "patientText": "Check for finger tingling or numbness, trouble with fine tasks like buttoning a shirt, or a predominant deep nerve-like ache 4 to 5 cm below the outer elbow bump with little or no tenderness on the bump itself.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, I have finger tingling, numbness or clumsiness, or a predominant deep nerve-like ache 4 to 5 cm below the outer elbow bump with little or no tenderness on the bump itself.",
+          "nextNodeId": "E310"
+        },
+        {
+          "value": "2",
+          "label": "No finger tingling, numbness or clumsiness, and no predominant deep nerve-like ache with little or no tenderness on the outer bump.",
+          "nextNodeId": "E220"
+        }
+      ]
+    },
+    "E220": {
+      "id": "E220",
+      "type": "question",
+      "title": "Elbow Motion, Clicking & Snapping Check",
+      "questionText": "Can you bend and straighten your sore elbow nearly as far as your good arm without locking or snapping?",
+      "patientText": "Slowly bend and straighten both elbows side by side. Notice whether your sore elbow stops early, catches/clicks painfully inside the joint, or has a tendon/nerve that visibly or audibly snaps over the inner elbow bump past 90 degrees.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, my elbow bends and straightens normally without joint locking, hard grinding, or snapping.",
+          "nextNodeId": "E230"
+        },
+        {
+          "value": "2",
+          "label": "No, it feels blocked at full bend/straightening, catches painfully inside the joint, or snaps over the inner elbow bump.",
+          "nextNodeId": "E320"
+        }
+      ]
+    },
+    "E230": {
+      "id": "E230",
+      "type": "context_eval",
+      "title": "Route by Elbow Pain Region",
+      "rules": [
+        {
+          "condition": "painSubRegion == 'outer_elbow'",
+          "nextNodeId": "E400"
+        },
+        {
+          "condition": "painSubRegion == 'inner_elbow'",
+          "nextNodeId": "E240"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E235"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Outside elbow",
+          "nextNodeId": "E400"
+        },
+        {
+          "value": "2",
+          "label": "Inside elbow",
+          "nextNodeId": "E240"
+        },
+        {
+          "value": "3",
+          "label": "Front or back elbow",
+          "nextNodeId": "E500"
+        },
+        {
+          "value": "4",
+          "label": "Other or unsure",
+          "nextNodeId": "E235"
+        }
+      ]
+    },
+    "E240": {
+      "id": "E240",
+      "type": "question",
+      "title": "Inner Elbow Throwing & Stability Check",
+      "questionText": "Did your inner elbow pain start with a sudden pop during throwing/contact sport, or does the inner joint feel loose?",
+      "patientText": "Heavy throwing or contact sports can strain the inner elbow stabilizer ligament rather than the forearm tendon.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, I felt a sudden pop while throwing/playing contact sport, or my inner elbow feels loose or unstable.",
+          "nextNodeId": "E330"
+        },
+        {
+          "value": "2",
+          "label": "No pop or looseness—it mainly aches during gripping, lifting, twisting, or everyday arm use.",
+          "nextNodeId": "E410"
+        }
+      ]
+    },
+    "E300": {
+      "id": "E300",
+      "type": "diagnosis",
+      "title": "Neck origin favored",
+      "patientTitle": "Your Elbow Pain Likely Starts in Your Neck",
+      "primaryDiagnosis": "Pain triggered by neck movement or eased by resting your hand on your head points toward an irritated nerve in the neck rather than a local elbow tendon strain. Please see a physiotherapist or doctor before starting elbow exercises.",
+      "clinicalName": "Suspected Cervical Radiculopathy - In-Person Evaluation Recommended",
+      "differentials": [
+        "Pinched nerve in the neck",
+        "Referred upper-back or neck pain"
+      ],
+      "clinicalDifferentials": [
+        "Cervical nerve root compression (C5-C7)",
+        "Brachial plexus irritation"
+      ],
+      "confidenceScore": 85,
+      "nextSteps": [
+        "Arrange an in-person assessment with a physiotherapist or healthcare professional.",
+        "Avoid movements that worsen symptoms while awaiting assessment."
+      ]
+    },
+    "E310": {
+      "id": "E310",
+      "type": "diagnosis",
+      "title": "Forearm or Elbow Nerve Irritation",
+      "patientTitle": "Your Symptoms Point to an Irritated Forearm or Elbow Nerve",
+      "primaryDiagnosis": "Finger tingling, hand clumsiness, or deep forearm aching well below the elbow bone suggests nerve irritation (such as cubital tunnel or radial tunnel compression) rather than a simple tendon strain alone. An in-person physiotherapist or doctor should evaluate this first.",
+      "clinicalName": "Suspected Ulnar Neuropathy (Cubital Tunnel) or Radial Tunnel Syndrome - In-Person Evaluation Recommended",
+      "differentials": [
+        "Inner-elbow ('funny bone') nerve irritation",
+        "Outer forearm (radial tunnel) nerve irritation"
+      ],
+      "clinicalDifferentials": [
+        "Cubital tunnel syndrome (ulnar nerve entrapment)",
+        "Posterior interosseous nerve (PIN) entrapment / radial tunnel syndrome",
+        "Epicondylitis with coexisting peripheral neuropathy"
+      ],
+      "confidenceScore": 80,
+      "nextSteps": [
+        "Arrange an in-person assessment with a physiotherapist or healthcare professional.",
+        "Avoid movements that worsen symptoms while awaiting assessment."
+      ]
+    },
+    "E320": {
+      "id": "E320",
+      "type": "diagnosis",
+      "title": "Elbow Joint Stiffness, Catching, or Snapping",
+      "patientTitle": "Your Symptoms Need an In-Person Elbow Check",
+      "primaryDiagnosis": "Restricted bending or straightening, painful catching inside the joint, or snapping over the inner elbow bump goes beyond a standard tendon strain and cannot be reliably assessed at home. Please book an in-person check with a physiotherapist or doctor.",
+      "clinicalName": "Non-Tendinopathic Mechanical Elbow Presentation - In-Person Evaluation Recommended",
+      "differentials": [
+        "Elbow joint stiffness or surface irritation",
+        "Snapping inner elbow tendon or nerve",
+        "Pinching at the back-inner elbow when fully straight"
+      ],
+      "clinicalDifferentials": [
+        "Radiocapitellar osteoarthritis or symptomatic synovial plica",
+        "Posteromedial elbow impingement",
+        "Snapping medial triceps or ulnar nerve subluxation"
+      ],
+      "confidenceScore": 80,
+      "nextSteps": [
+        "Arrange an in-person assessment with a physiotherapist or healthcare professional.",
+        "Avoid movements that worsen symptoms while awaiting assessment."
+      ]
+    },
+    "E330": {
+      "id": "E330",
+      "type": "diagnosis",
+      "title": "Inner Elbow Stability Concern",
+      "patientTitle": "Possible Inner Elbow Ligament Strain — See a Clinician First",
+      "primaryDiagnosis": "A sudden pop during throwing or a feeling of looseness on the inner side of the elbow suggests an inner elbow ligament injury rather than a simple tendon overuse strain. Please have a sports physiotherapist or doctor examine your elbow in person.",
+      "clinicalName": "Suspected Ulnar Collateral Ligament (UCL) Injury - In-Person Evaluation Recommended",
+      "differentials": [
+        "Inner elbow stabilizing ligament sprain",
+        "Combined ligament and flexor tendon strain"
+      ],
+      "clinicalDifferentials": [
+        "Ulnar collateral ligament (UCL) sprain or tear",
+        "Medial epicondylitis with valgus overload"
+      ],
+      "confidenceScore": 80,
+      "nextSteps": [
+        "Arrange an in-person assessment with a physiotherapist or healthcare professional.",
+        "Avoid movements that worsen symptoms while awaiting assessment."
+      ]
+    },
+    "E400": {
+      "id": "E400",
+      "type": "diagnosis",
+      "title": "Outer elbow tendon origin favored",
+      "patientTitle": "Your Pain Points to the Outer Elbow Tendons",
+      "primaryDiagnosis": "No urgent warning signs came up, and your pain sits right over the outer elbow tendon area with normal joint motion. Next, we will factor in your background and guide you through a few simple solo checks.",
+      "clinicalName": "Intrinsic Lateral Elbow Tendon Origin Favored",
+      "differentials": [
+        "Outer elbow tendon strain (tennis elbow)",
+        "Mild outer forearm muscle fatigue"
+      ],
+      "clinicalDifferentials": [
+        "Lateral elbow tendinopathy (LET)",
+        "Forearm extensor myofascial overload"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "elbow_2",
+        "nextNodeId": "E2000"
+      }
+    },
+    "E410": {
+      "id": "E410",
+      "type": "diagnosis",
+      "title": "Inner elbow tendon origin favored",
+      "patientTitle": "Your Pain Points to the Inner Elbow Tendons",
+      "primaryDiagnosis": "No urgent warning signs, nerve tingling, or joint instability came up, and your pain sits over the inner elbow tendon area with full joint motion. Next, we will factor in your background and walk through quick solo checks.",
+      "clinicalName": "Intrinsic Medial Elbow Tendon Origin Favored",
+      "differentials": [
+        "Inner elbow tendon strain (golfer's elbow)",
+        "Mild inner forearm muscle fatigue"
+      ],
+      "clinicalDifferentials": [
+        "Medial elbow tendinopathy (medial epicondylitis)",
+        "Flexor-pronator myofascial overload"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "elbow_2",
+        "nextNodeId": "E2100"
+      }
+    },
+    "E500": {
+      "id": "E500",
+      "type": "diagnosis",
+      "title": "Front or Back Elbow Region",
+      "patientTitle": "Outside Our Outer & Inner Elbow Module",
+      "primaryDiagnosis": "This guided assessment covers standard outer elbow (tennis elbow) and inner elbow (golfer's elbow) tendon strains. Because pain at the front crease or back tip involves different tendons and bursae, please check in with a physiotherapist for a hands-on look.",
+      "clinicalName": "Anterior or Posterior Elbow Pain - In-Person Physiotherapy Evaluation Recommended",
+      "differentials": [
+        "Front biceps tendon irritation",
+        "Back triceps tendon or elbow tip bursa irritation"
+      ],
+      "clinicalDifferentials": [
+        "Distal biceps tendinopathy",
+        "Distal triceps tendinopathy",
+        "Olecranon bursitis"
+      ],
+      "confidenceScore": 70,
+      "nextSteps": [
+        "Arrange an in-person assessment with a physiotherapist or healthcare professional.",
+        "Avoid movements that worsen symptoms while awaiting assessment."
+      ]
+    },
+    "E999": {
+      "id": "E999",
+      "type": "diagnosis",
+      "title": "Urgent / Same-Day Medical Care",
+      "patientTitle": "Please See a Doctor Before Trying Elbow Exercises",
+      "primaryDiagnosis": "Your selected warning sign needs urgent same-day medical assessment before self-guided exercise. Seek emergency care immediately for a cold, pale or blue hand, rapidly worsening weakness, severe illness, or a visibly deformed elbow.",
+      "clinicalName": "Elbow Red Flag Positive - Urgent Medical Evaluation Required",
+      "differentials": [
+        "Possible elbow bone injury or joint shift",
+        "Possible complete tendon tear",
+        "Joint infection, lump, or acute nerve issue"
+      ],
+      "clinicalDifferentials": [
+        "Radial head or olecranon fracture / dislocation",
+        "Complete distal biceps or triceps rupture",
+        "Septic arthritis or inflammatory arthropathy",
+        "Acute radial/ulnar neuropathy or suspected malignancy"
+      ],
+      "confidenceScore": 100,
+      "nextSteps": [
+        "Seek urgent same-day medical assessment.",
+        "Seek emergency care immediately for a cold, pale or blue hand, rapidly worsening weakness, severe illness, or visible deformity.",
+        "Do not perform elbow exercises before assessment."
+      ]
+    },
+    "E150": {
+      "id": "E150",
+      "type": "context_eval",
+      "title": "Check Elbow Pain Region",
+      "rules": [
+        {
+          "condition": "ageGroup == 'under_18'",
+          "nextNodeId": "E998"
+        },
+        {
+          "condition": "painSubRegion == 'front_elbow' || painSubRegion == 'back_elbow'",
+          "nextNodeId": "E500"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "E200"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Under 18",
+          "nextNodeId": "E998"
+        },
+        {
+          "value": "2",
+          "label": "Front or back of elbow",
+          "nextNodeId": "E500"
+        },
+        {
+          "value": "3",
+          "label": "Adult with other elbow pain",
+          "nextNodeId": "E200"
+        }
+      ]
+    },
+    "E235": {
+      "id": "E235",
+      "type": "question",
+      "title": "Where Does Your Elbow Hurt Most?",
+      "questionText": "Which part of your elbow is the main source of pain?",
+      "patientText": "Point to the main sore spot when you grip, lift, or twist your forearm.",
+      "options": [
+        {
+          "value": "1",
+          "label": "The OUTSIDE bony bump of my elbow (thumb side of the forearm), often spreading down the outer forearm.",
+          "nextNodeId": "E400"
+        },
+        {
+          "value": "2",
+          "label": "The INSIDE bony bump of my elbow (pinky side of the forearm), often spreading down the inner forearm.",
+          "nextNodeId": "E240"
+        },
+        {
+          "value": "3",
+          "label": "The front elbow crease or the back bony tip of my elbow.",
+          "nextNodeId": "E500"
+        }
+      ]
+    },
+    "E998": {
+      "id": "E998",
+      "type": "diagnosis",
+      "title": "Non-Urgent In-Person Medical Evaluation",
+      "patientTitle": "Arrange an In-Person Medical Assessment",
+      "primaryDiagnosis": "Your symptoms or age need an in-person medical assessment before self-guided elbow exercises. Contact a healthcare professional to arrange an appointment. Seek urgent care if symptoms rapidly worsen or new urgent warning signs develop.",
+      "clinicalName": "Non-Urgent Medical Evaluation Recommended",
+      "differentials": [
+        "Multiple joint inflammation",
+        "Lump requiring assessment",
+        "Other causes of persistent rest pain",
+        "Pediatric elbow pain"
+      ],
+      "clinicalDifferentials": [
+        "Inflammatory arthropathy",
+        "Soft tissue mass",
+        "Other pathology requiring clinical assessment",
+        "Pediatric elbow disorder"
+      ],
+      "nextSteps": [
+        "Arrange a medical appointment and mention your selected warning signs.",
+        "Avoid self-guided elbow loading until assessed."
+      ],
+      "confidenceScore": 100
+    }
+  }
+}

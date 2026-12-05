@@ -1,0 +1,751 @@
+{
+  "id": "wrist_3",
+  "region": "wrist",
+  "conditionScope": "Carpal Tunnel Syndrome (CTS) & De Quervain's Tenosynovitis (DQT)",
+  "version": "1.0.0",
+  "rootNodeId": "W3000",
+  "nodes": {
+    "W3000": {
+      "id": "W3000",
+      "type": "question",
+      "title": "Finger Pattern & Hand-Shake Relief Check",
+      "questionText": "Do your tingling or numbness mainly affect your thumb, index, middle, and thumb-side half of your ring finger—or wake you at night until you shake your hand out?",
+      "patientText": "Classic carpal tunnel symptoms spare the little finger and often ease briefly when you flick or shake your hand out at night or while driving/holding a phone.",
+      "clinicalMeta": {
+        "testName": "Median Sensory Distribution & Flick Sign",
+        "purpose": "Core CTS clinical history marker (94% sensory prevalence in proven CTS)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes—my thumb, index, or middle fingers tingle/numb (sparing the pinky), and/or shaking my hand out eases night symptoms.",
+          "nextNodeId": "W3050"
+        },
+        {
+          "value": "2",
+          "label": "No—it feels more like general palm/wrist aching or vague whole-hand tingling without that classic pattern.",
+          "nextNodeId": "W3060"
+        }
+      ]
+    },
+    "W3050": {
+      "id": "W3050",
+      "type": "self_test",
+      "title": "Hands-Overhead Hold Check",
+      "questionText": "Does raising both hands straight overhead for up to 60 seconds reproduce tingling or numbness in your thumb, index, or middle fingers?",
+      "patientText": "Sit or stand comfortably and lift both hands straight up above your head with elbows relaxed. Hold for up to 60 seconds, stopping right away if familiar finger tingling starts.",
+      "safetyCue": "Lower your arms immediately as soon as you feel tingling or shoulder strain.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_hand_elevation_test",
+        "alt": "Person holding both hands raised overhead above head level for up to 60 seconds"
+      },
+      "clinicalMeta": {
+        "testName": "Hand Elevation Test (HET)",
+        "purpose": "Top-performing active CTS screening maneuver (pooled diagnostic odds ratio 128.63)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, holding my hands overhead triggers tingling or numbness in my thumb, index, or middle fingers.",
+          "nextNodeId": "W3100"
+        },
+        {
+          "value": "2",
+          "label": "No finger tingling after 60 seconds overhead.",
+          "nextNodeId": "W3150"
+        }
+      ]
+    },
+    "W3060": {
+      "id": "W3060",
+      "type": "self_test",
+      "title": "Hands-Overhead Hold Check",
+      "questionText": "Does raising both hands straight overhead for up to 60 seconds trigger tingling or numbness in your thumb, index, or middle fingers?",
+      "patientText": "Sit or stand comfortably and lift both hands straight up above your head with elbows relaxed. Hold for up to 60 seconds, stopping right away if familiar finger tingling starts.",
+      "safetyCue": "Lower your arms immediately as soon as you feel tingling or shoulder strain.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_hand_elevation_test",
+        "alt": "Person holding both hands raised overhead above head level for up to 60 seconds"
+      },
+      "clinicalMeta": {
+        "testName": "Hand Elevation Test (HET — when classic history sign was absent)",
+        "purpose": "High-accuracy active screen for atypical CTS presentations"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, holding my hands overhead triggers tingling or numbness in my thumb, index, or middle fingers.",
+          "nextNodeId": "W3150"
+        },
+        {
+          "value": "2",
+          "label": "No finger tingling after 60 seconds overhead.",
+          "nextNodeId": "W3160"
+        }
+      ]
+    },
+    "W3100": {
+      "id": "W3100",
+      "type": "self_test",
+      "title": "Reverse-Prayer Wrist-Bend Check",
+      "questionText": "Does gently pressing the backs of your hands together with wrists bent down for up to 60 seconds reproduce your finger tingling?",
+      "patientText": "Bring the backs of both hands together in front of your chest with fingers pointing downward so both wrists bend gently to 90 degrees. Hold for up to 60 seconds, stopping immediately once tingling appears.",
+      "safetyCue": "Do not push hard—stop as soon as mild tingling starts.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_phalen_test",
+        "alt": "Person pressing the backs of both hands together in front of chest with wrists flexed downward"
+      },
+      "clinicalMeta": {
+        "testName": "Phalen's Maneuver (2 prior CTS signs positive)",
+        "purpose": "Highest combined sensitivity/specificity CTS-6 exam maneuver (median Sn 0.70, Sp 0.80)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, bending my wrists triggers tingling or numbness in my thumb, index, or middle fingers.",
+          "nextNodeId": "W3400"
+        },
+        {
+          "value": "2",
+          "label": "No finger tingling during the wrist-bend hold.",
+          "nextNodeId": "W3200"
+        }
+      ]
+    },
+    "W3150": {
+      "id": "W3150",
+      "type": "self_test",
+      "title": "Reverse-Prayer Wrist-Bend Check",
+      "questionText": "Does gently pressing the backs of your hands together with wrists bent down for up to 60 seconds reproduce your finger tingling?",
+      "patientText": "Bring the backs of both hands together in front of your chest with fingers pointing downward so both wrists bend gently to 90 degrees. Hold for up to 60 seconds, stopping immediately once tingling appears.",
+      "safetyCue": "Do not push hard—stop as soon as mild tingling starts.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_phalen_test",
+        "alt": "Person pressing the backs of both hands together in front of chest with wrists flexed downward"
+      },
+      "clinicalMeta": {
+        "testName": "Phalen's Maneuver (1 prior CTS sign positive)",
+        "purpose": "Distinguishes multi-sign CTS cluster from early/indeterminate presentations"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, bending my wrists triggers tingling or numbness in my thumb, index, or middle fingers.",
+          "nextNodeId": "W3200"
+        },
+        {
+          "value": "2",
+          "label": "No finger tingling during the wrist-bend hold.",
+          "nextNodeId": "W3260"
+        }
+      ]
+    },
+    "W3160": {
+      "id": "W3160",
+      "type": "self_test",
+      "title": "Reverse-Prayer Wrist-Bend Check",
+      "questionText": "Does gently pressing the backs of your hands together with wrists bent down for up to 60 seconds trigger any finger tingling?",
+      "patientText": "Bring the backs of both hands together in front of your chest with fingers pointing downward so both wrists bend gently to 90 degrees. Hold for up to 60 seconds.",
+      "safetyCue": "Stop immediately if tingling or sharp wrist pain starts.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_phalen_test",
+        "alt": "Person pressing the backs of both hands together in front of chest with wrists flexed downward"
+      },
+      "clinicalMeta": {
+        "testName": "Phalen's Maneuver (0 prior CTS signs positive)",
+        "purpose": "Final sensitive rule-out screen before classifying as indeterminate"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, bending my wrists triggers tingling in my thumb, index, or middle fingers.",
+          "nextNodeId": "W3260"
+        },
+        {
+          "value": "2",
+          "label": "No finger tingling during the wrist-bend hold.",
+          "nextNodeId": "W3950"
+        }
+      ]
+    },
+    "W3200": {
+      "id": "W3200",
+      "type": "self_test",
+      "title": "Palm-Crease Thumb Press Check",
+      "questionText": "Does pressing steadily with your opposite thumb right over the center of your palm-side wrist crease for 30 seconds reproduce finger tingling?",
+      "patientText": "Rest your sore hand palm-UP on your lap. Use the thumb of your good hand to apply steady, moderate pressure right over the center of your wrist crease (just below the palm) for up to 30 seconds.",
+      "safetyCue": "Release pressure right away as soon as tingling or numbness starts.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_durkan_compression",
+        "alt": "Person pressing opposite thumb steadily over the center of the palm-side wrist crease"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Applied Durkan's Carpal Compression Test (2 prior signs positive)",
+        "purpose": "High-specificity tie-breaker (median Sn 0.67, Sp 0.74-0.83) separating classic CTS from probable/early CTS"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, pressing on the center of my wrist crease triggers tingling into my thumb, index, or middle fingers.",
+          "nextNodeId": "W3400"
+        },
+        {
+          "value": "2",
+          "label": "No finger tingling during the 30-second wrist press.",
+          "nextNodeId": "W3410"
+        }
+      ]
+    },
+    "W3260": {
+      "id": "W3260",
+      "type": "self_test",
+      "title": "Palm-Crease Thumb Press Check",
+      "questionText": "Does pressing steadily with your opposite thumb right over the center of your palm-side wrist crease for 30 seconds trigger finger tingling?",
+      "patientText": "Rest your sore hand palm-UP on your lap. Use the thumb of your good hand to apply steady, moderate pressure right over the center of your wrist crease for up to 30 seconds.",
+      "safetyCue": "Release pressure right away if tingling or numbness starts.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_durkan_compression",
+        "alt": "Person pressing opposite thumb steadily over the center of the palm-side wrist crease"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Applied Durkan's Carpal Compression Test (1 prior sign positive)",
+        "purpose": "Separates probable/early CTS (2/4 positive) from indeterminate wrist pain (1/4)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, pressing on the center of my wrist crease triggers tingling into my thumb, index, or middle fingers.",
+          "nextNodeId": "W3410"
+        },
+        {
+          "value": "2",
+          "label": "No finger tingling during the 30-second wrist press.",
+          "nextNodeId": "W3950"
+        }
+      ]
+    },
+    "W3400": {
+      "id": "W3400",
+      "type": "self_test",
+      "title": "Thumb-Lift & Coin-Pinch Strength Check",
+      "questionText": "Can your thumb stay lifted straight up against light pressure AND pinch a small coin cleanly?",
+      "patientText": "Rest the back of your sore hand flat on a table with palm facing UP. Lift your thumb straight up toward the ceiling (90 degrees off your palm) and press gently down on the side of your thumb with your other index finger. Also check whether you can pick up a small coin cleanly between thumb and index finger.",
+      "safetyCue": "Use light fingertip pressure only and compare against your other hand.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_thumb_abduction_strength",
+        "alt": "Person resting back of hand on a table palm-up and lifting thumb straight toward the ceiling against light opposite-finger resistance"
+      },
+      "clinicalMeta": {
+        "testName": "Abductor Pollicis Brevis (APB) Strength & Coin Pick-Up Screen",
+        "purpose": "Screens for median motor weakness requiring prompt specialist evaluation rather than home splinting alone"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "My thumb holds up firmly against light resistance AND I can pick up a small coin cleanly.",
+          "nextNodeId": "W3910"
+        },
+        {
+          "value": "2",
+          "label": "My thumb gives way noticeably weaker than my other hand OR I struggle to pick up a small coin / fasten buttons.",
+          "nextNodeId": "W3940"
+        }
+      ]
+    },
+    "W3410": {
+      "id": "W3410",
+      "type": "self_test",
+      "title": "Thumb-Lift & Coin-Pinch Strength Check",
+      "questionText": "Can your thumb stay lifted straight up against light pressure AND pinch a small coin cleanly?",
+      "patientText": "Rest the back of your sore hand flat on a table with palm facing UP. Lift your thumb straight up toward the ceiling and press gently down on the side of your thumb with your other index finger. Also check whether you can pick up a small coin cleanly.",
+      "safetyCue": "Use light fingertip pressure only and compare against your other hand.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_thumb_abduction_strength",
+        "alt": "Person resting back of hand on a table palm-up and lifting thumb straight toward the ceiling against light opposite-finger resistance"
+      },
+      "clinicalMeta": {
+        "testName": "Abductor Pollicis Brevis (APB) Strength & Coin Pick-Up Screen (Early/Probable CTS Path)",
+        "purpose": "Ensures no hidden median motor deficit before confirming probable/early CTS"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "My thumb holds up firmly against light resistance AND I can pick up a small coin cleanly.",
+          "nextNodeId": "W3930"
+        },
+        {
+          "value": "2",
+          "label": "My thumb gives way noticeably weaker than my other hand OR I struggle to pick up a small coin / fasten buttons.",
+          "nextNodeId": "W3940"
+        }
+      ]
+    },
+    "W3500": {
+      "id": "W3500",
+      "type": "self_test",
+      "title": "Thumb-Side Wrist Bump Press Check",
+      "questionText": "Is the bony bump on the thumb-side edge of your wrist clearly tender when you press gently on it?",
+      "patientText": "Use one fingertip to press gently right along the bony bump on the thumb-side edge of your wrist (just above the base of your thumb) and compare it to your good wrist.",
+      "safetyCue": "Press lightly—you only need to check for clear local tenderness.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_radial_styloid_palpation",
+        "alt": "Person pressing gently with one fingertip on the thumb-side bony edge of the wrist"
+      },
+      "clinicalMeta": {
+        "testName": "First Dorsal Compartment (Radial Styloid) Palpation",
+        "purpose": "Core localizing clinical sign for De Quervain's tenosynovitis"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, pressing right over the thumb-side bony edge of my wrist is clearly tender.",
+          "nextNodeId": "W3550"
+        },
+        {
+          "value": "2",
+          "label": "No clear local tenderness right on the thumb-side wrist edge.",
+          "nextNodeId": "W3560"
+        }
+      ]
+    },
+    "W3550": {
+      "id": "W3550",
+      "type": "self_test",
+      "title": "Active Pinky Push-Out Check (Palm-Down & Palm-Up)",
+      "questionText": "Does pushing your little finger outward against light resistance (palm-down and/or palm-up) trigger pain on the THUMB side of your wrist?",
+      "patientText": "Rest your forearm on a table palm-DOWN. Use your good hand to hold your index, middle, and ring fingers still while you push your pinky finger outward against light resistance from your good fingertip. Then flip palm-UP and repeat. Notice if either triggers pain on the thumb-side wrist bump.",
+      "safetyCue": "Use light resistance only—stop once familiar thumb-side wrist pain appears.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_radial_synergy_test",
+        "alt": "Person resisting outward abduction of the little finger in forearm pronation and supination to activate first dorsal compartment tendons"
+      },
+      "clinicalMeta": {
+        "testName": "Active Radial Synergy Test (Lee et al., 2023)",
+        "purpose": "High-specificity active isometric test (91% sensitivity, 99% specificity vs. 74% for Eichhoff's)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, pushing my pinky outward in palm-down and/or palm-up reproduces pain on the thumb side of my wrist.",
+          "nextNodeId": "W3650"
+        },
+        {
+          "value": "2",
+          "label": "No thumb-side wrist pain in either palm-down or palm-up position.",
+          "nextNodeId": "W3600"
+        }
+      ]
+    },
+    "W3560": {
+      "id": "W3560",
+      "type": "self_test",
+      "title": "Active Pinky Push-Out Check (Palm-Down & Palm-Up)",
+      "questionText": "Does pushing your little finger outward against light resistance (palm-down and/or palm-up) trigger pain on the THUMB side of your wrist?",
+      "patientText": "Rest your forearm on a table palm-DOWN. Hold your index, middle, and ring fingers still while gently pushing your pinky finger outward against light resistance from your good hand. Flip palm-UP and repeat.",
+      "safetyCue": "Use light resistance only and stop if sharp pain appears.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_radial_synergy_test",
+        "alt": "Person resisting outward abduction of the little finger in forearm pronation and supination"
+      },
+      "clinicalMeta": {
+        "testName": "Active Radial Synergy Test (when palpation was negative)",
+        "purpose": "High-specificity active rule-in when local palpation was negative"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, pushing my pinky outward reproduces pain on the thumb side of my wrist.",
+          "nextNodeId": "W3600"
+        },
+        {
+          "value": "2",
+          "label": "No thumb-side wrist pain in either position.",
+          "nextNodeId": "W3610"
+        }
+      ]
+    },
+    "W3650": {
+      "id": "W3650",
+      "type": "self_test",
+      "title": "Bent-Wrist Thumb-Lift Check",
+      "questionText": "With your wrist bent gently downward, does lifting your thumb away from your palm against light fingertip resistance reproduce your thumb-side wrist pain?",
+      "patientText": "Let your sore wrist drop comfortably downward (palm bending toward your inner forearm) and lift your thumb slightly out to the side. Place one fingertip from your good hand lightly on your thumb to resist that gentle lift.",
+      "safetyCue": "Keep resistance very light—stop immediately once familiar thumb-side pain appears.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_what_test",
+        "alt": "Person with wrist flexed downward actively abducting the thumb against light fingertip resistance"
+      },
+      "clinicalMeta": {
+        "testName": "Wrist Hyperflexion and Abduction of the Thumb (WHAT) Test (Goubau et al.; Fakoya et al., 2023)",
+        "purpose": "High-sensitivity active confirmation test (99% sensitivity) minimizing false-positive joint shear"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, lifting my thumb against light resistance with a bent wrist reproduces my thumb-side wrist pain.",
+          "nextNodeId": "W3750"
+        },
+        {
+          "value": "2",
+          "label": "No thumb-side wrist pain during the bent-wrist thumb lift.",
+          "nextNodeId": "W3700"
+        }
+      ]
+    },
+    "W3600": {
+      "id": "W3600",
+      "type": "self_test",
+      "title": "Bent-Wrist Thumb-Lift Check",
+      "questionText": "With your wrist bent gently downward, does lifting your thumb away from your palm against light fingertip resistance reproduce your thumb-side wrist pain?",
+      "patientText": "Let your sore wrist drop comfortably downward (palm bending toward your inner forearm) and lift your thumb slightly out to the side. Place one fingertip from your good hand lightly on your thumb to resist that gentle lift.",
+      "safetyCue": "Keep resistance very light—stop immediately once familiar thumb-side pain appears.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_what_test",
+        "alt": "Person with wrist flexed downward actively abducting the thumb against light fingertip resistance"
+      },
+      "clinicalMeta": {
+        "testName": "WHAT Test (1 prior DQT sign positive)",
+        "purpose": "High-sensitivity active check distinguishing probable/classic DQT from single-sign presentations"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, lifting my thumb against light resistance reproduces my thumb-side wrist pain.",
+          "nextNodeId": "W3700"
+        },
+        {
+          "value": "2",
+          "label": "No thumb-side wrist pain during the bent-wrist thumb lift.",
+          "nextNodeId": "W3710"
+        }
+      ]
+    },
+    "W3610": {
+      "id": "W3610",
+      "type": "self_test",
+      "title": "Bent-Wrist Thumb-Lift Check",
+      "questionText": "With your wrist bent gently downward, does lifting your thumb away from your palm against light fingertip resistance cause thumb-side wrist pain?",
+      "patientText": "Let your sore wrist drop comfortably downward and lift your thumb slightly out to the side against light fingertip pressure from your good hand.",
+      "safetyCue": "Keep resistance light and stop if pain becomes sharp.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_what_test",
+        "alt": "Person with wrist flexed downward actively abducting the thumb against light fingertip resistance"
+      },
+      "clinicalMeta": {
+        "testName": "WHAT Test (0 prior DQT signs positive)",
+        "purpose": "Final high-sensitivity rule-out screen (99% sensitivity) when palpation and Radial Synergy were negative"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, lifting my thumb against light resistance reproduces thumb-side wrist pain.",
+          "nextNodeId": "W3710"
+        },
+        {
+          "value": "2",
+          "label": "No thumb-side wrist pain during this check.",
+          "nextNodeId": "W3960"
+        }
+      ]
+    },
+    "W3700": {
+      "id": "W3700",
+      "type": "self_test",
+      "title": "Gentle Active Wrist-Tilt Check",
+      "questionText": "Does gently tilting your wrist downward toward your pinky side reproduce sharp pain right on the thumb-side edge of your wrist?",
+      "patientText": "Rest your forearm on a table with your thumb pointing UP toward the ceiling and your hand just off the edge. Keep your thumb relaxed (do NOT trap it tightly in a fist) and let your hand tilt gently downward toward the floor.",
+      "safetyCue": "Tilt slowly with gravity only—do not yank or force your thumb.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_staged_ulnar_tilt",
+        "alt": "Person resting forearm on a table with thumb facing up and gently tilting the wrist downward toward the pinky side"
+      },
+      "clinicalMeta": {
+        "testName": "Staged Gravity-Assisted Active Finkelstein Tilt (2-positive tie-breaker)",
+        "purpose": "Gentle tie-breaker avoiding aggressive Eichhoff false positives"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, tilting gently toward the pinky side reproduces sharp pain on the thumb-side wrist bump.",
+          "nextNodeId": "W3750"
+        },
+        {
+          "value": "2",
+          "label": "No sharp thumb-side wrist pain with gentle tilting.",
+          "nextNodeId": "W3760"
+        }
+      ]
+    },
+    "W3710": {
+      "id": "W3710",
+      "type": "self_test",
+      "title": "Gentle Active Wrist-Tilt Check",
+      "questionText": "Does gently tilting your wrist downward toward your pinky side reproduce sharp pain right on the thumb-side edge of your wrist?",
+      "patientText": "Rest your forearm on a table with your thumb pointing UP toward the ceiling and your hand just off the edge. Keep your thumb relaxed and let your hand tilt gently downward toward the floor.",
+      "safetyCue": "Tilt slowly with gravity only—do not yank or force your thumb.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_staged_ulnar_tilt",
+        "alt": "Person resting forearm on a table with thumb facing up and gently tilting the wrist downward toward the pinky side"
+      },
+      "clinicalMeta": {
+        "testName": "Staged Gravity-Assisted Active Finkelstein Tilt (1-positive tie-breaker)",
+        "purpose": "Separates early/mild De Quervain's (2/4 signs) from indeterminate radial wrist pain (1/4)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, tilting gently toward the pinky side reproduces sharp pain on the thumb-side wrist bump.",
+          "nextNodeId": "W3760"
+        },
+        {
+          "value": "2",
+          "label": "No sharp thumb-side wrist pain with gentle tilting.",
+          "nextNodeId": "W3960"
+        }
+      ]
+    },
+    "W3750": {
+      "id": "W3750",
+      "type": "self_test",
+      "title": "Neutral Thumb-Hold & Back-of-Thumb Nerve Check",
+      "questionText": "Can your thumb hold steady in a straight-wrist position against light pressure—and stayed free of electric zapping or numbness over the back of the thumb?",
+      "patientText": "Rest your forearm on a table with your wrist straight (neutral) and thumb pointing UP. Gently resist light downward fingertip pressure on the back of your thumb for 3 seconds, and check whether any of these tests triggered tingling or zapping across the back of your thumb.",
+      "safetyCue": "Stop immediately if your thumb gives way or zaps with numbness.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_neutral_thumb_hold",
+        "alt": "Person with wrist straight and thumb pointing up resisting light fingertip pressure on the thumb"
+      },
+      "clinicalMeta": {
+        "testName": "Neutral Isometric Thumb Extension Hold & Superficial Radial Nerve Screen",
+        "purpose": "Confirms home isometric exercise safety and rules out motor give-way or Wartenberg's nerve irritability"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "My thumb holds steady (even with mild ache) AND there was no zapping or numbness on the back of my thumb.",
+          "nextNodeId": "W3970"
+        },
+        {
+          "value": "2",
+          "label": "My thumb completely gives way under light pressure OR tests triggered zapping/numbness on the back of my thumb.",
+          "nextNodeId": "W3990"
+        }
+      ]
+    },
+    "W3760": {
+      "id": "W3760",
+      "type": "self_test",
+      "title": "Neutral Thumb-Hold & Back-of-Thumb Nerve Check",
+      "questionText": "Can your thumb hold steady in a straight-wrist position against light pressure—and stayed free of electric zapping or numbness over the back of the thumb?",
+      "patientText": "Rest your forearm on a table with your wrist straight (neutral) and thumb pointing UP. Gently resist light downward fingertip pressure on the back of your thumb for 3 seconds.",
+      "safetyCue": "Stop immediately if your thumb gives way or zaps with numbness.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_neutral_thumb_hold",
+        "alt": "Person with wrist straight and thumb pointing up resisting light fingertip pressure on the thumb"
+      },
+      "clinicalMeta": {
+        "testName": "Neutral Isometric Thumb Extension Hold & Superficial Radial Nerve Screen (Early/Probable DQT Path)",
+        "purpose": "Confirms safety before confirming probable/early De Quervain's tenosynovitis"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "My thumb holds steady AND there was no zapping or numbness on the back of my thumb.",
+          "nextNodeId": "W3980"
+        },
+        {
+          "value": "2",
+          "label": "My thumb completely gives way under light pressure OR tests triggered zapping/numbness on the back of my thumb.",
+          "nextNodeId": "W3990"
+        }
+      ]
+    },
+    "W3910": {
+      "id": "W3910",
+      "type": "diagnosis",
+      "title": "Mild-to-Moderate Carpal Tunnel Syndrome",
+      "patientTitle": "Likely Mild-to-Moderate Carpal Tunnel Syndrome",
+      "primaryDiagnosis": "Your symptom pattern and active wrist checks match mild-to-moderate carpal tunnel syndrome (irritation of the median nerve at the wrist), with preserved thumb strength and fine pinch.",
+      "clinicalName": "Mild-to-Moderate Carpal Tunnel Syndrome (Median Neuropathy at the Wrist)",
+      "differentials": [
+        "Early or intermittent carpal tunnel syndrome",
+        "Wrist flexor tendon swelling irritating the median nerve"
+      ],
+      "clinicalDifferentials": [
+        "Idiopathic or occupational carpal tunnel syndrome",
+        "Secondary carpal tunnel syndrome (metabolic or gestational)"
+      ],
+      "confidenceScore": 90,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4100"
+      }
+    },
+    "W3930": {
+      "id": "W3930",
+      "type": "diagnosis",
+      "title": "Probable / Early Carpal Tunnel Syndrome",
+      "patientTitle": "Likely Early or Mild Carpal Tunnel Irritation",
+      "primaryDiagnosis": "Two of your carpal tunnel checks were positive while thumb strength and pinch remain solid—fitting early or mild median nerve irritation that responds best when addressed early with neutral wrist support and ergonomic tweaks.",
+      "clinicalName": "Probable / Early Carpal Tunnel Syndrome",
+      "differentials": [
+        "Early carpal tunnel syndrome",
+        "Positional wrist overuse irritation"
+      ],
+      "clinicalDifferentials": [
+        "Early-stage median neuropathy at the wrist",
+        "Transient postural median nerve irritation"
+      ],
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4100"
+      }
+    },
+    "W3940": {
+      "id": "W3940",
+      "type": "diagnosis",
+      "title": "Carpal Tunnel Pattern with Thumb Weakness or Fine-Pinch Loss",
+      "patientTitle": "Carpal Tunnel Symptoms With Thumb Weakness — Prompt Clinician Check Recommended",
+      "primaryDiagnosis": "Your checks match carpal tunnel syndrome AND revealed weakness lifting your thumb or trouble pinching small items cleanly. Motor weakness signals more significant median nerve compression that should be evaluated in person rather than managed with home splinting alone.",
+      "clinicalName": "Suspected Moderate-to-Severe Carpal Tunnel Syndrome with Motor Involvement - Specialist Evaluation Recommended",
+      "differentials": [
+        "Moderate-to-severe carpal tunnel syndrome",
+        "Coexisting neck nerve and wrist nerve compression"
+      ],
+      "clinicalDifferentials": [
+        "Moderate-to-severe median neuropathy at the wrist (APB motor involvement)",
+        "Double crush syndrome (C6-T1 radiculopathy + CTS)"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4925"
+      }
+    },
+    "W3950": {
+      "id": "W3950",
+      "type": "diagnosis",
+      "title": "Palm / Finger Wrist Exam Indeterminate",
+      "patientTitle": "No Classic Carpal Tunnel Pattern Found",
+      "primaryDiagnosis": "Your checks did not reproduce the classic carpal tunnel nerve pattern. Next, we will check your daily hand function and how long this has lasted to choose between gentle wrist pacing or an in-person look.",
+      "clinicalName": "Indeterminate Volar Wrist / Hand Presentation",
+      "differentials": [
+        "Mild wrist flexor muscle fatigue",
+        "Subtle nerve or wrist joint irritation"
+      ],
+      "clinicalDifferentials": [
+        "Mild flexor carpi radialis tendinopathy or wrist strain",
+        "Subtle atypical CTS or cervical referred symptoms"
+      ],
+      "confidenceScore": 50,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4300"
+      }
+    },
+    "W3960": {
+      "id": "W3960",
+      "type": "diagnosis",
+      "title": "Thumb-Side Wrist Exam Indeterminate",
+      "patientTitle": "No Classic Thumb-Side Tendon Pattern Found",
+      "primaryDiagnosis": "Your active thumb-side wrist checks did not reproduce the classic De Quervain's tendon pattern. Next, we will check your daily function and symptom duration to decide between gentle pacing or an in-person look.",
+      "clinicalName": "Indeterminate Radial Wrist Presentation",
+      "differentials": [
+        "Mild radial wrist muscle fatigue",
+        "Early joint or neighboring tendon irritation"
+      ],
+      "clinicalDifferentials": [
+        "Mild radial wrist strain",
+        "Early thumb CMC irritation or subtle intersection syndrome"
+      ],
+      "confidenceScore": 50,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4300"
+      }
+    },
+    "W3970": {
+      "id": "W3970",
+      "type": "diagnosis",
+      "title": "De Quervain's Tenosynovitis",
+      "patientTitle": "Likely Thumb-Side Wrist Tendon Irritation (De Quervain's)",
+      "primaryDiagnosis": "Several positive thumb-side wrist checks suggest De Quervain's tenosynovitis. A clinician can assess persistent or worsening symptoms.",
+      "clinicalName": "De Quervain's Tenosynovitis (First Dorsal Compartment Stenosing Tenosynovitis)",
+      "differentials": [
+        "De Quervain's tenosynovitis",
+        "Radial wrist extensor tendon overload"
+      ],
+      "clinicalDifferentials": [
+        "De Quervain's tenosynovitis (APL / EPB sheath)",
+        "Mild radial styloid tendinopathy"
+      ],
+      "confidenceScore": 90,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4400"
+      }
+    },
+    "W3980": {
+      "id": "W3980",
+      "type": "diagnosis",
+      "title": "Probable / Early De Quervain's Tenosynovitis",
+      "patientTitle": "Likely Early or Mild Thumb-Side Wrist Tendon Irritation",
+      "primaryDiagnosis": "Two of your thumb-side wrist checks were positive while neutral thumb strength remained solid—pointing to early or mild De Quervain's tendon irritation that responds well to thumb-spica support and calm isometric loading.",
+      "clinicalName": "Probable / Early De Quervain's Tenosynovitis",
+      "differentials": [
+        "Early De Quervain's tenosynovitis",
+        "Mild thumb extensor fatigue"
+      ],
+      "clinicalDifferentials": [
+        "Early-stage first dorsal compartment tenosynovitis",
+        "Mild APL / EPB overuse strain"
+      ],
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4400"
+      }
+    },
+    "W3990": {
+      "id": "W3990",
+      "type": "diagnosis",
+      "title": "Thumb-Side Wrist Pain with Thumb Give-Way or Superficial Radial Nerve Irritation",
+      "patientTitle": "Thumb Weakness or Back-of-Thumb Nerve Zapping — In-Person Check Recommended",
+      "primaryDiagnosis": "Having your thumb give way under light neutral pressure or feeling electric zapping/numbness across the back of your thumb goes beyond uncomplicated home care for De Quervain's and warrants an in-person physiotherapy or hand specialist check.",
+      "clinicalName": "Radial Wrist Pain with Thumb Motor Give-Way or Suspected Superficial Radial Neuropathy (Wartenberg's) - In-Person Evaluation Recommended",
+      "differentials": [
+        "De Quervain's with irritated superficial radial nerve",
+        "High-grade thumb tendon irritation or nerve compression"
+      ],
+      "clinicalDifferentials": [
+        "De Quervain's tenosynovitis with concomitant Wartenberg's syndrome",
+        "High-irritability first dorsal compartment pathology or thumb extensor weakness"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4930"
+      }
+    }
+  }
+}

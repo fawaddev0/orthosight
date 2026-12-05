@@ -331,6 +331,9 @@
                     "type": "string"
                   },
                   "type": "array"
+                },
+                {
+                  "type": "boolean"
                 }
               ]
             },
@@ -522,6 +525,9 @@
                     "type": "string"
                   },
                   "type": "array"
+                },
+                {
+                  "type": "boolean"
                 }
               ]
             },
@@ -677,6 +683,27 @@
                 "type": "null"
               }
             ]
+          },
+          "contextUpdates": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contextupdates"
           }
         },
         "additionalProperties": false,
@@ -776,7 +803,7 @@
         "properties": {
           "nextLayer": {
             "type": "string",
-            "pattern": "^[0-4]$",
+            "pattern": "^(?:[0-4]|(?:elbow|wrist)_[1-4])$",
             "title": "Nextlayer"
           },
           "nextNodeId": {
@@ -1169,6 +1196,16 @@
             "type": "array",
             "minItems": 1,
             "title": "Options"
+          },
+          "clinicalMeta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClinicalMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,

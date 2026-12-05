@@ -34,7 +34,7 @@ async function open(): Promise<SQLite.SQLiteDatabase> {
 const getDb = () => database ??= open().catch(error => { database = undefined; throw error; });
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const stringArray = (value: unknown): value is string[] => Array.isArray(value) && value.every(item => typeof item === 'string');
-const contextValues = (value: unknown): boolean => object(value) && Object.values(value).every(item => typeof item === 'string' || stringArray(item));
+const contextValues = (value: unknown): boolean => object(value) && Object.values(value).every(item => typeof item === 'string' || typeof item === 'boolean' || stringArray(item));
 const records = (value: unknown): boolean => Array.isArray(value) && value.every(item => object(item) && typeof item.question_id === 'string' && typeof item.question === 'string' && typeof item.answer === 'string');
 function validStep(value: unknown): value is Step {
   if (!object(value)) return false;
@@ -43,7 +43,7 @@ function validStep(value: unknown): value is Step {
 export function parseSnapshot(value: unknown): Snapshot {
   if (!object(value) || value.version !== 1 || value.origin !== apiBase || !validStep(value.step) || !Array.isArray(value.history) || !value.history.every(validStep) || !object(value.draft)) throw new Error('Saved assessment is incompatible.');
   const d = value.draft;
-  if (!contextValues(d.profile) || !stringArray(d.flags) || !object(d.ratings) || !Object.values(d.ratings).every(v => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 6)) throw new Error('Saved assessment is invalid.');
+  if (!object(d.profile) || !Object.values(d.profile).every(item => typeof item === 'string' || stringArray(item)) || !stringArray(d.flags) || !object(d.ratings) || !Object.values(d.ratings).every(v => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 6)) throw new Error('Saved assessment is invalid.');
   const node = value.step.node;
   if (node.type === 'patient_profile' && Object.entries(d.profile as Record<string, string | string[]>).some(([key, input]) => {
     const field = node.fields.find(item => item.key === key);

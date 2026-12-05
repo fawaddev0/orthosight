@@ -338,10 +338,19 @@
     },
     "3505": {
       "id": "3505",
-      "type": "question",
+      "type": "context_eval",
       "title": "Top-of-Shoulder Injury vs. Gradual Wear",
       "questionText": "Did this top-of-shoulder pain start right after a fall/bump, or build up gradually over time?",
-      "patientText": "This helps separate a mild collarbone-joint sprain from everyday joint wear.",
+      "rules": [
+        {
+          "condition": "onsetType == 'sudden'",
+          "nextNodeId": "3962"
+        },
+        {
+          "condition": "onsetType == 'gradual'",
+          "nextNodeId": "3960"
+        }
+      ],
       "options": [
         {
           "value": "1",
@@ -592,10 +601,19 @@
       "patientTitle": "Likely Posture & Upper-Shoulder Muscle Tension",
       "primaryDiagnosis": "A tight ache or knots across the upper shoulders and shoulder blades after prolonged activities may reflect muscle tension or strain.",
       "clinicalName": "Postural / Myofascial Upper Trapezius & Periscapular Strain",
-      "differentials": ["Neck-related pain", "Shoulder tendon strain"],
-      "clinicalDifferentials": ["Cervical referred pain", "Rotator cuff tendinopathy"],
+      "differentials": [
+        "Neck-related pain",
+        "Shoulder tendon strain"
+      ],
+      "clinicalDifferentials": [
+        "Cervical referred pain",
+        "Rotator cuff tendinopathy"
+      ],
       "confidenceScore": 70,
-      "handoff": { "nextLayer": "4", "nextNodeId": "4350" }
+      "handoff": {
+        "nextLayer": "4",
+        "nextNodeId": "4350"
+      }
     },
     "3960": {
       "id": "3960",
@@ -713,10 +731,19 @@
       "patientTitle": "Likely Front-of-Shoulder Looseness (Anterior Instability)",
       "primaryDiagnosis": "A feeling that the shoulder may slip forward when reaching overhead and back may indicate reduced stability at the front of the shoulder.",
       "clinicalName": "Anterior Glenohumeral Instability",
-      "differentials": ["General shoulder looseness", "Shoulder labral injury"],
-      "clinicalDifferentials": ["Multidirectional instability", "Anterior labral injury"],
+      "differentials": [
+        "General shoulder looseness",
+        "Shoulder labral injury"
+      ],
+      "clinicalDifferentials": [
+        "Multidirectional instability",
+        "Anterior labral injury"
+      ],
       "confidenceScore": 80,
-      "handoff": { "nextLayer": "4", "nextNodeId": "4700" }
+      "handoff": {
+        "nextLayer": "4",
+        "nextNodeId": "4700"
+      }
     },
     "3990": {
       "id": "3990",
