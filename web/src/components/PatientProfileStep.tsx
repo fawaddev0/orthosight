@@ -1,9 +1,19 @@
 import { useState } from 'react'
 import type { PatientContext, PatientProfileNode } from '../types'
 
-type Props = { node: PatientProfileNode; disabled: boolean; onSubmit: (profile: PatientContext) => void }
-export function PatientProfileStep({ node, disabled, onSubmit }: Props) {
-  const [values, setValues] = useState<PatientContext>({})
+type Props = { node: PatientProfileNode; disabled: boolean; initialValues?: PatientContext; assessmentKey?: string; onSubmit: (profile: PatientContext) => void }
+export function PatientProfileStep(props: Props) {
+  return <ProfileForm key={`${props.assessmentKey ?? ''}:${props.node.id}`} {...props} />
+}
+function ProfileForm({ node, disabled, initialValues, onSubmit }: Props) {
+  const [values, setValues] = useState<PatientContext>(() => {
+    const values: PatientContext = {}
+    for (const field of node.fields) {
+      const value = initialValues?.[field.key]
+      if (value !== undefined) values[field.key] = value
+    }
+    return values
+  })
   const ready = node.fields.every((field) => !field.required || (Array.isArray(values[field.key]) ? values[field.key].length > 0 : Boolean(values[field.key])))
   function toggle(key: string, value: string) {
     setValues((current) => {
