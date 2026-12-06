@@ -1,0 +1,167 @@
+{
+  "cases": [
+    {
+      "region": "shoulder",
+      "subregion": "outer_arm",
+      "nodes": [
+        "0100",
+        "0110",
+        "0200"
+      ]
+    },
+    {
+      "region": "shoulder",
+      "subregion": "front_shoulder",
+      "nodes": [
+        "0100",
+        "0110",
+        "0200"
+      ]
+    },
+    {
+      "region": "shoulder",
+      "subregion": "top_shoulder",
+      "nodes": [
+        "0100",
+        "0110",
+        "0200"
+      ]
+    },
+    {
+      "region": "shoulder",
+      "subregion": "back_shoulder",
+      "nodes": [
+        "0100",
+        "0110",
+        "0200"
+      ]
+    },
+    {
+      "region": "shoulder",
+      "subregion": "deep_all_around",
+      "nodes": [
+        "0100",
+        "0110",
+        "0200"
+      ]
+    },
+    {
+      "region": "shoulder",
+      "subregion": "neck_to_arm",
+      "nodes": [
+        "0100",
+        "0110",
+        "0200"
+      ]
+    },
+    {
+      "region": "elbow",
+      "subregion": "outer_elbow",
+      "nodes": [
+        "0100",
+        "0120",
+        "0200"
+      ]
+    },
+    {
+      "region": "elbow",
+      "subregion": "inner_elbow",
+      "nodes": [
+        "0100",
+        "0120",
+        "0200"
+      ]
+    },
+    {
+      "region": "elbow",
+      "subregion": "front_elbow",
+      "nodes": [
+        "0100",
+        "0120",
+        "0200"
+      ]
+    },
+    {
+      "region": "elbow",
+      "subregion": "back_elbow",
+      "nodes": [
+        "0100",
+        "0120",
+        "0200"
+      ]
+    },
+    {
+      "region": "elbow",
+      "subregion": "elbow_to_fingers",
+      "nodes": [
+        "0100",
+        "0120",
+        "0200"
+      ]
+    },
+    {
+      "region": "wrist",
+      "subregion": "palm_wrist_fingers",
+      "nodes": [
+        "0100",
+        "0130",
+        "0200"
+      ]
+    },
+    {
+      "region": "wrist",
+      "subregion": "thumb_side_wrist",
+      "nodes": [
+        "0100",
+        "0130",
+        "0200"
+      ]
+    },
+    {
+      "region": "wrist",
+      "subregion": "pinky_side_wrist",
+      "nodes": [
+        "0100",
+        "0130",
+        "0200"
+      ]
+    },
+    {
+      "region": "wrist",
+      "subregion": "back_center_wrist",
+      "nodes": [
+        "0100",
+        "0130",
+        "0200"
+      ]
+    },
+    {
+      "region": "wrist",
+      "subregion": "wrist_neck_referral",
+      "nodes": [
+        "0100",
+        "0130",
+        "0200"
+      ]
+    }
+  ],
+  "invalidPairs": [
+    {
+      "region": "shoulder",
+      "subregion": "outer_elbow"
+    },
+    {
+      "region": "elbow",
+      "subregion": "thumb_side_wrist"
+    },
+    {
+      "region": "wrist",
+      "subregion": "front_shoulder"
+    }
+  ],
+  "profileSides": [
+    "left",
+    "right",
+    "both"
+  ]
+}
