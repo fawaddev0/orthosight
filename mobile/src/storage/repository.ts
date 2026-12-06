@@ -5,8 +5,8 @@ import type { Context, DecisionRequest, Node, Plan } from '../api/contracts';
 import type { components } from '../api/generated';
 
 type RecordItem = components['schemas']['QuestionnaireResponse'];
-export interface Draft { profile: Record<string, string | string[]>; flags: string[]; ratings: Record<number, number> }
-export interface Step { node: Node; context: Context; answers: RecordItem[]; questionnaires: RecordItem[]; request?: DecisionRequest }
+export interface Draft { profile: Record<string, string | string[]>; flags: string[]; ratings: Record<number, number>; bodyMapProfile?: boolean }
+export interface Step { node: Node; context: Context; answers: RecordItem[]; questionnaires: RecordItem[]; request?: DecisionRequest; bodyMapProfile?: boolean }
 export interface Snapshot { version: 1; origin: string; step: Step; history: Step[]; draft: Draft; plan: Plan | null }
 export const emptyDraft = (): Draft => ({profile: {}, flags: [], ratings: {}});
 let database: Promise<SQLite.SQLiteDatabase> | undefined;
@@ -28,12 +28,14 @@ const contextValues = (value: unknown): boolean => object(value) && Object.value
 const records = (value: unknown): boolean => Array.isArray(value) && value.every(item => object(item) && typeof item.question_id === 'string' && typeof item.question === 'string' && typeof item.answer === 'string');
 function validStep(value: unknown): value is Step {
   if (!object(value)) return false;
-  return isNode(value.node) && contextValues(value.context) && records(value.answers) && records(value.questionnaires) && (value.request === undefined || object(value.request));
+  return isNode(value.node) && contextValues(value.context) && records(value.answers) && records(value.questionnaires) && (value.request === undefined || object(value.request)) && (value.bodyMapProfile === undefined || typeof value.bodyMapProfile === 'boolean');
 }
 export function parseSnapshot(value: unknown): Snapshot {
   if (!object(value) || value.version !== 1 || value.origin !== apiBase || !validStep(value.step) || !Array.isArray(value.history) || !value.history.every(validStep) || !object(value.draft)) throw new Error('Saved assessment is incompatible.');
   const d = value.draft;
+  if (d.bodyMapProfile !== undefined && typeof d.bodyMapProfile !== 'boolean') throw new Error('Saved assessment is invalid.');
   if (!object(d.profile) || !Object.values(d.profile).every(item => typeof item === 'string' || stringArray(item)) || !stringArray(d.flags) || !object(d.ratings) || !Object.values(d.ratings).every(v => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 6)) throw new Error('Saved assessment is invalid.');
+  if (d.bodyMapProfile === true && (!object(d.profile) || !['female', 'male'].includes(String(d.profile.sex)) || !['left', 'right'].includes(String(d.profile.affectedSide)))) throw new Error('Saved body selection is invalid.');
   const node = value.step.node;
   if (node.type === 'patient_profile' && Object.entries(d.profile as Record<string, string | string[]>).some(([key, input]) => {
     const field = node.fields.find(item => item.key === key);

@@ -89,3 +89,19 @@ test('ignores a saved assessment loaded after starting over', async () => {
   expect(result.current.step?.node.id).toBe('0100');
   expect(result.current.saved).toBeNull();
 });
+test('carries figure sex and side through both body-map steps without sending them early', async () => {
+  const rootResponse = cases.cases[1]!.response as DecisionResponse;
+  if (!rootResponse.nextNode) throw new Error('Missing detail fixture');
+  const profile = {id:'0200', type:'patient_profile' as const, title:'About You', nextNodeId:'0210', fields:[]};
+  const detailResponse: DecisionResponse = {...rootResponse, node:rootResponse.nextNode, nextNode:profile, patientContext:{primaryRegion:'shoulder', painSubRegion:'front_shoulder'}};
+  const {result} = await renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.step?.node.id).toBe('0100'));
+  await act(() => result.current.setDraft({profile:{sex:'female', affectedSide:'left'}, flags:[], ratings:{}, bodyMapProfile:true}));
+  jest.mocked(decision).mockResolvedValueOnce(rootResponse).mockResolvedValueOnce(detailResponse);
+  await act(async () => {await result.current.advance({value:'shoulder'});});
+  expect(result.current.draft.profile).toEqual({sex:'female', affectedSide:'left'});
+  await act(async () => {await result.current.advance({value:'front_shoulder'});});
+  expect(result.current.step?.node.id).toBe('0200');
+  expect(result.current.draft.profile).toEqual({sex:'female', affectedSide:'left'});
+  expect(decision).toHaveBeenLastCalledWith(expect.objectContaining({patientContext:{primaryRegion:'shoulder'}}));
+});

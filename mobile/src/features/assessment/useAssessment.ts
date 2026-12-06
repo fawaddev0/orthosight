@@ -87,7 +87,14 @@ export function useAssessment() {
       if (!result.nextNode) throw new Error('Missing next step');
       const records = recordsFor(state.step.node, payload);
       const step: Step = {node:result.nextNode, context:result.patientContext, answers:[...state.step.answers, ...records.answers], questionnaires:[...state.step.questionnaires, ...records.questionnaires]};
-      if (id === revision.current) { setRetryRequest(null); persist({...state, step, history:[...state.history, {...state.step, request:payload}], draft:emptyDraft(), plan:null}); }
+      if (id === revision.current) {
+        const nextDraft = emptyDraft();
+        if (state.step.node.type === 'body_map' && (result.nextNode.type === 'body_map' || result.nextNode.id === '0200')) {
+          const { sex, affectedSide } = state.draft.profile;
+          if (state.draft.bodyMapProfile && typeof sex === 'string' && typeof affectedSide === 'string') { nextDraft.profile = { sex, affectedSide }; nextDraft.bodyMapProfile = true; }
+        }
+        setRetryRequest(null); persist({...state, step, history:[...state.history, {...state.step, request:payload, ...(state.draft.bodyMapProfile ? {bodyMapProfile:true} : {})}], draft:nextDraft, plan:null});
+      }
     } catch (error) { console.error('Could not advance assessment:', error); if (id === revision.current) setError(needsVerification.current ? 'Could not verify saved progress. Retry when online; if the assessment has changed, start over.' : 'We could not load this step. Please try again.'); }
     finally { if (id === revision.current) { pending.current = false; setBusy(false); } }
   };
@@ -95,7 +102,13 @@ export function useAssessment() {
     const state = current.current; const previous = state?.history.at(-1);
     if (!state || !previous) return;
     revision.current++; setRetryRequest(null); pending.current = false; setBusy(false); setError(null);
-    persist({...state, step:previous, history:state.history.slice(0, -1), draft:emptyDraft(), plan:null});
+    const draft = emptyDraft();
+    if (previous.node.type === 'patient_profile' && previous.request?.profile) { draft.profile = previous.request.profile; if (previous.bodyMapProfile) draft.bodyMapProfile = true; }
+    else if (previous.node.type === 'body_map') {
+      const { sex, affectedSide } = state.draft.profile;
+      if (state.draft.bodyMapProfile && typeof sex === 'string' && typeof affectedSide === 'string') { draft.profile = {sex, affectedSide}; draft.bodyMapProfile = true; }
+    }
+    persist({...state, step:previous, history:state.history.slice(0, -1), draft, plan:null});
   };
   const setDraft = (draft: Draft) => { const state = current.current; if (state) persist({...state, draft}); };
   const retry = () => { if (retryRequest) void advance(retryRequest); };

@@ -8,3 +8,8 @@ test('rejects corrupt drafts and a changed API origin', () => {
   expect(() => parseSnapshot({...snapshot(), origin:'https://example.com/api'})).toThrow();
   expect(() => parseSnapshot({...snapshot(), plan:{status:'ready'}})).toThrow();
 });
+test('validates saved body selection', () => {
+  const draft = {profile:{sex:'female', affectedSide:'left'}, flags:[], ratings:{}, bodyMapProfile:true};
+  expect(parseSnapshot({...snapshot(), draft}).draft).toEqual(draft);
+  expect(() => parseSnapshot({...snapshot(), draft:{...draft, profile:{sex:'female', affectedSide:'both'}}})).toThrow();
+});

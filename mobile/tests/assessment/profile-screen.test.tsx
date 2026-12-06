@@ -5,6 +5,7 @@ import { useAssessment } from '../../src/features/assessment/useAssessment';
 import type { Node } from '../../src/api/contracts';
 import cases from '../fixtures/decision-cases.json';
 jest.mock('../../src/features/assessment/useAssessment');
+jest.mock('../../src/features/assessment/body-map/BodyFigure', () => ({ BodyFigure: ({ onSelect, sex, view }: { onSelect: (region: string, side: string) => void; sex: string; view: string }) => { const ReactNative = jest.requireActual<typeof import('react-native')>('react-native'); return <><ReactNative.Text>{sex} {view} model</ReactNative.Text><ReactNative.Pressable accessibilityRole="button" accessibilityLabel="right shoulder" onPress={() => onSelect('shoulder', 'right')} /></>; } }));
 jest.mock('react-native-safe-area-context', () => { const ReactNative = jest.requireActual<typeof import('react-native')>('react-native'); return {SafeAreaView: ReactNative.View}; });
 const profileNode: Node = {id:'0210', type:'patient_profile', title:'History', nextNodeId:'0800', fields:[{key:'healthHistory', label:'Health history', required:true, inputType:'multi_select', options:[{value:'none', label:'None'}, {value:'diabetes', label:'Diabetes'}]}]};
 const initial = {step:{node:profileNode, context:{}, answers:[], questionnaires:[]}, history:[], draft:{profile:{},flags:[],ratings:{}}, plan:null, saved:null, hydrating:false, busy:false, error:null, storageError:false, saveError:null, canRetry:false, retry:jest.fn(), retrySave:jest.fn(), start:jest.fn(), recoverStorage:jest.fn(), resume:jest.fn(), advance:jest.fn(), back:jest.fn(), setDraft:jest.fn(), loadPlan:jest.fn()};
@@ -34,9 +35,54 @@ test('shows loading on the chosen body area', async () => {
   const step = {...initial.step, node};
   jest.mocked(useAssessment).mockReturnValue({...initial, step});
   const view = await render(<Index/>);
-  await fireEvent.press(screen.getByRole('button', {name:'Shoulder'}));
+  expect(screen.getByRole('button', {name:'Continue'}).props.accessibilityState.disabled).toBe(true);
+  await fireEvent.press(screen.getByRole('radio', {name:'Female'}));
+  await fireEvent.press(screen.getByRole('button', {name:'right shoulder'}));
+  await fireEvent.press(screen.getByRole('button', {name:'Continue'}));
+  expect(initial.setDraft).toHaveBeenCalledWith({profile:{sex:'female', affectedSide:'right'}, flags:[], ratings:{}, bodyMapProfile:true});
+  expect(initial.advance).toHaveBeenCalledWith({value:'shoulder'});
   jest.mocked(useAssessment).mockReturnValue({...initial, step, busy:true});
   await view.rerender(<Index/>);
-  expect(screen.getByRole('button', {name:'Shoulder'}).props.accessibilityState.busy).toBe(true);
-  expect(screen.getByLabelText('Loading')).toBeTruthy();
+  expect(screen.getByRole('button', {name:'Continue'}).props.accessibilityState.disabled).toBe(true);
+});
+
+test('shows yes and no for dominant arm without the one-of-them option', async () => {
+  const node: Node = {id:'0200', type:'patient_profile', title:'About You', nextNodeId:'0210', fields:[{key:'dominantHand', label:'Is this your dominant arm?', required:false, inputType:'single_select', options:[{value:'yes', label:'Yes'}, {value:'no', label:'No'}, {value:'one_of_them', label:'One of them is'}]}]};
+  jest.mocked(useAssessment).mockReturnValue({...initial, step:{...initial.step, node}});
+  await render(<Index/>);
+  expect(screen.getByRole('radio', {name:'Yes'})).toBeTruthy();
+  expect(screen.getByRole('radio', {name:'No'})).toBeTruthy();
+  expect(screen.queryByRole('radio', {name:'One of them is'})).toBeNull();
+});
+test('does not ask again for sex and side selected on the figure', async () => {
+  const node: Node = {id:'0200', type:'patient_profile', title:'About You', nextNodeId:'0210', fields:[
+    {key:'sex', label:'Biological sex', required:true, inputType:'single_select', options:[{value:'female', label:'Female'}, {value:'male', label:'Male'}]},
+    {key:'affectedSide', label:'Which side hurts?', required:true, inputType:'single_select', options:[{value:'left', label:'Left'}, {value:'right', label:'Right'}, {value:'both', label:'Both sides'}]},
+    {key:'ageGroup', label:'Age group', required:true, inputType:'single_select', options:[{value:'30_to_39', label:'30 to 39'}]},
+  ]};
+  const advance = jest.fn();
+  jest.mocked(useAssessment).mockReturnValue({...initial, advance, step:{...initial.step, node}, draft:{...initial.draft, profile:{sex:'female', affectedSide:'right'}, bodyMapProfile:true}});
+  const view = await render(<Index />);
+  expect(screen.queryByText('Biological sex')).toBeNull();
+  expect(screen.queryByText('Which side hurts?')).toBeNull();
+  await fireEvent.press(screen.getByRole('radio', {name:'30 to 39'}));
+  expect(initial.setDraft).toHaveBeenCalledWith(expect.objectContaining({profile:{sex:'female', affectedSide:'right', ageGroup:'30_to_39'}}));
+  await view.unmount();
+});
+
+test('shows male front model by default and switches to female', async () => {
+  const node = cases.cases[0]!.response.node as Node;
+  jest.mocked(useAssessment).mockReturnValue({...initial, step:{...initial.step, node}});
+  await render(<Index />);
+  expect(screen.getByRole('radio', {name:'Male'}).props.accessibilityState.checked).toBe(true);
+  expect(screen.getByText('male front model')).toBeTruthy();
+  expect(screen.queryByRole('button', {name:'Front'})).toBeNull();
+  expect(screen.queryByRole('button', {name:'Back'})).toBeNull();
+  expect(screen.queryByText('Biological sex')).toBeNull();
+  expect(screen.queryByText('This helps tailor the assessment.')).toBeNull();
+  await fireEvent.press(screen.getByRole('button', {name:'right shoulder'}));
+  await fireEvent.press(screen.getByRole('button', {name:'Continue'}));
+  expect(initial.setDraft).toHaveBeenLastCalledWith({profile:{sex:'male', affectedSide:'right'}, flags:[], ratings:{}, bodyMapProfile:true});
+  await fireEvent.press(screen.getByRole('radio', {name:'Female'}));
+  expect(screen.getByText('female front model')).toBeTruthy();
 });
