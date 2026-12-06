@@ -251,6 +251,7 @@
 }
 
 .result-copy {
+  white-space: pre-line;
   max-width: 620px;
   margin: 22px 0 0;
   color: #555;
@@ -297,8 +298,8 @@
   display: grid;
   gap: 16px;
   margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
+  padding-left: 24px;
+  list-style: decimal;
 }
 
 .exercise-item {
@@ -413,7 +414,7 @@
 .header-note { color: #6b6b6b; font-size: 12px; }
 .back-link { display: inline-flex; align-items: center; gap: 7px; color: #555; background: none; border: 0; cursor: pointer; }
 .question-area:focus { outline: none; }
-.step-intro { max-width: 610px; margin: 18px 0 0; color: #595959; line-height: 1.75; }
+.step-intro { max-width: 610px; margin: 18px 0 0; color: #595959; line-height: 1.75; white-space: pre-line; }
 .step-question { margin: 30px 0 0; color: #242424; font-size: 19px; line-height: 1.5; font-weight: 650; }
 .body-map-card { margin-top: 30px; padding: 20px 24px 12px; border: 1px solid #e5e8e5; border-radius: 18px; background: #f5f7f4; }
 .map-caption { display: flex; justify-content: space-between; color: #49594f; font-size: 12px; font-weight: 700; }
