@@ -17,33 +17,63 @@ This monorepo houses the core decision engine, backend services, web showcase, a
 
 ```text
 orthosight/
-├── AGENTS.md                 # Root monorepo instructions (this file)
-├── data/                     # Immutable read-only JSON layer files
-│   ├── layer1.json
-│   ├── layer2.json
-│   ├── layer3.json
-│   └── layer4.json
-├── backend/                  # Python backend service & engine package
-│   ├── AGENTS.md             # Backend-specific instructions
+├── AGENTS.md                       # Root monorepo instructions (this file)
+├── plans/                          # Agent implementation plans & task checklists by module
+│   ├── decision-tree/
+│   │   └── <feature>/              # e.g., neck-conditions/
+│   │       ├── plan.md
+│   │       └── todo.md
+│   ├── mobile/
+│   │   └── <feature>/              # e.g., new-design-system/
+│   │       ├── plan.md
+│   │       └── todo.md
+│   ├── web/
+│   │   └── <feature>/
+│   │       ├── plan.md
+│   │       └── todo.md
+│   └── rag/
+│       └── <feature>/
+│           ├── plan.md
+│           └── todo.md
+├── data/                           # Immutable read-only JSON layer files
+│   ├── layer0.json                 # Shared intake & body-region router
+│   ├── shoulder/
+│   │   ├── layer1.json
+│   │   ├── layer2.json
+│   │   ├── layer3.json
+│   │   └── layer4.json
+│   ├── elbow/
+│   │   ├── elbow_layer1.json
+│   │   ├── elbow_layer2.json
+│   │   ├── elbow_layer3.json
+│   │   └── elbow_layer4.json
+│   └── wrist/
+│       ├── wrist_layer1.json
+│       ├── wrist_layer2.json
+│       ├── wrist_layer3.json
+│       └── wrist_layer4.json
+├── backend/                        # Python backend service & engine package
+│   ├── AGENTS.md                   # Backend-specific instructions
 │   ├── src/
-│   │   ├── decision_tree/    # Reusable Python decision tree engine
+│   │   ├── decision_tree/          # Reusable Python decision tree engine
 │   │   │   ├── __init__.py
-│   │   │   ├── core.py       # Main DecisionTree class implementation
-│   │   │   └── models.py     # Pydantic schemas for tree structures
-│   │   ├── api/              # FastAPI application & endpoints
-│   │   └── rag/              # RAG pipeline modules & context retrievers
-│   ├── tests/                # pytest suite
+│   │   │   ├── core.py             # Main DecisionTree class implementation
+│   │   │   └── models.py           # Pydantic schemas for tree structures
+│   │   ├── api/                    # FastAPI application & endpoints
+│   │   └── rag/                    # RAG pipeline modules & context retrievers
+│   ├── tests/                      # pytest suite
 │   └── pyproject.toml
-├── web/                      # Next.js web showcase
-│   ├── AGENTS.md             # Web-specific instructions
+├── web/                            # Next.js web showcase
+│   ├── AGENTS.md                   # Web-specific instructions
 │   ├── src/
 │   └── package.json
-└── mobile/                   # React Native mobile app
-    ├── AGENTS.md             # Mobile-specific instructions
+└── mobile/                         # React Native mobile app
+    ├── AGENTS.md                   # Mobile-specific instructions
     ├── src/
     └── package.json
 ```
-
+```markdown
+```
 ---
 
 ## 3. Mandatory Monorepo Rules
