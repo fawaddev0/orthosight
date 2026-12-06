@@ -7,8 +7,8 @@
       "id": "3000",
       "type": "self_test",
       "title": "High-Shelf Reach Check",
-      "questionText": "Can you raise your sore arm straight up overhead without help?",
-      "patientText": "Stand comfortably and lift your sore arm straight up in front of you, as if reaching for a high cupboard. Do not use your other hand to help.",
+      "questionText": "How high can you raise your sore arm?",
+      "patientText": "1. Stand comfortably; raise your sore arm straight forward and overhead.\n2. Do not use your other hand to help.",
       "safetyCue": "Move slowly and stop right away if you feel sharp pain.",
       "media": {
         "type": "animation",
@@ -22,12 +22,12 @@
       "options": [
         {
           "value": "1",
-          "label": "I can reach all the way up overhead (mild or no pain).",
+          "label": "All the way, mild or no pain",
           "nextNodeId": "3300"
         },
         {
           "value": "2",
-          "label": "I get stuck around shoulder height or lower because it feels stiff, weak, or painful.",
+          "label": "Shoulder height or lower; stiff, weak, or painful",
           "nextNodeId": "3100"
         }
       ]
@@ -36,9 +36,9 @@
       "id": "3100",
       "type": "self_test",
       "title": "Wall-Walk / Good-Arm Assist Check",
-      "questionText": "Does your arm go much higher when your good hand or a wall helps lift it?",
-      "patientText": "Lie on your back and use your good hand to gently lift your sore wrist overhead—or stand facing a wall and walk your fingers up it while relaxing your sore shoulder.",
-      "safetyCue": "Let your good arm or the wall do the work. Do not force through sharp pain.",
+      "questionText": "How high can your arm reach with help?",
+      "patientText": "1. Lie back and lift your sore wrist with your good hand.\n2. Or walk your fingers up a wall, relaxing your shoulder.",
+      "safetyCue": "Let your good arm or the wall work; never force through sharp pain.",
       "media": {
         "type": "animation",
         "asset": "assets/tests/shoulder_assisted_flexion.gif",
@@ -51,12 +51,12 @@
       "options": [
         {
           "value": "1",
-          "label": "It still hits a firm, stiff block at roughly the same height.",
+          "label": "Firm block at the same height",
           "nextNodeId": "3200"
         },
         {
           "value": "2",
-          "label": "It goes noticeably higher when my good arm or the wall helps.",
+          "label": "Noticeably higher with help",
           "nextNodeId": "3300"
         }
       ]
@@ -65,8 +65,8 @@
       "id": "3200",
       "type": "self_test",
       "title": "Door-Open Turn Check",
-      "questionText": "Does your sore forearm stop turning outward much sooner than your good side?",
-      "patientText": "Tuck both elbows tightly against your ribs with your hands in front of you. Hold a broomstick or umbrella in both hands, and use your good hand to gently push your sore forearm outward like opening a door.",
+      "questionText": "How far does your sore forearm turn outward?",
+      "patientText": "1. Tuck both elbows against your ribs, hands in front.\n2. Hold a broomstick or umbrella with both hands.\n3. Gently push your sore forearm outward with your good hand.",
       "safetyCue": "Keep your sore elbow glued to your side and push gently.",
       "media": {
         "type": "animation",
@@ -80,12 +80,12 @@
       "options": [
         {
           "value": "1",
-          "label": "Yes, it stops much sooner than my good side and feels blocked or stiff.",
+          "label": "Stops sooner; stiff or blocked",
           "nextNodeId": "3210"
         },
         {
           "value": "2",
-          "label": "No, it turns out nearly as far as my good side.",
+          "label": "Nearly as far as the other side",
           "nextNodeId": "3300"
         }
       ]
@@ -93,18 +93,18 @@
     "3210": {
       "id": "3210",
       "type": "question",
-      "title": "Joint Grinding vs. Smooth Stiffness Check",
-      "questionText": "Do you feel hard bone-on-bone grinding deep in the joint when moving your shoulder?",
-      "patientText": "Compare how the stiffness feels as you gently rotate or lift your arm.",
+      "title": "Shoulder Stiffness Check",
+      "questionText": "Which description fits best?",
+      "patientText": "• Gently rotate or lift your shoulder.\n• Smooth tightness, stiffness, and aching without hard grinding.\n• Or hard grinding, crunching, or deep bone-like blocking.\n• The latter often lasts over three months.",
       "options": [
         {
           "value": "1",
-          "label": "Smoothly tight, stiff, and achy—no hard grinding or crunching.",
+          "label": "Smooth stiffness",
           "nextNodeId": "3910"
         },
         {
           "value": "2",
-          "label": "Clear hard grinding, crunching, or deep bone-like blocking (often lasting over 3 months).",
+          "label": "Hard grinding or blocking",
           "nextNodeId": "3990"
         }
       ]
@@ -113,9 +113,9 @@
       "id": "3300",
       "type": "self_test",
       "title": "Water-Bottle Hold Check",
-      "questionText": "Can you hold a full water bottle straight out in front of you for 5 seconds?",
-      "patientText": "Hold a full 500 ml water bottle straight out in front of you at chest height, thumb pointing up. Try to hold it steady for 5 seconds.",
-      "safetyCue": "Use a lightweight bottle only. Put it down immediately if pain is sharp.",
+      "questionText": "Can you hold the bottle up?",
+      "patientText": "1. Hold a full 500 ml bottle forward at chest height, thumb up.\n2. Try to hold it steady for five seconds.",
+      "safetyCue": "Use a light bottle and put it down immediately for sharp pain.",
       "media": {
         "type": "animation",
         "asset": "assets/tests/shoulder_water_bottle_hold.gif",
@@ -128,12 +128,12 @@
       "options": [
         {
           "value": "1",
-          "label": "My arm drops or feels suddenly too weak to hold it up.",
+          "label": "Arm drops or suddenly feels weak",
           "nextNodeId": "3310"
         },
         {
           "value": "2",
-          "label": "I can hold it up, even if my shoulder aches.",
+          "label": "Holds up, even if it aches",
           "nextNodeId": "3400"
         }
       ]
@@ -142,8 +142,8 @@
       "id": "3310",
       "type": "self_test",
       "title": "Slow-Lower Control Check",
-      "questionText": "Can you smoothly lower your arm from shoulder height on your own?",
-      "patientText": "Use your good hand to lift your sore arm out to the side at shoulder height. Gently let go and try to lower your sore arm slowly to your side.",
+      "questionText": "Can you lower your sore arm smoothly?",
+      "patientText": "1. Use your good hand to lift your sore arm sideways.\n2. At shoulder height, let go and lower your sore arm slowly.",
       "safetyCue": "Keep your good hand nearby in case your sore arm drops quickly.",
       "media": {
         "type": "animation",
@@ -157,12 +157,12 @@
       "options": [
         {
           "value": "1",
-          "label": "My arm drops suddenly or I cannot control it going down.",
+          "label": "Drops or cannot lower with control",
           "nextNodeId": "3920"
         },
         {
           "value": "2",
-          "label": "I can lower it slowly and smoothly, even if it hurts.",
+          "label": "Lowers slowly, even if painful",
           "nextNodeId": "3400"
         }
       ]
@@ -171,8 +171,8 @@
       "id": "3400",
       "type": "self_test",
       "title": "Snow-Angel Lift Check",
-      "questionText": "Does lifting your arm out to the side pinch halfway up?",
-      "patientText": "Stand tall with your palm facing forward and slowly raise your sore arm out to the side like making a snow angel.",
+      "questionText": "Where does it hurt during the lift?",
+      "patientText": "1. Stand tall with your palm facing forward.\n2. Slowly raise your sore arm out to the side and overhead.",
       "safetyCue": "Stop if pain becomes sharp.",
       "media": {
         "type": "animation",
@@ -186,17 +186,17 @@
       "options": [
         {
           "value": "1",
-          "label": "Yes, it pinches on the outside of my shoulder halfway up (and eases near the very top).",
+          "label": "Outer shoulder pinches halfway, then eases",
           "nextNodeId": "3410"
         },
         {
           "value": "2",
-          "label": "It mainly hurts right on top of my shoulder near the very top of the lift.",
+          "label": "Top of shoulder hurts near the top",
           "nextNodeId": "3500"
         },
         {
           "value": "3",
-          "label": "No halfway pinch when lifting out to the side.",
+          "label": "No halfway pinch",
           "nextNodeId": "3420"
         }
       ]
@@ -205,8 +205,8 @@
       "id": "3410",
       "type": "self_test",
       "title": "Hand-on-Shoulder Lift Check",
-      "questionText": "Does gently lifting your elbow while your hand rests on your opposite shoulder cause a pinch?",
-      "patientText": "Place your sore hand flat on your opposite shoulder. Keep your hand resting there and gently lift your elbow straight up toward your chin.",
+      "questionText": "Does this pinch your outer shoulder?",
+      "patientText": "1. Place your sore hand flat on your opposite shoulder.\n2. Keep it there; gently lift your elbow toward your chin.",
       "safetyCue": "Lift slowly and stop as soon as you feel a pinch.",
       "media": {
         "type": "animation",
@@ -220,12 +220,12 @@
       "options": [
         {
           "value": "1",
-          "label": "Yes, lifting my elbow pinches or reproduces my outer shoulder pain.",
+          "label": "Yes — outer shoulder pinch or pain",
           "nextNodeId": "3930"
         },
         {
           "value": "2",
-          "label": "No pinch when lifting my elbow.",
+          "label": "No pinch",
           "nextNodeId": "3940"
         }
       ]
@@ -234,8 +234,8 @@
       "id": "3420",
       "type": "self_test",
       "title": "Hand-on-Shoulder Lift Check",
-      "questionText": "Does gently lifting your elbow while your hand rests on your opposite shoulder cause a pinch?",
-      "patientText": "Place your sore hand flat on your opposite shoulder. Keep your hand resting there and gently lift your elbow straight up toward your chin.",
+      "questionText": "Does this pinch your outer shoulder?",
+      "patientText": "1. Place your sore hand flat on your opposite shoulder.\n2. Keep it there; gently lift your elbow toward your chin.",
       "safetyCue": "Lift slowly and stop as soon as you feel a pinch.",
       "media": {
         "type": "animation",
@@ -249,12 +249,12 @@
       "options": [
         {
           "value": "1",
-          "label": "Yes, lifting my elbow pinches my outer shoulder.",
+          "label": "Yes — outer shoulder pinch",
           "nextNodeId": "3940"
         },
         {
           "value": "2",
-          "label": "No pinch when lifting my elbow.",
+          "label": "No pinch",
           "nextNodeId": "3430"
         }
       ]
@@ -263,8 +263,8 @@
       "id": "3430",
       "type": "self_test",
       "title": "Palm-Up Carry Check",
-      "questionText": "Does lifting a water bottle with your palm facing the ceiling hurt the front of your shoulder?",
-      "patientText": "Hold a full 500 ml water bottle straight out in front of you with your elbow straight and your palm facing up toward the ceiling. Slowly lift it to shoulder height.",
+      "questionText": "Does this cause front shoulder pain?",
+      "patientText": "1. Hold a full 500 ml bottle forward, elbow straight and palm up.\n2. Slowly lift it to shoulder height.",
       "safetyCue": "Put the bottle down right away if you feel sharp pain at the front of your shoulder.",
       "media": {
         "type": "animation",
@@ -278,12 +278,12 @@
       "options": [
         {
           "value": "1",
-          "label": "Yes, I feel a clear ache right at the front of my shoulder.",
+          "label": "Yes — front shoulder ache",
           "nextNodeId": "3435"
         },
         {
           "value": "2",
-          "label": "No pain at the front of my shoulder.",
+          "label": "No front shoulder pain",
           "nextNodeId": "3500"
         }
       ]
@@ -291,18 +291,18 @@
     "3435": {
       "id": "3435",
       "type": "question",
-      "title": "Front Tendon vs. Deep Joint Feeling",
-      "questionText": "Does it feel mostly tender at the front crease, or do you also get deep clicking or a 'dead arm' feeling when throwing/reaching?",
-      "patientText": "Think about what bothers you most during lifting or overhead sports.",
+      "title": "Front or Deep Pain",
+      "questionText": "Which description fits best?",
+      "patientText": "• Consider lifting and overhead sports.\n• Front crease ache or tenderness without deep catching.\n• Or deep popping, clicking, or dead-arm overhead.",
       "options": [
         {
           "value": "1",
-          "label": "Mostly an ache or tender spot right at the front of my shoulder—no deep catching.",
+          "label": "Front tenderness",
           "nextNodeId": "3935"
         },
         {
           "value": "2",
-          "label": "Deep popping, clicking, or a tired 'dead arm' feeling inside the joint during overhead moves.",
+          "label": "Deep joint symptoms",
           "nextNodeId": "3510"
         }
       ]
@@ -311,8 +311,8 @@
       "id": "3500",
       "type": "self_test",
       "title": "Cross-Body Hug & Top-Bump Check",
-      "questionText": "Does hugging your sore arm across your chest hurt right on top of the shoulder bone?",
-      "patientText": "Raise your sore arm to chest height and gently pull it straight across your chest toward your opposite shoulder. Also press gently with one fingertip on the bony bump right on top of your shoulder.",
+      "questionText": "Does this hurt on top of your shoulder?",
+      "patientText": "1. Raise sore arm to chest height; pull toward opposite shoulder.\n2. Gently press the bony shoulder-top bump with one fingertip.\n3. Consider whether pushing or bench pressing also hurts the bump.",
       "safetyCue": "Pull gently and stop if you feel sharp pain on top of the shoulder bone.",
       "media": {
         "type": "animation",
@@ -326,12 +326,12 @@
       "options": [
         {
           "value": "1",
-          "label": "Yes, pain sits right on the bony bump on top of my shoulder (and may hurt with bench pressing or pushing).",
+          "label": "Yes — pain on the bony bump",
           "nextNodeId": "3505"
         },
         {
           "value": "2",
-          "label": "No pain right on top of my shoulder bone.",
+          "label": "No pain on the shoulder-top bone",
           "nextNodeId": "3510"
         }
       ]
@@ -368,8 +368,8 @@
       "id": "3510",
       "type": "self_test",
       "title": "Thumb-Down vs. Palm-Up Reach Check",
-      "questionText": "Does pressing down on your angled arm cause deep pain or clicking with thumb down that eases with palm up?",
-      "patientText": "Hold your sore arm straight out at chest height, angle it slightly across your chest, and point your thumb straight down. Press down lightly on your wrist with your other hand. Now flip your palm up and press lightly again.",
+      "questionText": "Where do you feel pain or clicking?",
+      "patientText": "1. Hold your arm at chest height, slightly across your chest.\n2. Point your thumb down; press your wrist lightly with two fingers.\n3. Turn your palm up and press lightly again.",
       "safetyCue": "Press lightly with just two fingers—stop right away if it feels sharp.",
       "media": {
         "type": "animation",
@@ -383,17 +383,17 @@
       "options": [
         {
           "value": "1",
-          "label": "Hurts deep inside the shoulder or clicks with thumb down, and feels better with palm up.",
+          "label": "Deep pain/clicking eases palm-up",
           "nextNodeId": "3970"
         },
         {
           "value": "2",
-          "label": "Hurts right on the bony bump on top of my shoulder with thumb down.",
+          "label": "Top bony bump hurts with thumb down",
           "nextNodeId": "3505"
         },
         {
           "value": "3",
-          "label": "No deep clicking or thumb-down pain.",
+          "label": "No deep clicking or thumb-down pain",
           "nextNodeId": "3520"
         }
       ]
@@ -401,9 +401,9 @@
     "3520": {
       "id": "3520",
       "type": "self_test",
-      "title": "Shoulder Stability & Anterior Apprehension Check",
-      "questionText": "Does your shoulder feel like it slips forward when reaching overhead and back, clunk when pushing, or feel loose in multiple directions?",
-      "patientText": "Think about reaching toward a car's back seat or a throwing position, pushing a door, or carrying a bag. Do not force any position.",
+      "title": "Shoulder Stability Check",
+      "questionText": "Which shoulder feeling fits best?",
+      "patientText": "1. Consider reaching overhead/back, pushing, or reaching across your body.\n2. Notice back-shoulder ache, clunking, unsteadiness, or forward slipping.\n3. Notice downward pull carrying a bag AND looseness overhead/behind you.",
       "safetyCue": "Do not force your shoulder into any position where it feels like it might pop out.",
       "media": {
         "type": "animation",
@@ -417,22 +417,22 @@
       "options": [
         {
           "value": "1",
-          "label": "My shoulder feels like it slips forward when reaching overhead and back, such as in a throwing position or reaching into a car's back seat.",
+          "label": "Slips forward reaching overhead and back",
           "nextNodeId": "3984"
         },
         {
           "value": "2",
-          "label": "The back of my shoulder aches, clunks, or feels unsteady when pushing forward (push-ups, bench press, doors) or reaching across my body.",
+          "label": "Back aches, clunks, or feels unsteady",
           "nextNodeId": "3982"
         },
         {
           "value": "3",
-          "label": "My shoulder feels loose in more than one direction—such as feeling pulled down when carrying a bag AND loose overhead or behind me.",
+          "label": "Loose in more than one direction",
           "nextNodeId": "3980"
         },
         {
           "value": "4",
-          "label": "No slipping, pushing clunk, or feeling of looseness.",
+          "label": "None of these",
           "nextNodeId": "3530"
         }
       ]
@@ -440,23 +440,23 @@
     "3530": {
       "id": "3530",
       "type": "question",
-      "title": "Joint Stiffness & Muscle Tension Check",
-      "questionText": "Do you have a deep joint ache with grinding or stiffness, or muscle tension after prolonged activities?",
-      "patientText": "Consider whether the ache feels deep inside the joint or across the muscles around your shoulders and shoulder blades.",
+      "title": "Ache or Tension",
+      "questionText": "Which description fits best?",
+      "patientText": "• Deep joint ache lasting over three months.\n• It may include grinding, crunching, or morning stiffness.\n• Or dull tightness/knots across shoulders or blades.\n• Muscle symptoms worsen after desk work, driving, screens.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, deep joint ache for over 3 months with crunching/grinding or morning stiffness.",
+          "label": "Deep joint ache",
           "nextNodeId": "3990"
         },
         {
           "value": "2",
-          "label": "Dull, tight ache or knots across the top of my shoulders or shoulder blades, worse after desk work, driving, or screens.",
+          "label": "Muscle tension",
           "nextNodeId": "3955"
         },
         {
           "value": "3",
-          "label": "Neither of these matches my symptoms.",
+          "label": "Neither",
           "nextNodeId": "3950"
         }
       ]

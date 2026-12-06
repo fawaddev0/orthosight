@@ -47,17 +47,17 @@
       "id": "W4110",
       "type": "question",
       "title": "Past Wrist Splinting & Care Timeline (Mild Carpal Tunnel)",
-      "questionText": "Have you already worn a neutral wrist splint at night consistently for 6 weeks or more without clear improvement?",
+      "questionText": "How long have you worn a neutral wrist splint at night?",
       "patientText": "Primary-care guidelines recommend trying neutral night splinting and ergonomic changes for up to 6 weeks in mild cases, then seeing a clinician if symptoms do not improve.",
       "options": [
         {
           "value": "1",
-          "label": "Less than 6 weeks (or I have not tried consistent neutral night splinting yet).",
+          "label": "Under 6 weeks or not started",
           "nextNodeId": "W4120"
         },
         {
           "value": "2",
-          "label": "6 weeks or more of consistent night splinting without clear improvement.",
+          "label": "6 weeks or more without clear improvement",
           "nextNodeId": "W4920"
         }
       ]
@@ -66,17 +66,17 @@
       "id": "W4115",
       "type": "question",
       "title": "Past Wrist Splinting & Care Timeline (Moderate Carpal Tunnel)",
-      "questionText": "Have you already worn a neutral wrist splint at night consistently for 6 weeks or more without clear improvement?",
+      "questionText": "How long have you worn a neutral wrist splint at night?",
       "patientText": "Because your hand symptoms moderately affect daily tasks, starting with calm nightly splinting and gentle nerve glides is appropriate only if you have not already completed 6 weeks without relief.",
       "options": [
         {
           "value": "1",
-          "label": "Less than 6 weeks (or I have not tried consistent neutral night splinting yet).",
+          "label": "Under 6 weeks or not started",
           "nextNodeId": "W4125"
         },
         {
           "value": "2",
-          "label": "6 weeks or more of consistent night splinting without clear improvement.",
+          "label": "6 weeks or more without clear improvement",
           "nextNodeId": "W4920"
         }
       ]
@@ -188,17 +188,17 @@
       "id": "W4410",
       "type": "question",
       "title": "Past Splinting & Rehab Timeline (Mild De Quervain's)",
-      "questionText": "Have you already done 6 weeks or more of consistent thumb-spica splinting and structured thumb exercises without clear improvement?",
+      "questionText": "How long have you tried thumb-spica splinting and structured thumb exercises?",
       "patientText": "Most mild thumb-side tendon flares improve within 4 to 6 weeks of splinting, activity modification, and isometric loading; persistent symptoms warrant an in-person hand therapy or medical review.",
       "options": [
         {
           "value": "1",
-          "label": "Less than 6 weeks (or I have not tried a structured thumb-spica & isometric program yet).",
+          "label": "Under 6 weeks or not started",
           "nextNodeId": "W4420"
         },
         {
           "value": "2",
-          "label": "6 weeks or more of consistent splinting and exercises without clear improvement.",
+          "label": "6 weeks or more without clear improvement",
           "nextNodeId": "W4920"
         }
       ]
@@ -207,17 +207,17 @@
       "id": "W4415",
       "type": "question",
       "title": "Past Splinting & Rehab Timeline (Moderate De Quervain's)",
-      "questionText": "Have you already done 6 weeks or more of consistent thumb-spica splinting and structured thumb exercises without clear improvement?",
+      "questionText": "How long have you tried thumb-spica splinting and structured thumb exercises?",
       "patientText": "Because thumb-side pain is moderately limiting daily tasks, starting with a 2-week calm splinting phase before isometric holds is safest if you have not already tried 6 weeks of care.",
       "options": [
         {
           "value": "1",
-          "label": "Less than 6 weeks (or I have not tried a structured thumb-spica & isometric program yet).",
+          "label": "Under 6 weeks or not started",
           "nextNodeId": "W4425"
         },
         {
           "value": "2",
-          "label": "6 weeks or more of consistent splinting and exercises without clear improvement.",
+          "label": "6 weeks or more without clear improvement",
           "nextNodeId": "W4920"
         }
       ]

@@ -283,13 +283,14 @@
           "options": [
             {
               "value": "sudden",
-              "label": "Sudden injury or sharp flare-up after a heavy lift, pull, or burst of activity"
+              "label": "Sudden injury or sharp flare-up"
             },
             {
               "value": "gradual",
               "label": "Started slowly with no single injury"
             }
-          ]
+          ],
+          "helperText": "A sudden start may follow a heavy lift, pull, or burst of activity."
         },
         {
           "key": "duration",
@@ -367,13 +368,14 @@
             },
             {
               "value": "pregnancy_postpartum",
-              "label": "Currently pregnant, gave birth within the last 12 months, or frequent infant lifting/carrying"
+              "label": "Pregnancy, recent birth, or frequent infant lifting"
             },
             {
               "value": "none",
               "label": "None of these"
             }
-          ]
+          ],
+          "helperText": "Overhead activity includes throwing, tennis, swimming, or overhead work. Heavy pushing includes bench presses, push-ups, dips, and heavy doors. Repetitive activity includes gripping, twisting, lifting, typing, or vibrating tools. Recent birth means within the last 12 months."
         }
       ],
       "nextNodeId": "0300"

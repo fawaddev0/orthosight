@@ -13,12 +13,12 @@
       "redFlags": [
         {
           "id": "E101",
-          "text": "A recent hard fall onto your elbow or outstretched hand, especially if you now cannot straighten your elbow all the way like your good arm.",
+          "text": "Recent hard fall on elbow or outstretched hand, especially if unable to straighten fully like your other arm.",
           "nextNodeId": "E999"
         },
         {
           "id": "E102",
-          "text": "A sudden loud pop at the front or back of your elbow while lifting something heavy, followed by bruising or a visible change in muscle shape.",
+          "text": "Sudden loud elbow-front or elbow-back pop while lifting heavily, followed by bruising or visible muscle-shape change.",
           "nextNodeId": "E999"
         },
         {
@@ -32,7 +32,7 @@
     "E110": {
       "id": "E110",
       "type": "screening",
-      "title": "Elbow Safety Check 2 of 3: Swelling, Lumps & General Health",
+      "title": "Elbow Safety Check 2 of 3: Infection, Weakness & Circulation",
       "patientText": "Select any symptom you have right now. Leave blank if none apply.",
       "redFlags": [
         {
@@ -42,7 +42,7 @@
         },
         {
           "id": "E121",
-          "text": "Sudden weakness lifting your wrist or fingers ('wrist drop'), trouble spreading/pinching your fingers, or spreading numbness through your hand.",
+          "text": "Sudden wrist or finger lifting weakness (wrist drop), difficulty spreading or pinching fingers, or spreading hand numbness.",
           "nextNodeId": "E999"
         },
         {
@@ -56,7 +56,7 @@
     "E120": {
       "id": "E120",
       "type": "screening",
-      "title": "Elbow Safety Check 3 of 3: Sudden Hand Weakness & Circulation",
+      "title": "Elbow Safety Check 3 of 3: Multiple Joints, Lumps & Rest Pain",
       "patientText": "Check if you notice either of these warning signs. Leave blank if none apply.",
       "redFlags": [
         {
@@ -80,19 +80,19 @@
     "E200": {
       "id": "E200",
       "type": "question",
-      "title": "Quick Neck Check",
-      "questionText": "Does moving your neck shoot pain down your arm, or does resting your hand on your head ease it?",
-      "patientText": "Gently tilt your head back and slightly toward your sore side. Also check whether resting your sore hand gently on top of your head relieves your elbow ache.",
+      "title": "Neck and Arm Check",
+      "questionText": "Do either of these happen?",
+      "patientText": "• Tilting back toward sore side shoots arm pain/tingling.\n• Sore hand on head eases elbow ache.",
       "safetyCue": "Move your neck slowly and stop right away if you feel sharp shooting pain.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, moving my neck shoots pain/tingling into my arm, OR resting my hand on my head relieves it.",
+          "label": "Yes, one or both",
           "nextNodeId": "E300"
         },
         {
           "value": "2",
-          "label": "No, neck movement does not shoot pain into my arm.",
+          "label": "No, neither",
           "nextNodeId": "E210"
         }
       ]
@@ -100,18 +100,18 @@
     "E210": {
       "id": "E210",
       "type": "question",
-      "title": "Forearm & Finger Nerve Check",
-      "questionText": "Do you have finger tingling, numbness or clumsiness, or a predominant deep nerve-like ache below the outer elbow?",
-      "patientText": "Check for finger tingling or numbness, trouble with fine tasks like buttoning a shirt, or a predominant deep nerve-like ache 4 to 5 cm below the outer elbow bump with little or no tenderness on the bump itself.",
+      "title": "Forearm and Finger Check",
+      "questionText": "Do any of these apply?",
+      "patientText": "• Finger tingling, numbness, or clumsiness.\n• Fine tasks, such as buttoning, become difficult.\n• Deep nerve-like ache 4–5cm below outer elbow bump;\n  the bump has little or no tenderness.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, I have finger tingling, numbness or clumsiness, or a predominant deep nerve-like ache 4 to 5 cm below the outer elbow bump with little or no tenderness on the bump itself.",
+          "label": "Yes, one or more",
           "nextNodeId": "E310"
         },
         {
           "value": "2",
-          "label": "No finger tingling, numbness or clumsiness, and no predominant deep nerve-like ache with little or no tenderness on the outer bump.",
+          "label": "No, none of these",
           "nextNodeId": "E220"
         }
       ]
@@ -119,18 +119,18 @@
     "E220": {
       "id": "E220",
       "type": "question",
-      "title": "Elbow Motion, Clicking & Snapping Check",
-      "questionText": "Can you bend and straighten your sore elbow nearly as far as your good arm without locking or snapping?",
-      "patientText": "Slowly bend and straighten both elbows side by side. Notice whether your sore elbow stops early, catches/clicks painfully inside the joint, or has a tendon/nerve that visibly or audibly snaps over the inner elbow bump past 90 degrees.",
+      "title": "Elbow Movement Check",
+      "questionText": "How does your elbow move?",
+      "patientText": "• Slowly bend and straighten both elbows together.\n• Compare how far your sore elbow moves.\n• Early blocking or painful joint catching/clicking.\n• Look for hard grinding or joint locking.\n• A tendon/nerve snaps over the inner bump.\n• Snapping is visible/audible past 90 degrees.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, my elbow bends and straightens normally without joint locking, hard grinding, or snapping.",
+          "label": "Nearly normal, without these symptoms",
           "nextNodeId": "E230"
         },
         {
           "value": "2",
-          "label": "No, it feels blocked at full bend/straightening, catches painfully inside the joint, or snaps over the inner elbow bump.",
+          "label": "Blocked, catching, or snapping",
           "nextNodeId": "E320"
         }
       ]
@@ -179,18 +179,18 @@
     "E240": {
       "id": "E240",
       "type": "question",
-      "title": "Inner Elbow Throwing & Stability Check",
-      "questionText": "Did your inner elbow pain start with a sudden pop during throwing/contact sport, or does the inner joint feel loose?",
-      "patientText": "Heavy throwing or contact sports can strain the inner elbow stabilizer ligament rather than the forearm tendon.",
+      "title": "Inner Elbow Stability",
+      "questionText": "Do either of these apply?",
+      "patientText": "• A sudden pop during throwing or contact sport.\n• Inner elbow feels loose or unstable.\n• Without pop/looseness, gripping, lifting, or twisting aches.\n• Heavy throwing/contact sports can strain inner stabilizer ligament.\n• This differs from a forearm tendon strain.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, I felt a sudden pop while throwing/playing contact sport, or my inner elbow feels loose or unstable.",
+          "label": "Yes, one or both",
           "nextNodeId": "E330"
         },
         {
           "value": "2",
-          "label": "No pop or looseness—it mainly aches during gripping, lifting, twisting, or everyday arm use.",
+          "label": "No — mainly aches during arm use",
           "nextNodeId": "E410"
         }
       ]
@@ -410,23 +410,23 @@
     "E235": {
       "id": "E235",
       "type": "question",
-      "title": "Where Does Your Elbow Hurt Most?",
-      "questionText": "Which part of your elbow is the main source of pain?",
-      "patientText": "Point to the main sore spot when you grip, lift, or twist your forearm.",
+      "title": "Elbow Pain Location",
+      "questionText": "Where does your elbow hurt most?",
+      "patientText": "• Notice pain while gripping, lifting, or twisting.\n• Outside: bony bump on the thumb side.\n• Inside: bony bump on the pinky side.\n• Pain may spread down the corresponding forearm.",
       "options": [
         {
           "value": "1",
-          "label": "The OUTSIDE bony bump of my elbow (thumb side of the forearm), often spreading down the outer forearm.",
+          "label": "Outside elbow bump",
           "nextNodeId": "E400"
         },
         {
           "value": "2",
-          "label": "The INSIDE bony bump of my elbow (pinky side of the forearm), often spreading down the inner forearm.",
+          "label": "Inside elbow bump",
           "nextNodeId": "E240"
         },
         {
           "value": "3",
-          "label": "The front elbow crease or the back bony tip of my elbow.",
+          "label": "Front crease or back bony tip",
           "nextNodeId": "E500"
         }
       ]

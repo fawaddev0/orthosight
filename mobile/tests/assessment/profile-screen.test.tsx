@@ -86,3 +86,10 @@ test('shows male front model by default and switches to female', async () => {
   await fireEvent.press(screen.getByRole('radio', {name:'Female'}));
   expect(screen.getByText('female front model')).toBeTruthy();
 });
+test('shows movement instructions and safety cue after the question', async () => {
+  const node: Node = {id:'E3200', type:'self_test', title:'Movement check', questionText:'Does this hurt?', patientText:'1. Raise your arm.\n2. Stop if needed.', safetyCue:'Stop for sharp pain.', options:[{value:'1', label:'Yes', nextNodeId:'E3300'}, {value:'2', label:'No', nextNodeId:'E3400'}]};
+  jest.mocked(useAssessment).mockReturnValue({...initial, step:{...initial.step, node}});
+  await render(<Index />);
+  expect(screen.getByText('1. Raise your arm.\n2. Stop if needed.')).toBeTruthy();
+  expect(screen.getByText('Stop for sharp pain.')).toBeTruthy();
+});

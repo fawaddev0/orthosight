@@ -45,12 +45,12 @@
       "options": [
         {
           "value": "1",
-          "label": "Less than 6 months (or I have not started regular exercises yet).",
+          "label": "Under 6 months or not started",
           "nextNodeId": "4810"
         },
         {
           "value": "2",
-          "label": "6 months or more of regular gentle exercise with little improvement.",
+          "label": "6 months or more, little improvement",
           "nextNodeId": "4920"
         }
       ]
@@ -97,12 +97,12 @@
       "options": [
         {
           "value": "1",
-          "label": "I have not tried 12 weeks of exercises yet, or it is slowly improving.",
+          "label": "Under 12 weeks or improving",
           "nextNodeId": "4820"
         },
         {
           "value": "2",
-          "label": "Pain or weakness is still strong after 12 weeks of consistent exercises.",
+          "label": "Strong pain or weakness after 12 weeks",
           "nextNodeId": "4920"
         }
       ]
@@ -250,12 +250,12 @@
       "options": [
         {
           "value": "1",
-          "label": "No, this is recent or I have not tried 12 weeks of load adjustment and rehab yet.",
+          "label": "Recent or under 12 weeks of rehab",
           "nextNodeId": "4840"
         },
         {
           "value": "2",
-          "label": "Yes, top-of-shoulder pain stays strong even after 12 weeks of rest and rehab.",
+          "label": "Strong pain despite 12 weeks of rehab",
           "nextNodeId": "4920"
         }
       ]
@@ -297,20 +297,21 @@
     "4610": {
       "id": "4610",
       "type": "question",
-      "title": "Locking & Past Rehab Check (SLAP / Labrum)",
-      "questionText": "Does your shoulder lock up painfully, or has it failed 12 weeks of structured physiotherapy?",
+      "title": "Shoulder Locking and Rehab",
+      "questionText": "Do either of these apply?",
       "options": [
         {
           "value": "1",
-          "label": "No painful locking, and I have not tried 12 weeks of targeted rehab yet.",
+          "label": "No — under 12 weeks of rehab",
           "nextNodeId": "4860"
         },
         {
           "value": "2",
-          "label": "Yes, my shoulder locks painfully or has not improved after 12 weeks of rehab.",
+          "label": "Yes, one or both",
           "nextNodeId": "4920"
         }
-      ]
+      ],
+      "patientText": "• Painful shoulder locking.\n• No improvement after 12 weeks of targeted physiotherapy."
     },
     "4700": {
       "id": "4700",
@@ -349,20 +350,21 @@
     "4710": {
       "id": "4710",
       "type": "question",
-      "title": "Dislocation History & Stability Rehab Check",
-      "questionText": "Have you had repeated full shoulder dislocations, or no improvement after 12+ weeks of stability exercises?",
+      "title": "Dislocation and Rehab Check",
+      "questionText": "Do either of these apply?",
       "options": [
         {
           "value": "1",
-          "label": "No repeated full dislocations, and I am ready to try stability strengthening.",
+          "label": "No — ready for strengthening",
           "nextNodeId": "4870"
         },
         {
           "value": "2",
-          "label": "Yes, I have repeated full dislocations or still feel unstable after 12+ weeks of rehab.",
+          "label": "Yes, one or both",
           "nextNodeId": "4920"
         }
-      ]
+      ],
+      "patientText": "• Repeated full shoulder dislocations.\n• Still unstable after 12+ weeks of stability exercises."
     },
     "4750": {
       "id": "4750",
@@ -406,12 +408,12 @@
       "options": [
         {
           "value": "1",
-          "label": "Yes, my daily pain is manageable with gentle movement.",
+          "label": "Yes — pain is manageable",
           "nextNodeId": "4850"
         },
         {
           "value": "2",
-          "label": "No, grinding pain or night pain is worsening despite gentle care.",
+          "label": "No — grinding or night pain worsens",
           "nextNodeId": "4920"
         }
       ]

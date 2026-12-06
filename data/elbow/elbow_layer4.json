@@ -43,17 +43,17 @@
       "id": "E4110",
       "type": "question",
       "title": "Past Home Exercise & Symptom Timeline (Outer Elbow)",
-      "questionText": "How long have you been doing structured forearm exercises for this outer elbow pain?",
+      "questionText": "How long have you done structured exercises for outer elbow pain?",
       "patientText": "Per the BESS Clinical Practice Guideline, most people improve within 3 months of guided exercise, while persistent pain after 6 to 12 weeks warrants an in-person physiotherapy check.",
       "options": [
         {
           "value": "1",
-          "label": "Less than 6 weeks (or I have not started a structured forearm program yet).",
+          "label": "Under 6 weeks or not started",
           "nextNodeId": "E4120"
         },
         {
           "value": "2",
-          "label": "6 weeks or more of consistent forearm strengthening without clear improvement.",
+          "label": "6 weeks or more without clear improvement",
           "nextNodeId": "E4920"
         }
       ]
@@ -101,12 +101,12 @@
       "options": [
         {
           "value": "1",
-          "label": "Less than 6 weeks (or I have not started a structured forearm program yet).",
+          "label": "Under 6 weeks or not started",
           "nextNodeId": "E4420"
         },
         {
           "value": "2",
-          "label": "6 weeks or more of consistent forearm strengthening without clear improvement.",
+          "label": "6 weeks or more without clear improvement",
           "nextNodeId": "E4920"
         }
       ]

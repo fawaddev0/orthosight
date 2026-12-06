@@ -36,7 +36,7 @@
         },
         {
           "id": "106",
-          "text": "Your shoulder feels suddenly locked in place and cannot turn outward at all after a fall, electric shock, or seizure.",
+          "text": "Shoulder suddenly locked, unable to turn outward after a fall, electric shock, or seizure.",
           "nextNodeId": "999"
         }
       ],
@@ -119,7 +119,7 @@
         },
         {
           "id": "125",
-          "text": "Age 50 or older with new aching and stiffness in BOTH shoulders (and sometimes hips) that feels worst in the morning.",
+          "text": "Age 50 or older, with new morning-worst aching and stiffness in both shoulders, sometimes hips.",
           "nextNodeId": "999"
         }
       ],
@@ -147,19 +147,19 @@
     "200": {
       "id": "200",
       "type": "question",
-      "title": "Quick Neck Check",
-      "questionText": "Does moving your neck send pain down your arm?",
-      "patientText": "Gently tilt your head back and turn slightly toward your sore side. Does that send sharp pain, numbness, or tingling shooting down your arm?",
+      "title": "Neck and Arm Check",
+      "questionText": "Does this send symptoms down your arm?",
+      "patientText": "• Gently tilt back toward your sore side.\n• Notice sharp pain, numbness, or tingling down-arm.",
       "safetyCue": "Move slowly and stop right away if you feel sharp shooting pain.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, moving my neck sends sharp pain or tingling down my arm.",
+          "label": "Yes",
           "nextNodeId": "300"
         },
         {
           "value": "2",
-          "label": "No, moving my neck does not shoot pain down my arm.",
+          "label": "No",
           "nextNodeId": "210"
         }
       ]
@@ -167,23 +167,23 @@
     "210": {
       "id": "210",
       "type": "question",
-      "title": "How Far Does the Pain Travel?",
-      "questionText": "Does the pain go past your elbow or ease when you rest your hand on top of your head?",
-      "patientText": "Think about where your pain usually sits, and try resting your sore hand gently on top of your head for a few seconds.",
+      "title": "Where Pain Travels",
+      "questionText": "Which description fits best?",
+      "patientText": "• Consider where the pain usually sits.\n• Rest your sore hand overhead for seconds.\n• Pain may stay around shoulder or upper arm.\n• Or past elbow with tingling or numbness.\n• Or noticeably ease with your hand overhead.\n• Neck and shoulder may ache equally.",
       "options": [
         {
           "value": "1",
-          "label": "It stays around my shoulder or upper arm (does not shoot past my elbow).",
+          "label": "Stays above the elbow",
           "nextNodeId": "400"
         },
         {
           "value": "2",
-          "label": "It travels past my elbow with tingling/numbness, or feels noticeably better with my hand resting on my head.",
+          "label": "Travels farther or eases overhead",
           "nextNodeId": "300"
         },
         {
           "value": "3",
-          "label": "Both my neck and shoulder ache equally, and it is hard to tell which is worse.",
+          "label": "Neck and shoulder ache equally",
           "nextNodeId": "500"
         }
       ]

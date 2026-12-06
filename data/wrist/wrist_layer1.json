@@ -13,7 +13,7 @@
       "redFlags": [
         {
           "id": "W101",
-          "text": "A recent hard fall onto your outstretched hand or direct wrist impact—especially with visible deformity, rapid swelling, or sharp tenderness in the soft hollow right below the base of your thumb.",
+          "text": "Recent hard fall on an outstretched hand or direct wrist impact, especially with deformity, rapid swelling, or sharp tenderness in the hollow below the thumb base.",
           "nextNodeId": "W999"
         },
         {
@@ -98,19 +98,19 @@
     "W200": {
       "id": "W200",
       "type": "question",
-      "title": "Quick Neck Check",
-      "questionText": "Does moving your neck shoot pain or tingling down into your wrist/fingers, or does resting your hand on top of your head ease it?",
-      "patientText": "Gently tilt your head back and slightly toward your sore side. Also check whether resting your sore hand gently on top of your head relieves your wrist or finger symptoms.",
+      "title": "Neck and Hand Check",
+      "questionText": "Do either of these happen?",
+      "patientText": "• Tilting back toward sore side shoots wrist/finger pain/tingling.\n• Sore hand on head eases wrist/finger symptoms.",
       "safetyCue": "Move your neck slowly and stop right away if you feel sharp shooting pain.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, neck movement shoots pain/tingling down my arm, OR resting my hand on my head relieves it.",
+          "label": "Yes, one or both",
           "nextNodeId": "W300"
         },
         {
           "value": "2",
-          "label": "No, neck movement does not trigger my wrist/hand symptoms and resting my hand on my head does not change them.",
+          "label": "No, neither",
           "nextNodeId": "W210"
         }
       ]
@@ -118,18 +118,18 @@
     "W210": {
       "id": "W210",
       "type": "question",
-      "title": "Advanced Nerve Compression & Pattern Check",
-      "questionText": "Do you have muscle shrinking at the fleshy base of your thumb, constant all-day numbness, or numbness strictly in your pinky side or palm pad?",
-      "patientText": "Look at the fleshy muscle pad at the base of your thumb compared to your other hand. Also check whether numbness never goes away during the day, causes you to frequently drop small objects, affects the fleshy palm pad itself, or is limited strictly to your ring and little fingers.",
+      "title": "Hand Nerve Check",
+      "questionText": "Do any of these apply?",
+      "patientText": "• Thumb muscle pad appears flatter or shrunken.\n• Numbness is constant throughout the day.\n• You frequently drop small objects.\n• Numbness affects the fleshy palm pad itself.\n• Or numbness limited to ring/little fingers.\n• Compare the thumb pad with your other hand.",
       "options": [
         {
           "value": "1",
-          "label": "Yes—my thumb muscle pad looks flatter/shrunken, numbness is constant all day, I frequently drop small items, OR numbness is on my palm pad or strictly in my ring and little fingers.",
+          "label": "Yes, one or more",
           "nextNodeId": "W310"
         },
         {
           "value": "2",
-          "label": "No—no thumb-pad shrinking, no constant all-day numbness, and no pinky-only or palm-pad numbness.",
+          "label": "No, none of these",
           "nextNodeId": "W220"
         }
       ]
@@ -137,18 +137,18 @@
     "W220": {
       "id": "W220",
       "type": "question",
-      "title": "Thumb Catching & Locking Check",
-      "questionText": "Does your thumb noticeably snap, catch, or lock stuck when you bend or straighten it?",
-      "patientText": "Slowly bend and straighten your thumb a few times. Mechanical catching or locking of the thumb requires an in-person hand check rather than home tendon exercises.",
+      "title": "Thumb Movement Check",
+      "questionText": "Does your thumb snap, catch, or lock?",
+      "patientText": "• Slowly bend and straighten your thumb several times.\n• Catching or locking needs an in-person hand check.\n• Avoid home tendon exercises until it is checked.\n• Wrist pain can occur without thumb locking.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, my thumb snaps, catches, or locks stuck when moving.",
+          "label": "Yes",
           "nextNodeId": "W320"
         },
         {
           "value": "2",
-          "label": "No catching or locking—my thumb moves smoothly even if the wrist hurts.",
+          "label": "No — thumb moves smoothly",
           "nextNodeId": "W230"
         }
       ]
@@ -193,23 +193,23 @@
     "W235": {
       "id": "W235",
       "type": "question",
-      "title": "Confirm Main Wrist & Hand Symptom Pattern",
-      "questionText": "Which description best matches your main wrist or hand symptom?",
-      "patientText": "Choose the pattern that bothers you most during daily hand use or sleep.",
+      "title": "Wrist Symptom Pattern",
+      "questionText": "Which pattern bothers you most?",
+      "patientText": "• Consider daily hand use and sleep.\n• Thumb-through-ring-finger tingling, pins-and-needles, or numbness.\n• Or palm-side wrist aching.\n• Or thumb-side bony-edge pain lifting/pinching/twisting.\n• That thumb-side pain occurs without finger tingling.\n• Or pain is mainly pinky-side or center-back wrist.",
       "options": [
         {
           "value": "1",
-          "label": "Tingling, pins-and-needles, or numbness in my thumb, index, middle, or ring finger—or aching at the palm side of my wrist.",
+          "label": "Finger symptoms or palm-side ache",
           "nextNodeId": "W400"
         },
         {
           "value": "2",
-          "label": "Local aching or sharp pain right on the thumb-side bony edge of my wrist when lifting, pinching, or twisting (without finger tingling).",
+          "label": "Thumb-side wrist pain",
           "nextNodeId": "W240"
         },
         {
           "value": "3",
-          "label": "Pain mainly on the pinky side or center-back of my wrist.",
+          "label": "Pinky-side or center-back wrist pain",
           "nextNodeId": "W500"
         }
       ]
@@ -217,18 +217,18 @@
     "W240": {
       "id": "W240",
       "type": "question",
-      "title": "Thumb-Side Wrist Mimic Check",
-      "questionText": "Do you have grinding deep at the base-of-thumb joint, squeaking/pain 4 to 6 cm up the forearm, or numbness on the back of the thumb?",
-      "patientText": "De Quervain's tendon pain sits right over the thumb-side wrist bone. Grinding inside the thumb's base joint (just past the wrist), aching/creaking 3 finger-widths up the forearm, or numbness across the back of the thumb web space points to a different condition.",
+      "title": "Thumb-Side Wrist Check",
+      "questionText": "Do any of these apply?",
+      "patientText": "• Deep grinding/bony enlargement at thumb-base joint.\n• Pain or creaking 4–6 cm up the forearm.\n• Numbness on the thumb back or web-space.\n• Thumb-side tendon pain sits at the wrist bone.\n• The other patterns may indicate a different condition.",
       "options": [
         {
           "value": "1",
-          "label": "Yes—deep grinding/bony enlargement right at the base of the thumb, pain/creaking 4–6 cm up the forearm, OR numbness on the back of my thumb.",
+          "label": "Yes, one or more",
           "nextNodeId": "W330"
         },
         {
           "value": "2",
-          "label": "No—my pain sits right on the thumb-side edge of the wrist without joint grinding, forearm creaking, or back-of-thumb numbness.",
+          "label": "No — pain stays at wrist edge",
           "nextNodeId": "W410"
         }
       ]
