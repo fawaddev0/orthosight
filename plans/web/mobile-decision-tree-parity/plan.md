@@ -2,7 +2,7 @@
 
 Date: 2026-12-07
 
-Status: Planning complete; illustration and font copies complete. Web application changes remain planned.
+Status: Web implementation complete on `refactor/web-decision-tree-ui`; automated and browser checks recorded in `reference.md`. Native paired visual acceptance remains unverified.
 
 ## Objective and scope
 

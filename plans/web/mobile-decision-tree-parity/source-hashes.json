@@ -1,0 +1,12 @@
+{
+  "mobile/src/app/index.tsx": "893d35f5140366e722ff7b33f40d189548fdd39cff4da7828f3e8afb8e47637a",
+  "mobile/src/features/assessment/useAssessment.ts": "431701aabfb331a0c2701857484689e4270bcb5e5b74506efb2c4d619f00150f",
+  "mobile/src/features/assessment/Illustrations.tsx": "abc124eff55c6a3d9a4467565e572636fe5dfb70744de32b9332bbe1dfda0e47",
+  "mobile/src/features/assessment/questionnaires.ts": "0811c96c3acb55976c84b7e9bbca4bbda3802feeecfe4fa527cc5ca032586499",
+  "mobile/src/features/assessment/body-map/BodyFigure.tsx": "9d90c1c515f447052709a1fc13564d46040530e3879a8bb3d6a79eb6d2475de2",
+  "mobile/src/features/assessment/body-map/RegionPicker.tsx": "e9dcfef2ac96ec9cd0fb70937b434926b2b6ea5b22516572281293611e0b6eb4",
+  "mobile/src/storage/repository.ts": "8089313470124ee64ddb92138717f8376b758be605f14c5afb603a9ae484ca52",
+  "mobile/src/api/contracts.ts": "97e1881c980dd378f802d376b85d048e7733be64290ba0658026099786575feb",
+  "mobile/src/api/generated.ts": "845b8af76472bb1d61e4b1d16b5b84d630b10e1082736dd1d2bbd7c6e60248ac",
+  "mobile/src/api/validation.ts": "30ba0227a3a9336a9c84e80ab03d1f34bfda83170404f89ac68968c10abbc123"
+}

@@ -1,0 +1,145 @@
+import { Fragment } from "react";
+type Sex = "male" | "female";
+type Side = "left" | "right";
+type Region = "shoulder" | "elbow" | "wrist";
+type Props = {
+  sex: Sex;
+  view: "front" | "back";
+  selected?: {
+    region: string;
+    side: Side;
+  };
+  enabled: string[];
+  disabled: boolean;
+  onSelect: (region: Region, side: Side) => void;
+};
+const figures = {
+  male: {
+    front: {
+      image: "/assets/body-map/male_front.jpg",
+      width: 460,
+      points: [
+        [145, 210],
+        [315, 210],
+        [132, 315],
+        [328, 315],
+        [130, 400],
+        [325, 400],
+      ],
+    },
+    back: {
+      image: "/assets/body-map/male_back.jpg",
+      width: 382,
+      points: [
+        [116, 216],
+        [276, 216],
+        [99, 315],
+        [300, 315],
+        [99, 400],
+        [296, 400],
+      ],
+    },
+  },
+  female: {
+    front: {
+      image: "/assets/body-map/female_front.jpg",
+      width: 412,
+      points: [
+        [137, 208],
+        [279, 208],
+        [126, 310],
+        [289, 310],
+        [118, 400],
+        [297, 400],
+      ],
+    },
+    back: {
+      image: "/assets/body-map/female_back.jpg",
+      width: 378,
+      points: [
+        [112, 210],
+        [266, 210],
+        [104, 310],
+        [274, 310],
+        [100, 400],
+        [278, 400],
+      ],
+    },
+  },
+} as const;
+const regions: Region[] = [
+  "shoulder",
+  "shoulder",
+  "elbow",
+  "elbow",
+  "wrist",
+  "wrist",
+];
+export function BodyFigure({
+  sex,
+  view,
+  selected,
+  enabled,
+  disabled,
+  onSelect,
+}: Props) {
+  const figure = figures[sex][view];
+  return (
+    <svg
+      className="body-figure"
+      role="radiogroup"
+      width="100%"
+      height={310}
+      viewBox={`0 0 ${figure.width} 475`}
+      aria-label={`${sex} body, ${view} view`}
+    >
+      <image
+        href={figure.image}
+        x={0}
+        y={0}
+        width={figure.width}
+        height={768}
+      />
+      {figure.points.map(([x, y], index) => {
+        const region = regions[index];
+        if (!region || !enabled.includes(region)) return null;
+        const side: Side =
+          (index % 2 === 0) === (view === "back") ? "left" : "right";
+        const active = selected?.region === region && selected.side === side;
+        return (
+          <Fragment key={`${region}-${side}`}>
+            <circle
+              cx={x}
+              cy={y}
+              r={31}
+              fill="transparent"
+              role="radio"
+              aria-checked={active}
+              aria-disabled={disabled}
+              tabIndex={disabled ? -1 : 0}
+              aria-label={`${side} ${region}${active ? ", selected" : ""}`}
+              onClick={disabled ? undefined : () => onSelect(region, side)}
+              onKeyDown={(event) => {
+                if (!disabled && (event.key === "Enter" || event.key === " ")) {
+                  event.preventDefault();
+                  onSelect(region, side);
+                }
+              }}
+            />
+            <circle
+              cx={x}
+              cy={y}
+              r={15}
+              fill={active ? "#568873" : "#ffffff"}
+              fillOpacity={active ? 0.9 : 0.5}
+              stroke="#203e2e"
+              strokeWidth={4}
+              pointerEvents="none"
+              aria-hidden="true"
+            />
+          </Fragment>
+        );
+      })}
+    </svg>
+  );
+}
