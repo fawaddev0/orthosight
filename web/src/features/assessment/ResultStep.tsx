@@ -18,7 +18,7 @@ export function ResultStep({
   return (
     <>
       <p className="body">{node.primaryDiagnosis}</p>
-      {node.nextSteps?.map((item) => (
+      {node.id !== "4820" && node.nextSteps?.map((item) => (
         <p key={item} className="body">
           ✓ {item}
         </p>
@@ -29,10 +29,16 @@ export function ResultStep({
             button(
               error ? "Retry recommendations" : "Find exercise recommendations",
               loadPlan,
+              false,
+              false,
+              "button",
+              true,
             )}
           {plan && (
             <>
-              <h2 className="label">Exercise recommendations</h2>
+              <h2 className="exercise-recommendations-heading">
+                Exercise recommendations
+              </h2>
               {plan.status === "insufficient_evidence" ? (
                 <p className="body">
                   There is not enough evidence to recommend exercises at this
