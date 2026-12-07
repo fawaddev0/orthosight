@@ -17,12 +17,12 @@ from decision_tree.models import DiagnosisNode
 from rag.cloudflare_ai import EMBEDDING_MODEL, RERANKER_MODEL
 from rag.response_generator import (
     AnswerRequest,
-    GeminiGenerator,
+    GemmaGenerator,
     PlanResponse,
     QuestionnaireResponse,
     generate_plan,
 )
-from rag.retriever import CONDITION_QUERIES, RehabPhase, RetrievedSection, retrieve
+from rag.retriever import RehabPhase, RetrievedSection, retrieve
 
 
 @dataclass
@@ -49,15 +49,15 @@ class Recorder(logging.Handler):
 class TracingGenerator:
     def __init__(self, trace: Trace) -> None:
         self.trace = trace
-        self.trace.stage = 'Gemini client initialization'
-        self.inner = GeminiGenerator()
+        self.trace.stage = 'Gemma client initialization'
+        self.inner = GemmaGenerator()
 
     def count_tokens(self, system: str, user: str) -> int:
-        self.trace.stage = 'Gemini prompt token counting'
+        self.trace.stage = 'prompt token estimation'
         return self.inner.count_tokens(system, user)
 
     def generate(self, system: str, user: str) -> str:
-        self.trace.stage = 'Gemini generation'
+        self.trace.stage = 'Gemma generation'
         raw = self.inner.generate(system, user)
         self.trace.generator_response = raw
         self.trace.stage = 'production post-validation'
@@ -75,12 +75,12 @@ def describe_dropout(events: list[dict[str, object]], error: str | None) -> str:
     reason = finished.get('reason')
     if reason == 'no_conservative_evidence_sections':
         if fetch.get('point_count') == 0:
-            return 'Qdrant returned 0 book-filtered chunks.'
+            return 'Qdrant returned 0 chunks.'
         return f"Safety/condition filtering removed all {selected.get('retrieved_section_count', '?')} retrieved sections ({fetch.get('point_count', '?')} Qdrant candidates)."
     if reason == 'evidence_exceeded_prompt_budget':
         return 'Prompt token budget rejected all candidate sections.'
     if reason == 'invalid_gemini_output':
-        return 'Gemini response failed production JSON/schema validation.'
+        return 'Gemma response failed production JSON/schema validation.'
     if reason == 'no_source_verified_exercises':
         if finished.get('proposal_count') == 0:
             return 'Gemini returned zero exercise proposals.'
@@ -97,10 +97,11 @@ def phase_history(condition: str, phase: RehabPhase | None) -> str:
 def cases() -> list[AnswerRequest]:
     tree = DecisionTree()
     shoulder = tree.get_layer('4')
-    diagnoses = [node for node in shoulder.nodes.values() if isinstance(node, DiagnosisNode) and node.id in CONDITION_QUERIES]
+    demo_ids = {'4810', '4820', '4910'}
+    diagnoses = [node for node in shoulder.nodes.values() if isinstance(node, DiagnosisNode) and node.id in demo_ids]
     found = {node.id for node in diagnoses}
-    if found != set(CONDITION_QUERIES):
-        raise ValueError(f'Configured diagnoses missing from Shoulder layer 4: {set(CONDITION_QUERIES) - found}')
+    if found != demo_ids:
+        raise ValueError(f'Demo diagnoses missing from Shoulder layer 4: {demo_ids - found}')
     phases: tuple[RehabPhase | None, ...] = (None,)
     return [AnswerRequest(diagnosis=node, rehab_phase=phase, patient_history=phase_history(node.id, phase), questionnaire=[QuestionnaireResponse(question_id='symptoms', question='How are symptoms affecting daily activity?', answer='Reaching and dressing are mildly difficult; symptoms are manageable.')]) for node in diagnoses for phase in phases]
 
@@ -118,9 +119,9 @@ def run_one(request: AnswerRequest) -> tuple[PlanResponse | None, Trace, float, 
     error: str | None = None
     try:
         generator = TracingGenerator(trace)
-        def retrieve_traced(condition_id: str) -> list[RetrievedSection]:
+        def retrieve_traced(condition: str) -> list[RetrievedSection]:
             trace.stage = 'production retrieval: query embedding, Qdrant or reranking'
-            return retrieve(condition_id, rehab_phase=request.rehab_phase)
+            return retrieve(condition)
         response = generate_plan(request, retrieve_sections=retrieve_traced, generator=generator)
     except Exception as exc:  # noqa: BLE001 - report per-case service and validation errors
         detail = str(exc)
@@ -153,13 +154,13 @@ def page(book: str, start: int, end: int) -> str:
 
 
 def report(results: list[tuple[AnswerRequest, PlanResponse | None, Trace, float, str | None]]) -> str:
-    lines = ['# Shoulder demo check', '', '## Production inputs', '', '- The Shoulder tree contains the following diagnoses supported by the exercise-plan endpoint:']
+    lines = ['# Shoulder demo check', '', '## Production inputs', '', '- The demo uses these Shoulder tree diagnoses:']
     seen: set[str] = set()
     for req, _, _, _, _ in results:
         if req.diagnosis.id not in seen:
             seen.add(req.diagnosis.id)
             lines.append(f'  - `{req.diagnosis.id}` — {req.diagnosis.title} ({req.diagnosis.clinical_name}).')
-    lines += ['', '- Accepted `rehab_phase` values: `protection`, `controlled_motion`, `return_to_function`; omission (`null`) is also accepted and uses the unphased retrieval query.', '- Each case uses the actual Shoulder tree diagnosis, a synthetic non-surgical patient history, and a questionnaire response. Results are one live run, not clinical validation; exercise availability may vary.', f'- Calls use production query construction, book filter, Qdrant candidate retrieval, deduplication, `{RERANKER_MODEL}` reranking, safety filtering, prompt selection, Gemini generation, and source post-validation. Embedding: `{EMBEDDING_MODEL}`. Source pages below are the indexed page metadata.', '', '## Demo summary', '', '| Condition | Phase | Status | Exercise Count | Exercise Names | Source Book & Page | Total Latency (ms) |', '| --- | --- | --- | ---: | --- | --- | ---: |']
+    lines += ['', '- Accepted `rehab_phase` values: `protection`, `controlled_motion`, `return_to_function`; phase is passed to generation, not retrieval.', '- Each case uses the actual Shoulder tree diagnosis, a synthetic non-surgical patient history, and a questionnaire response. Results are one live run, not clinical validation; exercise availability may vary.', f'- Calls use production query construction, Qdrant candidate retrieval, deduplication, `{RERANKER_MODEL}` reranking, safety filtering, prompt selection, Gemma generation, and source post-validation. Embedding: `{EMBEDDING_MODEL}`. Source pages below are the indexed page metadata.', '', '## Demo summary', '', '| Condition | Phase | Status | Exercise Count | Exercise Names | Source Book & Page | Total Latency (ms) |', '| --- | --- | --- | ---: | --- | --- | ---: |']
     for req, response, _, latency, error in results:
         status = 'ERROR' if error else ('OK - EXERCISES' if response and response.exercises else 'EMPTY / NOT AVAILABLE')
         exercises = response.exercises if response else []

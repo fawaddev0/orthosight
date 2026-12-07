@@ -1,0 +1,628 @@
+[
+  {
+    "id": "EX001",
+    "condition": "frozen shoulder",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-001",
+        "type": "diagnosis",
+        "title": "Adhesive capsulitis",
+        "primaryDiagnosis": "Adhesive capsulitis",
+        "clinicalName": "Adhesive capsulitis",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "Frozen shoulder with painful restricted shoulder mobility during the inflammatory stage. The left shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Frozen shoulder with painful restricted shoulder mobility during the inflammatory stage. The left shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Pendulum (Codman’s) exercises",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "No weight is used during this phase of treatment",
+        "precautions": [
+          "If there is increased pain or irritability in the joint after use of these techniques, either the dosage was too strong or the techniques should not be used at this time."
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "a4580e26-e01f-560e-84bf-b73e3f723bab",
+      "8e1b5fe5-f80d-53e5-a133-f8205c9a67fe",
+      "29968ac2-2fef-5296-b20b-77dce30f228b"
+    ],
+    "reference_texts": [
+      "• Pattern 5F—Impaired peripheral nerve integrity and muscle performance associated with peripheral nerve injury\n\nTraumatic arthritis. This disorder occurs in response to a fall or blow to the shoulder or to microtrauma from faulty mechanics or overuse.\n\nPostimmobilization arthritis or stiff shoulder. This disorder occurs as a result of lack of movement or secondary effects from conditions such as heart disease, stroke, or diabetes mellitus.\n\nIdiopathic frozen shoulder. This disorder, which is also called adhesive capsulitis or periarthritis, is characterized by the development of dense adhesions, capsular thickening, and capsular restrictions, especially in the dependent folds of the capsule, rather than arthritic changes in the cartilage and bone, as seen with rheumatoid arthritis or osteoarthritis. The onset is insidious and usually occurs between the ages of 40 and 60 years; there is no known cause (primary frozen shoulder), although problems already mentioned in which there is a period of pain and/ or restricted motion, such as with rheumatoid arthritis, osteoarthritis, trauma, or immobilization, may lead to a frozen shoulder (secondary frozen shoulder). With primary frozen shoulder, the pathogenesis may be a provoking chronic inflammation in musculotendinous or synovial tissue such as the rotator cuff, biceps tendon, or joint capsule.41,66,122,125 Consistent with this is a faulty posture and muscle imbalance predisposing the suprahumeral space to impingement and overuse syndromes.1",
+      "See general guidelines for management when symptoms are acute in Chapter 10 and Box 10.1.\n\nControl Pain, Edema, and Muscle Guarding\n\nThe joint may be immobilized in a sling to provide rest and minimize pain. Intermittent periods of passive or assisted motion within the pain free/protected ROM and gentle joint oscillation techniques are initiated as soon as the patient tolerates movement in order to minimize adhesion formation.",
+      "Passive range of motion (PROM) in all ranges of painfree motion (see Chapter 3). As pain decreases, the patient is progressed to active ROM with or without assistance using activities such as rolling a small ball or sliding a rag on a smooth table top in flexion, abduction, and circular motions. Be sure the patient is taught proper mechanics and avoids faulty patterns, such as scapular elevation or a slumped posture. Passive joint distraction and glides, grade I and II with the joint placed in a pain-free position (see Chapter 5). Pendulum (Codman’s) exercises are techniques that use the effects of gravity to distract the humerus from the glenoid fossa.30,34 They help relieve pain through gentle traction and oscillating movements (grade II) and provide early motion of joint structures and synovial fluid. No weight is used during this phase of treatment (see Fig. 17.22).\n\nP R E C A U T I O N : If there is increased pain or irritability in the joint after use of these techniques, either the dosage was too strong or the techniques should not be used at this time.\n\nC O N T R A I N D I C A T I O N : Stretching (grade III) techniques. If there are mechanical restrictions causing limited motion, appropriate stretching can be initiated only after the inflammation subsides."
+    ]
+  },
+  {
+    "id": "EX002",
+    "condition": "frozen shoulder",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-002",
+        "type": "diagnosis",
+        "title": "Adhesive capsulitis",
+        "primaryDiagnosis": "Adhesive capsulitis",
+        "clinicalName": "Adhesive capsulitis",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "Frozen shoulder with painful restricted shoulder mobility during the inflammatory stage. The right shoulder is affected. Pain is decreasing.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Frozen shoulder with painful restricted shoulder mobility during the inflammatory stage. The right shoulder is affected. Pain is decreasing."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "sliding a rag on a smooth table top",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "As pain decreases, the patient is progressed to active ROM with or without assistance",
+        "precautions": [
+          "Be sure the patient is taught proper mechanics and avoids faulty patterns, such as scapular elevation or a slumped posture."
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "a4580e26-e01f-560e-84bf-b73e3f723bab",
+      "8e1b5fe5-f80d-53e5-a133-f8205c9a67fe",
+      "29968ac2-2fef-5296-b20b-77dce30f228b"
+    ],
+    "reference_texts": [
+      "• Pattern 5F—Impaired peripheral nerve integrity and muscle performance associated with peripheral nerve injury\n\nTraumatic arthritis. This disorder occurs in response to a fall or blow to the shoulder or to microtrauma from faulty mechanics or overuse.\n\nPostimmobilization arthritis or stiff shoulder. This disorder occurs as a result of lack of movement or secondary effects from conditions such as heart disease, stroke, or diabetes mellitus.\n\nIdiopathic frozen shoulder. This disorder, which is also called adhesive capsulitis or periarthritis, is characterized by the development of dense adhesions, capsular thickening, and capsular restrictions, especially in the dependent folds of the capsule, rather than arthritic changes in the cartilage and bone, as seen with rheumatoid arthritis or osteoarthritis. The onset is insidious and usually occurs between the ages of 40 and 60 years; there is no known cause (primary frozen shoulder), although problems already mentioned in which there is a period of pain and/ or restricted motion, such as with rheumatoid arthritis, osteoarthritis, trauma, or immobilization, may lead to a frozen shoulder (secondary frozen shoulder). With primary frozen shoulder, the pathogenesis may be a provoking chronic inflammation in musculotendinous or synovial tissue such as the rotator cuff, biceps tendon, or joint capsule.41,66,122,125 Consistent with this is a faulty posture and muscle imbalance predisposing the suprahumeral space to impingement and overuse syndromes.1",
+      "See general guidelines for management when symptoms are acute in Chapter 10 and Box 10.1.\n\nControl Pain, Edema, and Muscle Guarding\n\nThe joint may be immobilized in a sling to provide rest and minimize pain. Intermittent periods of passive or assisted motion within the pain free/protected ROM and gentle joint oscillation techniques are initiated as soon as the patient tolerates movement in order to minimize adhesion formation.",
+      "Passive range of motion (PROM) in all ranges of painfree motion (see Chapter 3). As pain decreases, the patient is progressed to active ROM with or without assistance using activities such as rolling a small ball or sliding a rag on a smooth table top in flexion, abduction, and circular motions. Be sure the patient is taught proper mechanics and avoids faulty patterns, such as scapular elevation or a slumped posture. Passive joint distraction and glides, grade I and II with the joint placed in a pain-free position (see Chapter 5). Pendulum (Codman’s) exercises are techniques that use the effects of gravity to distract the humerus from the glenoid fossa.30,34 They help relieve pain through gentle traction and oscillating movements (grade II) and provide early motion of joint structures and synovial fluid. No weight is used during this phase of treatment (see Fig. 17.22).\n\nP R E C A U T I O N : If there is increased pain or irritability in the joint after use of these techniques, either the dosage was too strong or the techniques should not be used at this time.\n\nC O N T R A I N D I C A T I O N : Stretching (grade III) techniques. If there are mechanical restrictions causing limited motion, appropriate stretching can be initiated only after the inflammation subsides."
+    ]
+  },
+  {
+    "id": "EX003",
+    "condition": "rotator cuff",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-003",
+        "type": "diagnosis",
+        "title": "Rotator cuff tendinitis",
+        "primaryDiagnosis": "Rotator cuff tendinitis",
+        "clinicalName": "Rotator cuff tendinitis",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "Nonoperative rotator cuff tendinitis with painful shoulder symptoms, without dislocation. The left shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Nonoperative rotator cuff tendinitis with painful shoulder symptoms, without dislocation. The left shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Pendulum exercises",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "Pendulum exercises without weights",
+        "precautions": [
+          "The environment and habits that provoke the symptoms must be modified or avoided completely during this stage."
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "c2aeba3e-1c57-5bea-923a-dce8f1922a0f",
+      "4034b5b6-bbf4-5baf-9bf8-c243c25a791c",
+      "4432d76b-2279-5157-8726-dbc0c2f824a3",
+      "d0fb45c2-d761-5880-948c-f8589cb60a41"
+    ],
+    "reference_texts": [
+      "Outcomes A patient may expect to achieve 90\u0002 to 130\u0002 of active elevation of the arm because of scapulothoracic mobility.109,145,146,196 After bony and soft tissue healing is complete, the shoulder is stable and pain-free for activities that require strength or weight bearing at the shoulder. Patients are able to bring the hand to the mouth, behind the head, and to the hip.145,174,196 Over time, excessive stress may be placed on the AC joint, resulting in AC joint hypermobility and pain.145,146,174\n\n• Stage I. Edema, hemorrhage (patient usually \u0004 25 years of age) • Stage II. Tendinitis/bursitis and fibrosis (patient usually 25 to 40 years of age) • Stage III. Bone spurs and tendon rupture (patient usually \u0005 40 years of age)\n\nBased on Impaired Tissue41\n\nPAINFUL SHOULDER SYNDROMES (ROTATOR CUFF DISEASE, IMPINGEMENT SYNDROMES, SHOULDER INSTABILITIES): NONOPERATIVE MANAGEMENT\n\n• Supraspinatus tendinitis • Infraspinatus tendinitis • Bicipital tendinitis • Subdeltoid (subacromial) bursitis • Other musculotendinous strains (specific to type of injury or trauma) • Anterior—from overuse with racket sports (pectoralis minor, subscapularis, coracobrachialis, short head of biceps strain) • Inferior—from motor vehicle trauma (long head of triceps, serratus anterior strain)",
+      "N O T E : Even though symptoms may be “chronic” in terms of long standing or recurring, if there is inflammation the initial treatment priority is to get the inflammation under control.\n\nManagement: Protection Phase\n\nControl Inflammation and Promote Healing\n\nModalities and low-intensity cross-fiber massage are applied to the site of the lesion. While applying the modalities, position the extremity to maximally expose the involved region.42,45 Support the arm in a sling for rest.",
+      "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions (see Fig. 17.22 in the section on exercise).\n\nDevelop Support in Related Regions\n\nPostural awareness and correction techniques are used. (See related information on interventions for impaired posture in Chapter 14.) Supportive techniques such as shoulder strapping or scapular taping, tactile cues, and mirrors can be used for reinforcement. Repetitive reminders and practice of correct posture is necessary throughout the day.",
+      "The environment and habits that provoke the symptoms must be modified or avoided completely during this stage. The patient should be informed about the mechanics of the irritation and given guidelines for anticipated recovery with compliance.\n\nMaintain Integrity and Mobility of the Soft Tissues\n\nPassive, active-assistive, or self-assisted ROM is initiated in pain-free ranges. Multiple-angle muscle setting and protected stabilization exercises are initiated. Of particular importance in the shoulder is to stimulate the stabilizing function of the rotator cuff, biceps brachii, and scapular muscles at an intensity tolerated by the patient.\n\nP R E C A U T I O N : It is important to use caution with exercises during this stage to avoid the impingement positions. Often the mid-range of abduction, scaption with internal rotation, or an end-range position when the involved muscle is on a stretch (such as putting the hand behind the back) provokes a painful response."
+    ]
+  },
+  {
+    "id": "EX004",
+    "condition": "rotator cuff",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-004",
+        "type": "diagnosis",
+        "title": "Rotator cuff tendinitis",
+        "primaryDiagnosis": "Rotator cuff tendinitis",
+        "clinicalName": "Rotator cuff tendinitis",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "Nonoperative rotator cuff tendinitis with painful shoulder symptoms, without dislocation. The right shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Nonoperative rotator cuff tendinitis with painful shoulder symptoms, without dislocation. The right shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Multiple-angle muscle setting",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "Multiple-angle muscle setting and protected stabilization exercises are initiated.",
+        "precautions": [
+          "Passive, active-assistive, or self-assisted ROM is initiated in pain-free ranges."
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "c2aeba3e-1c57-5bea-923a-dce8f1922a0f",
+      "4034b5b6-bbf4-5baf-9bf8-c243c25a791c",
+      "4432d76b-2279-5157-8726-dbc0c2f824a3",
+      "d0fb45c2-d761-5880-948c-f8589cb60a41"
+    ],
+    "reference_texts": [
+      "Outcomes A patient may expect to achieve 90\u0002 to 130\u0002 of active elevation of the arm because of scapulothoracic mobility.109,145,146,196 After bony and soft tissue healing is complete, the shoulder is stable and pain-free for activities that require strength or weight bearing at the shoulder. Patients are able to bring the hand to the mouth, behind the head, and to the hip.145,174,196 Over time, excessive stress may be placed on the AC joint, resulting in AC joint hypermobility and pain.145,146,174\n\n• Stage I. Edema, hemorrhage (patient usually \u0004 25 years of age) • Stage II. Tendinitis/bursitis and fibrosis (patient usually 25 to 40 years of age) • Stage III. Bone spurs and tendon rupture (patient usually \u0005 40 years of age)\n\nBased on Impaired Tissue41\n\nPAINFUL SHOULDER SYNDROMES (ROTATOR CUFF DISEASE, IMPINGEMENT SYNDROMES, SHOULDER INSTABILITIES): NONOPERATIVE MANAGEMENT\n\n• Supraspinatus tendinitis • Infraspinatus tendinitis • Bicipital tendinitis • Subdeltoid (subacromial) bursitis • Other musculotendinous strains (specific to type of injury or trauma) • Anterior—from overuse with racket sports (pectoralis minor, subscapularis, coracobrachialis, short head of biceps strain) • Inferior—from motor vehicle trauma (long head of triceps, serratus anterior strain)",
+      "N O T E : Even though symptoms may be “chronic” in terms of long standing or recurring, if there is inflammation the initial treatment priority is to get the inflammation under control.\n\nManagement: Protection Phase\n\nControl Inflammation and Promote Healing\n\nModalities and low-intensity cross-fiber massage are applied to the site of the lesion. While applying the modalities, position the extremity to maximally expose the involved region.42,45 Support the arm in a sling for rest.",
+      "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions (see Fig. 17.22 in the section on exercise).\n\nDevelop Support in Related Regions\n\nPostural awareness and correction techniques are used. (See related information on interventions for impaired posture in Chapter 14.) Supportive techniques such as shoulder strapping or scapular taping, tactile cues, and mirrors can be used for reinforcement. Repetitive reminders and practice of correct posture is necessary throughout the day.",
+      "The environment and habits that provoke the symptoms must be modified or avoided completely during this stage. The patient should be informed about the mechanics of the irritation and given guidelines for anticipated recovery with compliance.\n\nMaintain Integrity and Mobility of the Soft Tissues\n\nPassive, active-assistive, or self-assisted ROM is initiated in pain-free ranges. Multiple-angle muscle setting and protected stabilization exercises are initiated. Of particular importance in the shoulder is to stimulate the stabilizing function of the rotator cuff, biceps brachii, and scapular muscles at an intensity tolerated by the patient.\n\nP R E C A U T I O N : It is important to use caution with exercises during this stage to avoid the impingement positions. Often the mid-range of abduction, scaption with internal rotation, or an end-range position when the involved muscle is on a stretch (such as putting the hand behind the back) provokes a painful response."
+    ]
+  },
+  {
+    "id": "EX005",
+    "condition": "AC joint",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-005",
+        "type": "diagnosis",
+        "title": "Acromioclavicular joint separation, postoperative stabilization",
+        "primaryDiagnosis": "Acromioclavicular joint separation, postoperative stabilization",
+        "clinicalName": "Acromioclavicular joint separation, postoperative stabilization",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": null,
+      "patient_history": "Grade III acromioclavicular separation after stabilization; surgeon has permitted removal of immobilization for exercise. The left shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Grade III acromioclavicular separation after stabilization; surgeon has permitted removal of immobilization for exercise. The left shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "active scapular motions",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "active scapular motions",
+        "precautions": [
+          "When the immobilization can be removed"
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "764bfd63-8c85-51bb-a127-3f31bcf43a55",
+      "b2d7ace5-492a-5e0f-8347-61034733582f"
+    ],
+    "reference_texts": [
+      "Acromioclavicular Joint Stabilization Grade III instability (separation), in which the acromioclavicular (AC) and coricoclavicular ligaments are completely ruptured and the clavicle is acutely or chronically dislocated in a superior direction on the acromion, may be surgically reduced and stabilized with a variety of techniques.124 Techniques for management of acute dislocations include primary stabilization of the AC joint with Kirschner wires, Steinman pins, screws, or most recently bioabsorbable tacks, sutures, or fiber wires. A muscle-tendon transfer that includes the tip of the coracoid process and the attached tendons of the coracobrachialis and short head of the biceps to the undersurface of the clavicle,131 or use of the Weaver- Dunn procedure, which involves resecting the distal clavicle with coracoacromial (CA) ligament reconstruction (transferring the CA ligament from the acromion to the shaft of the distal clavicle) also can be performed.124 Based on a small body of evidence in the literature, it appears the best results are achieved with primary AC and coracoclavicular stabilization procedures.\n\nChronic AC dislocations, which are usually associated with degenerative changes of the AC joint, are most often managed with distal clavicle resection coupled with coracoclavicular stabilization.131,148",
+      "When the immobilization can be removed, restoration of shoulder and elbow mobility and neuromuscular control of the shoulder girdle are the focus of the exercise program to decrease the adverse effects of prolonged immobilization. Shoulder ROM (passive, progressing to assisted ROM to tolerance in the supine position to stabilize the scapula and minimize stress to the AC joint), active scapular motions, and light isometrics of the shoulder musculature are initiated. Stabilization exercises, dynamic strengthening of the shoulder and scapula musculature, and stretching to restore full ROM are gradually introduced and progressed, as graduated functional activities are integrated into the rehabilitation program.\n\nEXERCISE INTERVENTIONS FOR THE SHOULDER GIRDLE\n\nEXERCISE TECHNIQUES DURING ACUTE AND EARLY SUBACUTE STAGES OF TISSUE HEALING"
+    ]
+  },
+  {
+    "id": "EX006",
+    "condition": "AC joint",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-006",
+        "type": "diagnosis",
+        "title": "Acromioclavicular joint separation, postoperative stabilization",
+        "primaryDiagnosis": "Acromioclavicular joint separation, postoperative stabilization",
+        "clinicalName": "Acromioclavicular joint separation, postoperative stabilization",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": null,
+      "patient_history": "Grade III acromioclavicular separation after stabilization; surgeon has permitted removal of immobilization for exercise. The right shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Grade III acromioclavicular separation after stabilization; surgeon has permitted removal of immobilization for exercise. The right shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "light isometrics of the shoulder musculature",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "light isometrics of the shoulder musculature",
+        "precautions": [
+          "When the immobilization can be removed"
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "764bfd63-8c85-51bb-a127-3f31bcf43a55",
+      "b2d7ace5-492a-5e0f-8347-61034733582f"
+    ],
+    "reference_texts": [
+      "Acromioclavicular Joint Stabilization Grade III instability (separation), in which the acromioclavicular (AC) and coricoclavicular ligaments are completely ruptured and the clavicle is acutely or chronically dislocated in a superior direction on the acromion, may be surgically reduced and stabilized with a variety of techniques.124 Techniques for management of acute dislocations include primary stabilization of the AC joint with Kirschner wires, Steinman pins, screws, or most recently bioabsorbable tacks, sutures, or fiber wires. A muscle-tendon transfer that includes the tip of the coracoid process and the attached tendons of the coracobrachialis and short head of the biceps to the undersurface of the clavicle,131 or use of the Weaver- Dunn procedure, which involves resecting the distal clavicle with coracoacromial (CA) ligament reconstruction (transferring the CA ligament from the acromion to the shaft of the distal clavicle) also can be performed.124 Based on a small body of evidence in the literature, it appears the best results are achieved with primary AC and coracoclavicular stabilization procedures.\n\nChronic AC dislocations, which are usually associated with degenerative changes of the AC joint, are most often managed with distal clavicle resection coupled with coracoclavicular stabilization.131,148",
+      "When the immobilization can be removed, restoration of shoulder and elbow mobility and neuromuscular control of the shoulder girdle are the focus of the exercise program to decrease the adverse effects of prolonged immobilization. Shoulder ROM (passive, progressing to assisted ROM to tolerance in the supine position to stabilize the scapula and minimize stress to the AC joint), active scapular motions, and light isometrics of the shoulder musculature are initiated. Stabilization exercises, dynamic strengthening of the shoulder and scapula musculature, and stretching to restore full ROM are gradually introduced and progressed, as graduated functional activities are integrated into the rehabilitation program.\n\nEXERCISE INTERVENTIONS FOR THE SHOULDER GIRDLE\n\nEXERCISE TECHNIQUES DURING ACUTE AND EARLY SUBACUTE STAGES OF TISSUE HEALING"
+    ]
+  },
+  {
+    "id": "EX007",
+    "condition": "glenohumeral OA",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-007",
+        "type": "diagnosis",
+        "title": "Glenohumeral osteoarthritis",
+        "primaryDiagnosis": "Glenohumeral osteoarthritis",
+        "clinicalName": "Glenohumeral osteoarthritis",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "Glenohumeral osteoarthritis with acute pain and restricted joint mobility. The left shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Glenohumeral osteoarthritis with acute pain and restricted joint mobility. The left shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Pendulum (Codman’s) exercises",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "No weight is used during this phase of treatment",
+        "precautions": [
+          "If there is increased pain or irritability in the joint after use of these techniques, either the dosage was too strong or the techniques should not be used at this time."
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "5a6d06ae-ff88-56a7-a7ce-3b7ec63b6e99",
+      "8e1b5fe5-f80d-53e5-a133-f8205c9a67fe",
+      "29968ac2-2fef-5296-b20b-77dce30f228b"
+    ],
+    "reference_texts": [
+      "Restricted mobility of the glenohumeral joint may occur as a result of pathology such as rheumatoid arthritis or osteoarthritis, from prolonged immobilization, or from unknown causes (idiopathic frozen shoulder). Associated impairments in mobility and muscle performance also occur in the muscles and other connective tissues in the area.",
+      "See general guidelines for management when symptoms are acute in Chapter 10 and Box 10.1.\n\nControl Pain, Edema, and Muscle Guarding\n\nThe joint may be immobilized in a sling to provide rest and minimize pain. Intermittent periods of passive or assisted motion within the pain free/protected ROM and gentle joint oscillation techniques are initiated as soon as the patient tolerates movement in order to minimize adhesion formation.",
+      "Passive range of motion (PROM) in all ranges of painfree motion (see Chapter 3). As pain decreases, the patient is progressed to active ROM with or without assistance using activities such as rolling a small ball or sliding a rag on a smooth table top in flexion, abduction, and circular motions. Be sure the patient is taught proper mechanics and avoids faulty patterns, such as scapular elevation or a slumped posture. Passive joint distraction and glides, grade I and II with the joint placed in a pain-free position (see Chapter 5). Pendulum (Codman’s) exercises are techniques that use the effects of gravity to distract the humerus from the glenoid fossa.30,34 They help relieve pain through gentle traction and oscillating movements (grade II) and provide early motion of joint structures and synovial fluid. No weight is used during this phase of treatment (see Fig. 17.22).\n\nP R E C A U T I O N : If there is increased pain or irritability in the joint after use of these techniques, either the dosage was too strong or the techniques should not be used at this time.\n\nC O N T R A I N D I C A T I O N : Stretching (grade III) techniques. If there are mechanical restrictions causing limited motion, appropriate stretching can be initiated only after the inflammation subsides."
+    ]
+  },
+  {
+    "id": "EX008",
+    "condition": "glenohumeral OA",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-008",
+        "type": "diagnosis",
+        "title": "Glenohumeral osteoarthritis",
+        "primaryDiagnosis": "Glenohumeral osteoarthritis",
+        "clinicalName": "Glenohumeral osteoarthritis",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "Glenohumeral osteoarthritis with acute pain and restricted joint mobility. The right shoulder is affected. Pain is decreasing.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Glenohumeral osteoarthritis with acute pain and restricted joint mobility. The right shoulder is affected. Pain is decreasing."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "sliding a rag on a smooth table top",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "As pain decreases, the patient is progressed to active ROM with or without assistance",
+        "precautions": [
+          "Be sure the patient is taught proper mechanics and avoids faulty patterns, such as scapular elevation or a slumped posture."
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "5a6d06ae-ff88-56a7-a7ce-3b7ec63b6e99",
+      "8e1b5fe5-f80d-53e5-a133-f8205c9a67fe",
+      "29968ac2-2fef-5296-b20b-77dce30f228b"
+    ],
+    "reference_texts": [
+      "Restricted mobility of the glenohumeral joint may occur as a result of pathology such as rheumatoid arthritis or osteoarthritis, from prolonged immobilization, or from unknown causes (idiopathic frozen shoulder). Associated impairments in mobility and muscle performance also occur in the muscles and other connective tissues in the area.",
+      "See general guidelines for management when symptoms are acute in Chapter 10 and Box 10.1.\n\nControl Pain, Edema, and Muscle Guarding\n\nThe joint may be immobilized in a sling to provide rest and minimize pain. Intermittent periods of passive or assisted motion within the pain free/protected ROM and gentle joint oscillation techniques are initiated as soon as the patient tolerates movement in order to minimize adhesion formation.",
+      "Passive range of motion (PROM) in all ranges of painfree motion (see Chapter 3). As pain decreases, the patient is progressed to active ROM with or without assistance using activities such as rolling a small ball or sliding a rag on a smooth table top in flexion, abduction, and circular motions. Be sure the patient is taught proper mechanics and avoids faulty patterns, such as scapular elevation or a slumped posture. Passive joint distraction and glides, grade I and II with the joint placed in a pain-free position (see Chapter 5). Pendulum (Codman’s) exercises are techniques that use the effects of gravity to distract the humerus from the glenoid fossa.30,34 They help relieve pain through gentle traction and oscillating movements (grade II) and provide early motion of joint structures and synovial fluid. No weight is used during this phase of treatment (see Fig. 17.22).\n\nP R E C A U T I O N : If there is increased pain or irritability in the joint after use of these techniques, either the dosage was too strong or the techniques should not be used at this time.\n\nC O N T R A I N D I C A T I O N : Stretching (grade III) techniques. If there are mechanical restrictions causing limited motion, appropriate stretching can be initiated only after the inflammation subsides."
+    ]
+  },
+  {
+    "id": "EX009",
+    "condition": "biceps tendinopathy",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-009",
+        "type": "diagnosis",
+        "title": "Bicipital tendinitis",
+        "primaryDiagnosis": "Bicipital tendinitis",
+        "clinicalName": "Bicipital tendinitis",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "Nonoperative bicipital tendinitis with acute painful shoulder symptoms, without dislocation. The left shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Nonoperative bicipital tendinitis with acute painful shoulder symptoms, without dislocation. The left shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Pendulum exercises",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "Pendulum exercises without weights",
+        "precautions": [
+          "The environment and habits that provoke the symptoms must be modified or avoided completely during this stage."
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "c2aeba3e-1c57-5bea-923a-dce8f1922a0f",
+      "62f4328c-d53b-5bfa-9ac5-4fdd88337e22",
+      "4034b5b6-bbf4-5baf-9bf8-c243c25a791c",
+      "4432d76b-2279-5157-8726-dbc0c2f824a3",
+      "d0fb45c2-d761-5880-948c-f8589cb60a41"
+    ],
+    "reference_texts": [
+      "Outcomes A patient may expect to achieve 90\u0002 to 130\u0002 of active elevation of the arm because of scapulothoracic mobility.109,145,146,196 After bony and soft tissue healing is complete, the shoulder is stable and pain-free for activities that require strength or weight bearing at the shoulder. Patients are able to bring the hand to the mouth, behind the head, and to the hip.145,174,196 Over time, excessive stress may be placed on the AC joint, resulting in AC joint hypermobility and pain.145,146,174\n\n• Stage I. Edema, hemorrhage (patient usually \u0004 25 years of age) • Stage II. Tendinitis/bursitis and fibrosis (patient usually 25 to 40 years of age) • Stage III. Bone spurs and tendon rupture (patient usually \u0005 40 years of age)\n\nBased on Impaired Tissue41\n\nPAINFUL SHOULDER SYNDROMES (ROTATOR CUFF DISEASE, IMPINGEMENT SYNDROMES, SHOULDER INSTABILITIES): NONOPERATIVE MANAGEMENT\n\n• Supraspinatus tendinitis • Infraspinatus tendinitis • Bicipital tendinitis • Subdeltoid (subacromial) bursitis • Other musculotendinous strains (specific to type of injury or trauma) • Anterior—from overuse with racket sports (pectoralis minor, subscapularis, coracobrachialis, short head of biceps strain) • Inferior—from motor vehicle trauma (long head of triceps, serratus anterior strain)",
+      "Bicipital tendinitis. With bicipital tendinitis, the lesion involves the long tendon in the bicipital groove beneath or just distal to the transverse humeral ligament. Swelling in the bony groove is restrictive and compounds and perpetuates the problem. Pain occurs with resistance to the forearm in a supinated position while the shoulder is flexing (Speed’s sign) and on palpation of the bicipital groove.106 Rupture or dislocation of this humeral depressor may escalate impingement of tissues in the suprahumeral space.118,126\n\nBursitis (subdeltoid or subacromial). When acute, the symptoms of bursitis are the same as those seen with supraspinatus tendinitis. Once the inflammation is under control, there are no symptoms with resistance.",
+      "N O T E : Even though symptoms may be “chronic” in terms of long standing or recurring, if there is inflammation the initial treatment priority is to get the inflammation under control.\n\nManagement: Protection Phase\n\nControl Inflammation and Promote Healing\n\nModalities and low-intensity cross-fiber massage are applied to the site of the lesion. While applying the modalities, position the extremity to maximally expose the involved region.42,45 Support the arm in a sling for rest.",
+      "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions (see Fig. 17.22 in the section on exercise).\n\nDevelop Support in Related Regions\n\nPostural awareness and correction techniques are used. (See related information on interventions for impaired posture in Chapter 14.) Supportive techniques such as shoulder strapping or scapular taping, tactile cues, and mirrors can be used for reinforcement. Repetitive reminders and practice of correct posture is necessary throughout the day.",
+      "The environment and habits that provoke the symptoms must be modified or avoided completely during this stage. The patient should be informed about the mechanics of the irritation and given guidelines for anticipated recovery with compliance.\n\nMaintain Integrity and Mobility of the Soft Tissues\n\nPassive, active-assistive, or self-assisted ROM is initiated in pain-free ranges. Multiple-angle muscle setting and protected stabilization exercises are initiated. Of particular importance in the shoulder is to stimulate the stabilizing function of the rotator cuff, biceps brachii, and scapular muscles at an intensity tolerated by the patient.\n\nP R E C A U T I O N : It is important to use caution with exercises during this stage to avoid the impingement positions. Often the mid-range of abduction, scaption with internal rotation, or an end-range position when the involved muscle is on a stretch (such as putting the hand behind the back) provokes a painful response."
+    ]
+  },
+  {
+    "id": "EX010",
+    "condition": "biceps tendinopathy",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-010",
+        "type": "diagnosis",
+        "title": "Bicipital tendinitis",
+        "primaryDiagnosis": "Bicipital tendinitis",
+        "clinicalName": "Bicipital tendinitis",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "Nonoperative bicipital tendinitis with acute painful shoulder symptoms, without dislocation. The right shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Nonoperative bicipital tendinitis with acute painful shoulder symptoms, without dislocation. The right shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Multiple-angle muscle setting",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "Multiple-angle muscle setting and protected stabilization exercises are initiated.",
+        "precautions": [
+          "Passive, active-assistive, or self-assisted ROM is initiated in pain-free ranges."
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "c2aeba3e-1c57-5bea-923a-dce8f1922a0f",
+      "62f4328c-d53b-5bfa-9ac5-4fdd88337e22",
+      "4034b5b6-bbf4-5baf-9bf8-c243c25a791c",
+      "4432d76b-2279-5157-8726-dbc0c2f824a3",
+      "d0fb45c2-d761-5880-948c-f8589cb60a41"
+    ],
+    "reference_texts": [
+      "Outcomes A patient may expect to achieve 90\u0002 to 130\u0002 of active elevation of the arm because of scapulothoracic mobility.109,145,146,196 After bony and soft tissue healing is complete, the shoulder is stable and pain-free for activities that require strength or weight bearing at the shoulder. Patients are able to bring the hand to the mouth, behind the head, and to the hip.145,174,196 Over time, excessive stress may be placed on the AC joint, resulting in AC joint hypermobility and pain.145,146,174\n\n• Stage I. Edema, hemorrhage (patient usually \u0004 25 years of age) • Stage II. Tendinitis/bursitis and fibrosis (patient usually 25 to 40 years of age) • Stage III. Bone spurs and tendon rupture (patient usually \u0005 40 years of age)\n\nBased on Impaired Tissue41\n\nPAINFUL SHOULDER SYNDROMES (ROTATOR CUFF DISEASE, IMPINGEMENT SYNDROMES, SHOULDER INSTABILITIES): NONOPERATIVE MANAGEMENT\n\n• Supraspinatus tendinitis • Infraspinatus tendinitis • Bicipital tendinitis • Subdeltoid (subacromial) bursitis • Other musculotendinous strains (specific to type of injury or trauma) • Anterior—from overuse with racket sports (pectoralis minor, subscapularis, coracobrachialis, short head of biceps strain) • Inferior—from motor vehicle trauma (long head of triceps, serratus anterior strain)",
+      "Bicipital tendinitis. With bicipital tendinitis, the lesion involves the long tendon in the bicipital groove beneath or just distal to the transverse humeral ligament. Swelling in the bony groove is restrictive and compounds and perpetuates the problem. Pain occurs with resistance to the forearm in a supinated position while the shoulder is flexing (Speed’s sign) and on palpation of the bicipital groove.106 Rupture or dislocation of this humeral depressor may escalate impingement of tissues in the suprahumeral space.118,126\n\nBursitis (subdeltoid or subacromial). When acute, the symptoms of bursitis are the same as those seen with supraspinatus tendinitis. Once the inflammation is under control, there are no symptoms with resistance.",
+      "N O T E : Even though symptoms may be “chronic” in terms of long standing or recurring, if there is inflammation the initial treatment priority is to get the inflammation under control.\n\nManagement: Protection Phase\n\nControl Inflammation and Promote Healing\n\nModalities and low-intensity cross-fiber massage are applied to the site of the lesion. While applying the modalities, position the extremity to maximally expose the involved region.42,45 Support the arm in a sling for rest.",
+      "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions (see Fig. 17.22 in the section on exercise).\n\nDevelop Support in Related Regions\n\nPostural awareness and correction techniques are used. (See related information on interventions for impaired posture in Chapter 14.) Supportive techniques such as shoulder strapping or scapular taping, tactile cues, and mirrors can be used for reinforcement. Repetitive reminders and practice of correct posture is necessary throughout the day.",
+      "The environment and habits that provoke the symptoms must be modified or avoided completely during this stage. The patient should be informed about the mechanics of the irritation and given guidelines for anticipated recovery with compliance.\n\nMaintain Integrity and Mobility of the Soft Tissues\n\nPassive, active-assistive, or self-assisted ROM is initiated in pain-free ranges. Multiple-angle muscle setting and protected stabilization exercises are initiated. Of particular importance in the shoulder is to stimulate the stabilizing function of the rotator cuff, biceps brachii, and scapular muscles at an intensity tolerated by the patient.\n\nP R E C A U T I O N : It is important to use caution with exercises during this stage to avoid the impingement positions. Often the mid-range of abduction, scaption with internal rotation, or an end-range position when the involved muscle is on a stretch (such as putting the hand behind the back) provokes a painful response."
+    ]
+  },
+  {
+    "id": "EX011",
+    "condition": "SLAP tear",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-011",
+        "type": "diagnosis",
+        "title": "SLAP lesion with torn biceps tendon, postoperative repair",
+        "primaryDiagnosis": "SLAP lesion with torn biceps tendon, postoperative repair",
+        "clinicalName": "SLAP lesion with torn biceps tendon, postoperative repair",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "One day after SLAP lesion and torn biceps tendon repair, in maximum protection; exercise permitted by surgical team. The left shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "One day after SLAP lesion and torn biceps tendon repair, in maximum protection; exercise permitted by surgical team. The left shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Active scapulothoracic movements",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "Active scapulothoracic movements",
+        "precautions": [
+          "Postpone active contractions of the biceps (elbow flexion with supination of the forearm) for 6 weeks"
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "84542080-cf3c-566f-a0d3-71c7951cbb79",
+      "0558e431-325b-5718-88d1-cd318ed1ad51"
+    ],
+    "reference_texts": [
+      "lization procedure,54,91,141,142 or repair of a SLAP lesion and torn biceps tendon37,205 (see Box 17.11).\n\n• Active ROM of the elbow, forearm, wrist, and fingers the day after surgery. • Active scapulothoracic movements.\n\nGoals and interventions. The goals and exercises for the maximum protection phase are summarized in this section.37,51,54,79,128,203,211\n\nControl pain and inflammation.",
+      "Repair of a SLAP Lesion • For SLAP lesions where the biceps tendon is detached, progress rehabilitation more cautiously than when the biceps remains intact. • Limit passive or assisted elevation of arm to 60\u0002 for the first 2 weeks and to 90\u0002 at 3 to 4 weeks postoperatively. • Perform only passive assisted humeral rotation with the shoulder in the plane of the scapula for the first 2 weeks (ER to only neutral or up to 15\u0002 and IR to 45\u0002); during weeks 3 to 4, progress ER to 30\u0002 and IR to 60\u0002. • Avoid positions that create tension in the biceps, such as elbow extension with shoulder extension (as when reaching behind the back) during the first 4 to 6 weeks postoperatively. • Postpone active contractions of the biceps (elbow flexion with supination of the forearm) for 6 weeks and resisted biceps exercises or lifting and carrying weighted objects until 8 to 12 weeks postoperatively depending on the extent and type of biceps repair; then progress cautiously. • If the mechanism of injury was a fall onto the outstretched hand and arm causing joint compression, progress weightbearing exercises gradually. • If anterior instability is also present, follow precautions in Box 17.10.\n\n• Avoid positions of abduction combined with maximum external rotation as this places torsion forces on the base of the biceps attachment on the glenoid. • Perform latissimus dorsi strengthening (pull-down exercises) in front of the body rather than behind the head.\n\nMaintain mobility and control of structures proximal and distal to the shoulder."
+    ]
+  },
+  {
+    "id": "EX012",
+    "condition": "SLAP tear",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-012",
+        "type": "diagnosis",
+        "title": "SLAP lesion with torn biceps tendon, postoperative repair",
+        "primaryDiagnosis": "SLAP lesion with torn biceps tendon, postoperative repair",
+        "clinicalName": "SLAP lesion with torn biceps tendon, postoperative repair",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "protection",
+      "patient_history": "One day after SLAP lesion and torn biceps tendon repair, in maximum protection; exercise permitted by surgical team. The right shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "One day after SLAP lesion and torn biceps tendon repair, in maximum protection; exercise permitted by surgical team. The right shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Active scapulothoracic movements",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "Active scapulothoracic movements",
+        "precautions": [
+          "Postpone active contractions of the biceps (elbow flexion with supination of the forearm) for 6 weeks"
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "84542080-cf3c-566f-a0d3-71c7951cbb79",
+      "0558e431-325b-5718-88d1-cd318ed1ad51"
+    ],
+    "reference_texts": [
+      "lization procedure,54,91,141,142 or repair of a SLAP lesion and torn biceps tendon37,205 (see Box 17.11).\n\n• Active ROM of the elbow, forearm, wrist, and fingers the day after surgery. • Active scapulothoracic movements.\n\nGoals and interventions. The goals and exercises for the maximum protection phase are summarized in this section.37,51,54,79,128,203,211\n\nControl pain and inflammation.",
+      "Repair of a SLAP Lesion • For SLAP lesions where the biceps tendon is detached, progress rehabilitation more cautiously than when the biceps remains intact. • Limit passive or assisted elevation of arm to 60\u0002 for the first 2 weeks and to 90\u0002 at 3 to 4 weeks postoperatively. • Perform only passive assisted humeral rotation with the shoulder in the plane of the scapula for the first 2 weeks (ER to only neutral or up to 15\u0002 and IR to 45\u0002); during weeks 3 to 4, progress ER to 30\u0002 and IR to 60\u0002. • Avoid positions that create tension in the biceps, such as elbow extension with shoulder extension (as when reaching behind the back) during the first 4 to 6 weeks postoperatively. • Postpone active contractions of the biceps (elbow flexion with supination of the forearm) for 6 weeks and resisted biceps exercises or lifting and carrying weighted objects until 8 to 12 weeks postoperatively depending on the extent and type of biceps repair; then progress cautiously. • If the mechanism of injury was a fall onto the outstretched hand and arm causing joint compression, progress weightbearing exercises gradually. • If anterior instability is also present, follow precautions in Box 17.10.\n\n• Avoid positions of abduction combined with maximum external rotation as this places torsion forces on the base of the biceps attachment on the glenoid. • Perform latissimus dorsi strengthening (pull-down exercises) in front of the body rather than behind the head.\n\nMaintain mobility and control of structures proximal and distal to the shoulder."
+    ]
+  },
+  {
+    "id": "EX013",
+    "condition": "glenohumeral instability",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-013",
+        "type": "diagnosis",
+        "title": "Anterior glenohumeral dislocation after closed reduction",
+        "primaryDiagnosis": "Anterior glenohumeral dislocation after closed reduction",
+        "clinicalName": "Anterior glenohumeral dislocation after closed reduction",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "controlled_motion",
+      "patient_history": "Anterior glenohumeral dislocation treated by closed reduction; healing and entering controlled motion. The left shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Anterior glenohumeral dislocation treated by closed reduction; healing and entering controlled motion. The left shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Isometric resistance exercises",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "Isometric resistance exercises with the joint positioned at the side and progressed to various pain-free positions within the available ranges.",
+        "precautions": [
+          "avoiding the position of dislocation"
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "d6ca2a5d-c8e6-5d92-8919-939cea8bb891"
+    ],
+    "reference_texts": [
+      "Increase Stability and Strength of Rotator Cuff and Scapular Muscles Both the internal and external rotators need to be strengthened as healing occurs.25 The internal rotators and adductors must be strong to support the anterior capsule. The external rotators must be strong to stabilize the humeral head against anterior translating forces and to participate in the deltoid-rotator cuff force couple when abducting and laterally rotating the humerus. Scapular stability is important for normal shoulder function and to maintain the scapula in normal alignment. The following exercises are initiated.\n\nC O N T R A I N D I C A T I O N : Extension beyond 0\u0002 is contraindicated.\n\nManagement: Controlled Motion Phase\n\nIsometric resistance exercises with the joint positioned at the side and progressed to various pain-free positions within the available ranges. Partial weight-bearing and stabilization exercises. Dynamic resistance, limiting external rotation to 50\u0002 and avoiding the position of dislocation. At 3 weeks, supervised isokinetic resistance for internal\n\nProvide Protection The patient continues to protect the joint and avoid full return to unrestricted activity. If a sling is being used, the patient increases the time the sling is off. The sling is used when the shoulder is tired or if protection is needed.\n\nIncrease Shoulder Mobility\n\nrotation and adduction at speeds of 180\u0002 per second or higher.7\n\n• Patient position and procedure: Standing with the arm at the side or in slight flexion and elbow flexed 90\u0002.\n\nMobilization techniques are initiated using all appropriate glides except the anterior glide. The anterior glide\n\nglenoid fossa (same as in Fig. 17.20 but with the arm internally rotated).\n\nSHOULDER INSTABILITIES: SURGERY AND POSTOPERATIVE MANAGEMENT"
+    ]
+  },
+  {
+    "id": "EX014",
+    "condition": "glenohumeral instability",
+    "input": {
+      "diagnosis": {
+        "id": "candidate-014",
+        "type": "diagnosis",
+        "title": "Anterior glenohumeral dislocation after closed reduction",
+        "primaryDiagnosis": "Anterior glenohumeral dislocation after closed reduction",
+        "clinicalName": "Anterior glenohumeral dislocation after closed reduction",
+        "differentials": [],
+        "confidenceScore": 80
+      },
+      "rehab_phase": "controlled_motion",
+      "patient_history": "Anterior glenohumeral dislocation treated by closed reduction; healing and entering controlled motion. The right shoulder is affected.",
+      "questionnaire": [
+        {
+          "question_id": "symptom_course",
+          "question": "What is your current rehabilitation status?",
+          "answer": "Anterior glenohumeral dislocation treated by closed reduction; healing and entering controlled motion. The right shoulder is affected."
+        }
+      ]
+    },
+    "ground_truth_exercises": [
+      {
+        "name": "Partial weight-bearing and stabilization exercises",
+        "sets": null,
+        "reps": null,
+        "available_dosage_or_instruction": "Partial weight-bearing and stabilization exercises.",
+        "precautions": [
+          "avoiding the position of dislocation"
+        ]
+      }
+    ],
+    "reference_chunk_ids": [
+      "d6ca2a5d-c8e6-5d92-8919-939cea8bb891"
+    ],
+    "reference_texts": [
+      "Increase Stability and Strength of Rotator Cuff and Scapular Muscles Both the internal and external rotators need to be strengthened as healing occurs.25 The internal rotators and adductors must be strong to support the anterior capsule. The external rotators must be strong to stabilize the humeral head against anterior translating forces and to participate in the deltoid-rotator cuff force couple when abducting and laterally rotating the humerus. Scapular stability is important for normal shoulder function and to maintain the scapula in normal alignment. The following exercises are initiated.\n\nC O N T R A I N D I C A T I O N : Extension beyond 0\u0002 is contraindicated.\n\nManagement: Controlled Motion Phase\n\nIsometric resistance exercises with the joint positioned at the side and progressed to various pain-free positions within the available ranges. Partial weight-bearing and stabilization exercises. Dynamic resistance, limiting external rotation to 50\u0002 and avoiding the position of dislocation. At 3 weeks, supervised isokinetic resistance for internal\n\nProvide Protection The patient continues to protect the joint and avoid full return to unrestricted activity. If a sling is being used, the patient increases the time the sling is off. The sling is used when the shoulder is tired or if protection is needed.\n\nIncrease Shoulder Mobility\n\nrotation and adduction at speeds of 180\u0002 per second or higher.7\n\n• Patient position and procedure: Standing with the arm at the side or in slight flexion and elbow flexed 90\u0002.\n\nMobilization techniques are initiated using all appropriate glides except the anterior glide. The anterior glide\n\nglenoid fossa (same as in Fig. 17.20 but with the arm internally rotated).\n\nSHOULDER INSTABILITIES: SURGERY AND POSTOPERATIVE MANAGEMENT"
+    ]
+  }
+]

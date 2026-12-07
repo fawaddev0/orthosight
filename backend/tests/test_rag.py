@@ -19,7 +19,6 @@ from rag.embedding_generator import (
 )
 from rag.response_generator import AnswerRequest, QuestionnaireResponse, generate_plan
 from rag.retriever import (
-    CONDITION_QUERIES,
     RetrievedSection,
     _section_from_payload,
     retrieve,
@@ -137,44 +136,18 @@ class _Reranker:
         return np.array([float(pair[1].split("rank ")[-1]) for pair in pairs], dtype=np.float32)
 
 
-def test_retrieve_reranks_full_sections_and_excludes_surgical_book() -> None:
+def test_retrieve_reranks_sections_across_books() -> None:
     client = QdrantClient(":memory:")
     client.create_collection("physio_v3", vectors_config=models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE))
-    for rank in range(6):
+    for rank, book in enumerate(("guideline", "new textbook")):
         client.upsert("physio_v3", points=[models.PointStruct(
-            id=rank + 1,
-            vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
-            payload={
-                "book": "AAOS Shoulder Conditioning 2026",
-                "section_id": f"section-{rank}",
-                "heading_path": ["Rotator cuff", "Exercise"],
-                "text": f"Rotator cuff home exercise. Full sentence. rank {rank}",
-                "page_start": 1,
-                "page_end": 1,
-            },
+            id=rank + 1, vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
+            payload={"book": book, "section_id": f"section-{rank}",
+                     "heading_path": ["Shoulder"], "text": f"Shoulder exercise rank {rank}",
+                     "page_start": 1, "page_end": 1},
         )])
-    client.upsert("physio_v3", points=[models.PointStruct(
-        id=20,
-        vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
-        payload={
-            "book": "shoulder_surgical_stuff",
-            "section_id": "surgery",
-            "heading_path": ["Rotator cuff", "Surgery"],
-            "text": "Rotator cuff postoperative exercise. rank 20",
-            "page_start": 1,
-            "page_end": 1,
-        },
-    )])
-    reranker = _Reranker()
-
-    hits = retrieve("4820", client=client, embedder=_QueryEmbedder(), reranker=reranker)
-
-    assert [hit.section.section_id for hit in hits] == [
-        "section-5", "section-4", "section-3", "section-2", "section-1", "section-0"
-    ]
-    assert all("Full sentence." in pair[1] for pair in reranker.pairs)
-    assert all(hit.section.book != "shoulder_surgical_stuff" for hit in hits)
-
+    hits = retrieve("rotator cuff", client=client, embedder=_QueryEmbedder(), reranker=_Reranker())
+    assert [hit.section.book for hit in hits] == ["new textbook", "guideline"]
 
 def test_section_payload_uses_complete_parent_text_and_stable_parent_id() -> None:
     section = _section_from_payload({
@@ -194,19 +167,13 @@ def test_section_payload_uses_complete_parent_text_and_stable_parent_id() -> Non
     assert section.text.startswith("Adhesive capsulitis treatment.")
 
 
-def test_retrieve_rejects_referral_diagnosis_before_search() -> None:
-    with pytest.raises(ValueError, match="Unsupported diagnosis"):
-        retrieve("9999")
+def test_retrieve_rejects_empty_condition_before_search() -> None:
+    with pytest.raises(ValueError, match="diagnosed condition"):
+        retrieve("   ")
 
-
-def test_tendon_impingement_query_targets_conservative_exercise_evidence() -> None:
-    query = CONDITION_QUERIES["4820"].casefold()
-
-    assert "painful shoulder syndromes without dislocation" in query
-    assert "pendulum exercises without weights" in query
-    assert "rotator cuff" in query
-    assert "postoperative" not in query
-
+def test_retrieval_query_uses_condition_only() -> None:
+    from rag.retriever import build_retrieval_query
+    assert build_retrieval_query("  biceps tendinopathy  ") == "biceps tendinopathy"
 
 class _Generator:
     def __init__(self, response: dict[str, object]) -> None:
@@ -221,6 +188,7 @@ class _Generator:
         self.system = system
         self.prompt = user
         return self.response
+
 
 
 def _answer_request(diagnosis_id: str = "4820") -> AnswerRequest:
@@ -294,10 +262,10 @@ def test_answer_rejects_unsupported_or_missing_dosage(sets: int, reps: int | Non
     assert plan.exercises == []
 
 
-def test_answer_rejects_referral_diagnosis_before_retrieval() -> None:
-    with pytest.raises(ValueError, match="Unsupported diagnosis"):
-        generate_plan(_answer_request("9999"), retrieve_sections=lambda condition: [_exercise_hit()])
-
+def test_answer_accepts_arbitrary_diagnosis_id() -> None:
+    generator = _Generator({"exercises": []})
+    plan = generate_plan(_answer_request("9999"), retrieve_sections=lambda condition: [_exercise_hit()], generator=generator)
+    assert plan.condition_id == "9999"
 
 def test_answer_rejects_postoperative_exercise_for_conservative_diagnosis() -> None:
     hit = _exercise_hit()
@@ -324,21 +292,10 @@ def test_answer_rejects_postoperative_exercise_for_conservative_diagnosis() -> N
     assert generator.prompt == ""
 
 
-def test_answer_rejects_evidence_for_other_condition() -> None:
-    generator = _Generator({"exercises": [{
-        "name": "Pendulum exercise",
-        "sets": 3,
-        "reps": 10,
-        "instructions": "move arm gently",
-        "source_section_id": "exercise-1",
-        "evidence_quote": "Pendulum exercise: move arm gently. Perform 3 sets of 10 repetitions.",
-    }]})
-
-    plan = generate_plan(_answer_request("4810"), retrieve_sections=lambda condition: [_exercise_hit()], generator=generator)
-
-    assert plan.status == "insufficient_evidence"
-    assert generator.prompt == ""
-
+def test_generator_is_instructed_to_select_condition_relevant_evidence() -> None:
+    generator = _Generator({"exercises": []})
+    generate_plan(_answer_request(), retrieve_sections=lambda condition: [_exercise_hit()], generator=generator)
+    assert "only select exercises applicable to the diagnosed condition" in generator.system.casefold()
 
 def test_answer_accepts_source_supported_exercise_without_prescribed_dosage() -> None:
     hit = _exercise_hit()
@@ -363,7 +320,7 @@ def test_answer_accepts_source_supported_exercise_without_prescribed_dosage() ->
     assert plan.exercises[0].reps is None
     assert "Rotator cuff pendulum exercise" in generator.prompt
     assert "copy the exact exercise name" in generator.system.casefold()
-    assert "return each distinct exercise" in generator.system.casefold()
+    assert "return each distinct applicable exercise" in generator.system.casefold()
 
 
 def test_answer_accepts_exercise_name_with_plural_source_wording() -> None:
@@ -520,37 +477,23 @@ def test_answer_prioritizes_home_exercise_evidence_over_background() -> None:
     assert evidence[0]["section_id"] == "home-exercise"
 
 
-def test_retrieval_queries_vary_by_explicit_phase_and_preserve_legacy() -> None:
-    from rag.retriever import CONDITION_QUERIES, build_retrieval_query
+def test_retrieval_query_rejects_blank_condition() -> None:
+    from rag.retriever import build_retrieval_query
+    with pytest.raises(ValueError, match="diagnosed condition"):
+        build_retrieval_query("  ")
 
-    legacy = build_retrieval_query("4810", None)
-    assert legacy == CONDITION_QUERIES["4810"]
-    queries = {build_retrieval_query("4810", phase) for phase in (
-        "protection", "controlled_motion", "return_to_function"
-    )}
-    assert len(queries) == 3
-    assert legacy not in queries
-    with pytest.raises(ValueError, match="Unsupported diagnosis"):
-        build_retrieval_query("unknown", "protection")
-
-
-def test_answer_passes_explicit_phase_to_default_retrieval(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_phase_goes_to_generation_not_retrieval(monkeypatch: pytest.MonkeyPatch) -> None:
     from rag import response_generator
-
-    seen: list[str | None] = []
-
-    def recorded(condition: str, *, rehab_phase: str | None = None) -> list[RetrievedSection]:
-        assert condition == "4820"
-        seen.append(rehab_phase)
+    seen: list[str] = []
+    def recorded(condition: str) -> list[RetrievedSection]:
+        seen.append(condition)
         return [_exercise_hit()]
-
     monkeypatch.setattr(response_generator, "retrieve", recorded)
     request = _answer_request().model_copy(update={"rehab_phase": "controlled_motion"})
     generator = _Generator({"exercises": []})
     response_generator.generate_plan(request, generator=generator)
-    assert seen == ["controlled_motion"]
+    assert seen == ["Rotator cuff tendinopathy"]
     assert '"rehab_phase": "controlled_motion"' in generator.prompt
-
 
 def test_plan_returns_only_source_supported_precautions() -> None:
     hit = _exercise_hit()
@@ -585,15 +528,9 @@ def test_legacy_plan_response_has_empty_precautions() -> None:
     assert response.precautions == []
 
 
-def test_later_phase_queries_do_not_anchor_on_protection_exercises() -> None:
+def test_query_does_not_insert_rehabilitation_phase() -> None:
     from rag.retriever import build_retrieval_query
-
-    for phase in ("controlled_motion", "return_to_function"):
-        query = build_retrieval_query("4820", phase)
-        assert "pendulum" not in query
-        assert "multiple-angle muscle setting" not in query
-        assert "rotator cuff" in query.casefold()
-
+    assert build_retrieval_query("rotator cuff") == "rotator cuff"
 
 def test_passive_joint_mobilization_is_not_returned_as_home_exercise() -> None:
     hit = _exercise_hit()
@@ -631,13 +568,9 @@ def test_supported_precaution_survives_when_no_exercise_is_supported() -> None:
     assert len(plan.precautions) == 1
 
 
-def test_protection_query_retains_acute_conservative_evidence_terms() -> None:
+def test_query_does_not_add_named_exercises() -> None:
     from rag.retriever import build_retrieval_query
-
-    query = build_retrieval_query("4820", "protection").casefold()
-    assert "pendulum exercises without weights" in query
-    assert "multiple-angle muscle setting" in query
-
+    assert build_retrieval_query("shoulder instability") == "shoulder instability"
 
 def test_aaos_repetitions_label_supports_verified_dosage() -> None:
     hit = _exercise_hit()
@@ -651,3 +584,40 @@ def test_aaos_repetitions_label_supports_verified_dosage() -> None:
     plan = generate_plan(_answer_request(), retrieve_sections=lambda condition: [hit], generator=generator)
     assert plan.status == 'ready'
     assert plan.exercises[0].sets == 2 and plan.exercises[0].reps == 10
+
+
+def test_arbitrary_condition_retrieves_all_books_without_patient_history(monkeypatch: pytest.MonkeyPatch) -> None:
+    from rag import response_generator
+
+    seen: list[str] = []
+
+    def recorded(condition: str) -> list[RetrievedSection]:
+        seen.append(condition)
+        return [_exercise_hit()]
+
+    monkeypatch.setattr(response_generator, 'retrieve', recorded)
+    request = _answer_request('arbitrary').model_copy(update={
+        'diagnosis': _answer_request().diagnosis.model_copy(update={
+            'id': 'arbitrary', 'clinical_name': 'Glenohumeral osteoarthritis',
+        }),
+        'rehab_phase': 'controlled_motion',
+        'patient_history': 'A private patient history.',
+    })
+    generator = _Generator({'exercises': []})
+    generate_plan(request, generator=generator)
+    assert seen == ['Glenohumeral osteoarthritis']
+    assert request.patient_history in generator.prompt
+    assert 'controlled_motion' in generator.prompt
+
+
+def test_retrieve_accepts_new_textbook_and_unlisted_condition() -> None:
+    client = QdrantClient(':memory:')
+    client.create_collection('physio_v3', vectors_config=models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE))
+    client.upsert('physio_v3', points=[models.PointStruct(
+        id=1, vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
+        payload={'book': 'New Textbook', 'section_id': 'new-source',
+                 'heading_path': ['Shoulder'], 'text': 'Shoulder exercise rank 1',
+                 'page_start': 1, 'page_end': 1},
+    )])
+    hits = retrieve('Glenohumeral osteoarthritis', client=client, embedder=_QueryEmbedder(), reranker=_Reranker())
+    assert [hit.section.book for hit in hits] == ['New Textbook']

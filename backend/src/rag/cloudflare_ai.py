@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from typing import TypeVar
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -15,6 +14,7 @@ from pydantic import BaseModel, ValidationError
 CLOUDFLARE_API_ROOT = "https://api.cloudflare.com/client/v4/accounts"
 EMBEDDING_MODEL = "@cf/baai/bge-small-en-v1.5"
 RERANKER_MODEL = "@cf/baai/bge-reranker-base"
+GENERATION_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
@@ -32,15 +32,31 @@ class RerankResult(BaseModel):
     response: list[RerankResultItem]
 
 
+class GenerationMessage(BaseModel):
+    content: str | None = None
+
+
+class GenerationChoice(BaseModel):
+    message: GenerationMessage
+
+
+class GenerationResult(BaseModel):
+    response: str | None = None
+    choices: list[GenerationChoice] = []
+
+
+class CloudflareError(RuntimeError):
+    def __init__(self, status_code: int) -> None:
+        self.status_code = status_code
+        super().__init__(f"Cloudflare Workers AI request failed with HTTP {status_code}")
+
+
 class CloudflareEnvelope(BaseModel):
     result: object
     success: bool
 
 
-ResultModel = TypeVar("ResultModel", bound=BaseModel)
-
-
-def _post(model_id: str, payload: dict[str, object], response_model: type[ResultModel]) -> ResultModel:
+def _post[ResultModel: BaseModel](model_id: str, payload: dict[str, object], response_model: type[ResultModel]) -> ResultModel:
     account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     token = os.environ.get("CLOUDFLARE_WORKER_AI_TOKEN")
     if not account_id or not token:
@@ -53,10 +69,10 @@ def _post(model_id: str, payload: dict[str, object], response_model: type[Result
         method="POST",
     )
     try:
-        with urlopen(request, timeout=60) as response:
+        with urlopen(request, timeout=180 if model_id == GENERATION_MODEL else 60) as response:
             body = response.read()
     except HTTPError as exc:
-        raise RuntimeError(f"Cloudflare Workers AI request failed with HTTP {exc.code}") from exc
+        raise CloudflareError(exc.code) from exc
     except URLError as exc:
         raise RuntimeError("Cloudflare Workers AI request failed") from exc
 

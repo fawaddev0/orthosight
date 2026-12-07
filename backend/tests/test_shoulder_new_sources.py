@@ -1,7 +1,6 @@
 from pathlib import Path
 
 from rag.shoulder_pdf_ingest import build_sections, build_ucsf_sections
-from rag.retriever import CONDITION_BOOKS, CONDITION_QUERIES
 
 PDFS = Path(__file__).resolve().parents[2] / 'data' / 'exercise_pdfs'
 
@@ -15,10 +14,3 @@ def test_pdf_exercises_are_complete_and_precautions_present() -> None:
     assert all('Frequency:' in s.text and 'Goal:' in s.text for s in ucsf)
     assert all('UCSF Orthopaedic Institute' not in s.text for s in ucsf)
     assert all('Start' not in s.text and 'Finish' not in s.text for s in aaos)
-
-
-def test_shoulders_use_condition_specific_sources() -> None:
-    assert 'UCSF Adhesive Capsulitis' in CONDITION_BOOKS['4810']
-    assert 'AAOS Shoulder Conditioning 2026' in CONDITION_BOOKS['4820']
-    assert 'AAOS Shoulder Conditioning 2026' in CONDITION_BOOKS['4910']
-    assert '4910' in CONDITION_QUERIES

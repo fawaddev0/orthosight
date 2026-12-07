@@ -79,3 +79,16 @@ def test_http_legacy_and_phase_requests(monkeypatch: object) -> None:
             assert (await client.post("/api/exercise-plan", json=payload)).status_code == 422
 
     asyncio.run(check())
+
+
+def test_exercise_plan_accepts_other_shoulder_diagnosis(monkeypatch: pytest.MonkeyPatch) -> None:
+    diagnosis = DecisionTree().get_node('4810')
+    assert isinstance(diagnosis, DiagnosisNode)
+    diagnosis = diagnosis.model_copy(update={'id': 'new-condition', 'clinical_name': 'SLAP lesion'})
+    request = AnswerRequest(diagnosis=diagnosis, patient_history='History', questionnaire=[
+        {'question_id': 'q', 'question': 'Pain?', 'answer': 'Yes'}
+    ])
+    monkeypatch.setattr(main, 'generate_plan', lambda value: PlanResponse(
+        condition_id=value.diagnosis.id, status='insufficient_evidence', exercises=[]
+    ))
+    assert main.get_exercise_plan(request).condition_id == 'new-condition'

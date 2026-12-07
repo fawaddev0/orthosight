@@ -1,0 +1,1227 @@
+{
+  "dataset_sha256": "021d5ffa7bfa955768c68e0e9f9be9e991bf69873e733f54e87f3f68000bf472",
+  "collection": "physio_v3",
+  "point_count": 8242,
+  "stage": "baseline",
+  "summary": {
+    "retrieval_recall": 0.4095238095238095,
+    "retrieval_precision": 0.05952380952380952,
+    "exercise_coverage": 0.0,
+    "faithfulness": null,
+    "mean_latency_seconds": 47.87114285714286
+  },
+  "results": [
+    {
+      "id": "EX001",
+      "condition": "frozen shoulder",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-001",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p518|1165",
+          "book": "Kisner",
+          "score": 0.9938070178031921
+        },
+        {
+          "section_id": "Kisner Ch16-17|p490|117",
+          "book": "Kisner Ch16-17",
+          "score": 0.9875683188438416
+        },
+        {
+          "section_id": "Kisner Ch16-17|p488|107",
+          "book": "Kisner Ch16-17",
+          "score": 0.9853842854499817
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.6958549618721008
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-9|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.5469801425933838
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-8|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.48191097378730774
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-6|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.4439017176628113
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-11|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.40998828411102295
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.3582407832145691
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p1104|1729",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.03397199511528015
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p1275|2028",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.0022170129232108593
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p803|1237",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.0010322310263291001
+        }
+      ],
+      "recall": 0.3333333333333333,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2277,
+        4538,
+        6862,
+        8630,
+        9339,
+        9339
+      ],
+      "latency_seconds": 103.103
+    },
+    {
+      "id": "EX002",
+      "condition": "frozen shoulder",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-002",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p518|1165",
+          "book": "Kisner",
+          "score": 0.9938070178031921
+        },
+        {
+          "section_id": "Kisner Ch16-17|p490|117",
+          "book": "Kisner Ch16-17",
+          "score": 0.9875683188438416
+        },
+        {
+          "section_id": "Kisner Ch16-17|p488|107",
+          "book": "Kisner Ch16-17",
+          "score": 0.9853842854499817
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.6958549618721008
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-9|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.5469801425933838
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-8|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.48191097378730774
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-6|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.4439017176628113
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-11|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.40998828411102295
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.3582407832145691
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p1104|1729",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.03397199511528015
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p1275|2028",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.0022170129232108593
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p803|1237",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.0010322310263291001
+        }
+      ],
+      "recall": 0.3333333333333333,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2319,
+        4580,
+        6904,
+        8672,
+        9381,
+        9381
+      ],
+      "latency_seconds": 101.278
+    },
+    {
+      "id": "EX003",
+      "condition": "rotator cuff",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-003",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p532|1202",
+          "book": "Kisner",
+          "score": 0.9842759370803833
+        },
+        {
+          "section_id": "Kisner|p533|1204",
+          "book": "Kisner",
+          "score": 0.9626730680465698
+        },
+        {
+          "section_id": "Kisner|p532|1203",
+          "book": "Kisner",
+          "score": 0.9171544313430786
+        },
+        {
+          "section_id": "Kisner Ch16-17|p505|174",
+          "book": "Kisner Ch16-17",
+          "score": 0.7554566264152527
+        },
+        {
+          "section_id": "Kisner|p534|1207",
+          "book": "Kisner",
+          "score": 0.7396105527877808
+        },
+        {
+          "section_id": "Kisner Ch16-17|p496|136",
+          "book": "Kisner Ch16-17",
+          "score": 0.7261344194412231
+        },
+        {
+          "section_id": "Kisner|p525|1183",
+          "book": "Kisner",
+          "score": 0.6728693246841431
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.5518454313278198
+        },
+        {
+          "section_id": "Kisner Ch16-17|p505|179",
+          "book": "Kisner Ch16-17",
+          "score": 0.5257797241210938
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-11|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.48548534512519836
+        },
+        {
+          "section_id": "Kisner Ch16-17|p503|170",
+          "book": "Kisner Ch16-17",
+          "score": 0.06325051933526993
+        },
+        {
+          "section_id": "Kisner|p644|1478",
+          "book": "Kisner",
+          "score": 0.019345102831721306
+        }
+      ],
+      "recall": 0.0,
+      "precision": 0.0,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2291,
+        4550,
+        6940,
+        8966,
+        10011,
+        10011
+      ],
+      "latency_seconds": 18.94
+    },
+    {
+      "id": "EX004",
+      "condition": "rotator cuff",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-004",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p532|1202",
+          "book": "Kisner",
+          "score": 0.9842759370803833
+        },
+        {
+          "section_id": "Kisner|p533|1204",
+          "book": "Kisner",
+          "score": 0.9626730680465698
+        },
+        {
+          "section_id": "Kisner|p532|1203",
+          "book": "Kisner",
+          "score": 0.9171544313430786
+        },
+        {
+          "section_id": "Kisner Ch16-17|p505|174",
+          "book": "Kisner Ch16-17",
+          "score": 0.7554566264152527
+        },
+        {
+          "section_id": "Kisner|p534|1207",
+          "book": "Kisner",
+          "score": 0.7396105527877808
+        },
+        {
+          "section_id": "Kisner Ch16-17|p496|136",
+          "book": "Kisner Ch16-17",
+          "score": 0.7261344194412231
+        },
+        {
+          "section_id": "Kisner|p525|1183",
+          "book": "Kisner",
+          "score": 0.6728693246841431
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.5518454313278198
+        },
+        {
+          "section_id": "Kisner Ch16-17|p505|179",
+          "book": "Kisner Ch16-17",
+          "score": 0.5257797241210938
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-11|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "score": 0.48548534512519836
+        },
+        {
+          "section_id": "Kisner Ch16-17|p503|170",
+          "book": "Kisner Ch16-17",
+          "score": 0.06325051933526993
+        },
+        {
+          "section_id": "Kisner|p644|1478",
+          "book": "Kisner",
+          "score": 0.019345102831721306
+        }
+      ],
+      "recall": 0.0,
+      "precision": 0.0,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2293,
+        4552,
+        6942,
+        8968,
+        10013,
+        10013
+      ],
+      "latency_seconds": 11.981
+    },
+    {
+      "id": "EX005",
+      "condition": "AC joint",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-005",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p558|1282",
+          "book": "Kisner",
+          "score": 0.9976859092712402
+        },
+        {
+          "section_id": "Kisner|p558|1283",
+          "book": "Kisner",
+          "score": 0.9901401400566101
+        },
+        {
+          "section_id": "Kisner|p523|1178",
+          "book": "Kisner",
+          "score": 0.9473810195922852
+        },
+        {
+          "section_id": "Kisner Ch16-17|p494|129",
+          "book": "Kisner Ch16-17",
+          "score": 0.9359345436096191
+        },
+        {
+          "section_id": "Kisner Ch16-17|p484|88",
+          "book": "Kisner Ch16-17",
+          "score": 0.824603259563446
+        },
+        {
+          "section_id": "Kisner|p513|1149",
+          "book": "Kisner",
+          "score": 0.6361271142959595
+        },
+        {
+          "section_id": "Kisner|p154|335",
+          "book": "Kisner",
+          "score": 0.3242354094982147
+        },
+        {
+          "section_id": "Kisner|p538|1221",
+          "book": "Kisner",
+          "score": 0.2590751051902771
+        },
+        {
+          "section_id": "Kisner|p523|1177",
+          "book": "Kisner",
+          "score": 0.13386748731136322
+        },
+        {
+          "section_id": "Kisner|p513|1148",
+          "book": "Kisner",
+          "score": 0.07949569821357727
+        },
+        {
+          "section_id": "Kisner Ch16-17|p484|90",
+          "book": "Kisner Ch16-17",
+          "score": 0.027272669598460197
+        },
+        {
+          "section_id": "Kisner|p538|1220",
+          "book": "Kisner",
+          "score": 0.021004365757107735
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2446,
+        3040,
+        4956,
+        7422,
+        9135,
+        9135
+      ],
+      "latency_seconds": 31.335
+    },
+    {
+      "id": "EX006",
+      "condition": "AC joint",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-006",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p558|1282",
+          "book": "Kisner",
+          "score": 0.9976859092712402
+        },
+        {
+          "section_id": "Kisner|p558|1283",
+          "book": "Kisner",
+          "score": 0.9901401400566101
+        },
+        {
+          "section_id": "Kisner|p523|1178",
+          "book": "Kisner",
+          "score": 0.9473810195922852
+        },
+        {
+          "section_id": "Kisner Ch16-17|p494|129",
+          "book": "Kisner Ch16-17",
+          "score": 0.9359345436096191
+        },
+        {
+          "section_id": "Kisner Ch16-17|p484|88",
+          "book": "Kisner Ch16-17",
+          "score": 0.824603259563446
+        },
+        {
+          "section_id": "Kisner|p513|1149",
+          "book": "Kisner",
+          "score": 0.6361271142959595
+        },
+        {
+          "section_id": "Kisner|p154|335",
+          "book": "Kisner",
+          "score": 0.3242354094982147
+        },
+        {
+          "section_id": "Kisner|p538|1221",
+          "book": "Kisner",
+          "score": 0.2590751051902771
+        },
+        {
+          "section_id": "Kisner|p523|1177",
+          "book": "Kisner",
+          "score": 0.13386748731136322
+        },
+        {
+          "section_id": "Kisner|p513|1148",
+          "book": "Kisner",
+          "score": 0.07949569821357727
+        },
+        {
+          "section_id": "Kisner Ch16-17|p484|90",
+          "book": "Kisner Ch16-17",
+          "score": 0.027272669598460197
+        },
+        {
+          "section_id": "Kisner|p538|1220",
+          "book": "Kisner",
+          "score": 0.021004365757107735
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2448,
+        3042,
+        4958,
+        7424,
+        9137,
+        9137
+      ],
+      "latency_seconds": 29.286
+    },
+    {
+      "id": "EX007",
+      "condition": "glenohumeral OA",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-007",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner Ch16-17|p488|105",
+          "book": "Kisner Ch16-17",
+          "score": 0.966156005859375
+        },
+        {
+          "section_id": "Kisner|p517|1162",
+          "book": "Kisner",
+          "score": 0.9337939620018005
+        },
+        {
+          "section_id": "Kisner Ch16-17|p489|108",
+          "book": "Kisner Ch16-17",
+          "score": 0.8649961352348328
+        },
+        {
+          "section_id": "Kisner|p525|1184",
+          "book": "Kisner",
+          "score": 0.8079156875610352
+        },
+        {
+          "section_id": "Kisner Ch16-17|p501|158",
+          "book": "Kisner Ch16-17",
+          "score": 0.8010035157203674
+        },
+        {
+          "section_id": "Kisner|p530|1198",
+          "book": "Kisner",
+          "score": 0.7514657974243164
+        },
+        {
+          "section_id": "Kisner Ch16-17|p496|136",
+          "book": "Kisner Ch16-17",
+          "score": 0.5988988280296326
+        },
+        {
+          "section_id": "Kisner|p151|332",
+          "book": "Kisner",
+          "score": 0.4348812401294708
+        },
+        {
+          "section_id": "Kisner|p511|1144",
+          "book": "Kisner",
+          "score": 0.303628534078598
+        },
+        {
+          "section_id": "Kisner Ch16-17|p482|84",
+          "book": "Kisner Ch16-17",
+          "score": 0.2857704162597656
+        },
+        {
+          "section_id": "Kisner Ch16-17|p495|135",
+          "book": "Kisner Ch16-17",
+          "score": 0.1108555868268013
+        },
+        {
+          "section_id": "Kisner|p343|748",
+          "book": "Kisner",
+          "score": 0.03514484688639641
+        }
+      ],
+      "recall": 0.3333333333333333,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2273,
+        2808,
+        5203,
+        7575,
+        9820,
+        9820
+      ],
+      "latency_seconds": 69.95
+    },
+    {
+      "id": "EX008",
+      "condition": "glenohumeral OA",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-008",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner Ch16-17|p488|105",
+          "book": "Kisner Ch16-17",
+          "score": 0.966156005859375
+        },
+        {
+          "section_id": "Kisner|p517|1162",
+          "book": "Kisner",
+          "score": 0.9337939620018005
+        },
+        {
+          "section_id": "Kisner Ch16-17|p489|108",
+          "book": "Kisner Ch16-17",
+          "score": 0.8649961352348328
+        },
+        {
+          "section_id": "Kisner|p525|1184",
+          "book": "Kisner",
+          "score": 0.8079156875610352
+        },
+        {
+          "section_id": "Kisner Ch16-17|p501|158",
+          "book": "Kisner Ch16-17",
+          "score": 0.8010035157203674
+        },
+        {
+          "section_id": "Kisner|p530|1198",
+          "book": "Kisner",
+          "score": 0.7514657974243164
+        },
+        {
+          "section_id": "Kisner Ch16-17|p496|136",
+          "book": "Kisner Ch16-17",
+          "score": 0.5988988280296326
+        },
+        {
+          "section_id": "Kisner|p151|332",
+          "book": "Kisner",
+          "score": 0.4348812401294708
+        },
+        {
+          "section_id": "Kisner|p511|1144",
+          "book": "Kisner",
+          "score": 0.303628534078598
+        },
+        {
+          "section_id": "Kisner Ch16-17|p482|84",
+          "book": "Kisner Ch16-17",
+          "score": 0.2857704162597656
+        },
+        {
+          "section_id": "Kisner Ch16-17|p495|135",
+          "book": "Kisner Ch16-17",
+          "score": 0.1108555868268013
+        },
+        {
+          "section_id": "Kisner|p343|748",
+          "book": "Kisner",
+          "score": 0.03514484688639641
+        }
+      ],
+      "recall": 0.3333333333333333,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2315,
+        2850,
+        5245,
+        7617,
+        9862,
+        9862
+      ],
+      "latency_seconds": 62.559
+    },
+    {
+      "id": "EX009",
+      "condition": "biceps tendinopathy",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-009",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner Ch16-17|p503|170",
+          "book": "Kisner Ch16-17",
+          "score": 0.9481545686721802
+        },
+        {
+          "section_id": "Kisner|p533|1204",
+          "book": "Kisner",
+          "score": 0.9408984184265137
+        },
+        {
+          "section_id": "Kisner Ch16-17|p502|166",
+          "book": "Kisner Ch16-17",
+          "score": 0.6920179128646851
+        },
+        {
+          "section_id": "Kisner|p532|1203",
+          "book": "Kisner",
+          "score": 0.08374040573835373
+        },
+        {
+          "section_id": "Kisner|p700|1628",
+          "book": "Kisner",
+          "score": 0.07906799018383026
+        },
+        {
+          "section_id": "Kisner|p325|702",
+          "book": "Kisner",
+          "score": 0.07094483077526093
+        },
+        {
+          "section_id": "Kisner|p532|1202",
+          "book": "Kisner",
+          "score": 0.0652465671300888
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p642|957",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.02876158617436886
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p643|959",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.02561391331255436
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p642|958",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.020177319645881653
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p131|153",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.01711088977754116
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p1045|1624",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.011687257327139378
+        }
+      ],
+      "recall": 0.2,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2288,
+        4666,
+        7056,
+        7767,
+        9793,
+        9793
+      ],
+      "latency_seconds": 16.075
+    },
+    {
+      "id": "EX010",
+      "condition": "biceps tendinopathy",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-010",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner Ch16-17|p503|170",
+          "book": "Kisner Ch16-17",
+          "score": 0.9481545686721802
+        },
+        {
+          "section_id": "Kisner|p533|1204",
+          "book": "Kisner",
+          "score": 0.9408984184265137
+        },
+        {
+          "section_id": "Kisner Ch16-17|p502|166",
+          "book": "Kisner Ch16-17",
+          "score": 0.6920179128646851
+        },
+        {
+          "section_id": "Kisner|p532|1203",
+          "book": "Kisner",
+          "score": 0.08374040573835373
+        },
+        {
+          "section_id": "Kisner|p700|1628",
+          "book": "Kisner",
+          "score": 0.07906799018383026
+        },
+        {
+          "section_id": "Kisner|p325|702",
+          "book": "Kisner",
+          "score": 0.07094483077526093
+        },
+        {
+          "section_id": "Kisner|p532|1202",
+          "book": "Kisner",
+          "score": 0.0652465671300888
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p642|957",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.02876158617436886
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p643|959",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.02561391331255436
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p642|958",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.020177319645881653
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p131|153",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.01711088977754116
+        },
+        {
+          "section_id": "Handbook of Medical Diagnosis|p1045|1624",
+          "book": "Handbook of Medical Diagnosis",
+          "score": 0.011687257327139378
+        }
+      ],
+      "recall": 0.2,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2290,
+        4668,
+        7058,
+        7769,
+        9795,
+        9795
+      ],
+      "latency_seconds": 10.548
+    },
+    {
+      "id": "EX011",
+      "condition": "SLAP tear",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-011",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p555|1273",
+          "book": "Kisner",
+          "score": 0.9946358799934387
+        },
+        {
+          "section_id": "Kisner|p552|1264",
+          "book": "Kisner",
+          "score": 0.9928786158561707
+        },
+        {
+          "section_id": "Kisner|p541|1230",
+          "book": "Kisner",
+          "score": 0.5332759022712708
+        },
+        {
+          "section_id": "Kisner Ch16-17|p512|213",
+          "book": "Kisner Ch16-17",
+          "score": 0.50530606508255
+        },
+        {
+          "section_id": "Kisner|p525|1183",
+          "book": "Kisner",
+          "score": 0.32305967807769775
+        },
+        {
+          "section_id": "Kisner|p541|1231",
+          "book": "Kisner",
+          "score": 0.12294378876686096
+        },
+        {
+          "section_id": "Kisner Ch16-17|p512|210",
+          "book": "Kisner Ch16-17",
+          "score": 0.10034840553998947
+        },
+        {
+          "section_id": "Kisner Ch16-17|p512|214",
+          "book": "Kisner Ch16-17",
+          "score": 0.09842541068792343
+        },
+        {
+          "section_id": "Kisner Ch16-17|p497|140",
+          "book": "Kisner Ch16-17",
+          "score": 0.09807931631803513
+        },
+        {
+          "section_id": "Kisner Ch16-17|p512|211",
+          "book": "Kisner Ch16-17",
+          "score": 0.05300977826118469
+        },
+        {
+          "section_id": "Kisner|p376|824",
+          "book": "Kisner",
+          "score": 0.03767939284443855
+        },
+        {
+          "section_id": "Kisner|p325|702",
+          "book": "Kisner",
+          "score": 0.018725162371993065
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2571,
+        4838,
+        4838
+      ],
+      "latency_seconds": 8.672
+    },
+    {
+      "id": "EX012",
+      "condition": "SLAP tear",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-012",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p555|1273",
+          "book": "Kisner",
+          "score": 0.9946358799934387
+        },
+        {
+          "section_id": "Kisner|p552|1264",
+          "book": "Kisner",
+          "score": 0.9928786158561707
+        },
+        {
+          "section_id": "Kisner|p541|1230",
+          "book": "Kisner",
+          "score": 0.5332759022712708
+        },
+        {
+          "section_id": "Kisner Ch16-17|p512|213",
+          "book": "Kisner Ch16-17",
+          "score": 0.50530606508255
+        },
+        {
+          "section_id": "Kisner|p525|1183",
+          "book": "Kisner",
+          "score": 0.32305967807769775
+        },
+        {
+          "section_id": "Kisner|p541|1231",
+          "book": "Kisner",
+          "score": 0.12294378876686096
+        },
+        {
+          "section_id": "Kisner Ch16-17|p512|210",
+          "book": "Kisner Ch16-17",
+          "score": 0.10034840553998947
+        },
+        {
+          "section_id": "Kisner Ch16-17|p512|214",
+          "book": "Kisner Ch16-17",
+          "score": 0.09842541068792343
+        },
+        {
+          "section_id": "Kisner Ch16-17|p497|140",
+          "book": "Kisner Ch16-17",
+          "score": 0.09807931631803513
+        },
+        {
+          "section_id": "Kisner Ch16-17|p512|211",
+          "book": "Kisner Ch16-17",
+          "score": 0.05300977826118469
+        },
+        {
+          "section_id": "Kisner|p376|824",
+          "book": "Kisner",
+          "score": 0.03767939284443855
+        },
+        {
+          "section_id": "Kisner|p325|702",
+          "book": "Kisner",
+          "score": 0.018725162371993065
+        }
+      ],
+      "recall": 1.0,
+      "precision": 0.08333333333333333,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2573,
+        4840,
+        4840
+      ],
+      "latency_seconds": 11.295
+    },
+    {
+      "id": "EX013",
+      "condition": "glenohumeral instability",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-013",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p549|1253",
+          "book": "Kisner",
+          "score": 0.9941574335098267
+        },
+        {
+          "section_id": "Kisner|p550|1255",
+          "book": "Kisner",
+          "score": 0.9828232526779175
+        },
+        {
+          "section_id": "Kisner|p548|1252",
+          "book": "Kisner",
+          "score": 0.9750121831893921
+        },
+        {
+          "section_id": "Kisner|p551|1261",
+          "book": "Kisner",
+          "score": 0.9683812260627747
+        },
+        {
+          "section_id": "Kisner|p552|1264",
+          "book": "Kisner",
+          "score": 0.9189178347587585
+        },
+        {
+          "section_id": "Kisner|p552|1262",
+          "book": "Kisner",
+          "score": 0.8982321619987488
+        },
+        {
+          "section_id": "Kisner|p551|1259",
+          "book": "Kisner",
+          "score": 0.8071568012237549
+        },
+        {
+          "section_id": "Kisner|p550|1257",
+          "book": "Kisner",
+          "score": 0.8034823536872864
+        },
+        {
+          "section_id": "Kisner|p552|1263",
+          "book": "Kisner",
+          "score": 0.7287483215332031
+        },
+        {
+          "section_id": "Kisner|p551|1260",
+          "book": "Kisner",
+          "score": 0.7153245210647583
+        },
+        {
+          "section_id": "Kisner|p548|1250",
+          "book": "Kisner",
+          "score": 0.2560870945453644
+        },
+        {
+          "section_id": "Kisner|p552|1265",
+          "book": "Kisner",
+          "score": 0.04611974582076073
+        }
+      ],
+      "recall": 0.0,
+      "precision": 0.0,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2423,
+        4629,
+        6869,
+        8153,
+        10518,
+        10518
+      ],
+      "latency_seconds": 89.806
+    },
+    {
+      "id": "EX014",
+      "condition": "glenohumeral instability",
+      "status": "insufficient_evidence",
+      "plan": {
+        "condition_id": "candidate-014",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": []
+      },
+      "retrieved": [
+        {
+          "section_id": "Kisner|p549|1253",
+          "book": "Kisner",
+          "score": 0.9941574335098267
+        },
+        {
+          "section_id": "Kisner|p550|1255",
+          "book": "Kisner",
+          "score": 0.9828232526779175
+        },
+        {
+          "section_id": "Kisner|p548|1252",
+          "book": "Kisner",
+          "score": 0.9750121831893921
+        },
+        {
+          "section_id": "Kisner|p551|1261",
+          "book": "Kisner",
+          "score": 0.9683812260627747
+        },
+        {
+          "section_id": "Kisner|p552|1264",
+          "book": "Kisner",
+          "score": 0.9189178347587585
+        },
+        {
+          "section_id": "Kisner|p552|1262",
+          "book": "Kisner",
+          "score": 0.8982321619987488
+        },
+        {
+          "section_id": "Kisner|p551|1259",
+          "book": "Kisner",
+          "score": 0.8071568012237549
+        },
+        {
+          "section_id": "Kisner|p550|1257",
+          "book": "Kisner",
+          "score": 0.8034823536872864
+        },
+        {
+          "section_id": "Kisner|p552|1263",
+          "book": "Kisner",
+          "score": 0.7287483215332031
+        },
+        {
+          "section_id": "Kisner|p551|1260",
+          "book": "Kisner",
+          "score": 0.7153245210647583
+        },
+        {
+          "section_id": "Kisner|p548|1250",
+          "book": "Kisner",
+          "score": 0.2560870945453644
+        },
+        {
+          "section_id": "Kisner|p552|1265",
+          "book": "Kisner",
+          "score": 0.04611974582076073
+        }
+      ],
+      "recall": 0.0,
+      "precision": 0.0,
+      "exercise_coverage": 0.0,
+      "faithful_exercises": 0,
+      "returned_exercises": 0,
+      "prompt_token_counts": [
+        2425,
+        4631,
+        6871,
+        8155,
+        10520,
+        10520
+      ],
+      "latency_seconds": 105.368
+    }
+  ]
+}

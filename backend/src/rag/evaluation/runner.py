@@ -30,13 +30,12 @@ from rag.response_generator import (
     DEFAULT_MODEL_ID,
     MAX_PROMPT_TOKENS,
     MAX_QUOTE_CHARS,
-    GeminiGenerator,
+    GemmaGenerator,
     PlanResponse,
     generate_plan,
 )
 from rag.retriever import (
     CANDIDATE_LIMIT,
-    CONDITION_QUERIES,
     QDRANT_SEARCH_LIMIT,
     RESULT_LIMIT,
     RetrievedSection,
@@ -50,7 +49,7 @@ def preflight(cases: CaseSet) -> dict[str, ReferenceResult]:
 
 class RecordingGenerator:
     def __init__(self) -> None:
-        self.inner = GeminiGenerator()
+        self.inner = GemmaGenerator()
         self.calls: list[dict[str, object]] = []
 
     def count_tokens(self, system: str, user: str) -> int:
@@ -82,8 +81,8 @@ def _live(case: Case, trace: dict[str, object]) -> PlanResponse:
     generator = RecordingGenerator()
     trace["generator_calls"] = generator.calls
 
-    def retrieve_recorded(condition_id: str) -> list[RetrievedSection]:
-        hits = retrieve(condition_id, client=client, rehab_phase=case.request.rehab_phase)
+    def retrieve_recorded(condition: str) -> list[RetrievedSection]:
+        hits = retrieve(condition, client=client)
         trace["reranked_sections"] = [
             {"score": hit.score, "section": hit.section.model_dump()} for hit in hits
         ]
@@ -228,10 +227,10 @@ def capture_run(
         "created_utc": datetime.now(UTC).isoformat(),
         "revision": revision,
         "fixture_sha256": hashlib.sha256(fixture.encode()).hexdigest(),
-        "queries": CONDITION_QUERIES,
+        "queries": {case.id: (case.request.diagnosis.clinical_name or case.request.diagnosis.title).strip() for case in cases.cases},
         "evidence_sha256": hashlib.sha256(evidence).hexdigest(),
         "code_sha256": {str(path.relative_to(code_dir.parent.parent)): hashlib.sha256(path.read_bytes()).hexdigest() for path in code_paths},
-        "models": {"embedding": EMBEDDING_MODEL, "reranker": RERANKER_MODEL, "generator": os.environ.get("GEMINI_MODEL", DEFAULT_MODEL_ID)},
+        "models": {"embedding": EMBEDDING_MODEL, "reranker": RERANKER_MODEL, "generator": DEFAULT_MODEL_ID},
         "limits": {"qdrant": QDRANT_SEARCH_LIMIT, "candidates": CANDIDATE_LIMIT, "selected": RESULT_LIMIT, "prompt_tokens": MAX_PROMPT_TOKENS, "quote_chars": MAX_QUOTE_CHARS},
         "repetitions": repetitions,
         "note": "provisional capture; source references and quality scoring may be unresolved",
