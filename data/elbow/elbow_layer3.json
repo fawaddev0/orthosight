@@ -73,8 +73,8 @@
       "type": "self_test",
       "title": "Middle-Finger Press Check",
       "questionText": "Does this cause outer elbow pain?",
-      "patientText": "1. Straighten your sore arm forward, palm down.\n2. Place your other fingertip atop the sore middle fingernail.\n3. Gently lift that finger against light resistance.",
-      "safetyCue": "Use light fingertip pressure only—stop once you feel familiar outer elbow pain.",
+      "patientText": "1. Hold your sore arm straight out in front of you, palm down.\n2. Place a finger from your other hand on top of your middle finger.\n3. Gently press down while trying to lift your middle finger up.",
+      "safetyCue": "Use light pressure only—stop as soon as you feel outer elbow pain.",
       "media": {
         "type": "placeholder",
         "asset": "elbow_maudsley_finger",
@@ -194,7 +194,7 @@
       "type": "self_test",
       "title": "Gentle Self-Resisted Wrist and Forearm Check",
       "questionText": "Does this cause your usual inner elbow pain?",
-      "patientText": "1. Support your bent elbow and keep the movement still.\n2. Gently curl your wrist and turn palm down against light resistance.",
+      "patientText": "1. Support your bent elbow with your palm facing up.\n2. Place your other hand against your palm. Try to curl your wrist upward and turn your palm down while your other hand gently resists. Keep your wrist and forearm still.",
       "safetyCue": "Stop for sharp pain, tingling, numbness, or weakness.",
       "clinicalMeta": {
         "testName": "Self-resisted wrist flexion and pronation",
@@ -550,7 +550,7 @@
       "type": "self_test",
       "title": "Gentle Inner Bump and Self-Resisted Wrist Check",
       "questionText": "What happens during these two checks?",
-      "patientText": "1. Press gently below the inner elbow bump.\n2. Support your forearm palm-up; gently curl against your other hand.\n3. Or turn your palm down against your other hand.",
+      "patientText": "1. Press gently below the inner elbow bump.\n2. Support your forearm with your palm facing up. Place your other hand against your palm and gently resist as you try to curl your wrist upward.\n3. Or gently resist with your other hand as you try to turn your palm down.",
       "safetyCue": "Use light comfortable effort; stop for sharp pain, tingling, numbness, or weakness.",
       "media": {
         "type": "placeholder",
@@ -613,7 +613,7 @@
       "type": "self_test",
       "title": "Gentle Medial Wrist Strength Check",
       "questionText": "Can your wrist hold steady?",
-      "patientText": "1. Support your forearm palm-up.\n2. Gently curl your wrist against light pressure from your other hand.",
+      "patientText": "1. Support your forearm with your palm facing up.\n2. Try to hold your wrist curled upward while your other hand gently presses your palm down.",
       "safetyCue": "Stop immediately if your wrist gives way or you develop sharp pain, tingling, or numbness.",
       "options": [
         {
@@ -638,7 +638,7 @@
       "type": "self_test",
       "title": "Gentle Medial Wrist Strength Check",
       "questionText": "Can your wrist hold steady?",
-      "patientText": "1. Support your forearm palm-up.\n2. Gently curl your wrist against light pressure from your other hand.",
+      "patientText": "1. Support your forearm with your palm facing up.\n2. Try to hold your wrist curled upward while your other hand gently presses your palm down.",
       "safetyCue": "Stop immediately if your wrist gives way or you develop sharp pain, tingling, or numbness.",
       "options": [
         {
@@ -663,8 +663,8 @@
       "type": "self_test",
       "title": "Middle-Finger Press Check",
       "questionText": "Does this cause outer elbow pain?",
-      "patientText": "1. Straighten your sore arm forward, palm down.\n2. Place your other fingertip atop the sore middle fingernail.\n3. Gently lift that finger against light resistance.",
-      "safetyCue": "Use light fingertip pressure only—stop once you feel familiar outer elbow pain.",
+      "patientText": "1. Hold your sore arm straight out in front of you, palm down.\n2. Place a finger from your other hand on top of your middle finger.\n3. Gently press down while trying to lift your middle finger up.",
+      "safetyCue": "Use light pressure only—stop as soon as you feel outer elbow pain.",
       "media": {
         "type": "placeholder",
         "asset": "elbow_maudsley_finger",
@@ -692,8 +692,8 @@
       "type": "self_test",
       "title": "Middle-Finger Press Check",
       "questionText": "Does this cause outer elbow pain?",
-      "patientText": "1. Straighten your sore arm forward, palm down.\n2. Place your other fingertip atop the sore middle fingernail.\n3. Gently lift that finger against light resistance.",
-      "safetyCue": "Use light fingertip pressure only—stop once you feel familiar outer elbow pain.",
+      "patientText": "1. Hold your sore arm straight out in front of you, palm down.\n2. Place a finger from your other hand on top of your middle finger.\n3. Gently press down while trying to lift your middle finger up.",
+      "safetyCue": "Use light pressure only—stop as soon as you feel outer elbow pain.",
       "media": {
         "type": "placeholder",
         "asset": "elbow_maudsley_finger",
@@ -779,7 +779,7 @@
       "type": "self_test",
       "title": "Gentle Self-Resisted Wrist and Forearm Check",
       "questionText": "Does this cause your usual inner elbow pain?",
-      "patientText": "1. Support your bent elbow and keep the movement still.\n2. Gently curl your wrist and turn palm down against light resistance.",
+      "patientText": "1. Support your bent elbow with your palm facing up.\n2. Place your other hand against your palm. Try to curl your wrist upward and turn your palm down while your other hand gently resists. Keep your wrist and forearm still.",
       "safetyCue": "Stop for sharp pain, tingling, numbness, or weakness.",
       "clinicalMeta": {
         "testName": "Self-resisted wrist flexion and pronation",
@@ -871,7 +871,7 @@
       "type": "self_test",
       "title": "Gentle Medial Wrist Strength Check",
       "questionText": "Can your wrist hold steady?",
-      "patientText": "1. Support your forearm palm-up.\n2. Gently curl your wrist against light pressure from your other hand.",
+      "patientText": "1. Support your forearm with your palm facing up.\n2. Try to hold your wrist curled upward while your other hand gently presses your palm down.",
       "safetyCue": "Stop immediately if your wrist gives way or you develop sharp pain, tingling, or numbness.",
       "options": [
         {

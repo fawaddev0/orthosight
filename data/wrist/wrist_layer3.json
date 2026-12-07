@@ -91,7 +91,7 @@
       "type": "self_test",
       "title": "Reverse-Prayer Wrist-Bend Check",
       "questionText": "Did thumb, index, or middle fingers tingle or feel numb?",
-      "patientText": "1. Press the backs of your hands together before your chest.\n2. Point fingers down, gently bending wrists to 90 degrees.\n3. Hold up to 60 seconds; stop immediately when tingling starts.",
+      "patientText": "1. Press the backs of your hands together in front of your chest.\n2. Point your fingers down, gently bending your wrists toward 90 degrees.\n3. Hold for up to 60 seconds; stop as soon as tingling starts.",
       "safetyCue": "Do not push hard—stop as soon as mild tingling starts.",
       "media": {
         "type": "placeholder",
@@ -120,7 +120,7 @@
       "type": "self_test",
       "title": "Reverse-Prayer Wrist-Bend Check",
       "questionText": "Did thumb, index, or middle fingers tingle or feel numb?",
-      "patientText": "1. Press the backs of your hands together before your chest.\n2. Point fingers down, gently bending wrists to 90 degrees.\n3. Hold up to 60 seconds; stop immediately when tingling starts.",
+      "patientText": "1. Press the backs of your hands together in front of your chest.\n2. Point your fingers down, gently bending your wrists toward 90 degrees.\n3. Hold for up to 60 seconds; stop as soon as tingling starts.",
       "safetyCue": "Do not push hard—stop as soon as mild tingling starts.",
       "media": {
         "type": "placeholder",
@@ -149,7 +149,7 @@
       "type": "self_test",
       "title": "Reverse-Prayer Wrist-Bend Check",
       "questionText": "Did your thumb, index, or middle fingers tingle?",
-      "patientText": "1. Press the backs of your hands together before your chest.\n2. Point fingers down, gently bending wrists to 90 degrees.\n3. Hold for up to 60 seconds.",
+      "patientText": "1. Press the backs of your hands together in front of your chest.\n2. Point your fingers down, gently bending your wrists toward 90 degrees.\n3. Hold for up to 60 seconds.",
       "safetyCue": "Stop immediately if tingling or sharp wrist pain starts.",
       "media": {
         "type": "placeholder",
@@ -208,7 +208,7 @@
       "title": "Palm-Crease Thumb Press Check",
       "questionText": "Did thumb, index, or middle fingers tingle?",
       "patientText": "1. Rest your sore hand palm-up on your lap.\n2. Press your wrist crease below the palm with your other thumb.\n3. Apply steady, moderate pressure for up to 30 seconds.",
-      "safetyCue": "Release pressure right away if tingling or numbness starts.",
+      "safetyCue": "Release pressure right away as soon as tingling or numbness starts.",
       "media": {
         "type": "placeholder",
         "asset": "wrist_durkan_compression",
@@ -236,7 +236,7 @@
       "type": "self_test",
       "title": "Thumb-Lift & Coin-Pinch Strength Check",
       "questionText": "Can your thumb hold up and pinch a coin?",
-      "patientText": "1. Rest your hand palm-up on a table.\n2. Lift your thumb straight up; press its side with other index finger.\n3. Try picking up a coin or fastening buttons; compare hands.",
+      "patientText": "1. Rest your hand palm-up on a table.\n2. Lift your thumb straight up. Use your other index finger to gently press your thumb down while you try to hold it up.\n3. Try picking up a coin or fastening buttons; compare hands.",
       "safetyCue": "Use light fingertip pressure only and compare against your other hand.",
       "media": {
         "type": "placeholder",
@@ -265,7 +265,7 @@
       "type": "self_test",
       "title": "Thumb-Lift & Coin-Pinch Strength Check",
       "questionText": "Can your thumb hold up and pinch a coin?",
-      "patientText": "1. Rest your hand palm-up on a table.\n2. Lift your thumb straight up; press its side with other index finger.\n3. Try picking up a coin or fastening buttons; compare hands.",
+      "patientText": "1. Rest your hand palm-up on a table.\n2. Lift your thumb straight up. Use your other index finger to gently press your thumb down while you try to hold it up.\n3. Try picking up a coin or fastening buttons; compare hands.",
       "safetyCue": "Use light fingertip pressure only and compare against your other hand.",
       "media": {
         "type": "placeholder",
@@ -323,7 +323,7 @@
       "type": "self_test",
       "title": "Active Pinky Push-Out Check (Palm-Down & Palm-Up)",
       "questionText": "Does either position trigger thumb-side wrist pain?",
-      "patientText": "1. Hold index, middle, and ring fingers still, forearm palm-down.\n2. Push your little finger outward against light fingertip resistance.\n3. Turn palm-up and repeat, noting thumb-side wrist pain.",
+      "patientText": "1. Hold your forearm palm-down and keep your index, middle, and ring fingers still.\n2. Place a finger from your other hand on the outside of your little finger. Gently push your little finger outward while your other finger presses inward.\n3. Turn your palm up and repeat, noting any thumb-side wrist pain.",
       "safetyCue": "Use light resistance only—stop once familiar thumb-side wrist pain appears.",
       "media": {
         "type": "placeholder",
@@ -352,7 +352,7 @@
       "type": "self_test",
       "title": "Active Pinky Push-Out Check (Palm-Down & Palm-Up)",
       "questionText": "Does either position trigger thumb-side wrist pain?",
-      "patientText": "1. Hold index, middle, and ring fingers still, forearm palm-down.\n2. Push your little finger outward against light fingertip resistance.\n3. Turn palm-up and repeat.",
+      "patientText": "1. Hold your forearm palm-down and keep your index, middle, and ring fingers still.\n2. Place a finger from your other hand on the outside of your little finger. Gently push your little finger outward while your other finger presses inward.\n3. Turn your palm up and repeat, noting any thumb-side wrist pain.",
       "safetyCue": "Use light resistance only and stop if sharp pain appears.",
       "media": {
         "type": "placeholder",
@@ -381,7 +381,7 @@
       "type": "self_test",
       "title": "Bent-Wrist Thumb-Lift Check",
       "questionText": "Does this cause thumb-side wrist pain?",
-      "patientText": "1. Let your wrist bend comfortably downward toward your inner forearm.\n2. Lift your thumb slightly sideways against light fingertip resistance.",
+      "patientText": "1. Let your wrist bend comfortably downward toward your inner forearm.\n2. Place a finger from your other hand on the outside of your thumb. Gently move your thumb away from your hand while your other finger presses back.",
       "safetyCue": "Keep resistance very light—stop immediately once familiar thumb-side pain appears.",
       "media": {
         "type": "placeholder",
@@ -410,7 +410,7 @@
       "type": "self_test",
       "title": "Bent-Wrist Thumb-Lift Check",
       "questionText": "Does this cause thumb-side wrist pain?",
-      "patientText": "1. Let your wrist bend comfortably downward toward your inner forearm.\n2. Lift your thumb slightly sideways against light fingertip resistance.",
+      "patientText": "1. Let your wrist bend comfortably downward toward your inner forearm.\n2. Place a finger from your other hand on the outside of your thumb. Gently move your thumb away from your hand while your other finger presses back.",
       "safetyCue": "Keep resistance very light—stop immediately once familiar thumb-side pain appears.",
       "media": {
         "type": "placeholder",
@@ -439,7 +439,7 @@
       "type": "self_test",
       "title": "Bent-Wrist Thumb-Lift Check",
       "questionText": "Does this cause thumb-side wrist pain?",
-      "patientText": "1. Let your sore wrist bend comfortably downward.\n2. Lift your thumb slightly sideways against light fingertip pressure.",
+      "patientText": "1. Let your sore wrist bend comfortably downward.\n2. Place a finger from your other hand on the outside of your thumb. Gently move your thumb away from your hand while your other finger presses back.",
       "safetyCue": "Keep resistance light and stop if pain becomes sharp.",
       "media": {
         "type": "placeholder",
@@ -526,7 +526,7 @@
       "type": "self_test",
       "title": "Neutral Thumb-Hold & Back-of-Thumb Nerve Check",
       "questionText": "Does your thumb hold steady without back-of-thumb zapping or numbness?",
-      "patientText": "1. Rest your forearm on a table, wrist straight and thumb up.\n2. Resist light downward fingertip pressure on your thumb’s back for three seconds.\n3. Notice numbness, tingling, or zapping on your thumb’s back.",
+      "patientText": "1. Rest your forearm on a table, wrist straight and thumb up.\n2. Use a finger from your other hand to gently press down on the back of your thumb. Try to hold your thumb steady for three seconds.\n3. Notice numbness, tingling, or zapping on the back of your thumb.",
       "safetyCue": "Stop immediately if your thumb gives way or zaps with numbness.",
       "media": {
         "type": "placeholder",
@@ -555,7 +555,7 @@
       "type": "self_test",
       "title": "Neutral Thumb-Hold & Back-of-Thumb Nerve Check",
       "questionText": "Does your thumb hold steady without back-of-thumb zapping or numbness?",
-      "patientText": "1. Rest your forearm on a table, wrist straight and thumb up.\n2. Resist light downward fingertip pressure on your thumb’s back for three seconds.",
+      "patientText": "1. Rest your forearm on a table, wrist straight and thumb up.\n2. Use a finger from your other hand to gently press down on the back of your thumb. Try to hold your thumb steady for three seconds.",
       "safetyCue": "Stop immediately if your thumb gives way or zaps with numbness.",
       "media": {
         "type": "placeholder",

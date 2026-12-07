@@ -67,7 +67,7 @@
       "title": "Door-Open Turn Check",
       "questionText": "How far does your sore forearm turn outward?",
       "patientText": "1. Tuck both elbows against your ribs, hands in front.\n2. Hold a broomstick or umbrella with both hands.\n3. Gently push your sore forearm outward with your good hand.",
-      "safetyCue": "Keep your sore elbow glued to your side and push gently.",
+      "safetyCue": "Keep your sore elbow against your side and push gently.",
       "media": {
         "type": "animation",
         "asset": "assets/tests/shoulder_passive_external_rotation.gif",
@@ -312,7 +312,7 @@
       "type": "self_test",
       "title": "Cross-Body Hug & Top-Bump Check",
       "questionText": "Does this hurt on top of your shoulder?",
-      "patientText": "1. Raise sore arm to chest height; pull toward opposite shoulder.\n2. Gently press the bony shoulder-top bump with one fingertip.\n3. Consider whether pushing or bench pressing also hurts the bump.",
+      "patientText": "1. Raise your sore arm to chest height and gently pull it toward your opposite shoulder.\n2. Gently press the bony bump on top of your shoulder with one fingertip.\n3. Consider whether pushing or bench pressing also hurts the bump.",
       "safetyCue": "Pull gently and stop if you feel sharp pain on top of the shoulder bone.",
       "media": {
         "type": "animation",
@@ -369,7 +369,7 @@
       "type": "self_test",
       "title": "Thumb-Down vs. Palm-Up Reach Check",
       "questionText": "Where do you feel pain or clicking?",
-      "patientText": "1. Hold your arm at chest height, slightly across your chest.\n2. Point your thumb down; press your wrist lightly with two fingers.\n3. Turn your palm up and press lightly again.",
+      "patientText": "1. Hold your arm at chest height, slightly across your chest.\n2. Point your thumb down. Use two fingers from your other hand to press gently down on your wrist while you try to hold your arm up.\n3. Turn your palm up and repeat the gentle downward press.",
       "safetyCue": "Press lightly with just two fingers—stop right away if it feels sharp.",
       "media": {
         "type": "animation",
