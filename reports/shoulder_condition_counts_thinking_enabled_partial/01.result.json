@@ -1,0 +1,154 @@
+{
+  "condition": "frozen shoulder",
+  "status": "invalid_model_output",
+  "exercise_count": null,
+  "plan": {
+    "condition_id": "4810",
+    "status": "insufficient_evidence",
+    "exercises": [],
+    "precautions": []
+  },
+  "raw_schema_valid": false,
+  "latency_seconds": 93.395,
+  "events": [
+    {
+      "event": "rag_evidence_selected",
+      "condition_id": "4810",
+      "diagnosis_title": "Home Exercise Plan: Frozen Shoulder",
+      "retrieved_section_count": 12,
+      "conservative_section_count": 11,
+      "selected_section_count": 4,
+      "selected_sections": [
+        {
+          "section_id": "Kisner|p520|1170",
+          "book": "Kisner",
+          "page_start": 520,
+          "page_end": 520,
+          "score": 0.2323,
+          "text_chars": 2193
+        },
+        {
+          "section_id": "Kisner|p335|732",
+          "book": "Kisner",
+          "page_start": 335,
+          "page_end": 336,
+          "score": 0.0028,
+          "text_chars": 1832
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "score": 0.0016,
+          "text_chars": 779
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 2,
+          "page_end": 3,
+          "score": 0.3927,
+          "text_chars": 469
+        }
+      ]
+    },
+    {
+      "event": "rag_generation_payload_summary",
+      "condition_id": "4810",
+      "diagnosis": {
+        "id": "4810",
+        "title": "Home Exercise Plan: Frozen Shoulder"
+      },
+      "payload_fields": [
+        "diagnosis",
+        "patient_history",
+        "questionnaire",
+        "evidence"
+      ],
+      "patient_history_chars": 1359,
+      "questionnaire_answer_count": 34,
+      "questionnaire_ids": [
+        "200",
+        "210",
+        "2410:1",
+        "2410:2",
+        "2410:3",
+        "2410:4",
+        "2410:5",
+        "2410:6",
+        "2410:7",
+        "2410:8",
+        "2410:9",
+        "2410:10",
+        "2410:11",
+        "2410:12",
+        "2410:13",
+        "2410:14",
+        "2410:15",
+        "2410:16",
+        "3000",
+        "3100",
+        "3200",
+        "3210",
+        "4100:1",
+        "4100:2",
+        "4100:3",
+        "4100:4",
+        "4100:5",
+        "4100:6",
+        "4100:7",
+        "4100:8",
+        "4100:9",
+        "4100:10",
+        "4100:11",
+        "4110"
+      ],
+      "evidence_section_count": 4,
+      "evidence_sections": [
+        {
+          "section_id": "Kisner|p520|1170",
+          "book": "Kisner",
+          "page_start": 520,
+          "page_end": 520,
+          "text_chars": 2193
+        },
+        {
+          "section_id": "Kisner|p335|732",
+          "book": "Kisner",
+          "page_start": 335,
+          "page_end": 336,
+          "text_chars": 1832
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "text_chars": 779
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 2,
+          "page_end": 3,
+          "text_chars": 469
+        }
+      ],
+      "prompt_chars": 12203,
+      "prompt_tokens": 13711
+    },
+    {
+      "event": "rag_generation_output_invalid",
+      "condition_id": "4810",
+      "error_type": "ValidationError"
+    },
+    {
+      "event": "rag_plan_completed",
+      "condition_id": "4810",
+      "status": "insufficient_evidence",
+      "reason": "invalid_gemini_output",
+      "exercise_count": 0
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import re
 from collections.abc import Callable
 from typing import Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 from decision_tree.models import DiagnosisNode
 from rag import cloudflare_ai
@@ -209,6 +209,7 @@ class GemmaGenerator:
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                 "response_format": {"type": "json_schema", "json_schema": RESPONSE_SCHEMA},
                 "temperature": 0.0,
+                "chat_template_kwargs": {"enable_thinking": False},
                 "max_completion_tokens": 4096,
             },
             cloudflare_ai.GenerationResult,
@@ -299,10 +300,16 @@ def _supported(proposal: ExerciseProposal, source: RetrievedSection) -> bool:
 
 
 def _prompt(request: AnswerRequest, hits: list[RetrievedSection]) -> str:
+    history: str | list[dict[str, str]] = request.patient_history
+    try:
+        records = TypeAdapter(list[QuestionnaireResponse]).validate_json(request.patient_history)
+        history = [record.model_dump() for record in records]
+    except ValidationError:
+        pass  # Preserve legacy free-text history; clients submit exact intake records.
     return json.dumps({
         "diagnosis": request.diagnosis.model_dump(by_alias=True),
         **({"rehab_phase": request.rehab_phase} if request.rehab_phase is not None else {}),
-        "patient_history": request.patient_history,
+        "patient_history": history,
         "questionnaire": [response.model_dump() for response in request.questionnaire],
         "evidence": [
             {
@@ -315,7 +322,7 @@ def _prompt(request: AnswerRequest, hits: list[RetrievedSection]) -> str:
             }
             for hit in hits
         ],
-    }, ensure_ascii=False)
+    }, ensure_ascii=False, separators=(",", ":"))
 
 
 def generate_plan(

@@ -1,0 +1,178 @@
+{
+  "condition": "biceps tendinopathy",
+  "status": "ready",
+  "exercise_count": 1,
+  "plan": {
+    "condition_id": "4820",
+    "status": "ready",
+    "exercises": [
+      {
+        "name": "Pendulum exercises",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "Kisner|p535|1213",
+        "source_book": "Kisner",
+        "source_page_start": 535,
+        "source_page_end": 535,
+        "evidence_quote": "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions (see Fig. 17.22 in the section on exercise)."
+      }
+    ],
+    "precautions": [
+      {
+        "text": "Do not perform exercises that increase your pain during or after the exercise.",
+        "source_section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+        "source_book": "UCSF Adhesive Capsulitis",
+        "source_page_start": 2,
+        "source_page_end": 3,
+        "evidence_quote": "Precaution (UCSF, page 3): Do not perform exercises that increase your pain during or after the exercise."
+      }
+    ]
+  },
+  "raw_schema_valid": true,
+  "latency_seconds": 20.787,
+  "events": [
+    {
+      "event": "rag_evidence_selected",
+      "condition_id": "4820",
+      "diagnosis_title": "Home Exercise Plan: Tendon Strain / Pinching",
+      "retrieved_section_count": 12,
+      "conservative_section_count": 5,
+      "selected_section_count": 4,
+      "selected_sections": [
+        {
+          "section_id": "Kisner|p535|1213",
+          "book": "Kisner",
+          "page_start": 535,
+          "page_end": 535,
+          "score": 0.1746,
+          "text_chars": 2118
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "score": 0.0031,
+          "text_chars": 779
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 2,
+          "page_end": 3,
+          "score": 0.0485,
+          "text_chars": 469
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 3,
+          "page_end": 3,
+          "score": 0.0184,
+          "text_chars": 423
+        }
+      ]
+    },
+    {
+      "event": "rag_generation_payload_summary",
+      "condition_id": "4820",
+      "diagnosis": {
+        "id": "4820",
+        "title": "Home Exercise Plan: Tendon Strain / Pinching"
+      },
+      "payload_fields": [
+        "diagnosis",
+        "patient_history",
+        "questionnaire",
+        "evidence"
+      ],
+      "patient_history_chars": 1349,
+      "questionnaire_answer_count": 36,
+      "questionnaire_ids": [
+        "200",
+        "210",
+        "2420:1",
+        "2420:2",
+        "2420:3",
+        "2420:4",
+        "2420:5",
+        "2420:6",
+        "2420:7",
+        "2420:8",
+        "2420:9",
+        "2420:10",
+        "2420:11",
+        "2420:12",
+        "2420:13",
+        "2420:14",
+        "2420:15",
+        "2420:16",
+        "3000",
+        "3300",
+        "3400",
+        "3420",
+        "3430",
+        "3435",
+        "4200:1",
+        "4200:2",
+        "4200:3",
+        "4200:4",
+        "4200:5",
+        "4200:6",
+        "4200:7",
+        "4200:8",
+        "4200:9",
+        "4200:10",
+        "4200:11",
+        "4210"
+      ],
+      "evidence_section_count": 4,
+      "evidence_sections": [
+        {
+          "section_id": "Kisner|p535|1213",
+          "book": "Kisner",
+          "page_start": 535,
+          "page_end": 535,
+          "text_chars": 2118
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "text_chars": 779
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 2,
+          "page_end": 3,
+          "text_chars": 469
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 3,
+          "page_end": 3,
+          "text_chars": 423
+        }
+      ],
+      "prompt_chars": 10783,
+      "prompt_tokens": 12291
+    },
+    {
+      "event": "rag_plan_completed",
+      "condition_id": "4820",
+      "status": "ready",
+      "proposal_count": 3,
+      "rejected_proposal_count": 2,
+      "rejection_reasons": {
+        "dosage_not_in_quote": 2
+      },
+      "dropped_instruction_count": 0,
+      "duplicate_proposal_count": 0,
+      "exercise_count": 1
+    }
+  ]
+}

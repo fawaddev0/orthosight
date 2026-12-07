@@ -20,6 +20,7 @@ def test_gemma_generator_sends_patient_context_and_schema(monkeypatch: pytest.Mo
     assert isinstance(payload, dict)
     assert 'patient context and source' in json.dumps(payload)
     assert 'response_format' in payload
+    assert payload['chat_template_kwargs'] == {'enable_thinking': False}
 
 
 def test_gemma_token_budget_is_conservative_for_unicode() -> None:

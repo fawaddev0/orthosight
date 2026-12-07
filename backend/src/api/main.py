@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
+from api.exercise_video import router as exercise_video_router
+from api.manual_recommendations import add_slap_exercise
 from decision_tree import (
     DecisionTree,
     DiagnosisNode,
@@ -64,6 +66,7 @@ class DecisionTreeResponse(BaseModel):
 
 
 app = FastAPI(title="OrthoSight API")
+app.include_router(exercise_video_router)
 decision_tree = DecisionTree()
 
 
@@ -151,7 +154,7 @@ def get_decision_tree(request: DecisionTreeRequest) -> DecisionTreeResponse:
 def get_exercise_plan(request: AnswerRequest) -> PlanResponse:
     """Return evidence-backed exercises for the supplied diagnosis."""
     try:
-        return generate_plan(request)
+        return add_slap_exercise(request, generate_plan(request))
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:

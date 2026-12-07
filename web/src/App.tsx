@@ -5,11 +5,13 @@ import { NodeScreen } from "./features/assessment/NodeScreen";
 import type { Button } from "./features/assessment/NodeScreen";
 import { ConfirmationDialog } from "./features/assessment/ConfirmationDialog";
 import { useAssessmentNavigation } from "./features/assessment/useAssessmentNavigation";
+import { apiBase } from "./api/client";
 import "./App.css";
 export default function App() {
   const assessment = useAssessment();
   const loading = assessment.busy || assessment.hydrating;
   const node = assessment.step?.node;
+  const [video, setVideo] = useState<{status: "loading" | "ready" | "error"; url?: string} | null>(null);
   const [pending, setPending] = useState<{
     label: string;
     nodeId: string | undefined;
@@ -66,6 +68,25 @@ export default function App() {
     </AssessmentButton>
   );
   const restart = () => setConfirmation("restart");
+  async function playCrossoverVideo() {
+    setVideo({status: "loading"});
+    try {
+      const response = await fetch(`${apiBase}/v1/web/exercises/crossover-arm-stretch/video`, {signal: AbortSignal.timeout(15000)});
+      if (!response.ok) throw new Error("Video unavailable");
+      const data: unknown = await response.json();
+      if (typeof data !== "object" || data === null || !("url" in data) || typeof data.url !== "string") throw new Error("Invalid video URL");
+      setVideo({status: "ready", url: data.url});
+    } catch { setVideo({status: "error"}); }
+  }
+  if (video) return <main className="video-screen">
+    <h1 className="video-heading">Crossover Arm Stretch</h1>
+    <div className="video-content">
+      {video.status === "loading" && <p role="status">Loading video…</p>}
+      {video.status === "error" && <div role="alert"><p>Could not load the video.</p><button type="button" onClick={() => void playCrossoverVideo()}>Try again</button></div>}
+      {video.status === "ready" && <video className="exercise-video" src={video.url} controls autoPlay playsInline aria-label="Crossover Arm Stretch video" />}
+    </div>
+    <div className="video-actions"><button className="assessment-button video-back" type="button">Back</button><button className="assessment-button primary" type="button">Continue</button></div>
+  </main>;
   return (
     <main className="assessment">
       <div className="assessment-content">
@@ -130,6 +151,7 @@ export default function App() {
             }}
             restart={restart}
             back={back}
+            playCrossoverVideo={() => { void playCrossoverVideo(); }}
             loadPlan={() => {
               void assessment.loadPlan();
             }}

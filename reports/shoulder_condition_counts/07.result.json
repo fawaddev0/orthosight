@@ -1,0 +1,127 @@
+{
+  "condition": "glenohumeral instability",
+  "status": "insufficient_evidence",
+  "exercise_count": 0,
+  "plan": {
+    "condition_id": "4870",
+    "status": "insufficient_evidence",
+    "exercises": [],
+    "precautions": []
+  },
+  "raw_schema_valid": true,
+  "latency_seconds": 11.724,
+  "events": [
+    {
+      "event": "rag_evidence_selected",
+      "condition_id": "4870",
+      "diagnosis_title": "Home Exercise Plan: Anterior, Posterior & Multidirectional Shoulder Stability",
+      "retrieved_section_count": 12,
+      "conservative_section_count": 2,
+      "selected_section_count": 2,
+      "selected_sections": [
+        {
+          "section_id": "Kisner|p551|1260",
+          "book": "Kisner",
+          "page_start": 551,
+          "page_end": 551,
+          "score": 0.1733,
+          "text_chars": 1200
+        },
+        {
+          "section_id": "Kisner|p550|1255",
+          "book": "Kisner",
+          "page_start": 550,
+          "page_end": 550,
+          "score": 0.0035,
+          "text_chars": 1013
+        }
+      ]
+    },
+    {
+      "event": "rag_generation_payload_summary",
+      "condition_id": "4870",
+      "diagnosis": {
+        "id": "4870",
+        "title": "Home Exercise Plan: Anterior, Posterior & Multidirectional Shoulder Stability"
+      },
+      "payload_fields": [
+        "diagnosis",
+        "patient_history",
+        "questionnaire",
+        "evidence"
+      ],
+      "patient_history_chars": 1376,
+      "questionnaire_answer_count": 38,
+      "questionnaire_ids": [
+        "200",
+        "210",
+        "2440:1",
+        "2440:2",
+        "2440:3",
+        "2440:4",
+        "2440:5",
+        "2440:6",
+        "2440:7",
+        "2440:8",
+        "2440:9",
+        "2440:10",
+        "2440:11",
+        "2440:12",
+        "2440:13",
+        "2440:14",
+        "2440:15",
+        "2440:16",
+        "3000",
+        "3300",
+        "3400",
+        "3420",
+        "3430",
+        "3500",
+        "3510",
+        "3520",
+        "4700:1",
+        "4700:2",
+        "4700:3",
+        "4700:4",
+        "4700:5",
+        "4700:6",
+        "4700:7",
+        "4700:8",
+        "4700:9",
+        "4700:10",
+        "4700:11",
+        "4710"
+      ],
+      "evidence_section_count": 2,
+      "evidence_sections": [
+        {
+          "section_id": "Kisner|p551|1260",
+          "book": "Kisner",
+          "page_start": 551,
+          "page_end": 551,
+          "text_chars": 1200
+        },
+        {
+          "section_id": "Kisner|p550|1255",
+          "book": "Kisner",
+          "page_start": 550,
+          "page_end": 550,
+          "text_chars": 1013
+        }
+      ],
+      "prompt_chars": 9292,
+      "prompt_tokens": 10793
+    },
+    {
+      "event": "rag_plan_completed",
+      "condition_id": "4870",
+      "status": "insufficient_evidence",
+      "reason": "no_source_verified_exercises",
+      "proposal_count": 0,
+      "rejected_proposal_count": 0,
+      "rejection_reasons": {},
+      "duplicate_proposal_count": 0,
+      "exercise_count": 0
+    }
+  ]
+}

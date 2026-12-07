@@ -1,3 +1,5 @@
+> Superseded: these evaluation cases use summary-based synthetic context, not complete decision-tree answer paths. They do not validate the corrected application input mapping and must not be reused as a passing benchmark.
+
 # Exercise test set audit
 
 ## Result: pass, with limitations

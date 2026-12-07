@@ -493,7 +493,7 @@ def test_phase_goes_to_generation_not_retrieval(monkeypatch: pytest.MonkeyPatch)
     generator = _Generator({"exercises": []})
     response_generator.generate_plan(request, generator=generator)
     assert seen == ["Rotator cuff tendinopathy"]
-    assert '"rehab_phase": "controlled_motion"' in generator.prompt
+    assert json.loads(generator.prompt)['rehab_phase'] == 'controlled_motion'
 
 def test_plan_returns_only_source_supported_precautions() -> None:
     hit = _exercise_hit()
@@ -621,3 +621,13 @@ def test_retrieve_accepts_new_textbook_and_unlisted_condition() -> None:
     )])
     hits = retrieve('Glenohumeral osteoarthritis', client=client, embedder=_QueryEmbedder(), reranker=_Reranker())
     assert [hit.section.book for hit in hits] == ['New Textbook']
+
+
+def test_serialized_screening_remains_structured_in_generation_prompt() -> None:
+    from rag.response_generator import _prompt
+
+    history = [{'question_id': '0200:age', 'question': 'Age?', 'answer': '40–60'}]
+    request = _answer_request().model_copy(update={'patient_history': json.dumps(history)})
+    payload = json.loads(_prompt(request, [_exercise_hit()]))
+    assert payload['patient_history'] == history
+    assert payload['questionnaire'] == [record.model_dump() for record in request.questionnaire]

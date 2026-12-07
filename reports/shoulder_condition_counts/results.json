@@ -1,0 +1,1225 @@
+[
+  {
+    "condition": "frozen shoulder",
+    "status": "ready",
+    "exercise_count": 1,
+    "plan": {
+      "condition_id": "4810",
+      "status": "ready",
+      "exercises": [
+        {
+          "name": "Pendulum exercises",
+          "sets": null,
+          "reps": null,
+          "instructions": "",
+          "source_section_id": "Kisner|p520|1170",
+          "source_book": "Kisner",
+          "source_page_start": 520,
+          "source_page_end": 520,
+          "evidence_quote": "Pendulum exercises can also be used for joint stretching by adding a cuff weight to the wrist or a weight to the hand to cause a grade III joint distraction force (see Fig. 17.22)."
+        }
+      ],
+      "precautions": [
+        {
+          "text": "If there is progressive loss of range of motion as the result of stretching, do not continue to stretch.",
+          "source_section_id": "Kisner|p335|732",
+          "source_book": "Kisner",
+          "source_page_start": 335,
+          "source_page_end": 336,
+          "evidence_quote": "Precaution: If there is progressive loss of range of motion as the result of stretching, do not continue to stretch."
+        },
+        {
+          "text": "Do not perform exercises that increase your pain during or after the exercise.",
+          "source_section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "source_book": "UCSF Adhesive Capsulitis",
+          "source_page_start": 2,
+          "source_page_end": 3,
+          "evidence_quote": "Precaution (UCSF, page 3): Do not perform exercises that increase your pain during or after the exercise."
+        }
+      ]
+    },
+    "raw_schema_valid": true,
+    "latency_seconds": 12.451,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4810",
+        "diagnosis_title": "Home Exercise Plan: Frozen Shoulder",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 11,
+        "selected_section_count": 4,
+        "selected_sections": [
+          {
+            "section_id": "Kisner|p520|1170",
+            "book": "Kisner",
+            "page_start": 520,
+            "page_end": 520,
+            "score": 0.2323,
+            "text_chars": 2193
+          },
+          {
+            "section_id": "Kisner|p335|732",
+            "book": "Kisner",
+            "page_start": 335,
+            "page_end": 336,
+            "score": 0.0028,
+            "text_chars": 1832
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "score": 0.0016,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "score": 0.3927,
+            "text_chars": 469
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4810",
+        "diagnosis": {
+          "id": "4810",
+          "title": "Home Exercise Plan: Frozen Shoulder"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1359,
+        "questionnaire_answer_count": 34,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2410:1",
+          "2410:2",
+          "2410:3",
+          "2410:4",
+          "2410:5",
+          "2410:6",
+          "2410:7",
+          "2410:8",
+          "2410:9",
+          "2410:10",
+          "2410:11",
+          "2410:12",
+          "2410:13",
+          "2410:14",
+          "2410:15",
+          "2410:16",
+          "3000",
+          "3100",
+          "3200",
+          "3210",
+          "4100:1",
+          "4100:2",
+          "4100:3",
+          "4100:4",
+          "4100:5",
+          "4100:6",
+          "4100:7",
+          "4100:8",
+          "4100:9",
+          "4100:10",
+          "4100:11",
+          "4110"
+        ],
+        "evidence_section_count": 4,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner|p520|1170",
+            "book": "Kisner",
+            "page_start": 520,
+            "page_end": 520,
+            "text_chars": 2193
+          },
+          {
+            "section_id": "Kisner|p335|732",
+            "book": "Kisner",
+            "page_start": 335,
+            "page_end": 336,
+            "text_chars": 1832
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "text_chars": 469
+          }
+        ],
+        "prompt_chars": 12203,
+        "prompt_tokens": 13711
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4810",
+        "status": "ready",
+        "proposal_count": 2,
+        "rejected_proposal_count": 1,
+        "rejection_reasons": {
+          "dosage_not_in_quote": 1
+        },
+        "dropped_instruction_count": 0,
+        "duplicate_proposal_count": 0,
+        "exercise_count": 1
+      }
+    ]
+  },
+  {
+    "condition": "rotator cuff",
+    "status": "ready",
+    "exercise_count": 1,
+    "plan": {
+      "condition_id": "4820",
+      "status": "ready",
+      "exercises": [
+        {
+          "name": "Pendulum exercises",
+          "sets": null,
+          "reps": null,
+          "instructions": "",
+          "source_section_id": "Kisner|p535|1213",
+          "source_book": "Kisner",
+          "source_page_start": 535,
+          "source_page_end": 535,
+          "evidence_quote": "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions (see Fig. 17.22 in the section on exercise)."
+        }
+      ],
+      "precautions": [
+        {
+          "text": "Do not perform exercises that increase your pain during or after the exercise.",
+          "source_section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "source_book": "UCSF Adhesive Capsulitis",
+          "source_page_start": 2,
+          "source_page_end": 3,
+          "evidence_quote": "Precaution (UCSF, page 3): Do not perform exercises that increase your pain during or after the exercise."
+        }
+      ]
+    },
+    "raw_schema_valid": true,
+    "latency_seconds": 20.782,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4820",
+        "diagnosis_title": "Home Exercise Plan: Tendon Strain / Pinching",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 5,
+        "selected_section_count": 4,
+        "selected_sections": [
+          {
+            "section_id": "Kisner|p535|1213",
+            "book": "Kisner",
+            "page_start": 535,
+            "page_end": 535,
+            "score": 0.1746,
+            "text_chars": 2118
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "score": 0.0031,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "score": 0.0485,
+            "text_chars": 469
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 3,
+            "page_end": 3,
+            "score": 0.0184,
+            "text_chars": 423
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4820",
+        "diagnosis": {
+          "id": "4820",
+          "title": "Home Exercise Plan: Tendon Strain / Pinching"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1349,
+        "questionnaire_answer_count": 34,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2420:1",
+          "2420:2",
+          "2420:3",
+          "2420:4",
+          "2420:5",
+          "2420:6",
+          "2420:7",
+          "2420:8",
+          "2420:9",
+          "2420:10",
+          "2420:11",
+          "2420:12",
+          "2420:13",
+          "2420:14",
+          "2420:15",
+          "2420:16",
+          "3000",
+          "3300",
+          "3400",
+          "3410",
+          "4200:1",
+          "4200:2",
+          "4200:3",
+          "4200:4",
+          "4200:5",
+          "4200:6",
+          "4200:7",
+          "4200:8",
+          "4200:9",
+          "4200:10",
+          "4200:11",
+          "4210"
+        ],
+        "evidence_section_count": 4,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner|p535|1213",
+            "book": "Kisner",
+            "page_start": 535,
+            "page_end": 535,
+            "text_chars": 2118
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "text_chars": 469
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 3,
+            "page_end": 3,
+            "text_chars": 423
+          }
+        ],
+        "prompt_chars": 10632,
+        "prompt_tokens": 12140
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4820",
+        "status": "ready",
+        "proposal_count": 3,
+        "rejected_proposal_count": 2,
+        "rejection_reasons": {
+          "dosage_not_in_quote": 2
+        },
+        "dropped_instruction_count": 0,
+        "duplicate_proposal_count": 0,
+        "exercise_count": 1
+      }
+    ]
+  },
+  {
+    "condition": "AC joint",
+    "status": "ready",
+    "exercise_count": 3,
+    "plan": {
+      "condition_id": "4840",
+      "status": "ready",
+      "exercises": [
+        {
+          "name": "Active ROM",
+          "sets": null,
+          "reps": null,
+          "instructions": "",
+          "source_section_id": "Kisner|p344|749",
+          "source_book": "Kisner",
+          "source_page_start": 344,
+          "source_page_end": 344,
+          "evidence_quote": "2. Active ROM Joint-play mobilization techniques."
+        },
+        {
+          "name": "Low-intensity resistance exercises",
+          "sets": null,
+          "reps": null,
+          "instructions": "",
+          "source_section_id": "Kisner|p344|749",
+          "source_book": "Kisner",
+          "source_page_start": 344,
+          "source_page_end": 344,
+          "evidence_quote": "5. Low-intensity resistance exercises and muscle repetitions."
+        },
+        {
+          "name": "Balance training activities",
+          "sets": null,
+          "reps": null,
+          "instructions": "",
+          "source_section_id": "Kisner|p344|749",
+          "source_book": "Kisner",
+          "source_page_start": 344,
+          "source_page_end": 344,
+          "evidence_quote": "6. Balance training activities."
+        }
+      ],
+      "precautions": [
+        {
+          "text": "The patient with OA or RA should be cautioned to alternate activity with rest.",
+          "source_section_id": "Kisner|p724|1682",
+          "source_book": "Kisner",
+          "source_page_start": 724,
+          "source_page_end": 724,
+          "evidence_quote": "The patient with OA or RA should be cautioned to alternate activity with rest."
+        },
+        {
+          "text": "Do not stretch swollen joints or apply heavy resistance exercise that cause joint stress.",
+          "source_section_id": "Kisner|p341|743",
+          "source_book": "Kisner",
+          "source_page_start": 341,
+          "source_page_end": 341,
+          "evidence_quote": "Contraindications: Do not stretch swollen joints or apply heavy resistance exercise that cause joint stress."
+        }
+      ]
+    },
+    "raw_schema_valid": true,
+    "latency_seconds": 10.556,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4840",
+        "diagnosis_title": "Home Exercise Plan: AC Joint Strain / Wear",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 10,
+        "selected_section_count": 4,
+        "selected_sections": [
+          {
+            "section_id": "Kisner|p724|1682",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 724,
+            "score": 0.1978,
+            "text_chars": 2067
+          },
+          {
+            "section_id": "Kisner|p344|749",
+            "book": "Kisner",
+            "page_start": 344,
+            "page_end": 344,
+            "score": 0.1209,
+            "text_chars": 2189
+          },
+          {
+            "section_id": "Kisner|p341|743",
+            "book": "Kisner",
+            "page_start": 341,
+            "page_end": 341,
+            "score": 0.1037,
+            "text_chars": 2183
+          },
+          {
+            "section_id": "Kisner|p724|1683",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 725,
+            "score": 0.0405,
+            "text_chars": 2015
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4840",
+        "diagnosis": {
+          "id": "4840",
+          "title": "Home Exercise Plan: AC Joint Strain / Wear"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1347,
+        "questionnaire_answer_count": 34,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2420:1",
+          "2420:2",
+          "2420:3",
+          "2420:4",
+          "2420:5",
+          "2420:6",
+          "2420:7",
+          "2420:8",
+          "2420:9",
+          "2420:10",
+          "2420:11",
+          "2420:12",
+          "2420:13",
+          "2420:14",
+          "2420:15",
+          "2420:16",
+          "3000",
+          "3300",
+          "3400",
+          "3500",
+          "4500:1",
+          "4500:2",
+          "4500:3",
+          "4500:4",
+          "4500:5",
+          "4500:6",
+          "4500:7",
+          "4500:8",
+          "4500:9",
+          "4500:10",
+          "4500:11",
+          "4510"
+        ],
+        "evidence_section_count": 4,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner|p724|1682",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 724,
+            "text_chars": 2067
+          },
+          {
+            "section_id": "Kisner|p344|749",
+            "book": "Kisner",
+            "page_start": 344,
+            "page_end": 344,
+            "text_chars": 2189
+          },
+          {
+            "section_id": "Kisner|p341|743",
+            "book": "Kisner",
+            "page_start": 341,
+            "page_end": 341,
+            "text_chars": 2183
+          },
+          {
+            "section_id": "Kisner|p724|1683",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 725,
+            "text_chars": 2015
+          }
+        ],
+        "prompt_chars": 15400,
+        "prompt_tokens": 16921
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4840",
+        "status": "ready",
+        "proposal_count": 3,
+        "rejected_proposal_count": 0,
+        "rejection_reasons": {},
+        "dropped_instruction_count": 0,
+        "duplicate_proposal_count": 0,
+        "exercise_count": 3
+      }
+    ]
+  },
+  {
+    "condition": "glenohumeral OA",
+    "status": "ready",
+    "exercise_count": 4,
+    "plan": {
+      "condition_id": "4850",
+      "status": "ready",
+      "exercises": [
+        {
+          "name": "Pendulum exercises",
+          "sets": null,
+          "reps": null,
+          "instructions": "",
+          "source_section_id": "Kisner Ch16-17|p491|118",
+          "source_book": "Kisner Ch16-17",
+          "source_page_start": 491,
+          "source_page_end": 492,
+          "evidence_quote": "Pendulum exercises can also be used for joint stretching by adding a cuff weight to the wrist or a weight to the hand to cause a grade III joint distraction force (see Fig. 17.22)."
+        },
+        {
+          "name": "CAUDAL GLIDE",
+          "sets": null,
+          "reps": null,
+          "instructions": "Sitting on a firm surface and grasping the fingers under the edge. The patient then leans the trunk away from the stabilized arm (Fig. 17.8).",
+          "source_section_id": "Kisner Ch16-17|p491|118",
+          "source_book": "Kisner Ch16-17",
+          "source_page_start": 491,
+          "source_page_end": 492,
+          "evidence_quote": "• CAUDAL GLIDE. Patient position and procedure: Sitting on a firm surface and grasping the fingers under the edge. The patient then leans the trunk away from the stabilized arm (Fig. 17.8)."
+        },
+        {
+          "name": "ANTERIOR GLIDE",
+          "sets": null,
+          "reps": null,
+          "instructions": "Sitting with both arms behind the body or lying supine supported on a solid surface. The patient then leans the body weight between the arms (Fig. 17.9).",
+          "source_section_id": "Kisner Ch16-17|p491|118",
+          "source_book": "Kisner Ch16-17",
+          "source_page_start": 491,
+          "source_page_end": 492,
+          "evidence_quote": "• ANTERIOR GLIDE. Patient position and procedure: Sitting with both arms behind the body or lying supine supported on a solid surface. The patient then leans the body weight between the arms (Fig. 17.9)."
+        },
+        {
+          "name": "POSTERIOR GLIDE",
+          "sets": null,
+          "reps": null,
+          "instructions": "Prone, propped up on both elbows. The body weight shifts downward between the arms (Fig. 17.10).",
+          "source_section_id": "Kisner Ch16-17|p491|118",
+          "source_book": "Kisner Ch16-17",
+          "source_page_start": 491,
+          "source_page_end": 492,
+          "evidence_quote": "• POSTERIOR GLIDE. Patient position and procedure: Prone, propped up on both elbows. The body weight shifts downward between the arms (Fig. 17.10)."
+        }
+      ],
+      "precautions": []
+    },
+    "raw_schema_valid": true,
+    "latency_seconds": 21.186,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4850",
+        "diagnosis_title": "Home Exercise Plan: Shoulder Joint Wear (Osteoarthritis)",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 6,
+        "selected_section_count": 4,
+        "selected_sections": [
+          {
+            "section_id": "Kisner Ch16-17|p491|118",
+            "book": "Kisner Ch16-17",
+            "page_start": 491,
+            "page_end": 492,
+            "score": 0.3813,
+            "text_chars": 1852
+          },
+          {
+            "section_id": "Kisner|p344|749",
+            "book": "Kisner",
+            "page_start": 344,
+            "page_end": 344,
+            "score": 0.122,
+            "text_chars": 2189
+          },
+          {
+            "section_id": "Kisner|p724|1683",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 725,
+            "score": 0.0368,
+            "text_chars": 2015
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "score": 0.013,
+            "text_chars": 779
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4850",
+        "diagnosis": {
+          "id": "4850",
+          "title": "Home Exercise Plan: Shoulder Joint Wear (Osteoarthritis)"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1349,
+        "questionnaire_answer_count": 34,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2420:1",
+          "2420:2",
+          "2420:3",
+          "2420:4",
+          "2420:5",
+          "2420:6",
+          "2420:7",
+          "2420:8",
+          "2420:9",
+          "2420:10",
+          "2420:11",
+          "2420:12",
+          "2420:13",
+          "2420:14",
+          "2420:15",
+          "2420:16",
+          "3000",
+          "3100",
+          "3200",
+          "3210",
+          "4750:1",
+          "4750:2",
+          "4750:3",
+          "4750:4",
+          "4750:5",
+          "4750:6",
+          "4750:7",
+          "4750:8",
+          "4750:9",
+          "4750:10",
+          "4750:11",
+          "4760"
+        ],
+        "evidence_section_count": 4,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner Ch16-17|p491|118",
+            "book": "Kisner Ch16-17",
+            "page_start": 491,
+            "page_end": 492,
+            "text_chars": 1852
+          },
+          {
+            "section_id": "Kisner|p344|749",
+            "book": "Kisner",
+            "page_start": 344,
+            "page_end": 344,
+            "text_chars": 2189
+          },
+          {
+            "section_id": "Kisner|p724|1683",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 725,
+            "text_chars": 2015
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "text_chars": 779
+          }
+        ],
+        "prompt_chars": 13889,
+        "prompt_tokens": 15412
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4850",
+        "status": "ready",
+        "proposal_count": 4,
+        "rejected_proposal_count": 0,
+        "rejection_reasons": {},
+        "dropped_instruction_count": 0,
+        "duplicate_proposal_count": 0,
+        "exercise_count": 4
+      }
+    ]
+  },
+  {
+    "condition": "biceps tendinopathy",
+    "status": "ready",
+    "exercise_count": 1,
+    "plan": {
+      "condition_id": "4820",
+      "status": "ready",
+      "exercises": [
+        {
+          "name": "Pendulum exercises",
+          "sets": null,
+          "reps": null,
+          "instructions": "",
+          "source_section_id": "Kisner|p535|1213",
+          "source_book": "Kisner",
+          "source_page_start": 535,
+          "source_page_end": 535,
+          "evidence_quote": "Pendulum exercises without weights can be used to cause pain-inhibiting grade II joint distraction and oscillation motions (see Fig. 17.22 in the section on exercise)."
+        }
+      ],
+      "precautions": [
+        {
+          "text": "Do not perform exercises that increase your pain during or after the exercise.",
+          "source_section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "source_book": "UCSF Adhesive Capsulitis",
+          "source_page_start": 2,
+          "source_page_end": 3,
+          "evidence_quote": "Precaution (UCSF, page 3): Do not perform exercises that increase your pain during or after the exercise."
+        }
+      ]
+    },
+    "raw_schema_valid": true,
+    "latency_seconds": 20.787,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4820",
+        "diagnosis_title": "Home Exercise Plan: Tendon Strain / Pinching",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 5,
+        "selected_section_count": 4,
+        "selected_sections": [
+          {
+            "section_id": "Kisner|p535|1213",
+            "book": "Kisner",
+            "page_start": 535,
+            "page_end": 535,
+            "score": 0.1746,
+            "text_chars": 2118
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "score": 0.0031,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "score": 0.0485,
+            "text_chars": 469
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 3,
+            "page_end": 3,
+            "score": 0.0184,
+            "text_chars": 423
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4820",
+        "diagnosis": {
+          "id": "4820",
+          "title": "Home Exercise Plan: Tendon Strain / Pinching"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1349,
+        "questionnaire_answer_count": 36,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2420:1",
+          "2420:2",
+          "2420:3",
+          "2420:4",
+          "2420:5",
+          "2420:6",
+          "2420:7",
+          "2420:8",
+          "2420:9",
+          "2420:10",
+          "2420:11",
+          "2420:12",
+          "2420:13",
+          "2420:14",
+          "2420:15",
+          "2420:16",
+          "3000",
+          "3300",
+          "3400",
+          "3420",
+          "3430",
+          "3435",
+          "4200:1",
+          "4200:2",
+          "4200:3",
+          "4200:4",
+          "4200:5",
+          "4200:6",
+          "4200:7",
+          "4200:8",
+          "4200:9",
+          "4200:10",
+          "4200:11",
+          "4210"
+        ],
+        "evidence_section_count": 4,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner|p535|1213",
+            "book": "Kisner",
+            "page_start": 535,
+            "page_end": 535,
+            "text_chars": 2118
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "text_chars": 469
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 3,
+            "page_end": 3,
+            "text_chars": 423
+          }
+        ],
+        "prompt_chars": 10783,
+        "prompt_tokens": 12291
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4820",
+        "status": "ready",
+        "proposal_count": 3,
+        "rejected_proposal_count": 2,
+        "rejection_reasons": {
+          "dosage_not_in_quote": 2
+        },
+        "dropped_instruction_count": 0,
+        "duplicate_proposal_count": 0,
+        "exercise_count": 1
+      }
+    ]
+  },
+  {
+    "condition": "SLAP tear",
+    "status": "insufficient_evidence",
+    "exercise_count": 0,
+    "plan": {
+      "condition_id": "4860",
+      "status": "insufficient_evidence",
+      "exercises": [],
+      "precautions": []
+    },
+    "raw_schema_valid": true,
+    "latency_seconds": 3.746,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4860",
+        "diagnosis_title": "Home Exercise Plan: Deep Cushion (SLAP / Labral) Irritation",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 6,
+        "selected_section_count": 4,
+        "selected_sections": [
+          {
+            "section_id": "Kisner|p402|874",
+            "book": "Kisner",
+            "page_start": 402,
+            "page_end": 402,
+            "score": 0.0955,
+            "text_chars": 2194
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "score": 0.001,
+            "text_chars": 779
+          },
+          {
+            "section_id": "Kisner|p335|732",
+            "book": "Kisner",
+            "page_start": 335,
+            "page_end": 336,
+            "score": 0.0008,
+            "text_chars": 1832
+          },
+          {
+            "section_id": "Kisner|p701|1632",
+            "book": "Kisner",
+            "page_start": 701,
+            "page_end": 701,
+            "score": 0.0004,
+            "text_chars": 260
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4860",
+        "diagnosis": {
+          "id": "4860",
+          "title": "Home Exercise Plan: Deep Cushion (SLAP / Labral) Irritation"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1349,
+        "questionnaire_answer_count": 37,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2420:1",
+          "2420:2",
+          "2420:3",
+          "2420:4",
+          "2420:5",
+          "2420:6",
+          "2420:7",
+          "2420:8",
+          "2420:9",
+          "2420:10",
+          "2420:11",
+          "2420:12",
+          "2420:13",
+          "2420:14",
+          "2420:15",
+          "2420:16",
+          "3000",
+          "3300",
+          "3400",
+          "3420",
+          "3430",
+          "3500",
+          "3510",
+          "4600:1",
+          "4600:2",
+          "4600:3",
+          "4600:4",
+          "4600:5",
+          "4600:6",
+          "4600:7",
+          "4600:8",
+          "4600:9",
+          "4600:10",
+          "4600:11",
+          "4610"
+        ],
+        "evidence_section_count": 4,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner|p402|874",
+            "book": "Kisner",
+            "page_start": 402,
+            "page_end": 402,
+            "text_chars": 2194
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "text_chars": 779
+          },
+          {
+            "section_id": "Kisner|p335|732",
+            "book": "Kisner",
+            "page_start": 335,
+            "page_end": 336,
+            "text_chars": 1832
+          },
+          {
+            "section_id": "Kisner|p701|1632",
+            "book": "Kisner",
+            "page_start": 701,
+            "page_end": 701,
+            "text_chars": 260
+          }
+        ],
+        "prompt_chars": 12330,
+        "prompt_tokens": 13859
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4860",
+        "status": "insufficient_evidence",
+        "reason": "no_source_verified_exercises",
+        "proposal_count": 0,
+        "rejected_proposal_count": 0,
+        "rejection_reasons": {},
+        "duplicate_proposal_count": 0,
+        "exercise_count": 0
+      }
+    ]
+  },
+  {
+    "condition": "glenohumeral instability",
+    "status": "insufficient_evidence",
+    "exercise_count": 0,
+    "plan": {
+      "condition_id": "4870",
+      "status": "insufficient_evidence",
+      "exercises": [],
+      "precautions": []
+    },
+    "raw_schema_valid": true,
+    "latency_seconds": 11.724,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4870",
+        "diagnosis_title": "Home Exercise Plan: Anterior, Posterior & Multidirectional Shoulder Stability",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 2,
+        "selected_section_count": 2,
+        "selected_sections": [
+          {
+            "section_id": "Kisner|p551|1260",
+            "book": "Kisner",
+            "page_start": 551,
+            "page_end": 551,
+            "score": 0.1733,
+            "text_chars": 1200
+          },
+          {
+            "section_id": "Kisner|p550|1255",
+            "book": "Kisner",
+            "page_start": 550,
+            "page_end": 550,
+            "score": 0.0035,
+            "text_chars": 1013
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4870",
+        "diagnosis": {
+          "id": "4870",
+          "title": "Home Exercise Plan: Anterior, Posterior & Multidirectional Shoulder Stability"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1376,
+        "questionnaire_answer_count": 38,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2440:1",
+          "2440:2",
+          "2440:3",
+          "2440:4",
+          "2440:5",
+          "2440:6",
+          "2440:7",
+          "2440:8",
+          "2440:9",
+          "2440:10",
+          "2440:11",
+          "2440:12",
+          "2440:13",
+          "2440:14",
+          "2440:15",
+          "2440:16",
+          "3000",
+          "3300",
+          "3400",
+          "3420",
+          "3430",
+          "3500",
+          "3510",
+          "3520",
+          "4700:1",
+          "4700:2",
+          "4700:3",
+          "4700:4",
+          "4700:5",
+          "4700:6",
+          "4700:7",
+          "4700:8",
+          "4700:9",
+          "4700:10",
+          "4700:11",
+          "4710"
+        ],
+        "evidence_section_count": 2,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner|p551|1260",
+            "book": "Kisner",
+            "page_start": 551,
+            "page_end": 551,
+            "text_chars": 1200
+          },
+          {
+            "section_id": "Kisner|p550|1255",
+            "book": "Kisner",
+            "page_start": 550,
+            "page_end": 550,
+            "text_chars": 1013
+          }
+        ],
+        "prompt_chars": 9292,
+        "prompt_tokens": 10793
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4870",
+        "status": "insufficient_evidence",
+        "reason": "no_source_verified_exercises",
+        "proposal_count": 0,
+        "rejected_proposal_count": 0,
+        "rejection_reasons": {},
+        "duplicate_proposal_count": 0,
+        "exercise_count": 0
+      }
+    ]
+  }
+]

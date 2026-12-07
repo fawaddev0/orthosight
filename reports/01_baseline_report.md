@@ -1,3 +1,5 @@
+> Superseded: these evaluation cases use summary-based synthetic context, not complete decision-tree answer paths. They do not validate the corrected application input mapping and must not be reused as a passing benchmark.
+
 # Baseline exercise RAG evaluation
 
 Cases: 14. Collection points: 8242. Dataset SHA-256: `021d5ffa7bfa955768c68e0e9f9be9e991bf69873e733f54e87f3f68000bf472`.

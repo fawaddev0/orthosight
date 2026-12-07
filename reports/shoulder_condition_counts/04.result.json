@@ -1,0 +1,198 @@
+{
+  "condition": "glenohumeral OA",
+  "status": "ready",
+  "exercise_count": 4,
+  "plan": {
+    "condition_id": "4850",
+    "status": "ready",
+    "exercises": [
+      {
+        "name": "Pendulum exercises",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "Kisner Ch16-17|p491|118",
+        "source_book": "Kisner Ch16-17",
+        "source_page_start": 491,
+        "source_page_end": 492,
+        "evidence_quote": "Pendulum exercises can also be used for joint stretching by adding a cuff weight to the wrist or a weight to the hand to cause a grade III joint distraction force (see Fig. 17.22)."
+      },
+      {
+        "name": "CAUDAL GLIDE",
+        "sets": null,
+        "reps": null,
+        "instructions": "Sitting on a firm surface and grasping the fingers under the edge. The patient then leans the trunk away from the stabilized arm (Fig. 17.8).",
+        "source_section_id": "Kisner Ch16-17|p491|118",
+        "source_book": "Kisner Ch16-17",
+        "source_page_start": 491,
+        "source_page_end": 492,
+        "evidence_quote": "• CAUDAL GLIDE. Patient position and procedure: Sitting on a firm surface and grasping the fingers under the edge. The patient then leans the trunk away from the stabilized arm (Fig. 17.8)."
+      },
+      {
+        "name": "ANTERIOR GLIDE",
+        "sets": null,
+        "reps": null,
+        "instructions": "Sitting with both arms behind the body or lying supine supported on a solid surface. The patient then leans the body weight between the arms (Fig. 17.9).",
+        "source_section_id": "Kisner Ch16-17|p491|118",
+        "source_book": "Kisner Ch16-17",
+        "source_page_start": 491,
+        "source_page_end": 492,
+        "evidence_quote": "• ANTERIOR GLIDE. Patient position and procedure: Sitting with both arms behind the body or lying supine supported on a solid surface. The patient then leans the body weight between the arms (Fig. 17.9)."
+      },
+      {
+        "name": "POSTERIOR GLIDE",
+        "sets": null,
+        "reps": null,
+        "instructions": "Prone, propped up on both elbows. The body weight shifts downward between the arms (Fig. 17.10).",
+        "source_section_id": "Kisner Ch16-17|p491|118",
+        "source_book": "Kisner Ch16-17",
+        "source_page_start": 491,
+        "source_page_end": 492,
+        "evidence_quote": "• POSTERIOR GLIDE. Patient position and procedure: Prone, propped up on both elbows. The body weight shifts downward between the arms (Fig. 17.10)."
+      }
+    ],
+    "precautions": []
+  },
+  "raw_schema_valid": true,
+  "latency_seconds": 21.186,
+  "events": [
+    {
+      "event": "rag_evidence_selected",
+      "condition_id": "4850",
+      "diagnosis_title": "Home Exercise Plan: Shoulder Joint Wear (Osteoarthritis)",
+      "retrieved_section_count": 12,
+      "conservative_section_count": 6,
+      "selected_section_count": 4,
+      "selected_sections": [
+        {
+          "section_id": "Kisner Ch16-17|p491|118",
+          "book": "Kisner Ch16-17",
+          "page_start": 491,
+          "page_end": 492,
+          "score": 0.3813,
+          "text_chars": 1852
+        },
+        {
+          "section_id": "Kisner|p344|749",
+          "book": "Kisner",
+          "page_start": 344,
+          "page_end": 344,
+          "score": 0.122,
+          "text_chars": 2189
+        },
+        {
+          "section_id": "Kisner|p724|1683",
+          "book": "Kisner",
+          "page_start": 724,
+          "page_end": 725,
+          "score": 0.0368,
+          "text_chars": 2015
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "score": 0.013,
+          "text_chars": 779
+        }
+      ]
+    },
+    {
+      "event": "rag_generation_payload_summary",
+      "condition_id": "4850",
+      "diagnosis": {
+        "id": "4850",
+        "title": "Home Exercise Plan: Shoulder Joint Wear (Osteoarthritis)"
+      },
+      "payload_fields": [
+        "diagnosis",
+        "patient_history",
+        "questionnaire",
+        "evidence"
+      ],
+      "patient_history_chars": 1349,
+      "questionnaire_answer_count": 34,
+      "questionnaire_ids": [
+        "200",
+        "210",
+        "2420:1",
+        "2420:2",
+        "2420:3",
+        "2420:4",
+        "2420:5",
+        "2420:6",
+        "2420:7",
+        "2420:8",
+        "2420:9",
+        "2420:10",
+        "2420:11",
+        "2420:12",
+        "2420:13",
+        "2420:14",
+        "2420:15",
+        "2420:16",
+        "3000",
+        "3100",
+        "3200",
+        "3210",
+        "4750:1",
+        "4750:2",
+        "4750:3",
+        "4750:4",
+        "4750:5",
+        "4750:6",
+        "4750:7",
+        "4750:8",
+        "4750:9",
+        "4750:10",
+        "4750:11",
+        "4760"
+      ],
+      "evidence_section_count": 4,
+      "evidence_sections": [
+        {
+          "section_id": "Kisner Ch16-17|p491|118",
+          "book": "Kisner Ch16-17",
+          "page_start": 491,
+          "page_end": 492,
+          "text_chars": 1852
+        },
+        {
+          "section_id": "Kisner|p344|749",
+          "book": "Kisner",
+          "page_start": 344,
+          "page_end": 344,
+          "text_chars": 2189
+        },
+        {
+          "section_id": "Kisner|p724|1683",
+          "book": "Kisner",
+          "page_start": 724,
+          "page_end": 725,
+          "text_chars": 2015
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "text_chars": 779
+        }
+      ],
+      "prompt_chars": 13889,
+      "prompt_tokens": 15412
+    },
+    {
+      "event": "rag_plan_completed",
+      "condition_id": "4850",
+      "status": "ready",
+      "proposal_count": 4,
+      "rejected_proposal_count": 0,
+      "rejection_reasons": {},
+      "dropped_instruction_count": 0,
+      "duplicate_proposal_count": 0,
+      "exercise_count": 4
+    }
+  ]
+}

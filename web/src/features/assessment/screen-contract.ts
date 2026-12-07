@@ -22,5 +22,6 @@ export type ScreenProps = {
   restart: () => void;
   back: () => void;
   loadPlan: () => void;
+  playCrossoverVideo?: () => void;
   button: Button;
 };

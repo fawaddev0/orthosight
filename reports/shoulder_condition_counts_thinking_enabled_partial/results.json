@@ -1,0 +1,464 @@
+[
+  {
+    "condition": "frozen shoulder",
+    "status": "invalid_model_output",
+    "exercise_count": null,
+    "plan": {
+      "condition_id": "4810",
+      "status": "insufficient_evidence",
+      "exercises": [],
+      "precautions": []
+    },
+    "raw_schema_valid": false,
+    "latency_seconds": 93.395,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4810",
+        "diagnosis_title": "Home Exercise Plan: Frozen Shoulder",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 11,
+        "selected_section_count": 4,
+        "selected_sections": [
+          {
+            "section_id": "Kisner|p520|1170",
+            "book": "Kisner",
+            "page_start": 520,
+            "page_end": 520,
+            "score": 0.2323,
+            "text_chars": 2193
+          },
+          {
+            "section_id": "Kisner|p335|732",
+            "book": "Kisner",
+            "page_start": 335,
+            "page_end": 336,
+            "score": 0.0028,
+            "text_chars": 1832
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "score": 0.0016,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "score": 0.3927,
+            "text_chars": 469
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4810",
+        "diagnosis": {
+          "id": "4810",
+          "title": "Home Exercise Plan: Frozen Shoulder"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1359,
+        "questionnaire_answer_count": 34,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2410:1",
+          "2410:2",
+          "2410:3",
+          "2410:4",
+          "2410:5",
+          "2410:6",
+          "2410:7",
+          "2410:8",
+          "2410:9",
+          "2410:10",
+          "2410:11",
+          "2410:12",
+          "2410:13",
+          "2410:14",
+          "2410:15",
+          "2410:16",
+          "3000",
+          "3100",
+          "3200",
+          "3210",
+          "4100:1",
+          "4100:2",
+          "4100:3",
+          "4100:4",
+          "4100:5",
+          "4100:6",
+          "4100:7",
+          "4100:8",
+          "4100:9",
+          "4100:10",
+          "4100:11",
+          "4110"
+        ],
+        "evidence_section_count": 4,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner|p520|1170",
+            "book": "Kisner",
+            "page_start": 520,
+            "page_end": 520,
+            "text_chars": 2193
+          },
+          {
+            "section_id": "Kisner|p335|732",
+            "book": "Kisner",
+            "page_start": 335,
+            "page_end": 336,
+            "text_chars": 1832
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "text_chars": 469
+          }
+        ],
+        "prompt_chars": 12203,
+        "prompt_tokens": 13711
+      },
+      {
+        "event": "rag_generation_output_invalid",
+        "condition_id": "4810",
+        "error_type": "ValidationError"
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4810",
+        "status": "insufficient_evidence",
+        "reason": "invalid_gemini_output",
+        "exercise_count": 0
+      }
+    ]
+  },
+  {
+    "condition": "rotator cuff",
+    "status": "invalid_model_output",
+    "exercise_count": null,
+    "plan": {
+      "condition_id": "4820",
+      "status": "insufficient_evidence",
+      "exercises": [],
+      "precautions": []
+    },
+    "raw_schema_valid": false,
+    "latency_seconds": 119.292,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4820",
+        "diagnosis_title": "Home Exercise Plan: Tendon Strain / Pinching",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 5,
+        "selected_section_count": 4,
+        "selected_sections": [
+          {
+            "section_id": "Kisner|p535|1213",
+            "book": "Kisner",
+            "page_start": 535,
+            "page_end": 535,
+            "score": 0.1746,
+            "text_chars": 2118
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "score": 0.0031,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "score": 0.0485,
+            "text_chars": 469
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 3,
+            "page_end": 3,
+            "score": 0.0184,
+            "text_chars": 423
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4820",
+        "diagnosis": {
+          "id": "4820",
+          "title": "Home Exercise Plan: Tendon Strain / Pinching"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1349,
+        "questionnaire_answer_count": 34,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2420:1",
+          "2420:2",
+          "2420:3",
+          "2420:4",
+          "2420:5",
+          "2420:6",
+          "2420:7",
+          "2420:8",
+          "2420:9",
+          "2420:10",
+          "2420:11",
+          "2420:12",
+          "2420:13",
+          "2420:14",
+          "2420:15",
+          "2420:16",
+          "3000",
+          "3300",
+          "3400",
+          "3410",
+          "4200:1",
+          "4200:2",
+          "4200:3",
+          "4200:4",
+          "4200:5",
+          "4200:6",
+          "4200:7",
+          "4200:8",
+          "4200:9",
+          "4200:10",
+          "4200:11",
+          "4210"
+        ],
+        "evidence_section_count": 4,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner|p535|1213",
+            "book": "Kisner",
+            "page_start": 535,
+            "page_end": 535,
+            "text_chars": 2118
+          },
+          {
+            "section_id": "Kisner Ch16-17|p506|185",
+            "book": "Kisner Ch16-17",
+            "page_start": 506,
+            "page_end": 506,
+            "text_chars": 779
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 2,
+            "page_end": 3,
+            "text_chars": 469
+          },
+          {
+            "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+            "book": "UCSF Adhesive Capsulitis",
+            "page_start": 3,
+            "page_end": 3,
+            "text_chars": 423
+          }
+        ],
+        "prompt_chars": 10632,
+        "prompt_tokens": 12140
+      },
+      {
+        "event": "rag_generation_output_invalid",
+        "condition_id": "4820",
+        "error_type": "ValidationError"
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4820",
+        "status": "insufficient_evidence",
+        "reason": "invalid_gemini_output",
+        "exercise_count": 0
+      }
+    ]
+  },
+  {
+    "condition": "AC joint",
+    "status": "invalid_model_output",
+    "exercise_count": null,
+    "plan": {
+      "condition_id": "4840",
+      "status": "insufficient_evidence",
+      "exercises": [],
+      "precautions": []
+    },
+    "raw_schema_valid": false,
+    "latency_seconds": 103.116,
+    "events": [
+      {
+        "event": "rag_evidence_selected",
+        "condition_id": "4840",
+        "diagnosis_title": "Home Exercise Plan: AC Joint Strain / Wear",
+        "retrieved_section_count": 12,
+        "conservative_section_count": 10,
+        "selected_section_count": 4,
+        "selected_sections": [
+          {
+            "section_id": "Kisner|p724|1682",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 724,
+            "score": 0.1978,
+            "text_chars": 2067
+          },
+          {
+            "section_id": "Kisner|p344|749",
+            "book": "Kisner",
+            "page_start": 344,
+            "page_end": 344,
+            "score": 0.1209,
+            "text_chars": 2189
+          },
+          {
+            "section_id": "Kisner|p341|743",
+            "book": "Kisner",
+            "page_start": 341,
+            "page_end": 341,
+            "score": 0.1037,
+            "text_chars": 2183
+          },
+          {
+            "section_id": "Kisner|p724|1683",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 725,
+            "score": 0.0405,
+            "text_chars": 2015
+          }
+        ]
+      },
+      {
+        "event": "rag_generation_payload_summary",
+        "condition_id": "4840",
+        "diagnosis": {
+          "id": "4840",
+          "title": "Home Exercise Plan: AC Joint Strain / Wear"
+        },
+        "payload_fields": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire",
+          "evidence"
+        ],
+        "patient_history_chars": 1347,
+        "questionnaire_answer_count": 34,
+        "questionnaire_ids": [
+          "200",
+          "210",
+          "2420:1",
+          "2420:2",
+          "2420:3",
+          "2420:4",
+          "2420:5",
+          "2420:6",
+          "2420:7",
+          "2420:8",
+          "2420:9",
+          "2420:10",
+          "2420:11",
+          "2420:12",
+          "2420:13",
+          "2420:14",
+          "2420:15",
+          "2420:16",
+          "3000",
+          "3300",
+          "3400",
+          "3500",
+          "4500:1",
+          "4500:2",
+          "4500:3",
+          "4500:4",
+          "4500:5",
+          "4500:6",
+          "4500:7",
+          "4500:8",
+          "4500:9",
+          "4500:10",
+          "4500:11",
+          "4510"
+        ],
+        "evidence_section_count": 4,
+        "evidence_sections": [
+          {
+            "section_id": "Kisner|p724|1682",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 724,
+            "text_chars": 2067
+          },
+          {
+            "section_id": "Kisner|p344|749",
+            "book": "Kisner",
+            "page_start": 344,
+            "page_end": 344,
+            "text_chars": 2189
+          },
+          {
+            "section_id": "Kisner|p341|743",
+            "book": "Kisner",
+            "page_start": 341,
+            "page_end": 341,
+            "text_chars": 2183
+          },
+          {
+            "section_id": "Kisner|p724|1683",
+            "book": "Kisner",
+            "page_start": 724,
+            "page_end": 725,
+            "text_chars": 2015
+          }
+        ],
+        "prompt_chars": 15400,
+        "prompt_tokens": 16921
+      },
+      {
+        "event": "rag_generation_output_invalid",
+        "condition_id": "4840",
+        "error_type": "ValidationError"
+      },
+      {
+        "event": "rag_plan_completed",
+        "condition_id": "4840",
+        "status": "insufficient_evidence",
+        "reason": "invalid_gemini_output",
+        "exercise_count": 0
+      }
+    ]
+  }
+]
