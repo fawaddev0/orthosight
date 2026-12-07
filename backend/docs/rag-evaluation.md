@@ -141,3 +141,19 @@ UV_CACHE_DIR=/tmp/orthosight-uv-cache PYTHONPATH=src uv run python -m rag.evalua
 Add `--regrade` to call Gemini again on the saved output, without rerunning retrieval or generation. The comparison judge is a separate model call and receives the supplied benchmark answers, the generated plan and the selected source text. Expected answers never enter the RAG generation request. Model judgments are estimates, and the supplied reference answers are not clinically validated. Citation checks verify literal membership and metadata, not clinical suitability. Return codes: 0 means every case passed, 1 means at least one failed or needs review, and 2 means an execution or grading error occurred. A low evaluation score is an evaluation result, not a broken evaluator.
 
 The sandboxed run `evaluation_runs/two-condition-check` captured six service errors: Cloudflare Workers AI requests failed. No RAG quality score was produced. An unsandboxed retry was rejected by automatic approval review because synthetic cases and retrieved source excerpts would be sent to the configured external services; a successful live run remains unverified.
+
+## Current generation provider (2026-12-07)
+
+Recommendation generation and live evaluation now use Cloudflare Workers AI
+`@cf/google/gemma-4-26b-a4b-it`. Configure `CLOUDFLARE_ACCOUNT_ID` and
+`CLOUDFLARE_WORKER_AI_TOKEN`; optional `CLOUDFLARE_GENERATION_MODEL` overrides the
+model. Gemini credentials are no longer required. Earlier captures above retain
+their original provider metadata and must not be treated as Gemma evaluations.
+
+Generation requests use system/user messages and a JSON schema. The existing
+source-name, quotation, dosage, and precaution validation still applies. Prompt
+budget checks use a conservative UTF-8 byte estimate plus message overhead,
+not an exact model tokenizer. Temporary HTTP failures receive at most three
+attempts; exhausted temporary failures return HTTP 503 with Retry-After.
+
+Model/API reference: https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/

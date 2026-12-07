@@ -16,6 +16,7 @@ from decision_tree import (
     NodeNotFoundError,
     evaluate_step,
 )
+from rag.cloudflare_ai import CloudflareAIError
 from rag.response_generator import AnswerRequest, PlanResponse, generate_plan
 from rag.retriever import CONDITION_QUERIES
 
@@ -158,6 +159,17 @@ def get_exercise_plan(request: AnswerRequest) -> PlanResponse:
         )
     try:
         return generate_plan(request)
+    except CloudflareAIError as exc:
+        if exc.status_code in (408, 429, 500, 502, 503, 504):
+            logger.warning("Exercise-plan provider unavailable for diagnosis %s (HTTP %s)",
+                           request.diagnosis.id, exc.status_code)
+            raise HTTPException(
+                status_code=503,
+                detail="Workout recommendations are temporarily unavailable. Please try again shortly.",
+                headers={"Retry-After": "10"},
+            ) from exc
+        logger.exception("Exercise-plan provider failed for diagnosis %s", request.diagnosis.id)
+        raise HTTPException(status_code=500, detail="Exercise-plan generation failed. Check backend logs for details.") from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:

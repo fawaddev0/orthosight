@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from typing import TypeVar
+from time import sleep
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -15,6 +15,7 @@ from pydantic import BaseModel, ValidationError
 CLOUDFLARE_API_ROOT = "https://api.cloudflare.com/client/v4/accounts"
 EMBEDDING_MODEL = "@cf/baai/bge-small-en-v1.5"
 RERANKER_MODEL = "@cf/baai/bge-reranker-base"
+GENERATION_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
@@ -37,10 +38,26 @@ class CloudflareEnvelope(BaseModel):
     success: bool
 
 
-ResultModel = TypeVar("ResultModel", bound=BaseModel)
+class ChatMessage(BaseModel):
+    content: str | None = None
 
 
-def _post(model_id: str, payload: dict[str, object], response_model: type[ResultModel]) -> ResultModel:
+class ChatChoice(BaseModel):
+    message: ChatMessage
+    finish_reason: str | None = None
+
+
+class ChatResult(BaseModel):
+    choices: list[ChatChoice]
+
+
+class CloudflareAIError(RuntimeError):
+    def __init__(self, status_code: int) -> None:
+        self.status_code = status_code
+        super().__init__(f"Cloudflare Workers AI request failed with HTTP {status_code}")
+
+
+def _post[ResultModel: BaseModel](model_id: str, payload: dict[str, object], response_model: type[ResultModel]) -> ResultModel:
     account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     token = os.environ.get("CLOUDFLARE_WORKER_AI_TOKEN")
     if not account_id or not token:
@@ -56,7 +73,7 @@ def _post(model_id: str, payload: dict[str, object], response_model: type[Result
         with urlopen(request, timeout=60) as response:
             body = response.read()
     except HTTPError as exc:
-        raise RuntimeError(f"Cloudflare Workers AI request failed with HTTP {exc.code}") from exc
+        raise CloudflareAIError(exc.code) from exc
     except URLError as exc:
         raise RuntimeError("Cloudflare Workers AI request failed") from exc
 
@@ -68,6 +85,33 @@ def _post(model_id: str, payload: dict[str, object], response_model: type[Result
     if not envelope.success:
         raise RuntimeError("Cloudflare Workers AI reported request failure")
     return result
+
+
+def generate_json(system: str, user: str, schema: dict[str, object], *, model: str = GENERATION_MODEL) -> str:
+    """Generate structured output with bounded retries for temporary overload."""
+    payload: dict[str, object] = {
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        "response_format": {"type": "json_schema", "json_schema": {"name": "response", "schema": schema}},
+        "temperature": 0,
+        "max_completion_tokens": 4096,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }
+    for attempt in range(3):
+        try:
+            result = _post(model, payload, ChatResult)
+            break
+        except CloudflareAIError as exc:
+            if exc.status_code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            sleep(attempt + 1)
+    else:
+        raise RuntimeError("Cloudflare generation retries exhausted")
+    if not result.choices:
+        raise ValueError("Cloudflare returned no exercise-plan response")
+    choice = result.choices[0]
+    if choice.finish_reason != "stop" or not choice.message.content or not choice.message.content.strip():
+        raise ValueError("Cloudflare returned an empty or incomplete response")
+    return choice.message.content.strip()
 
 
 def create_embeddings(texts: list[str]) -> list[list[float]]:

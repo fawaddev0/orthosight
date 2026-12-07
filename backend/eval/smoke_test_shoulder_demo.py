@@ -17,7 +17,7 @@ from decision_tree.models import DiagnosisNode
 from rag.cloudflare_ai import EMBEDDING_MODEL, RERANKER_MODEL
 from rag.response_generator import (
     AnswerRequest,
-    GeminiGenerator,
+    CloudflareGenerator,
     PlanResponse,
     QuestionnaireResponse,
     generate_plan,
@@ -49,15 +49,15 @@ class Recorder(logging.Handler):
 class TracingGenerator:
     def __init__(self, trace: Trace) -> None:
         self.trace = trace
-        self.trace.stage = 'Gemini client initialization'
-        self.inner = GeminiGenerator()
+        self.trace.stage = 'Cloudflare Gemma client initialization'
+        self.inner = CloudflareGenerator()
 
     def count_tokens(self, system: str, user: str) -> int:
-        self.trace.stage = 'Gemini prompt token counting'
+        self.trace.stage = 'Cloudflare Gemma prompt token counting'
         return self.inner.count_tokens(system, user)
 
     def generate(self, system: str, user: str) -> str:
-        self.trace.stage = 'Gemini generation'
+        self.trace.stage = 'Cloudflare Gemma generation'
         raw = self.inner.generate(system, user)
         self.trace.generator_response = raw
         self.trace.stage = 'production post-validation'
@@ -79,11 +79,11 @@ def describe_dropout(events: list[dict[str, object]], error: str | None) -> str:
         return f"Safety/condition filtering removed all {selected.get('retrieved_section_count', '?')} retrieved sections ({fetch.get('point_count', '?')} Qdrant candidates)."
     if reason == 'evidence_exceeded_prompt_budget':
         return 'Prompt token budget rejected all candidate sections.'
-    if reason == 'invalid_gemini_output':
-        return 'Gemini response failed production JSON/schema validation.'
+    if reason in ('invalid_generation_output', 'invalid_gemini_output'):
+        return 'Cloudflare Gemma response failed production JSON/schema validation.'
     if reason == 'no_source_verified_exercises':
         if finished.get('proposal_count') == 0:
-            return 'Gemini returned zero exercise proposals.'
+            return 'Cloudflare Gemma returned zero exercise proposals.'
         return f"Production post-validation returned no exercises: {finished.get('proposal_count')} proposals; rejections {finished.get('rejection_reasons', {})}; duplicates {finished.get('duplicate_proposal_count', 0)}."
     return f'No verified exercises; production completion reason: {reason or "not recorded"}.'
 
@@ -159,7 +159,7 @@ def report(results: list[tuple[AnswerRequest, PlanResponse | None, Trace, float,
         if req.diagnosis.id not in seen:
             seen.add(req.diagnosis.id)
             lines.append(f'  - `{req.diagnosis.id}` — {req.diagnosis.title} ({req.diagnosis.clinical_name}).')
-    lines += ['', '- Accepted `rehab_phase` values: `protection`, `controlled_motion`, `return_to_function`; omission (`null`) is also accepted and uses the unphased retrieval query.', '- Each case uses the actual Shoulder tree diagnosis, a synthetic non-surgical patient history, and a questionnaire response. Results are one live run, not clinical validation; exercise availability may vary.', f'- Calls use production query construction, book filter, Qdrant candidate retrieval, deduplication, `{RERANKER_MODEL}` reranking, safety filtering, prompt selection, Gemini generation, and source post-validation. Embedding: `{EMBEDDING_MODEL}`. Source pages below are the indexed page metadata.', '', '## Demo summary', '', '| Condition | Phase | Status | Exercise Count | Exercise Names | Source Book & Page | Total Latency (ms) |', '| --- | --- | --- | ---: | --- | --- | ---: |']
+    lines += ['', '- Accepted `rehab_phase` values: `protection`, `controlled_motion`, `return_to_function`; omission (`null`) is also accepted and uses the unphased retrieval query.', '- Each case uses the actual Shoulder tree diagnosis, a synthetic non-surgical patient history, and a questionnaire response. Results are one live run, not clinical validation; exercise availability may vary.', f'- Calls use production query construction, book filter, Qdrant candidate retrieval, deduplication, `{RERANKER_MODEL}` reranking, safety filtering, prompt selection, Cloudflare Gemma generation, and source post-validation. Embedding: `{EMBEDDING_MODEL}`. Source pages below are the indexed page metadata.', '', '## Demo summary', '', '| Condition | Phase | Status | Exercise Count | Exercise Names | Source Book & Page | Total Latency (ms) |', '| --- | --- | --- | ---: | --- | --- | ---: |']
     for req, response, _, latency, error in results:
         status = 'ERROR' if error else ('OK - EXERCISES' if response and response.exercises else 'EMPTY / NOT AVAILABLE')
         exercises = response.exercises if response else []

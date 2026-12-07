@@ -13,10 +13,9 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from google.genai.errors import APIError
 from qdrant_client import QdrantClient
 
-from rag.cloudflare_ai import EMBEDDING_MODEL, RERANKER_MODEL
+from rag.cloudflare_ai import EMBEDDING_MODEL, RERANKER_MODEL, CloudflareAIError
 from rag.evaluation.models import Case, CaseSet
 from rag.evaluation.scoring import (
     ReferenceResult,
@@ -30,7 +29,7 @@ from rag.response_generator import (
     DEFAULT_MODEL_ID,
     MAX_PROMPT_TOKENS,
     MAX_QUOTE_CHARS,
-    GeminiGenerator,
+    CloudflareGenerator,
     PlanResponse,
     generate_plan,
 )
@@ -50,7 +49,7 @@ def preflight(cases: CaseSet) -> dict[str, ReferenceResult]:
 
 class RecordingGenerator:
     def __init__(self) -> None:
-        self.inner = GeminiGenerator()
+        self.inner = CloudflareGenerator()
         self.calls: list[dict[str, object]] = []
 
     def count_tokens(self, system: str, user: str) -> int:
@@ -194,7 +193,7 @@ def capture_one(case: Case, generate: Callable[[Case], PlanResponse] | None = No
             attempts.append({"number": attempt_number + 1, "error": error, "trace": attempt_trace})
             trace.update(attempt_trace)
             transient = isinstance(exc, (TimeoutError, ConnectionError)) or (
-                isinstance(exc, APIError) and (exc.code == 429 or exc.code >= 500)
+                isinstance(exc, CloudflareAIError) and (exc.status_code == 429 or exc.status_code >= 500)
             )
             if not transient or attempt_number == 1:
                 result = _result(case, None, error, attempt_trace)
@@ -231,7 +230,7 @@ def capture_run(
         "queries": CONDITION_QUERIES,
         "evidence_sha256": hashlib.sha256(evidence).hexdigest(),
         "code_sha256": {str(path.relative_to(code_dir.parent.parent)): hashlib.sha256(path.read_bytes()).hexdigest() for path in code_paths},
-        "models": {"embedding": EMBEDDING_MODEL, "reranker": RERANKER_MODEL, "generator": os.environ.get("GEMINI_MODEL", DEFAULT_MODEL_ID)},
+        "models": {"embedding": EMBEDDING_MODEL, "reranker": RERANKER_MODEL, "generator": os.environ.get("CLOUDFLARE_GENERATION_MODEL", DEFAULT_MODEL_ID)},
         "limits": {"qdrant": QDRANT_SEARCH_LIMIT, "candidates": CANDIDATE_LIMIT, "selected": RESULT_LIMIT, "prompt_tokens": MAX_PROMPT_TOKENS, "quote_chars": MAX_QUOTE_CHARS},
         "repetitions": repetitions,
         "note": "provisional capture; source references and quality scoring may be unresolved",

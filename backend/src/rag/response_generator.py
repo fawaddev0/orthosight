@@ -9,11 +9,10 @@ import re
 from collections.abc import Callable
 from typing import Literal, Protocol
 
-from google import genai
-from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from decision_tree.models import DiagnosisNode
+from rag.cloudflare_ai import GENERATION_MODEL, generate_json
 from rag.retriever import (
     CONDITION_QUERIES,
     RESULT_LIMIT,
@@ -23,7 +22,7 @@ from rag.retriever import (
 )
 
 logger = logging.getLogger(__name__)
-DEFAULT_MODEL_ID = "gemini-3.1-flash-lite"
+DEFAULT_MODEL_ID = GENERATION_MODEL
 MAX_PROMPT_TOKENS = 24000
 MAX_QUOTE_CHARS = 500
 NON_CONSERVATIVE_TERMS = (
@@ -72,7 +71,7 @@ SYSTEM_PROMPT = (
     "\"precautions\":[{\"text\":\"\",\"source_section_id\":\"\",\"evidence_quote\":\"\"}]}. "
     "Return {\"exercises\":[]} when no supported exercise exists."
 )
-GEMINI_RESPONSE_SCHEMA: dict[str, object] = {
+PLAN_RESPONSE_SCHEMA: dict[str, object] = {
     "type": "object",
     "properties": {
         "exercises": {
@@ -102,9 +101,9 @@ GEMINI_RESPONSE_SCHEMA: dict[str, object] = {
 }
 
 
-properties = GEMINI_RESPONSE_SCHEMA["properties"]
+properties = PLAN_RESPONSE_SCHEMA["properties"]
 if not isinstance(properties, dict):
-    raise TypeError("Invalid Gemini response schema")
+    raise TypeError("Invalid exercise-plan response schema")
 properties["precautions"] = {
         "type": "array",
         "items": {
@@ -117,7 +116,7 @@ properties["precautions"] = {
             "required": ["text", "source_section_id", "evidence_quote"],
         },
 }
-GEMINI_RESPONSE_SCHEMA["required"] = ["exercises", "precautions"]
+PLAN_RESPONSE_SCHEMA["required"] = ["exercises", "precautions"]
 
 
 class QuestionnaireResponse(BaseModel):
@@ -203,37 +202,18 @@ class Generator(Protocol):
     def generate(self, system: str, user: str) -> str: ...
 
 
-class GeminiGenerator:
+class CloudflareGenerator:
     def __init__(self) -> None:
-        if not os.environ.get("GEMINI_API_KEY"):
-            raise RuntimeError("GEMINI_API_KEY is required for exercise-plan generation")
-        self.model_id = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL_ID)
-        self.client = genai.Client()
+        if not os.environ.get("CLOUDFLARE_ACCOUNT_ID") or not os.environ.get("CLOUDFLARE_WORKER_AI_TOKEN"):
+            raise RuntimeError("Cloudflare account ID and Workers AI token are required for generation")
+        self.model_id = os.environ.get("CLOUDFLARE_GENERATION_MODEL", DEFAULT_MODEL_ID)
 
     def count_tokens(self, system: str, user: str) -> int:
-        result = self.client.models.count_tokens(
-            model=self.model_id,
-            contents=f"System instructions:\n{system}\n\nUser input:\n{user}",
-        )
-        if result.total_tokens is None:
-            raise ValueError("Gemini did not return an input token count")
-        return result.total_tokens
+        # Conservative UTF-8 byte estimate; no Gemini token-count API dependency.
+        return len((system + user).encode("utf-8")) + 64
 
     def generate(self, system: str, user: str) -> str:
-        response = self.client.models.generate_content(
-            model=self.model_id,
-            contents=user,
-            config=types.GenerateContentConfig(
-                system_instruction=system,
-                response_mime_type="application/json",
-                response_json_schema=GEMINI_RESPONSE_SCHEMA,
-                temperature=0.0,
-                max_output_tokens=4096,
-            ),
-        )
-        if response.text is None:
-            raise ValueError("Gemini returned no exercise-plan response")
-        return response.text.strip()
+        return generate_json(system, user, PLAN_RESPONSE_SCHEMA, model=self.model_id)
 
 
 def _fold(text: str) -> str:
@@ -403,7 +383,7 @@ def generate_plan(
         }, separators=(",", ":")))
         return empty
     if generator is None:
-        generator = GeminiGenerator()
+        generator = CloudflareGenerator()
 
     selected: list[RetrievedSection] = []
     if generator.count_tokens(SYSTEM_PROMPT, _prompt(request, selected)) > MAX_PROMPT_TOKENS:
@@ -425,7 +405,7 @@ def generate_plan(
     prompt = _prompt(request, selected)
     prompt_tokens = generator.count_tokens(SYSTEM_PROMPT, prompt)
     logger.info("%s", json.dumps({
-        "event": "rag_gemini_payload_summary",
+        "event": "rag_generation_payload_summary",
         "condition_id": condition_id,
         "diagnosis": {
             "id": request.diagnosis.id,
@@ -455,7 +435,7 @@ def generate_plan(
         proposals = batch.exercises
     except (ValidationError, ValueError) as exc:
         logger.info("%s", json.dumps({
-            "event": "rag_gemini_output_invalid",
+            "event": "rag_generation_output_invalid",
             "condition_id": condition_id,
             "error_type": type(exc).__name__,
         }, separators=(",", ":")))
@@ -463,7 +443,7 @@ def generate_plan(
             "event": "rag_plan_completed",
             "condition_id": condition_id,
             "status": empty.status,
-            "reason": "invalid_gemini_output",
+            "reason": "invalid_generation_output",
             "exercise_count": 0,
         }, separators=(",", ":")))
         return empty
