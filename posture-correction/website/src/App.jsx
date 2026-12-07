@@ -6,6 +6,7 @@ import { EXERCISE_OPTIONS } from './core/exercise-options.js'
 import { createExerciseTracker } from './core/exercise-tracker.js'
 import { BodyTracker, drawBody } from './core/body-tracking.js'
 import { countingBodies, summarizeReps } from './core/session.js'
+import { parseLaunchOptions } from './integration/launch-options.js'
 import { Button } from './components/ui/button.jsx'
 
 export default function App() {
@@ -13,7 +14,13 @@ export default function App() {
   const stateRef = useRef(null)
   const generationRef = useRef(0)
   const [bodyStatus, setBodyStatus] = useState('Searching for person…')
-  const [exercise, setExercise] = useState('squat')
+  const [launch] = useState(() => parseLaunchOptions(window.location.search))
+  const [exercise, setExercise] = useState(launch.exercise)
+  useEffect(() => {
+    if (launch.embedded && window.parent !== window) {
+      window.parent.postMessage({ type: 'orthosight:coach-ready', version: 1 }, window.location.origin)
+    }
+  }, [launch])
   const [pendulumArm, setPendulumArm] = useState('left')
   const [pendulumMode, setPendulumMode] = useState('forward-backward')
   const [status, setStatus] = useState('ready')

@@ -88,3 +88,9 @@ For crossover stretches, face the camera with both shoulders and hips and the se
 ### Elbow extension
 
 Choose the moving arm and use a side or slightly oblique view with the shoulder, hip, elbow and wrist visible. Stand tall with the upper arm raised, elbow bent and weight behind the head; support the upper arm with the other hand. Hold that starting pose briefly, extend overhead, hold for two observed seconds, then lower slowly to the bent start. Keep the abdomen tight and avoid arching. The tracker estimates visible motion only; it cannot verify load, hand support, abdominal activation, or back arch.
+
+### OrthoSight integration
+
+Install with `pnpm install --frozen-lockfile`; run `pnpm dev` on port 5174 or `pnpm build && pnpm exec vite preview` on port 4174. The public base is `/posture-correction/`. Without a query, squat remains selected. `?exercise=crossover-arm-stretch` selects crossover; other exercise IDs from the selector are accepted and unknown IDs fall back to squat. Choose left or right arm explicitly. Camera capture starts only when Start session is pressed and permission is granted.
+
+When framed with `embedded=1`, the mounted coach posts `{type: 'orthosight:coach-ready', version: 1}` to its same-origin parent. This reports application readiness only; camera and model initialization start separately. Model and WASM downloads require network access, while pose frames are processed locally.
