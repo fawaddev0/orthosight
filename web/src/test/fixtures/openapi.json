@@ -1,0 +1,1686 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OrthoSight API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health Check",
+        "description": "Return a lightweight health response without calling external services.",
+        "operationId": "health_check_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Check Api Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/decision-tree": {
+      "post": {
+        "summary": "Get Decision Tree",
+        "description": "Return a decision node and advance the tree when an answer is provided.",
+        "operationId": "get_decision_tree_api_decision_tree_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionTreeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionTreeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercise-plan": {
+      "post": {
+        "summary": "Get Exercise Plan",
+        "description": "Return evidence-backed exercises for diagnoses with a home-plan route.",
+        "operationId": "get_exercise_plan_api_exercise_plan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnswerRequest": {
+        "properties": {
+          "diagnosis": {
+            "$ref": "#/components/schemas/DiagnosisNode"
+          },
+          "rehab_phase": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "protection",
+                  "controlled_motion",
+                  "return_to_function"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rehab Phase"
+          },
+          "patient_history": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Patient History"
+          },
+          "questionnaire": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionnaireResponse"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Questionnaire"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "diagnosis",
+          "patient_history",
+          "questionnaire"
+        ],
+        "title": "AnswerRequest"
+      },
+      "BodyMapNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "const": "body_map",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "patientText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patienttext"
+          },
+          "media": {
+            "$ref": "#/components/schemas/Media"
+          },
+          "saveTo": {
+            "type": "string",
+            "title": "Saveto"
+          },
+          "hotspots": {
+            "items": {
+              "$ref": "#/components/schemas/Hotspot"
+            },
+            "type": "array",
+            "title": "Hotspots"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "media",
+          "saveTo",
+          "hotspots"
+        ],
+        "title": "BodyMapNode"
+      },
+      "ClinicalMeta": {
+        "properties": {
+          "testName": {
+            "type": "string",
+            "title": "Testname"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "testName",
+          "purpose"
+        ],
+        "title": "ClinicalMeta"
+      },
+      "DecisionTreeRequest": {
+        "properties": {
+          "nodeId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nodeid"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "option": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Option"
+          },
+          "selectedRedFlags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selectedredflags"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          },
+          "answers": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers"
+          },
+          "patientContext": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Patientcontext"
+          },
+          "layer": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layer"
+          },
+          "fabqAnswers": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fabqanswers"
+          },
+          "quickdashAnswers": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quickdashanswers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DecisionTreeRequest",
+        "description": "Current node and selected answer; omit both to start at the root."
+      },
+      "DecisionTreeResponse": {
+        "properties": {
+          "node": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BodyMapNode"
+              },
+              {
+                "$ref": "#/components/schemas/PatientProfileNode"
+              },
+              {
+                "$ref": "#/components/schemas/RouterNode"
+              },
+              {
+                "$ref": "#/components/schemas/ScreeningNode"
+              },
+              {
+                "$ref": "#/components/schemas/QuestionNode"
+              },
+              {
+                "$ref": "#/components/schemas/SelfTestNode"
+              },
+              {
+                "$ref": "#/components/schemas/QuestionnaireEvalNode"
+              },
+              {
+                "$ref": "#/components/schemas/DiagnosisNode"
+              },
+              {
+                "$ref": "#/components/schemas/InfoNode"
+              }
+            ],
+            "title": "Node",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "body_map": "#/components/schemas/BodyMapNode",
+                "context_eval": "#/components/schemas/RouterNode",
+                "diagnosis": "#/components/schemas/DiagnosisNode",
+                "info": "#/components/schemas/InfoNode",
+                "patient_profile": "#/components/schemas/PatientProfileNode",
+                "question": "#/components/schemas/QuestionNode",
+                "questionnaire_eval": "#/components/schemas/QuestionnaireEvalNode",
+                "router": "#/components/schemas/RouterNode",
+                "screening": "#/components/schemas/ScreeningNode",
+                "self_test": "#/components/schemas/SelfTestNode"
+              }
+            }
+          },
+          "nextNode": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/BodyMapNode"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PatientProfileNode"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RouterNode"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ScreeningNode"
+                  },
+                  {
+                    "$ref": "#/components/schemas/QuestionNode"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SelfTestNode"
+                  },
+                  {
+                    "$ref": "#/components/schemas/QuestionnaireEvalNode"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DiagnosisNode"
+                  },
+                  {
+                    "$ref": "#/components/schemas/InfoNode"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "body_map": "#/components/schemas/BodyMapNode",
+                    "context_eval": "#/components/schemas/RouterNode",
+                    "diagnosis": "#/components/schemas/DiagnosisNode",
+                    "info": "#/components/schemas/InfoNode",
+                    "patient_profile": "#/components/schemas/PatientProfileNode",
+                    "question": "#/components/schemas/QuestionNode",
+                    "questionnaire_eval": "#/components/schemas/QuestionnaireEvalNode",
+                    "router": "#/components/schemas/RouterNode",
+                    "screening": "#/components/schemas/ScreeningNode",
+                    "self_test": "#/components/schemas/SelfTestNode"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextnode"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionTreeRoute"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diagnosis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiagnosisNode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          },
+          "patientContext": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Patientcontext"
+          }
+        },
+        "type": "object",
+        "required": [
+          "node",
+          "nextNode",
+          "route",
+          "diagnosis",
+          "complete",
+          "patientContext"
+        ],
+        "title": "DecisionTreeResponse",
+        "description": "Current decision node and any resulting route."
+      },
+      "DecisionTreeRoute": {
+        "properties": {
+          "sourceNodeId": {
+            "type": "string",
+            "title": "Sourcenodeid"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "targetNodeId": {
+            "type": "string",
+            "title": "Targetnodeid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sourceNodeId",
+          "answer",
+          "targetNodeId"
+        ],
+        "title": "DecisionTreeRoute",
+        "description": "The edge followed by the selected answer or diagnosis bridge."
+      },
+      "DiagnosisNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "const": "diagnosis",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title"
+          },
+          "primaryDiagnosis": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Primarydiagnosis"
+          },
+          "differentials": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Differentials"
+          },
+          "confidenceScore": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Confidencescore"
+          },
+          "icdCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icdcode"
+          },
+          "patientTitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patienttitle"
+          },
+          "clinicalName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clinicalname"
+          },
+          "clinicalDifferentials": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clinicaldifferentials"
+          },
+          "nextSteps": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextsteps"
+          },
+          "handoff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Handoff"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contextUpdates": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contextupdates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "primaryDiagnosis",
+          "differentials",
+          "confidenceScore"
+        ],
+        "title": "DiagnosisNode"
+      },
+      "Exercise": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sets": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sets"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "instructions": {
+            "type": "string",
+            "title": "Instructions"
+          },
+          "source_section_id": {
+            "type": "string",
+            "title": "Source Section Id"
+          },
+          "source_book": {
+            "type": "string",
+            "title": "Source Book"
+          },
+          "source_page_start": {
+            "type": "integer",
+            "title": "Source Page Start"
+          },
+          "source_page_end": {
+            "type": "integer",
+            "title": "Source Page End"
+          },
+          "evidence_quote": {
+            "type": "string",
+            "title": "Evidence Quote"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "instructions",
+          "source_section_id",
+          "source_book",
+          "source_page_start",
+          "source_page_end",
+          "evidence_quote"
+        ],
+        "title": "Exercise"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Handoff": {
+        "properties": {
+          "nextLayer": {
+            "type": "string",
+            "pattern": "^(?:[0-4]|(?:elbow|wrist)_[1-4])$",
+            "title": "Nextlayer"
+          },
+          "nextNodeId": {
+            "type": "string",
+            "title": "Nextnodeid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nextLayer",
+          "nextNodeId"
+        ],
+        "title": "Handoff"
+      },
+      "Hotspot": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "svgRegionId": {
+            "type": "string",
+            "title": "Svgregionid"
+          },
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled"
+          },
+          "clinicalHint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clinicalhint"
+          },
+          "nextNodeId": {
+            "type": "string",
+            "title": "Nextnodeid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "svgRegionId",
+          "nextNodeId"
+        ],
+        "title": "Hotspot"
+      },
+      "InfoNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "const": "info",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "patientTitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patienttitle"
+          },
+          "patientText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patienttext"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title"
+        ],
+        "title": "InfoNode"
+      },
+      "Media": {
+        "properties": {
+          "views": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Views"
+          },
+          "asset": {
+            "type": "string",
+            "title": "Asset"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "alt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alt"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "asset"
+        ],
+        "title": "Media"
+      },
+      "Option": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Label"
+          },
+          "nextNodeId": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Nextnodeid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "nextNodeId"
+        ],
+        "title": "Option"
+      },
+      "PatientProfileNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "const": "patient_profile",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "patientText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patienttext"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/ProfileField"
+            },
+            "type": "array",
+            "title": "Fields"
+          },
+          "nextNodeId": {
+            "type": "string",
+            "title": "Nextnodeid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "fields",
+          "nextNodeId"
+        ],
+        "title": "PatientProfileNode"
+      },
+      "PlanResponse": {
+        "properties": {
+          "condition_id": {
+            "type": "string",
+            "title": "Condition Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "insufficient_evidence"
+            ],
+            "title": "Status"
+          },
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/Exercise"
+            },
+            "type": "array",
+            "title": "Exercises"
+          },
+          "precautions": {
+            "items": {
+              "$ref": "#/components/schemas/Precaution"
+            },
+            "type": "array",
+            "title": "Precautions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "condition_id",
+          "status",
+          "exercises"
+        ],
+        "title": "PlanResponse"
+      },
+      "Precaution": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "source_section_id": {
+            "type": "string",
+            "title": "Source Section Id"
+          },
+          "source_book": {
+            "type": "string",
+            "title": "Source Book"
+          },
+          "source_page_start": {
+            "type": "integer",
+            "title": "Source Page Start"
+          },
+          "source_page_end": {
+            "type": "integer",
+            "title": "Source Page End"
+          },
+          "evidence_quote": {
+            "type": "string",
+            "title": "Evidence Quote"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "source_section_id",
+          "source_book",
+          "source_page_start",
+          "source_page_end",
+          "evidence_quote"
+        ],
+        "title": "Precaution"
+      },
+      "ProfileField": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "helperText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Helpertext"
+          },
+          "inputType": {
+            "type": "string",
+            "enum": [
+              "single_select",
+              "multi_select"
+            ],
+            "title": "Inputtype"
+          },
+          "required": {
+            "type": "boolean",
+            "title": "Required"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/ProfileOption"
+            },
+            "type": "array",
+            "title": "Options"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "inputType",
+          "required",
+          "options"
+        ],
+        "title": "ProfileField"
+      },
+      "ProfileOption": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "ProfileOption"
+      },
+      "QuestionNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "const": "question",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title"
+          },
+          "questionText": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Questiontext"
+          },
+          "patientText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patienttext"
+          },
+          "safetyCue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safetycue"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Options"
+          },
+          "clinicalMeta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClinicalMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "questionText",
+          "options"
+        ],
+        "title": "QuestionNode"
+      },
+      "QuestionnaireEvalNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "const": "questionnaire_eval",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title"
+          },
+          "questionnaireId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questionnaireid"
+          },
+          "rules": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/QuestionnaireRule"
+                },
+                "type": "array",
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rules"
+          },
+          "questionText": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questiontext"
+          },
+          "options": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Option"
+                },
+                "type": "array",
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Options"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title"
+        ],
+        "title": "QuestionnaireEvalNode"
+      },
+      "QuestionnaireResponse": {
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Question Id"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Answer"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question_id",
+          "question",
+          "answer"
+        ],
+        "title": "QuestionnaireResponse"
+      },
+      "QuestionnaireRule": {
+        "properties": {
+          "condition": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Condition"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "nextNodeId": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Nextnodeid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "condition",
+          "nextNodeId"
+        ],
+        "title": "QuestionnaireRule"
+      },
+      "RedFlag": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Text"
+          },
+          "nextNodeId": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Nextnodeid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "nextNodeId"
+        ],
+        "title": "RedFlag"
+      },
+      "RouterNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "router",
+              "context_eval"
+            ],
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "questionText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questiontext"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionnaireRule"
+            },
+            "type": "array",
+            "title": "Rules"
+          },
+          "options": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Option"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Options"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "rules"
+        ],
+        "title": "RouterNode"
+      },
+      "ScreeningNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "const": "screening",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title"
+          },
+          "patientText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patienttext"
+          },
+          "redFlags": {
+            "items": {
+              "$ref": "#/components/schemas/RedFlag"
+            },
+            "type": "array",
+            "title": "Redflags"
+          },
+          "defaultNextNodeId": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Defaultnextnodeid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "redFlags",
+          "defaultNextNodeId"
+        ],
+        "title": "ScreeningNode"
+      },
+      "SelfTestNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "const": "self_test",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "questionText": {
+            "type": "string",
+            "title": "Questiontext"
+          },
+          "patientText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patienttext"
+          },
+          "safetyCue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Safetycue"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "media": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Media"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clinicalMeta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClinicalMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "questionText",
+          "options"
+        ],
+        "title": "SelfTestNode"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
