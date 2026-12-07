@@ -1,7 +1,10 @@
 import { SIDES, Smoother, distance } from './geometry.js'
 import { categoryFor } from './rep-quality.js'
 import { crossoverLandmarks, landmarkVisible } from './exercise-landmarks.js'
-import { HOLD_ENTRY, HOLD_RETENTION, RELEASE_CROSSING, ARM_ENTRY, ARM_RETENTION, RELEASE_CONFIRM_SECONDS, INTERRUPTION_SECONDS } from './tracking-policy.js'
+import { HOLD_SECONDS, REST_SECONDS, HOLD_ENTRY, HOLD_RETENTION, RELEASE_CROSSING, ARM_ENTRY, ARM_RETENTION, RELEASE_CONFIRM_SECONDS, INTERRUPTION_SECONDS } from './tracking-policy.js'
+
+// Never display zero until the full observed duration has actually elapsed.
+const remaining = (seconds, duration) => `${(Math.ceil(Math.max(0, duration - seconds) * 10) / 10).toFixed(1)}s`
 
 export class CrossoverTracker {
   constructor({ arm = 'left' } = {}) {
@@ -11,7 +14,7 @@ export class CrossoverTracker {
   }
   resetTracking(reason = 'tracking-reset') {
     this.pending = null; this.lastTime = null; this.validLast = false; this.missingSince = null
-    this.releaseSince = null; this.driftReference = null; this.framingIssue = false; this.rest = 0; this.released = false; this.smoother = new Smoother(.65)
+    this.releaseSince = null; this.driftReference = null; this.framingIssue = false; if (!this.locked) this.rest = 0; this.released = false; this.smoother = new Smoother(.65)
     this.lastResetReason = reason; this.coach.stage = 'POSITION'
   }
   result(phase, cue, extra = {}) {
@@ -25,19 +28,20 @@ export class CrossoverTracker {
     if (time - this.missingSince > INTERRUPTION_SECONDS) {
       if (this.pending) this.lastResetReason = reason
       this.pending = null
-      if (this.locked) { this.rest = 0; this.released = false }
+      if (this.locked) this.released = false
     }
     const phase = this.locked ? 'REST' : this.pending ? 'HOLD' : 'POSITION'
     const seconds = this.locked ? this.rest : this.pending?.elapsed
+    const duration = this.locked ? REST_SECONDS : HOLD_SECONDS
     return this.result(phase, cue, { measurementStatus: 'paused', pauseReason: reason, issueKey: issue, issueUnknown: unknown,
-      depth: seconds == null ? '—' : `${Math.max(0, 30 - seconds).toFixed(1)}s`, progress: seconds == null ? 0 : Math.min(100, seconds / 30 * 100) })
+      depth: seconds == null ? '—' : remaining(seconds, duration), progress: seconds == null ? 0 : Math.min(100, seconds / duration * 100) })
   }
   update(bodies, w, h, time, continuity = 'same') {
     if (!Number.isFinite(time)) { this.resetTracking('invalid-time'); return this.result('POSITION', 'Waiting for a valid camera frame', { measurementStatus: 'paused', pauseReason: 'camera-gap', issueUnknown: true }) }
     if (this.lastTime !== null && time <= this.lastTime) return this.pause(time, 'camera-gap', 'Waiting for the next camera frame', { unknown: true })
     const dt = this.lastTime === null ? 0 : time - this.lastTime
     this.lastTime = time
-    if (dt > INTERRUPTION_SECONDS) { this.pending = null; this.validLast = false; this.rest = 0; this.released = false; this.releaseSince = null; this.lastResetReason = 'camera-gap'; this.smoother.reset() }
+    if (dt > INTERRUPTION_SECONDS) { this.pending = null; this.validLast = false; this.released = false; this.releaseSince = null; this.lastResetReason = 'camera-gap'; this.smoother.reset() }
     if (bodies.length > 1 || continuity === 'discontinuity') { this.resetTracking('person-discontinuity'); this.lastTime = time; return this.pause(time, 'person-discontinuity', bodies.length > 1 ? 'Multiple people detected. Please exercise alone.' : 'Tracking changed. Set up again.', { unknown: true }) }
     const ids = SIDES[this.arm], other = SIDES[this.arm === 'left' ? 'right' : 'left'], raw = bodies.length === 1 ? bodies[0] : null
     if (continuity === 'uncertain') return this.pause(time, 'tracking-uncertain', 'Keep your shoulders and hips visible', { unknown: true })
@@ -73,8 +77,8 @@ export class CrossoverTracker {
       this.releaseSince = null
       const observed = this.validLast && dt <= INTERRUPTION_SECONDS ? dt : 0
       this.rest += observed; this.validLast = true; this.missingSince = null; this.released = true
-      if (this.rest >= 30) { this.locked = false; this.rest = 0; this.released = false; this.validLast = false }
-      else return this.result('REST', 'Relax and release your arm; rest before the next hold', { depth: `${Math.max(0,30-this.rest).toFixed(1)}s`, progress: Math.min(100,this.rest/30*100), points: pts, side: this.arm })
+      if (this.rest >= REST_SECONDS) { this.locked = false; this.rest = 0; this.released = false; this.validLast = false }
+      else return this.result('REST', 'Relax and release your arm; rest before the next hold', { depth: remaining(this.rest, REST_SECONDS), progress: Math.min(100,this.rest/REST_SECONDS*100), points: pts, side: this.arm })
     }
     if (!this.pending) {
       this.validLast = true; this.missingSince = null; this.releaseSince = null
@@ -97,14 +101,14 @@ export class CrossoverTracker {
     p.drift = Math.max(p.drift, Math.max(distance(sh,p.shoulder),distance(hip,p.hip))/p.torso)
     p.variation = Math.max(p.variation, Math.abs(crossing-p.crossing)); p.elapsed += observed
     this.validLast = true; this.missingSince = null
-    if (p.elapsed >= 30) {
+    if (p.elapsed >= HOLD_SECONDS) {
       const lost = { torso: Math.min(45,Math.max(0,(p.drift-.06)/.35*45)), stability: Math.min(35,Math.max(0,(p.variation-.05)/.35*35)) }
       const score = Math.max(0,Math.round(100-lost.torso-lost.stability)), category = categoryFor(score), fault = lost.torso >= lost.stability ? 'torso' : 'stability', main_fault = lost[fault] >= 3 ? fault : null
       const attempt = { rep:this.coach.reps.length+1,exercise:'crossover-arm-stretch',arm:this.arm,start_s:p.start,bottom_s:p.start,time_s:time,view:'front',score,category,valid:score>=60,measured:{hold_s:p.elapsed,torso_drift:p.drift,upper_arm_variation:p.variation},points_lost:lost,main_fault,cue:`${category} hold — keep your upper arm and torso steady`,live_faults:[] }
-      this.coach.attempts.push(attempt); const rep = attempt.valid ? attempt : null; if (rep) this.coach.reps.push(rep)
+      this.coach.attempts.push(attempt); this.coach.reps.push(attempt)
       this.pending = null; this.locked = true; this.rest = 0; this.released = false; this.validLast = false
-      return this.result('REST', 'Hold complete. Release your arm and rest for 30 seconds', { rep, transition: true, depth:'30.0s', progress:0, points:pts, side:this.arm })
+      return this.result('REST', `Hold complete. Release your arm and rest for ${REST_SECONDS} seconds`, { rep: attempt, transition: true, depth:remaining(0, REST_SECONDS), progress:0, points:pts, side:this.arm })
     }
-    return this.result('HOLD', 'Hold your upper arm across your chest steadily', { depth:`${Math.max(0,30-p.elapsed).toFixed(1)}s`,progress:Math.min(100,p.elapsed/30*100),points:pts,side:this.arm })
+    return this.result('HOLD', 'Hold your upper arm across your chest steadily', { depth:remaining(p.elapsed, HOLD_SECONDS),progress:Math.min(100,p.elapsed/HOLD_SECONDS*100),points:pts,side:this.arm })
   }
 }

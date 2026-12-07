@@ -1,3 +1,5 @@
+export const HOLD_SECONDS = 10
+export const REST_SECONDS = 10
 export const HOLD_ENTRY = .35
 export const HOLD_RETENTION = .30
 export const RELEASE_CROSSING = .18

@@ -431,7 +431,7 @@
 .workout-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .workout-actions button:last-child { background: #203e2e; color: white; }
 .workout-actions button:disabled { opacity: .65; }
-.workout-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.workout-metrics { display: grid; gap: 16px; }
 .workout-metrics div { display: flex; flex-direction: column; gap: 4px; }
 .workout-metrics strong { font-size: 28px; }
 .workout-metrics span, .workout-metrics small, .workout-note { color: #52665a; }

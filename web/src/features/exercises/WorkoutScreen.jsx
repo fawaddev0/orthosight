@@ -7,6 +7,7 @@ import { SkeletonOverlay } from './core/skeleton-overlay.js'
 import { crossoverLandmarks } from './core/exercise-landmarks.js'
 import { CoachFeedbackController } from './core/coach-feedback.js'
 import { countingBodies, summarizeReps } from './core/session.js'
+import { HOLD_SECONDS, REST_SECONDS } from './core/tracking-policy.js'
 
 const initial = { phase: 'READY', depth: '—', progress: 0, cue: 'Start a session to begin', fps: 0 }
 
@@ -158,7 +159,7 @@ export function WorkoutScreen({ onBack }) {
       <section className="workout-camera" aria-label="Camera preview">
         <video ref={videoRef} className={status === 'active' ? 'workout-video active' : 'workout-video'} muted playsInline />
         <canvas ref={canvasRef} className="workout-canvas" />
-        {status !== 'active' && <div className="workout-placeholder"><strong>Your space is ready</strong><p>Face the camera. Bring your selected upper arm across your chest and hold for 30 seconds. Release and rest for 30 seconds. Hold the upper arm without pressing on the elbow.</p></div>}
+        {status !== 'active' && <div className="workout-placeholder"><strong>Your space is ready</strong><p>Face the camera. Bring your selected upper arm across your chest and hold for {HOLD_SECONDS} seconds. Release and rest for {REST_SECONDS} seconds. Hold the upper arm without pressing on the elbow.</p></div>}
         {status === 'active' && <p className="workout-camera-status">{bodyStatus} · {snapshot.fps} FPS</p>}
       </section>
       <div className="workout-controls">
@@ -176,13 +177,13 @@ export function WorkoutScreen({ onBack }) {
           <div className="workout-actions">{status === 'active' ? <><button type="button" onClick={reset}>Reset</button><button type="button" onClick={finish}>Finish set</button></> : <button type="button" onClick={start} disabled={status === 'loading'}>{status === 'loading' ? 'Starting…' : 'Start session'}</button>}</div>
         </section>
         <section className="workout-panel"><div className="workout-row"><h2>Live session</h2><span>{snapshot.phase} · {time}</span></div>
-          <div className="workout-metrics"><div><span>Total holds</span><strong>{String(summary.total).padStart(2, '0')}</strong><small>Only Good and Best holds count</small></div><div><span>Stability score</span><strong>{summary.score}{summary.score === '—' ? '' : ' / 100'}</strong><small>Session average</small></div></div>
+          <div className="workout-metrics"><div><span>Total holds</span><strong>{String(summary.total).padStart(2, '0')}</strong><small>Every completed {HOLD_SECONDS}-second hold counts</small></div></div>
           <div className="workout-row"><span>{snapshot.phase === 'REST' ? 'Rest remaining' : 'Hold remaining'}</span><span>{snapshot.depth}</span></div>
           <progress aria-label={snapshot.phase === 'REST' ? 'Rest progress' : 'Hold progress'} max="100" value={snapshot.progress || 0} />
 
           <p className="workout-note">The camera measures visible stability; it cannot verify pressure, pain, passive force, or clinical range of motion.</p>
         </section>
-        <section className="workout-panel"><h2>This set</h2>{reps.length ? <><p>{reps.length} completed {reps.length === 1 ? 'hold' : 'holds'}</p><ul className="workout-history">{reps.slice(-4).map((rep, index) => <li key={`${rep.rep}-${index}`}><span>Hold {rep.rep} · {rep.category}</span><span>{rep.score} / 100</span></li>)}</ul></> : <p>Waiting for your first hold</p>}</section>
+        <section className="workout-panel"><h2>This set</h2>{reps.length ? <><p>{reps.length} completed {reps.length === 1 ? 'hold' : 'holds'}</p><ul className="workout-history">{reps.slice(-4).map((rep, index) => <li key={`${rep.rep}-${index}`}><span>Hold {rep.rep}</span><span>Completed</span></li>)}</ul></> : <p>Waiting for your first hold</p>}</section>
       </div>
     </div>
   </main>
