@@ -10,6 +10,6 @@ export function summarizeReps(reps) {
 
 // The body tracker governs the overlay; the exercise tracker checks the
 // landmarks required for the selected exercise independently.
-export function countingBodies(bodies, subjectChanged) {
-  return subjectChanged && bodies.length === 1 ? [] : bodies
+export function countingBodies(bodies, subjectChanged, continuity = 'same') {
+  return (subjectChanged || continuity === 'uncertain') && bodies.length === 1 ? [] : bodies
 }

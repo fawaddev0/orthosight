@@ -1,3 +1,6 @@
+import { crossoverLandmarks, landmarkVisible } from './exercise-landmarks.js'
+import { PersonContinuity } from './person-continuity.js'
+
 const valid = (p, w, h) => p && p.every(Number.isFinite) && p[2] >= .4 && p[0] >= 0 && p[0] <= w && p[1] >= 0 && p[1] <= h
 
 export function guideFor(exercise, w, h) {
@@ -7,8 +10,17 @@ export function guideFor(exercise, w, h) {
 }
 
 export class BodyTracker {
-  constructor() { this.box = null; this.last = null; this.state = 'searching'; this.changed = 0; this.message = 'Searching for person…'; this.pending = this.message; this.pendingAt = 0 }
+  constructor() { this.continuity = new PersonContinuity(); this.box = null; this.last = null; this.state = 'searching'; this.changed = 0; this.message = 'Searching for person…'; this.pending = this.message; this.pendingAt = 0 }
   update(bodies, w, h, now, exercise, options = {}) {
+    if (exercise === 'crossover-arm-stretch') {
+      const definition = crossoverLandmarks(options.arm || 'left')
+      const points = bodies.length === 1 && Array.isArray(bodies[0]) ? bodies[0] : null
+      const continuity = this.continuity.update(points, w, h, now, bodies.length)
+      const ready = !!points && definition.indexes.every(i => landmarkVisible(points[i], w, h))
+      const message = bodies.length > 1 ? 'Multiple people detected. Please exercise alone.' : !points ? 'Searching for person…' : ready ? 'Joints visible.' : 'Show both shoulders, hips, and your selected elbow and wrist.'
+      return { message, points, box: null, guide: guideFor(exercise, w, h), ready, landmarksVisible: ready,
+        continuity: continuity.status, continuityReason: continuity.reason, subjectChanged: continuity.status === 'discontinuity', indexes: definition.indexes }
+    }
     if (bodies.length !== 1) {
       const message = bodies.length > 1 ? 'Multiple people detected. Please exercise alone.' : this.last && now-this.last < 800 ? 'Tracking lost. Searching again…' : 'Searching for person…'
       if (!this.last || now-this.last >= 800 || bodies.length > 1) this.box = null
@@ -43,10 +55,13 @@ export class BodyTracker {
   }
 }
 
-export function drawBody(ctx, body, connections, w, h) {
+export function drawBody(ctx, body, connections, w, h, overlay) {
   const g=body.guide
   ctx.save();ctx.lineWidth=Math.max(2,w/500);ctx.strokeStyle='rgba(255,255,255,.65)';ctx.setLineDash([12,8]);ctx.strokeRect(g.x,g.y,g.width,g.height);ctx.setLineDash([])
   if(body.box){const b=body.box;ctx.strokeStyle=body.ready?'#b8f36b':'#ffc66d';ctx.strokeRect(Math.max(0,b.x),Math.max(0,b.y),Math.min(w,b.right)-Math.max(0,b.x),Math.min(h,b.bottom)-Math.max(0,b.y))}
-  if(body.points){ctx.strokeStyle='#b8f36b';ctx.fillStyle='#b8f36b';ctx.lineWidth=Math.max(2,w/400);for(const {start,end} of connections){const a=body.points[start],b=body.points[end];if(valid(a,w,h)&&valid(b,w,h)){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}for(const p of body.points)if(valid(p,w,h)){ctx.beginPath();ctx.arc(p[0],p[1],Math.max(2,w/450),0,Math.PI*2);ctx.fill()}}
+  const points = overlay === undefined ? body.points : overlay.points
+  ctx.save(); if (overlay !== undefined) ctx.globalAlpha *= overlay.opacity
+  if(points){ctx.strokeStyle='#b8f36b';ctx.fillStyle='#b8f36b';ctx.lineWidth=Math.max(2,w/400);for(const {start,end} of connections){const a=points[start],b=points[end];if(valid(a,w,h)&&valid(b,w,h)){ctx.save();ctx.globalAlpha *= Math.min(overlay?.alphas?.[start] ?? 1,overlay?.alphas?.[end] ?? 1);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore()}}for(const i of (body.indexes || points.map((_,index)=>index))){const p=points[i];if(valid(p,w,h)){ctx.save();ctx.globalAlpha *= overlay?.alphas?.[i] ?? 1;ctx.beginPath();ctx.arc(p[0],p[1],Math.max(2,w/450),0,Math.PI*2);ctx.fill();ctx.restore()}}}
+  ctx.restore()
   ctx.restore()
 }

@@ -1,0 +1,10 @@
+export const HOLD_ENTRY = .35
+export const HOLD_RETENTION = .30
+export const RELEASE_CROSSING = .18
+export const ARM_ENTRY = .50
+export const ARM_RETENTION = .55
+export const RELEASE_CONFIRM_SECONDS = .3
+export const INTERRUPTION_SECONDS = .8
+export const CORRECTION_CONFIRM_MS = 2000
+export const NOTE_VISIBLE_MS = 3000
+export const CORRECTION_RECOVERY_MS = 750

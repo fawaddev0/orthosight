@@ -35,3 +35,9 @@ Source and browser verification do not prove native pixel identity. Native compa
 ### SLAP posture coach
 
 On SLAP result 4860, play the Crossover Arm Stretch video and select Continue. The coach runs directly in the web app. Choose an arm and select Start session to request camera access. Back returns to the video and retained assessment. Camera frames are processed locally; the MediaPipe model and WASM files require network access. Camera access requires HTTPS or localhost.
+
+The workout skeleton uses a display-only cache in `src/features/exercises/core/skeleton-overlay.js`: a valid pose is held for 200 ms, then fades over 200 ms. Consecutive live poses use a 60 ms smoothing time constant. These values can be tuned there after camera review. The exercise tracker and coach continue to use raw detections, never cached display coordinates.
+
+The crossover workout focuses on both shoulders and hips and the selected arm's elbow and wrist. The fixed guide is a positioning aid; the display-only skeleton uses those landmarks. The model still estimates the full pose. The large status distinguishes visible joints from an actively measured hold or rest.
+
+A hold requires 30 observed seconds. During a brief uncertain position or missing required landmark, the timer pauses and retains compatible progress for up to 800 ms. A definite release must persist for 300 ms before an unfinished hold resets. Rest likewise requires 30 observed seconds with the arm released. Camera gaps never add hold or rest time. Posture corrections require 2 seconds of continuous observations, and ordinary coaching notes remain visible for at least 3 seconds; completion, camera errors, and person discontinuities can interrupt them. Timing and geometry settings are in `src/features/exercises/core/tracking-policy.js`. Real-camera review and tuning remain necessary.

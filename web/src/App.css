@@ -442,3 +442,9 @@
 .workout-history { padding: 0; margin: 0; list-style: none; }
 .workout-history li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #dce2dd; }
 @media (max-width: 700px) { .workout-layout { grid-template-columns: 1fr; } .workout-camera { max-height: 55vh; } }
+
+.workout-readout { background: #edf5ef; border-color: #bad3c0; gap: 8px; }
+.workout-readout-status { color: #203e2e; font-size: clamp(24px, 2.5vw, 32px); font-weight: 700; line-height: 1.2; }
+.workout-readout-timer { color: #203e2e; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.workout-readout .workout-readout-cue { color: #203e2e; font-size: clamp(24px, 2.5vw, 36px); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.workout-readout .workout-readout-detail { color: #385448; font-size: 16px; }
