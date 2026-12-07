@@ -11,7 +11,9 @@ export function recordsFor(
 } {
   const answers: RecordItem[] = [];
   const questionnaires: RecordItem[] = [];
-  if (node.type === "patient_profile" && payload.profile) {
+  if (node.type === "body_map" && payload.value != null) {
+    answers.push({question_id: node.id, question: node.title, answer: node.hotspots.find(item => item.value === payload.value)?.label ?? payload.value});
+  } else if (node.type === "patient_profile" && payload.profile) {
     for (const field of node.fields) {
       const value = payload.profile[field.key];
       if (value === undefined) continue;
@@ -41,7 +43,7 @@ export function recordsFor(
     (node.type === "question" || node.type === "self_test") &&
     payload.value != null
   ) {
-    answers.push({
+    questionnaires.push({
       question_id: node.id,
       question: node.questionText,
       answer:
@@ -63,4 +65,12 @@ export function recordsFor(
     answers,
     questionnaires,
   };
+}
+
+export function contextForPath(path: {node: Node; request?: DecisionRequest}[]) {
+  const records = path.map(step => {
+    if (step.request === undefined) throw new Error("Missing assessment answer; restart the assessment.");
+    return recordsFor(step.node, step.request);
+  });
+  return {patient_history: JSON.stringify(records.flatMap(item => item.answers)), questionnaire: records.flatMap(item => item.questionnaires)};
 }

@@ -46,10 +46,10 @@ test("records questionnaire zero answers as strings", () => {
     }).questionnaires[0]?.answer,
   ).toBe("0");
 });
-test("root body map adds no patient history", () => {
+test("root body map is included in patient history", () => {
   expect(
     recordsFor(cases.cases[0]!.response.node as Node, {
       value: "shoulder",
     }).answers,
-  ).toEqual([]);
+  ).toEqual([{question_id: "0100", question: "Where does it hurt?", answer: "Shoulder"}]);
 });

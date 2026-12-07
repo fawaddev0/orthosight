@@ -3,7 +3,7 @@ import { apiBase, decision, exercisePlan } from '../../api/client';
 import type { DecisionRequest } from '../../api/contracts';
 import { deleteSnapshot, discardUnavailableSnapshot, emptyDraft, loadSnapshot, saveSnapshot } from '../../storage/repository';
 import type { Draft, Snapshot, Step } from '../../storage/repository';
-import { recordsFor } from './records';
+import { contextForPath, recordsFor } from './records';
 
 export function useAssessment() {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
@@ -115,13 +115,14 @@ export function useAssessment() {
   const retrySave = () => { if (current.current) persist(current.current); };
   const loadPlan = async () => {
     const state = current.current;
-    if (!state || state.step.node.type !== 'diagnosis' || !['4810','4820','4910'].includes(state.step.node.id) || pending.current) return;
+    if (!state || state.step.node.type !== 'diagnosis' || !['4810','4820','4860','4910'].includes(state.step.node.id) || pending.current) return;
     const id = ++revision.current; pending.current = true; setBusy(true); setError(null);
     try {
       await verifySavedPath(state);
       if (id !== revision.current) return;
       needsVerification.current = false;
-      const plan = await exercisePlan({diagnosis:state.step.node, patient_history:state.step.answers.map(item => `${item.question}: ${item.answer}`).join('\n'), questionnaire:state.step.questionnaires});
+      // Rebuild from the active path so saved assessments use the current mapping.
+      const plan = await exercisePlan({diagnosis:state.step.node, ...contextForPath(state.history)});
       if (id === revision.current) persist({...state, plan});
     } catch (error) { console.error('Could not load recommendations:', error); if (id === revision.current) setError(needsVerification.current ? 'Could not verify saved progress. Retry when online or start over.' : 'Could not find recommendations. Please try again.'); }
     finally { if (id === revision.current) { pending.current = false; setBusy(false); } }

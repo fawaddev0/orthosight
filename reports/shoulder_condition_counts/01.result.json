@@ -1,0 +1,184 @@
+{
+  "condition": "frozen shoulder",
+  "status": "ready",
+  "exercise_count": 1,
+  "plan": {
+    "condition_id": "4810",
+    "status": "ready",
+    "exercises": [
+      {
+        "name": "Pendulum exercises",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "Kisner|p520|1170",
+        "source_book": "Kisner",
+        "source_page_start": 520,
+        "source_page_end": 520,
+        "evidence_quote": "Pendulum exercises can also be used for joint stretching by adding a cuff weight to the wrist or a weight to the hand to cause a grade III joint distraction force (see Fig. 17.22)."
+      }
+    ],
+    "precautions": [
+      {
+        "text": "If there is progressive loss of range of motion as the result of stretching, do not continue to stretch.",
+        "source_section_id": "Kisner|p335|732",
+        "source_book": "Kisner",
+        "source_page_start": 335,
+        "source_page_end": 336,
+        "evidence_quote": "Precaution: If there is progressive loss of range of motion as the result of stretching, do not continue to stretch."
+      },
+      {
+        "text": "Do not perform exercises that increase your pain during or after the exercise.",
+        "source_section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+        "source_book": "UCSF Adhesive Capsulitis",
+        "source_page_start": 2,
+        "source_page_end": 3,
+        "evidence_quote": "Precaution (UCSF, page 3): Do not perform exercises that increase your pain during or after the exercise."
+      }
+    ]
+  },
+  "raw_schema_valid": true,
+  "latency_seconds": 12.451,
+  "events": [
+    {
+      "event": "rag_evidence_selected",
+      "condition_id": "4810",
+      "diagnosis_title": "Home Exercise Plan: Frozen Shoulder",
+      "retrieved_section_count": 12,
+      "conservative_section_count": 11,
+      "selected_section_count": 4,
+      "selected_sections": [
+        {
+          "section_id": "Kisner|p520|1170",
+          "book": "Kisner",
+          "page_start": 520,
+          "page_end": 520,
+          "score": 0.2323,
+          "text_chars": 2193
+        },
+        {
+          "section_id": "Kisner|p335|732",
+          "book": "Kisner",
+          "page_start": 335,
+          "page_end": 336,
+          "score": 0.0028,
+          "text_chars": 1832
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "score": 0.0016,
+          "text_chars": 779
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 2,
+          "page_end": 3,
+          "score": 0.3927,
+          "text_chars": 469
+        }
+      ]
+    },
+    {
+      "event": "rag_generation_payload_summary",
+      "condition_id": "4810",
+      "diagnosis": {
+        "id": "4810",
+        "title": "Home Exercise Plan: Frozen Shoulder"
+      },
+      "payload_fields": [
+        "diagnosis",
+        "patient_history",
+        "questionnaire",
+        "evidence"
+      ],
+      "patient_history_chars": 1359,
+      "questionnaire_answer_count": 34,
+      "questionnaire_ids": [
+        "200",
+        "210",
+        "2410:1",
+        "2410:2",
+        "2410:3",
+        "2410:4",
+        "2410:5",
+        "2410:6",
+        "2410:7",
+        "2410:8",
+        "2410:9",
+        "2410:10",
+        "2410:11",
+        "2410:12",
+        "2410:13",
+        "2410:14",
+        "2410:15",
+        "2410:16",
+        "3000",
+        "3100",
+        "3200",
+        "3210",
+        "4100:1",
+        "4100:2",
+        "4100:3",
+        "4100:4",
+        "4100:5",
+        "4100:6",
+        "4100:7",
+        "4100:8",
+        "4100:9",
+        "4100:10",
+        "4100:11",
+        "4110"
+      ],
+      "evidence_section_count": 4,
+      "evidence_sections": [
+        {
+          "section_id": "Kisner|p520|1170",
+          "book": "Kisner",
+          "page_start": 520,
+          "page_end": 520,
+          "text_chars": 2193
+        },
+        {
+          "section_id": "Kisner|p335|732",
+          "book": "Kisner",
+          "page_start": 335,
+          "page_end": 336,
+          "text_chars": 1832
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "text_chars": 779
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 2,
+          "page_end": 3,
+          "text_chars": 469
+        }
+      ],
+      "prompt_chars": 12203,
+      "prompt_tokens": 13711
+    },
+    {
+      "event": "rag_plan_completed",
+      "condition_id": "4810",
+      "status": "ready",
+      "proposal_count": 2,
+      "rejected_proposal_count": 1,
+      "rejection_reasons": {
+        "dosage_not_in_quote": 1
+      },
+      "dropped_instruction_count": 0,
+      "duplicate_proposal_count": 0,
+      "exercise_count": 1
+    }
+  ]
+}

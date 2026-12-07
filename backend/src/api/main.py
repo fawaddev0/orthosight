@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
+from api.exercise_video import router as exercise_video_router
+from api.manual_recommendations import add_slap_exercise
 from decision_tree import (
     DecisionTree,
     DiagnosisNode,
@@ -16,9 +18,7 @@ from decision_tree import (
     NodeNotFoundError,
     evaluate_step,
 )
-from rag.cloudflare_ai import CloudflareAIError
 from rag.response_generator import AnswerRequest, PlanResponse, generate_plan
-from rag.retriever import CONDITION_QUERIES
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 logger = logging.getLogger(__name__)
@@ -66,6 +66,7 @@ class DecisionTreeResponse(BaseModel):
 
 
 app = FastAPI(title="OrthoSight API")
+app.include_router(exercise_video_router)
 decision_tree = DecisionTree()
 
 
@@ -151,25 +152,9 @@ def get_decision_tree(request: DecisionTreeRequest) -> DecisionTreeResponse:
 
 @app.post("/api/exercise-plan", response_model=PlanResponse)
 def get_exercise_plan(request: AnswerRequest) -> PlanResponse:
-    """Return evidence-backed exercises for diagnoses with a home-plan route."""
-    if request.diagnosis.id not in CONDITION_QUERIES:
-        raise HTTPException(
-            status_code=422,
-            detail=f"Diagnosis {request.diagnosis.id} is not eligible for a home exercise plan",
-        )
+    """Return evidence-backed exercises for the supplied diagnosis."""
     try:
-        return generate_plan(request)
-    except CloudflareAIError as exc:
-        if exc.status_code in (408, 429, 500, 502, 503, 504):
-            logger.warning("Exercise-plan provider unavailable for diagnosis %s (HTTP %s)",
-                           request.diagnosis.id, exc.status_code)
-            raise HTTPException(
-                status_code=503,
-                detail="Workout recommendations are temporarily unavailable. Please try again shortly.",
-                headers={"Retry-After": "10"},
-            ) from exc
-        logger.exception("Exercise-plan provider failed for diagnosis %s", request.diagnosis.id)
-        raise HTTPException(status_code=500, detail="Exercise-plan generation failed. Check backend logs for details.") from exc
+        return add_slap_exercise(request, generate_plan(request))
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:

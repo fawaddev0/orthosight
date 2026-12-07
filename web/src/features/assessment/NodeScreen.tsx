@@ -54,13 +54,14 @@ export function NodeScreen({
   restart,
   back,
   loadPlan,
+  playCrossoverVideo,
   button,
 }: ScreenProps) {
   const { profile, flags } = draft;
   const actions = (action: ReactNode) => (
     <div className="actions">
       {hasHistory && (
-        <div>{button("Back", back, false, false, "button", false, true)}</div>
+        <div className="action-back">{button("Back", back, false, false, "button", false, true)}</div>
       )}
       <div className="action-main">{action}</div>
     </div>
@@ -240,6 +241,7 @@ export function NodeScreen({
           restart={restart}
           back={back}
           loadPlan={loadPlan}
+          playCrossoverVideo={playCrossoverVideo}
           button={button}
           actions={actions}
         />

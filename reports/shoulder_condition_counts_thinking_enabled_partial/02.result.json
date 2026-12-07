@@ -1,0 +1,154 @@
+{
+  "condition": "rotator cuff",
+  "status": "invalid_model_output",
+  "exercise_count": null,
+  "plan": {
+    "condition_id": "4820",
+    "status": "insufficient_evidence",
+    "exercises": [],
+    "precautions": []
+  },
+  "raw_schema_valid": false,
+  "latency_seconds": 119.292,
+  "events": [
+    {
+      "event": "rag_evidence_selected",
+      "condition_id": "4820",
+      "diagnosis_title": "Home Exercise Plan: Tendon Strain / Pinching",
+      "retrieved_section_count": 12,
+      "conservative_section_count": 5,
+      "selected_section_count": 4,
+      "selected_sections": [
+        {
+          "section_id": "Kisner|p535|1213",
+          "book": "Kisner",
+          "page_start": 535,
+          "page_end": 535,
+          "score": 0.1746,
+          "text_chars": 2118
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "score": 0.0031,
+          "text_chars": 779
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 2,
+          "page_end": 3,
+          "score": 0.0485,
+          "text_chars": 469
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 3,
+          "page_end": 3,
+          "score": 0.0184,
+          "text_chars": 423
+        }
+      ]
+    },
+    {
+      "event": "rag_generation_payload_summary",
+      "condition_id": "4820",
+      "diagnosis": {
+        "id": "4820",
+        "title": "Home Exercise Plan: Tendon Strain / Pinching"
+      },
+      "payload_fields": [
+        "diagnosis",
+        "patient_history",
+        "questionnaire",
+        "evidence"
+      ],
+      "patient_history_chars": 1349,
+      "questionnaire_answer_count": 34,
+      "questionnaire_ids": [
+        "200",
+        "210",
+        "2420:1",
+        "2420:2",
+        "2420:3",
+        "2420:4",
+        "2420:5",
+        "2420:6",
+        "2420:7",
+        "2420:8",
+        "2420:9",
+        "2420:10",
+        "2420:11",
+        "2420:12",
+        "2420:13",
+        "2420:14",
+        "2420:15",
+        "2420:16",
+        "3000",
+        "3300",
+        "3400",
+        "3410",
+        "4200:1",
+        "4200:2",
+        "4200:3",
+        "4200:4",
+        "4200:5",
+        "4200:6",
+        "4200:7",
+        "4200:8",
+        "4200:9",
+        "4200:10",
+        "4200:11",
+        "4210"
+      ],
+      "evidence_section_count": 4,
+      "evidence_sections": [
+        {
+          "section_id": "Kisner|p535|1213",
+          "book": "Kisner",
+          "page_start": 535,
+          "page_end": 535,
+          "text_chars": 2118
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "text_chars": 779
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p2|exercise-7|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 2,
+          "page_end": 3,
+          "text_chars": 469
+        },
+        {
+          "section_id": "UCSF Adhesive Capsulitis|pdf-p3|exercise-10|e5c3f4bbcdc4",
+          "book": "UCSF Adhesive Capsulitis",
+          "page_start": 3,
+          "page_end": 3,
+          "text_chars": 423
+        }
+      ],
+      "prompt_chars": 10632,
+      "prompt_tokens": 12140
+    },
+    {
+      "event": "rag_generation_output_invalid",
+      "condition_id": "4820",
+      "error_type": "ValidationError"
+    },
+    {
+      "event": "rag_plan_completed",
+      "condition_id": "4820",
+      "status": "insufficient_evidence",
+      "reason": "invalid_gemini_output",
+      "exercise_count": 0
+    }
+  ]
+}

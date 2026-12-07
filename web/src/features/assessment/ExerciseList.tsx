@@ -1,6 +1,6 @@
 import { useId } from "react";
 import type { Plan } from "../../api/contracts";
-export function ExerciseList({ exercises }: { exercises: Plan["exercises"] }) {
+export function ExerciseList({ exercises, onPlay }: { exercises: Plan["exercises"]; onPlay?: () => void }) {
   const id = useId();
   return (
     <ol className="exercise-list" aria-label="Recommended exercises" role="list">
@@ -26,6 +26,7 @@ export function ExerciseList({ exercises }: { exercises: Plan["exercises"] }) {
             <button
               type="button"
               className="exercise-row-play"
+              onClick={exercise.name.trim().toLowerCase() === "crossover arm stretch" ? onPlay : undefined}
               aria-label={`Play ${exercise.name}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">

@@ -7,6 +7,7 @@ export function ResultStep({
   plan,
   error,
   loadPlan,
+  playCrossoverVideo,
   submit,
   restart,
   button,
@@ -18,12 +19,12 @@ export function ResultStep({
   return (
     <>
       <p className="body">{node.primaryDiagnosis}</p>
-      {node.id !== "4820" && node.nextSteps?.map((item) => (
+      {!["4820", "4860"].includes(node.id) && node.nextSteps?.map((item) => (
         <p key={item} className="body">
           ✓ {item}
         </p>
       ))}
-      {!node.handoff && ["4810", "4820", "4910"].includes(node.id) && (
+      {!node.handoff && ["4810", "4820", "4860", "4910"].includes(node.id) && (
         <div className="section">
           {!plan &&
             button(
@@ -45,7 +46,7 @@ export function ResultStep({
                   time.
                 </p>
               ) : (
-                <ExerciseList exercises={plan.exercises} />
+                <ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />
               )}
             </>
           )}

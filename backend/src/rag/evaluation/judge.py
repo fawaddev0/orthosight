@@ -8,9 +8,10 @@ from collections import Counter
 from pathlib import Path
 from typing import Literal
 
+from google import genai
+from google.genai import types
 from pydantic import BaseModel, ConfigDict, Field
 
-from rag.cloudflare_ai import generate_json
 from rag.evaluation.models import Case, CaseSet
 from rag.evaluation.scoring import check_grounding
 from rag.response_generator import DEFAULT_MODEL_ID, PlanResponse
@@ -81,9 +82,18 @@ def judge_case(case: Case, response: PlanResponse, evidence: list[dict[str, obje
         "substring from actual_response as output_quote. For other statuses use an empty quote if none applies. "
         "Do not use evidence to invent actual content. The benchmark is not clinically verified."
     )
-    result = generate_json(system, prompt, Judgments.model_json_schema(),
-                           model=os.environ.get("CLOUDFLARE_GENERATION_MODEL", DEFAULT_MODEL_ID))
-    raw = Judgments.model_validate_json(result)
+    client = genai.Client()
+    result = client.models.generate_content(
+        model=os.environ.get("GEMINI_MODEL", DEFAULT_MODEL_ID), contents=prompt,
+        config=types.GenerateContentConfig(
+            system_instruction=system, response_mime_type="application/json",
+            response_json_schema=Judgments.model_json_schema(), temperature=0.0,
+            max_output_tokens=4096,
+        ),
+    )
+    if result.text is None:
+        raise ValueError("Judge returned no response")
+    raw = Judgments.model_validate_json(result.text)
     return validate_judgments(expected, actual, [item.model_dump() for item in raw.judgments])
 
 

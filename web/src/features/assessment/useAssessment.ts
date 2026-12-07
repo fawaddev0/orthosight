@@ -9,7 +9,7 @@ import {
   saveSnapshot,
 } from "../../storage/repository";
 import type { Draft, Snapshot, Step } from "../../storage/repository";
-import { recordsFor } from "./records";
+import { contextForPath, recordsFor } from "./records";
 export function useAssessment() {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [saved, setSaved] = useState<Snapshot | null>(null);
@@ -302,7 +302,7 @@ export function useAssessment() {
     if (
       !state ||
       state.step.node.type !== "diagnosis" ||
-      !["4810", "4820", "4910"].includes(state.step.node.id) ||
+      !["4810", "4820", "4860", "4910"].includes(state.step.node.id) ||
       pending.current
     )
       return;
@@ -316,10 +316,7 @@ export function useAssessment() {
       needsVerification.current = false;
       const plan = await exercisePlan({
         diagnosis: state.step.node,
-        patient_history: state.step.answers
-          .map((item) => `${item.question}: ${item.answer}`)
-          .join("\n"),
-        questionnaire: state.step.questionnaires,
+        ...contextForPath(state.history),
       });
       if (id === revision.current)
         persist({

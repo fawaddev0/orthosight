@@ -1,0 +1,156 @@
+{
+  "condition": "SLAP tear",
+  "status": "insufficient_evidence",
+  "exercise_count": 0,
+  "plan": {
+    "condition_id": "4860",
+    "status": "insufficient_evidence",
+    "exercises": [],
+    "precautions": []
+  },
+  "raw_schema_valid": true,
+  "latency_seconds": 3.746,
+  "events": [
+    {
+      "event": "rag_evidence_selected",
+      "condition_id": "4860",
+      "diagnosis_title": "Home Exercise Plan: Deep Cushion (SLAP / Labral) Irritation",
+      "retrieved_section_count": 12,
+      "conservative_section_count": 6,
+      "selected_section_count": 4,
+      "selected_sections": [
+        {
+          "section_id": "Kisner|p402|874",
+          "book": "Kisner",
+          "page_start": 402,
+          "page_end": 402,
+          "score": 0.0955,
+          "text_chars": 2194
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "score": 0.001,
+          "text_chars": 779
+        },
+        {
+          "section_id": "Kisner|p335|732",
+          "book": "Kisner",
+          "page_start": 335,
+          "page_end": 336,
+          "score": 0.0008,
+          "text_chars": 1832
+        },
+        {
+          "section_id": "Kisner|p701|1632",
+          "book": "Kisner",
+          "page_start": 701,
+          "page_end": 701,
+          "score": 0.0004,
+          "text_chars": 260
+        }
+      ]
+    },
+    {
+      "event": "rag_generation_payload_summary",
+      "condition_id": "4860",
+      "diagnosis": {
+        "id": "4860",
+        "title": "Home Exercise Plan: Deep Cushion (SLAP / Labral) Irritation"
+      },
+      "payload_fields": [
+        "diagnosis",
+        "patient_history",
+        "questionnaire",
+        "evidence"
+      ],
+      "patient_history_chars": 1349,
+      "questionnaire_answer_count": 37,
+      "questionnaire_ids": [
+        "200",
+        "210",
+        "2420:1",
+        "2420:2",
+        "2420:3",
+        "2420:4",
+        "2420:5",
+        "2420:6",
+        "2420:7",
+        "2420:8",
+        "2420:9",
+        "2420:10",
+        "2420:11",
+        "2420:12",
+        "2420:13",
+        "2420:14",
+        "2420:15",
+        "2420:16",
+        "3000",
+        "3300",
+        "3400",
+        "3420",
+        "3430",
+        "3500",
+        "3510",
+        "4600:1",
+        "4600:2",
+        "4600:3",
+        "4600:4",
+        "4600:5",
+        "4600:6",
+        "4600:7",
+        "4600:8",
+        "4600:9",
+        "4600:10",
+        "4600:11",
+        "4610"
+      ],
+      "evidence_section_count": 4,
+      "evidence_sections": [
+        {
+          "section_id": "Kisner|p402|874",
+          "book": "Kisner",
+          "page_start": 402,
+          "page_end": 402,
+          "text_chars": 2194
+        },
+        {
+          "section_id": "Kisner Ch16-17|p506|185",
+          "book": "Kisner Ch16-17",
+          "page_start": 506,
+          "page_end": 506,
+          "text_chars": 779
+        },
+        {
+          "section_id": "Kisner|p335|732",
+          "book": "Kisner",
+          "page_start": 335,
+          "page_end": 336,
+          "text_chars": 1832
+        },
+        {
+          "section_id": "Kisner|p701|1632",
+          "book": "Kisner",
+          "page_start": 701,
+          "page_end": 701,
+          "text_chars": 260
+        }
+      ],
+      "prompt_chars": 12330,
+      "prompt_tokens": 13859
+    },
+    {
+      "event": "rag_plan_completed",
+      "condition_id": "4860",
+      "status": "insufficient_evidence",
+      "reason": "no_source_verified_exercises",
+      "proposal_count": 0,
+      "rejected_proposal_count": 0,
+      "rejection_reasons": {},
+      "duplicate_proposal_count": 0,
+      "exercise_count": 0
+    }
+  ]
+}

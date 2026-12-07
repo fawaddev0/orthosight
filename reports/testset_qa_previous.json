@@ -1,0 +1,524 @@
+[
+  {
+    "id": "Q001",
+    "query_type": "single-hop",
+    "condition": "frozen shoulder",
+    "layer": 1,
+    "question": "What onset and age range are described for idiopathic frozen shoulder?",
+    "ground_truth_answer": "Onset is insidious and usually occurs between ages 40 and 60.",
+    "reference_chunk_ids": [
+      "4768dab5-2a9f-51af-9121-24a1fbba9e9c"
+    ],
+    "reference_texts": [
+      "Idiopathic frozen shoulder. This disorder, which is also called adhesive capsulitis or periarthritis, is characterized by the development of dense adhesions, capsular thickening, and capsular restrictions, especially in the dependent folds of the capsule, rather than arthritic changes in the cartilage and bone, as seen with rheumatoid arthritis or osteoarthritis. The onset is insidious and usually occurs between the ages of 40 and 60 years; there is no known cause (primary frozen shoulder), although problems already mentioned in which there is a period of pain and/ or restricted motion, such as with rheumatoid arthritis, osteoarthritis, trauma, or immobilization, may lead to a frozen shoulder (secondary frozen shoulder). With primary frozen shoulder, the pathogenesis may be a provoking chronic inflammation in musculotendinous or synovial tissue such as the rotator cuff, biceps tendon, or joint capsule.41,66,122,125 Consistent with this is a faulty posture and muscle imbalance predisposing the suprahumeral space to impingement and overuse syndromes.1\n\nClinical Signs and Symptoms\n\nGlenohumeral joint arthritis. The following characteristics are associated with glenohumeral (GH) joint pathologies that lead to hypomobility."
+    ]
+  },
+  {
+    "id": "Q002",
+    "query_type": "single-hop",
+    "condition": "frozen shoulder",
+    "layer": 1,
+    "question": "Which preceding conditions can lead to secondary frozen shoulder?",
+    "ground_truth_answer": "Rheumatoid arthritis, osteoarthritis, trauma or immobilization can precede secondary frozen shoulder.",
+    "reference_chunk_ids": [
+      "a4580e26-e01f-560e-84bf-b73e3f723bab"
+    ],
+    "reference_texts": [
+      "• Pattern 5F—Impaired peripheral nerve integrity and muscle performance associated with peripheral nerve injury\n\nTraumatic arthritis. This disorder occurs in response to a fall or blow to the shoulder or to microtrauma from faulty mechanics or overuse.\n\nPostimmobilization arthritis or stiff shoulder. This disorder occurs as a result of lack of movement or secondary effects from conditions such as heart disease, stroke, or diabetes mellitus.\n\nIdiopathic frozen shoulder. This disorder, which is also called adhesive capsulitis or periarthritis, is characterized by the development of dense adhesions, capsular thickening, and capsular restrictions, especially in the dependent folds of the capsule, rather than arthritic changes in the cartilage and bone, as seen with rheumatoid arthritis or osteoarthritis. The onset is insidious and usually occurs between the ages of 40 and 60 years; there is no known cause (primary frozen shoulder), although problems already mentioned in which there is a period of pain and/ or restricted motion, such as with rheumatoid arthritis, osteoarthritis, trauma, or immobilization, may lead to a frozen shoulder (secondary frozen shoulder). With primary frozen shoulder, the pathogenesis may be a provoking chronic inflammation in musculotendinous or synovial tissue such as the rotator cuff, biceps tendon, or joint capsule.41,66,122,125 Consistent with this is a faulty posture and muscle imbalance predisposing the suprahumeral space to impingement and overuse syndromes.1"
+    ]
+  },
+  {
+    "id": "Q004",
+    "query_type": "single-hop",
+    "condition": "rotator cuff",
+    "layer": 1,
+    "question": "What onset and preceding physical stress are associated with some rotator cuff tears?",
+    "ground_truth_answer": "An insidious, atraumatic onset can follow repetitive microtrauma to the rotator cuff or long head of the biceps.",
+    "reference_chunk_ids": [
+      "1a7174bd-a011-5efe-afc4-2bee334dbbc6"
+    ],
+    "reference_texts": [
+      "Insidious (atraumatic) onset. Neer has identified rotator cuff tears as a stage III impingement syndrome, a condition that typically occurs in persons over age 40 after repetitive microtrauma to the rotator cuff or long head of the biceps.118 With aging, the distal portion of the supraspinatus tendon is particularly vulnerable to impingement or stress from overuse strain. With degenerative changes, calcification and eventual tendon rupture may occur.58,132 Chronic ischemia caused by tension on the tendon and decreased healing in the elderly are possible explanations, although Neer stated that, in his experience, 95% of tears are initiated by impingement wear rather than by impaired circulation or trauma.118"
+    ]
+  },
+  {
+    "id": "Q005",
+    "query_type": "single-hop",
+    "condition": "rotator cuff",
+    "layer": 4,
+    "question": "What limitation may occur with a complete rotator cuff tear?",
+    "ground_truth_answer": "The patient may be unable to abduct the humerus against gravity.",
+    "reference_chunk_ids": [
+      "a260c363-ff6e-5de5-888a-0698b2abf5d1"
+    ],
+    "reference_texts": [
+      "Some, all, or none of the following may be present.\n\nPain at the musculotendinous junction of the involved muscle with palpation, with resisted muscle contraction, and when stretched Positive impingement sign (forced internal rotation at 90of flexion) and painful arc Impaired posture: thoracic kyphosis, forward head, and forward (anterior) tipped scapula with decreased thoracic mobility Muscle imbalances: hypomobile pectoralis major and minor, levator scapulae, and internal rotators of the GH joint; weak serratus anterior and lateral rotators Hypomobile posterior GH joint capsule Faulty kinematics with humeral elevation: decreased posterior tipping of scapula related to weak serratus anterior; scapular elevation and overuse of upper trapezius; and uncoordinated scapulohumeral rhythm\n\nWith a complete rotator cuff tear, inability to abduct the humerus against gravity When acute, pain referred to the C5 and C6 reference zones"
+    ]
+  },
+  {
+    "id": "Q006",
+    "query_type": "single-hop",
+    "condition": "rotator cuff",
+    "layer": null,
+    "question": "How do partial- and full-thickness rotator cuff tears differ?",
+    "ground_truth_answer": "A partial-thickness tear affects only part of the tendon depth; a full-thickness tear extends through its entire depth.",
+    "reference_chunk_ids": [
+      "fe7f3afe-e8a9-5b08-afdb-86124e7f5417"
+    ],
+    "reference_texts": [
+      "There are two broad categories of rotator cuff tears, defined by the depth of the tendon tear: partial-thickness and full-thickness tears. Either type may require surgical\n\nmanagement. A partial-thickness tear extends inferiorly or superiorly through only a portion of the tendon from either the acromial (bursal) or humeral (articular) surface of the tendon. A full-thickness tear is a complete tear, which extends the entire depth of the tendon.71,77,111"
+    ]
+  },
+  {
+    "id": "Q007",
+    "query_type": "single-hop",
+    "condition": "rotator cuff",
+    "layer": 1,
+    "question": "What mechanism can cause a traumatic rotator cuff tear in an older person?",
+    "ground_truth_answer": "A fall onto an outstretched arm can cause a partial-thickness tear or a full avulsion of the greater tubercle.",
+    "reference_chunk_ids": [
+      "541f56c0-cdc0-561a-839d-8401b072d488"
+    ],
+    "reference_texts": [
+      "Unidirectional instability with or without impingement. Unidirectional instability (anterior, posterior, or inferior) may be the result of physiologically lax connective tissue but is usually the result of trauma and usually involves rotator cuff tears. The tears can be classified as acute, chronic, degenerative, or partial- or full-thickness tears. Often there is damage to the glenoid labrum and tearing of some of the supporting ligaments.\n\nTraumatic tears or paralysis. Partial-thickness tears or full avulsion of the greater tubercle may occur in the elderly as the result of falling on an outstretched arm.123 In young patients, trauma is usually associated with capsular injury, with or without labrum injury, resulting in instability. Dislocation of the humerus may occur with ensuing instability. The instability can lead to progressive degeneration and eventually tears in the supporting structures. Tears are associated with pain and most commonly weakness of shoulder abduction and external rotation."
+    ]
+  },
+  {
+    "id": "Q008",
+    "query_type": "single-hop",
+    "condition": "AC joint",
+    "layer": 1,
+    "question": "What repetitive activities are associated with AC joint overuse?",
+    "ground_truth_answer": "Repeated stressful movements with the arm at waist level, or repeated diagonal extension, adduction and internal rotation, such as serving in tennis or spiking a volleyball.",
+    "reference_chunk_ids": [
+      "3ebb1707-da0e-57db-b961-eeb3de9ef7d4"
+    ],
+    "reference_texts": [
+      "Related Pathologies and Etiology of Symptoms\n\nOveruse Syndromes. Overuse syndromes of the AC joint are frequently arthritic or post-traumatic conditions. The causes may be from repeated stressful movement of the joint with the arm at waist level, such as with grinding, packing assembly, and construction work,67 or repeated diagonal extension, adduction, and internal rotation motions, as when spiking a volleyball or serving in tennis.\n\npatient displays when moving the upper extremity in various functional patterns should be identified and exercises to correct the muscle imbalances initiated. Stabilization, flexibility, and strengthening exercises for the shoulder-girdle musculature are described in the last section of this chapter. Emphasis is on developing control in the weak musculature. As the patient learns to activate the weak muscles, progress to strengthening functional patterns of motion. Exercises to manage faulty spinal posture are described in Chapter 16. Once proper mechanics are restored, the patient should perform active ROM of all shoulder motions daily and return to functional activities to the extent tolerated.\n\nGLENOHUMERAL JOINT SURGERY AND POSTOPERATIVE MANAGEMENT\n\nSubluxations or Dislocations. Subluxations or dislocations of either joint are usually caused by falling against the shoulder or against an outstretched arm. In the AC joint, the distal end of the clavicle displaces posteriorly and superiorly on the acromion; the ligaments supporting the AC joint may rupture.124 Clavicular fractures may result from the fall.124 After trauma and associated overstretching of the capsules and ligaments of either joint, hypermobility is usually permanent because there is no muscle support to restrict movement."
+    ]
+  },
+  {
+    "id": "Q009",
+    "query_type": "single-hop",
+    "condition": "AC joint",
+    "layer": 1,
+    "question": "What fall mechanisms are described for AC joint subluxation or dislocation?",
+    "ground_truth_answer": "A fall against the shoulder or onto an outstretched arm.",
+    "reference_chunk_ids": [
+      "57805a9f-ac3c-58cf-9288-5208cf6a70c0"
+    ],
+    "reference_texts": [
+      "Overuse Syndromes. Overuse syndromes of the AC joint are frequently arthritic or post-traumatic conditions. The causes may be from repeated stressful movement of the joint with the arm at waist level, such as with grinding, packing assembly, and construction work,67 or repeated diagonal extension, adduction, and internal rotation motions, as when spiking a volleyball or serving in tennis.\n\nSubluxations or Dislocations. Subluxations or dislocations of either joint are usually caused by falling against the shoulder or against an outstretched arm. In the AC joint, the distal end of the clavicle displaces posteriorly and superiorly on the acromion; the ligaments supporting the AC joint may rupture.124 Clavicular fractures may result from the fall.124 After trauma and associated overstretching of the capsules and ligaments of either joint, hypermobility is usually permanent because there is no muscle support to restrict movement.\n\nHypomobility. Decreased clavicular mobility may occur with sustained faulty postures involving clavicular and scapular depression or retraction. Restricted mobility may contribute to a thoracic outlet syndrome (TOS) with a compromise of space for the neuromuscular bundle as it courses between the clavicle and first rib (described in Chapter 13)."
+    ]
+  },
+  {
+    "id": "Q010",
+    "query_type": "single-hop",
+    "condition": "AC joint",
+    "layer": null,
+    "question": "Which ligaments are completely ruptured in a grade III AC joint separation?",
+    "ground_truth_answer": "The acromioclavicular and coracoclavicular ligaments.",
+    "reference_chunk_ids": [
+      "764bfd63-8c85-51bb-a127-3f31bcf43a55"
+    ],
+    "reference_texts": [
+      "Acromioclavicular Joint Stabilization Grade III instability (separation), in which the acromioclavicular (AC) and coricoclavicular ligaments are completely ruptured and the clavicle is acutely or chronically dislocated in a superior direction on the acromion, may be surgically reduced and stabilized with a variety of techniques.124 Techniques for management of acute dislocations include primary stabilization of the AC joint with Kirschner wires, Steinman pins, screws, or most recently bioabsorbable tacks, sutures, or fiber wires. A muscle-tendon transfer that includes the tip of the coracoid process and the attached tendons of the coracobrachialis and short head of the biceps to the undersurface of the clavicle,131 or use of the Weaver- Dunn procedure, which involves resecting the distal clavicle with coracoacromial (CA) ligament reconstruction (transferring the CA ligament from the acromion to the shaft of the distal clavicle) also can be performed.124 Based on a small body of evidence in the literature, it appears the best results are achieved with primary AC and coracoclavicular stabilization procedures.\n\nChronic AC dislocations, which are usually associated with degenerative changes of the AC joint, are most often managed with distal clavicle resection coupled with coracoclavicular stabilization.131,148"
+    ]
+  },
+  {
+    "id": "Q015",
+    "query_type": "single-hop",
+    "condition": "osteoarthritis",
+    "layer": 3,
+    "question": "Can osteoarthritis contribute to restricted glenohumeral mobility?",
+    "ground_truth_answer": "Yes. Osteoarthritis is listed among causes of restricted glenohumeral joint mobility.",
+    "reference_chunk_ids": [
+      "5a6d06ae-ff88-56a7-a7ce-3b7ec63b6e99"
+    ],
+    "reference_texts": [
+      "Restricted mobility of the glenohumeral joint may occur as a result of pathology such as rheumatoid arthritis or osteoarthritis, from prolonged immobilization, or from unknown causes (idiopathic frozen shoulder). Associated impairments in mobility and muscle performance also occur in the muscles and other connective tissues in the area."
+    ]
+  },
+  {
+    "id": "Q016",
+    "query_type": "single-hop",
+    "condition": "bicipital tendinitis",
+    "layer": 4,
+    "question": "What finding defines Speed’s sign in bicipital tendinitis?",
+    "ground_truth_answer": "Pain with resistance applied to the supinated forearm while the shoulder flexes.",
+    "reference_chunk_ids": [
+      "62f4328c-d53b-5bfa-9ac5-4fdd88337e22"
+    ],
+    "reference_texts": [
+      "Bicipital tendinitis. With bicipital tendinitis, the lesion involves the long tendon in the bicipital groove beneath or just distal to the transverse humeral ligament. Swelling in the bony groove is restrictive and compounds and perpetuates the problem. Pain occurs with resistance to the forearm in a supinated position while the shoulder is flexing (Speed’s sign) and on palpation of the bicipital groove.106 Rupture or dislocation of this humeral depressor may escalate impingement of tissues in the suprahumeral space.118,126\n\nBursitis (subdeltoid or subacromial). When acute, the symptoms of bursitis are the same as those seen with supraspinatus tendinitis. Once the inflammation is under control, there are no symptoms with resistance."
+    ]
+  },
+  {
+    "id": "Q017",
+    "query_type": "single-hop",
+    "condition": "bicipital tendinitis",
+    "layer": null,
+    "question": "Where is the lesion described in bicipital tendinitis?",
+    "ground_truth_answer": "In the long tendon within the bicipital groove, beneath or just distal to the transverse humeral ligament.",
+    "reference_chunk_ids": [
+      "af657883-0b54-5203-a129-84d1f8f64e43"
+    ],
+    "reference_texts": [
+      "involved in overhead throwing or lifting activities, have some inherent laxity or develop laxity of the capsule and instability from continually subjecting the joint to stretch forces.58,88 A hypermobile joint may be satisfactorily supported by strong rotator cuff muscles; but once the muscles fatigue, poor humeral head stabilization leads to faulty humeral mechanics, trauma, and inflammation of the suprahumeral tissues.88,114 This trauma is magnified with the rapidity of control demanded in the overhead throwing action.58 Similarly, in individuals with poor rotator cuff muscle strength and function, the ligaments become stressed with repetitive use and hypermobility, resulting in impingement. With instability, the impingement of tissue in the suprahumeral space is the secondary effect.58\n\nBicipital tendinitis. With bicipital tendinitis, the lesion involves the long tendon in the bicipital groove beneath or just distal to the transverse humeral ligament. Swelling in the bony groove is restrictive and compounds and perpetuates the problem. Pain occurs with resistance to the forearm in a supinated position while the shoulder is flexing (Speed’s sign) and on palpation of the bicipital groove.106 Rupture or dislocation of this humeral depressor may escalate impingement of tissues in the suprahumeral space.118,126\n\nBursitis (subdeltoid or subacromial). When acute, the symptoms of bursitis are the same as those seen with supraspinatus tendinitis. Once the inflammation is under control, there are no symptoms with resistance."
+    ]
+  },
+  {
+    "id": "Q019",
+    "query_type": "single-hop",
+    "condition": "SLAP lesion",
+    "layer": null,
+    "question": "What does a SLAP lesion involve?",
+    "ground_truth_answer": "A tear of the superior labrum extending from anterior to posterior.",
+    "reference_chunk_ids": [
+      "d7d64cd6-9d58-500e-b356-decf3eebb0c1"
+    ],
+    "reference_texts": [
+      "Repair of a SLAP lesion. A tear of the superior labrum is classified as a SLAP lesion (superior labrum extending anterior to posterior).175,190,205 Some SLAP lesions are associated with a tear of the proximal attachment of the long head of the biceps and recurrent anterior instability of the GH joint. An arthroscopic repair involves débridement of the torn portion of the superior labrum, abrasion of the bony surface of the superior glenoid, and reattachment of the labrum and biceps tendon with tacks or suture anchors. Concomitant anterior stabilization is also performed if instability is present.\n\nPosition. The position in which the patient’s shoulder is immobilized after surgery is determined by the direction(s) of instability prior to surgery. After surgical reconstruction for recurrent anterior or anteroinferior instability, the shoulder is immobilized in a sling or splint in adduction (arm at the side) or varying degrees of abduction and in internal rotation (forearm across the abdomen) with the arm slightly anterior to the frontal plane of the body.86,110 After surgery for posterior or posteroinferior instability, the upper extremity is supported in an orthosis, and the shoulder is immobilized in the “handshake” position (neutral rotation to 10\u0002 to 20\u0002 of external rotaion, 20\u0002 to 30\u0002 of abduction, elbow flexed, and arm at the side or sometimes with the shoulder in slight extension).54,110,142"
+    ]
+  },
+  {
+    "id": "Q021",
+    "query_type": "single-hop",
+    "condition": "SLAP lesion",
+    "layer": null,
+    "question": "After SLAP repair, which shoulder position places torsion on the base of the biceps attachment?",
+    "ground_truth_answer": "Abduction combined with maximum external rotation. This describes a postoperative precaution, not a diagnostic test.",
+    "reference_chunk_ids": [
+      "0558e431-325b-5718-88d1-cd318ed1ad51"
+    ],
+    "reference_texts": [
+      "Repair of a SLAP Lesion • For SLAP lesions where the biceps tendon is detached, progress rehabilitation more cautiously than when the biceps remains intact. • Limit passive or assisted elevation of arm to 60\u0002 for the first 2 weeks and to 90\u0002 at 3 to 4 weeks postoperatively. • Perform only passive assisted humeral rotation with the shoulder in the plane of the scapula for the first 2 weeks (ER to only neutral or up to 15\u0002 and IR to 45\u0002); during weeks 3 to 4, progress ER to 30\u0002 and IR to 60\u0002. • Avoid positions that create tension in the biceps, such as elbow extension with shoulder extension (as when reaching behind the back) during the first 4 to 6 weeks postoperatively. • Postpone active contractions of the biceps (elbow flexion with supination of the forearm) for 6 weeks and resisted biceps exercises or lifting and carrying weighted objects until 8 to 12 weeks postoperatively depending on the extent and type of biceps repair; then progress cautiously. • If the mechanism of injury was a fall onto the outstretched hand and arm causing joint compression, progress weightbearing exercises gradually. • If anterior instability is also present, follow precautions in Box 17.10.\n\n• Avoid positions of abduction combined with maximum external rotation as this places torsion forces on the base of the biceps attachment on the glenoid. • Perform latissimus dorsi strengthening (pull-down exercises) in front of the body rather than behind the head.\n\nMaintain mobility and control of structures proximal and distal to the shoulder."
+    ]
+  },
+  {
+    "id": "Q022",
+    "query_type": "single-hop",
+    "condition": "traumatic anterior dislocation",
+    "layer": null,
+    "question": "What is a Bankart lesion associated with traumatic anterior shoulder dislocation?",
+    "ground_truth_answer": "It is detachment of the capsulolabral complex from the anterior rim of the glenoid.",
+    "reference_chunk_ids": [
+      "085cdce3-17b5-55e9-9fd4-8da9443c478c"
+    ],
+    "reference_texts": [
+      "Bankart repair. A Bankart repair involves an open or arthroscopic repair of a Bankart lesion (detachment of the capsulolabral complex from the anterior rim of the glenoid) (see Fig. 17.19), which commonly accompanies a traumatic anterior dislocation. During the repair an anterior capsulolabral reconstruction is performed to reattach the labrum to the surface of the glenoid lip.‡\n\nSoft tissue transfers. Open transfer and realignment of the subscapularis tendon (Putti-Platt or Magnuson-Stack procedures) to stabilize the anterior capsule is rarely done today. This is because they have resulted in poor func-\n\n‡See references 5, 79, 86, 93, 110, 154, 158, 190.\n\n*See references 4, 65, 86, 110, 112, 142, 190, 207.\n\nWith an open repair, the humeral insertion of the subscapularis is detached (a takedown) or split longitudinally for access to the lesion and capsule,63,110,154,158 or occasionally access is achieved through the rotator cuff\n\ntional outcomes owing to significant loss of external rotation.110,112"
+    ]
+  },
+  {
+    "id": "Q023",
+    "query_type": "single-hop",
+    "condition": "anterior instability",
+    "layer": 4,
+    "question": "Which physical examination signs are described for anterior shoulder instability?",
+    "ground_truth_answer": "Apprehension, load-and-shift, and anterior drawer signs.",
+    "reference_chunk_ids": [
+      "35aa9464-cd18-5b5e-b7bd-f4771675a1b8"
+    ],
+    "reference_texts": [
+      "Anterior instability usually occurs with force against the arm when it is in an abducted and externally rotated position, and it frequently involves detachment of the anterior capsule and glenoid labrum (Bankart lesion). There may also be a fractured piece or flattening of the anterior lip of the glenoid.68 Positive signs include apprehension, load and shift, and anterior drawer tests.106,201 Posterior instability is the result of a forceful thrust against a forward-flexed humerus or fall on an outstretched arm. There is a positive posterior drawer sign.106,201 Inferior instability is the result of rotator cuff weakness/paralysis and is frequently seen in patients with hemiplegia.64 It is also prevalent in patients with multidirectional instability. This is detected with a positive sulcus sign.106,201"
+    ]
+  },
+  {
+    "id": "Q024",
+    "query_type": "single-hop",
+    "condition": "shoulder instability",
+    "layer": 4,
+    "question": "Which examination signs are associated with posterior and inferior shoulder instability?",
+    "ground_truth_answer": "A positive posterior drawer sign is associated with posterior instability; a positive sulcus sign can indicate inferior instability.",
+    "reference_chunk_ids": [
+      "09deb82c-29bd-5682-8782-979b683e381f"
+    ],
+    "reference_texts": [
+      "Secondary impingement—Shoulder Instability/Subluxation Secondary impingement is used to describe symptoms resulting from faulty mechanics due to hypermobility or instability of the GH joint with increased translation of the humeral head. The instability may be multidirectional or unidirectional.\n\nMultidirectional instability. Some individuals have physiologically lax connective tissue causing excessive mobility in the joints of the body. In the GH joint, the humeral head translates to a greater degree than normal in all directions.133,160,178 Many individuals, particularly those\n\nAnterior instability usually occurs with force against the arm when it is in an abducted and externally rotated position, and it frequently involves detachment of the anterior capsule and glenoid labrum (Bankart lesion). There may also be a fractured piece or flattening of the anterior lip of the glenoid.68 Positive signs include apprehension, load and shift, and anterior drawer tests.106,201 Posterior instability is the result of a forceful thrust against a forward-flexed humerus or fall on an outstretched arm. There is a positive posterior drawer sign.106,201 Inferior instability is the result of rotator cuff weakness/paralysis and is frequently seen in patients with hemiplegia.64 It is also prevalent in patients with multidirectional instability. This is detected with a positive sulcus sign.106,201\n\nimpairments. This mechanical alteration may contribute to decreased clearance under the anterior acromion. They also documented decreased activation of the lower serratus anterior and overuse of the upper trapezius with scapular elevation, which was suggested as a possible compensation for the weak posterior tipping action of the serratus anterior.103"
+    ]
+  },
+  {
+    "id": "Q025",
+    "query_type": "single-hop",
+    "condition": "instability",
+    "layer": 1,
+    "question": "What nontraumatic factors can contribute to glenohumeral instability?",
+    "ground_truth_answer": "Inherent laxity and an insidious onset from repetitive microtrauma are listed as factors.",
+    "reference_chunk_ids": [
+      "ccb35eb7-d572-5126-817b-037d6aa142b7"
+    ],
+    "reference_texts": [
+      "Based on Mechanical Disruption and Direction of Instability or Subluxation • Multidirectional instability from lax capsule with or without impingement • Unidirectional instability (anterior, posterior, or inferior) with or without impingement • Traumatic injury with tears of capsule and/or labrum • Insidious (atraumatic) onset from repetitive microtrauma • Inherent laxity\n\nBased on Progressive Microtrauma (Jobe’s classification)88\n\nThe cause of impingement is multifactoral, involving both structural and mechanical impairments. Impingement syndrome is often used as the diagnosis when the patient’s signs and symptoms are related to pain with overhead reaching, a painful arc mid-range, and positive impingement tests. Other test results may more specifically identify the tissue involved, the faulty mechanics associated with the condition, or the degree of instability or injury. Symptoms that derive from impingement are usually brought on with excessive or repetitive overhead activities that load the shoulder joint, particularly in the mid-range. Impingement syndromes are generally classified as primary or secondary.\n\n• Group 1. Pure impingement (usually in an older recreational athlete with partial undersurface rotator cuff tear and subacromial bursitis) • Group 2. Impingement associated with labral and/or capsular injury, instability, and secondary impingement • Group 3. Hyperelastic soft tissues resulting in anterior or multidirectional instability and impingement (usually attenuated but intact labrum, undersurface rotator cuff tear) • Group 4. Anterior instability without associated impingement (result of trauma; results in partial or complete dislocation)"
+    ]
+  },
+  {
+    "id": "Q026",
+    "query_type": "single-hop",
+    "condition": "frozen shoulder",
+    "layer": 1,
+    "question": "What shoulder problem can precede frozen shoulder after breast cancer surgery?",
+    "ground_truth_answer": "Shoulder impingement can precede a frozen shoulder.",
+    "reference_chunk_ids": [
+      "2640217f-05c1-563a-9d7c-58e351ce57d0"
+    ],
+    "reference_texts": [
+      "Shoulder weakness. If the long thoracic nerve is traumatized during axillary dissection and removal of lymph nodes, this results in weakness of the serratus anterior and compromised stability of the scapula, limiting active flexion and abduction of the arm. Faulty shoulder mechanics and use of substitute motions with the upper trapezius and levator scapulae during overhead reaching can cause subacromial impingement and shoulder pain. Shoulder impingement, in turn, can be a precursor to a frozen shoulder. If the pectoralis muscles were disturbed, which occurs with a radical mastectomy for advanced disease, weakness is evident in horizontal adduction.\n\nPosterior cervical and shoulder girdle pain. Pain and muscle spasm may occur in the neck and shoulder region as a result of muscle guarding. The levator scapulae, teres major and minor, and infraspinatus often are tender to palpation and can restrict active shoulder motion. Decreased\n\n*See refs. 6, 8, 14, 15, 18, 31, 36, 37, 43, 58, 61, 81, 83, 86.\n\nDecreased grip strength. Grip strength is often diminished as the result of lymphedema and secondary stiffness of the fingers.\n\nBOX 24.12 Factors Contributing to Impaired\n\nShoulder Mobility After Breast Cancer Surgery\n\naffect the emotional state of a patient. Psychological manifestations affect physical well-being and can contribute to general fatigue, the patient’s perception of functional disability, and motivation during treatment."
+    ]
+  },
+  {
+    "id": "Q027",
+    "query_type": "multi-hop",
+    "condition": "frozen shoulder",
+    "layer": null,
+    "question": "How can frozen shoulder and osteoarthritis affect different tissues yet both restrict shoulder mobility?",
+    "ground_truth_answer": "Frozen shoulder involves adhesions, capsular thickening and restriction, while osteoarthritis involves arthritic changes in cartilage and bone. Both can be associated with restricted glenohumeral mobility.",
+    "reference_chunk_ids": [
+      "4768dab5-2a9f-51af-9121-24a1fbba9e9c",
+      "5a6d06ae-ff88-56a7-a7ce-3b7ec63b6e99"
+    ],
+    "reference_texts": [
+      "Idiopathic frozen shoulder. This disorder, which is also called adhesive capsulitis or periarthritis, is characterized by the development of dense adhesions, capsular thickening, and capsular restrictions, especially in the dependent folds of the capsule, rather than arthritic changes in the cartilage and bone, as seen with rheumatoid arthritis or osteoarthritis. The onset is insidious and usually occurs between the ages of 40 and 60 years; there is no known cause (primary frozen shoulder), although problems already mentioned in which there is a period of pain and/ or restricted motion, such as with rheumatoid arthritis, osteoarthritis, trauma, or immobilization, may lead to a frozen shoulder (secondary frozen shoulder). With primary frozen shoulder, the pathogenesis may be a provoking chronic inflammation in musculotendinous or synovial tissue such as the rotator cuff, biceps tendon, or joint capsule.41,66,122,125 Consistent with this is a faulty posture and muscle imbalance predisposing the suprahumeral space to impingement and overuse syndromes.1\n\nClinical Signs and Symptoms\n\nGlenohumeral joint arthritis. The following characteristics are associated with glenohumeral (GH) joint pathologies that lead to hypomobility.",
+      "Restricted mobility of the glenohumeral joint may occur as a result of pathology such as rheumatoid arthritis or osteoarthritis, from prolonged immobilization, or from unknown causes (idiopathic frozen shoulder). Associated impairments in mobility and muscle performance also occur in the muscles and other connective tissues in the area."
+    ]
+  },
+  {
+    "id": "Q028",
+    "query_type": "single-hop",
+    "condition": "impingement syndrome",
+    "layer": 4,
+    "question": "What findings are often associated with shoulder impingement syndrome?",
+    "ground_truth_answer": "Pain with overhead reaching, a painful mid-range arc, and positive impingement tests.",
+    "reference_chunk_ids": [
+      "323560e9-3c9c-55ba-b4c9-6693d99b2779"
+    ],
+    "reference_texts": [
+      "The cause of impingement is multifactoral, involving both structural and mechanical impairments. Impingement syndrome is often used as the diagnosis when the patient’s signs and symptoms are related to pain with overhead reaching, a painful arc mid-range, and positive impingement tests. Other test results may more specifically identify the tissue involved, the faulty mechanics associated with the condition, or the degree of instability or injury. Symptoms that derive from impingement are usually brought on with excessive or repetitive overhead activities that load the shoulder joint, particularly in the mid-range. Impingement syndromes are generally classified as primary or secondary.\n\nOther types of musculotendinous strain in the shoulder region may result from overuse or trauma, such as in the anterior pectoral region from racket sports or in the long head of the triceps and serratus anterior from impact trauma such as holding onto a steering wheel in an automobile accident.\n\nBOX 17.7"
+    ]
+  },
+  {
+    "id": "Q030",
+    "query_type": "single-hop",
+    "condition": "rotator cuff",
+    "layer": null,
+    "question": "What findings characterize group 3 in Jobe’s classification of progressive microtrauma?",
+    "ground_truth_answer": "Hyperelastic soft tissues with anterior or multidirectional instability and impingement, usually with an undersurface rotator cuff tear and an attenuated but intact labrum.",
+    "reference_chunk_ids": [
+      "18560e7b-f715-57df-975e-c236ee784c05"
+    ],
+    "reference_texts": [
+      "• Multidirectional instability from lax capsule with or without impingement • Unidirectional instability (anterior, posterior, or inferior) with or without impingement • Traumatic injury with tears of capsule and/or labrum • Insidious (atraumatic) onset from repetitive microtrauma • Inherent laxity\n\nBased on Progressive Microtrauma (Jobe’s classification)88\n\n• Group 1. Pure impingement (usually in an older recreational athlete with partial undersurface rotator cuff tear and subacromial bursitis) • Group 2. Impingement associated with labral and/or capsular injury, instability, and secondary impingement • Group 3. Hyperelastic soft tissues resulting in anterior or multidirectional instability and impingement (usually attenuated but intact labrum, undersurface rotator cuff tear) • Group 4. Anterior instability without associated impingement (result of trauma; results in partial or complete dislocation)"
+    ]
+  },
+  {
+    "id": "Q031",
+    "query_type": "single-hop",
+    "condition": "acromioclavicular joint",
+    "layer": null,
+    "question": "Which bones form the acromioclavicular joint?",
+    "ground_truth_answer": "The lateral clavicle and the acromion of the scapula.",
+    "reference_chunk_ids": [
+      "c123dca8-7f46-5f72-9080-24be8fc6145a"
+    ],
+    "reference_texts": [
+      "Acromioclavicular Joint The acromioclavicular (AC) joint is a plane, triaxial joint that may or may not have a disk. The weak capsule is reinforced by the superior and inferior AC ligaments (see Fig. 17.2). The convex bony partner is a facet on the lateral end of the clavicle. The concave bony partner is a facet on the acromion of the scapula.\n\nScapulothoracic Articulation Normally there is considerable soft tissue flexibility, allowing the scapula to slide along the thorax and participate in all upper extremity motions.\n\nMotions of the Scapula Motions of the scapula are:\n\nArthrokinematics With motions of the scapula, the acromial surface slides in the same direction in which the scapula moves because the surface is concave. Motions affecting this joint include upward rotation (the scapula turns so the glenoid fossa rotates upward), downward rotation, winging of the vertebral border, and tipping of the inferior angle.\n\nBOX 17.2 Summary of Arthrokinematics of the SC Joint\n\nStability The AC ligaments are supported by the strong coracoclavicular ligament. No muscles directly cross this joint for dynamic support.\n\nPhysiological Motion of the Clavicle Roll Slide Protraction Anterior Anterior Retraction Posterior Posterior Elevation Superior Inferior Depression Inferior Superior\n\nSternoclavicular Joint The sternoclavicular (SC) joint is an incongruent, triaxial, saddle-shaped joint with a disk. The joint is supported by"
+    ]
+  },
+  {
+    "id": "Q032",
+    "query_type": "multi-hop",
+    "condition": "AC joint",
+    "layer": null,
+    "question": "Why might hypertrophic AC joint changes contribute to impingement of the supraspinatus tendon?",
+    "ground_truth_answer": "Hypertrophic AC joint changes can reduce the suprahumeral space. The supraspinatus tendon lies beneath the coracoacromial arch in that space, so narrowing can contribute to impingement.",
+    "reference_chunk_ids": [
+      "57c0f051-5ce0-51f4-9879-5da12f355696",
+      "21864c8c-8249-5d4d-954d-37d85d884d23"
+    ],
+    "reference_texts": [
+      "FIGURE 17.15 Decrease in the suprahumeral space during repetitive elevation activities lead to symptoms of impingement.\n\nPrimary Impingement—Rotator Cuff Disease Primary impingement is believed to occur as a result of mechanical wear of the rotator cuff against the anteroinferior one-third of the acromion in the suprahumeral space during elevation activities of the humerus (Fig. 17.15). Encroachment may be the result of intrinsic or extrinsic factors.\n\nType III C\n\nFIGURE 17.16 Classifications of the acromion by shape: (A) type I (flat); (B) type II (curved); (C) type III (hooked).\n\nIntrinsic factors. Intrinsic factors are those that are directly associated with encroachment of the subacromial space. They include vascular changes in the rotator cuff tendons, structural variations in the acromion, hypertrophic degenerative changes of the AC joint, or other trophic changes in the coracoacromial arch or humeral head. All of these factors decrease the suprahumeral space and often have to be dealt with surgically.58,82,149\n\nhave identified chronic inflammation, possibly due to repetitive microtrauma in the joint region, as a stimulus for the development of frozen shoulder.66,122,125\n\nTendinitis/Bursitis Neer identified tendinitis/bursitis as a stage II impingement syndrome (see Box 17.7). The following sections describe specific pathological diagnoses and presenting signs and symptoms.",
+      "The coracoacromial arch, composed of the acromion and coracoacromial ligament, overlies the subacromial/subdeltoid bursa, the supraspinatus tendon, and a portion of the muscle (Fig. 17.7).98 These structures allow for and participate in normal shoulder function. Compromise of this space from faulty muscle function, faulty postural relationships, faulty joint mechanics, injury to the soft tissue in this region, or structural anomalies of the acromion lead to impingement syndromes.19,27,30,99,103,113 After a rotator cuff tear, the bursa may communicate with the glenohumeral joint cavity.44\n\nSupraspinatus\n\nClavicle\n\nAcromion\n\nSubacromial/ subdeltoid bursa\n\nScapula\n\nDeltoid\n\nHumerus\n\nJoint capsule\n\nX-section\n\nFIGURE 17.7 The supraspinatus and subacromial/subdeltoid bursa lie in the suprahumeral space.\n\nSHOULDER GIRDLE FUNCTION"
+    ]
+  },
+  {
+    "id": "Q037",
+    "query_type": "multi-hop",
+    "condition": "SLAP lesion",
+    "layer": null,
+    "question": "What functions does the shoulder structure torn in a SLAP lesion normally serve?",
+    "ground_truth_answer": "A SLAP lesion tears the superior labrum. The glenoid labrum deepens the glenoid fossa and provides an attachment for the joint capsule.",
+    "reference_chunk_ids": [
+      "d7d64cd6-9d58-500e-b356-decf3eebb0c1",
+      "1dac899b-3192-56d4-80cc-f4211798070b"
+    ],
+    "reference_texts": [
+      "Repair of a SLAP lesion. A tear of the superior labrum is classified as a SLAP lesion (superior labrum extending anterior to posterior).175,190,205 Some SLAP lesions are associated with a tear of the proximal attachment of the long head of the biceps and recurrent anterior instability of the GH joint. An arthroscopic repair involves débridement of the torn portion of the superior labrum, abrasion of the bony surface of the superior glenoid, and reattachment of the labrum and biceps tendon with tacks or suture anchors. Concomitant anterior stabilization is also performed if instability is present.\n\nPosition. The position in which the patient’s shoulder is immobilized after surgery is determined by the direction(s) of instability prior to surgery. After surgical reconstruction for recurrent anterior or anteroinferior instability, the shoulder is immobilized in a sling or splint in adduction (arm at the side) or varying degrees of abduction and in internal rotation (forearm across the abdomen) with the arm slightly anterior to the frontal plane of the body.86,110 After surgery for posterior or posteroinferior instability, the upper extremity is supported in an orthosis, and the shoulder is immobilized in the “handshake” position (neutral rotation to 10\u0002 to 20\u0002 of external rotaion, 20\u0002 to 30\u0002 of abduction, elbow flexed, and arm at the side or sometimes with the shoulder in slight extension).54,110,142",
+      "The glenohumeral (GH) joint is an incongruous, ball-andsocket (spheroidal) triaxial joint with a lax joint capsule. It is supported by the tendons of the rotator cuff and the glenohumeral (superior, middle, inferior) and coracohumeral ligaments (Fig. 17.2). The concave bony partner, the glenoid fossa, is located on the superior-lateral margin of the scapula. It faces anteriorly, laterally, and upward, which provides some stability to the joint. A fibrocartilagenous lip, the glenoid labrum, deepens the fossa for greater congruity and serves as the attachment site for the capsule. The convex bony partner is the head of the humerus. Only a small portion of the head comes in contact with the fossa at any one time, allowing for considerable humeral movement and potential instability.133\n\nFIGURE 17.2 Ligaments of the glenohumeral and acromioclavicular joints."
+    ]
+  },
+  {
+    "id": "Q038",
+    "query_type": "single-hop",
+    "condition": "SLAP lesion",
+    "layer": null,
+    "question": "How should rehabilitation after SLAP repair differ when the biceps tendon is detached?",
+    "ground_truth_answer": "Rehabilitation progresses more cautiously than when the biceps tendon remains intact.",
+    "reference_chunk_ids": [
+      "0558e431-325b-5718-88d1-cd318ed1ad51"
+    ],
+    "reference_texts": [
+      "Repair of a SLAP Lesion • For SLAP lesions where the biceps tendon is detached, progress rehabilitation more cautiously than when the biceps remains intact. • Limit passive or assisted elevation of arm to 60\u0002 for the first 2 weeks and to 90\u0002 at 3 to 4 weeks postoperatively. • Perform only passive assisted humeral rotation with the shoulder in the plane of the scapula for the first 2 weeks (ER to only neutral or up to 15\u0002 and IR to 45\u0002); during weeks 3 to 4, progress ER to 30\u0002 and IR to 60\u0002. • Avoid positions that create tension in the biceps, such as elbow extension with shoulder extension (as when reaching behind the back) during the first 4 to 6 weeks postoperatively. • Postpone active contractions of the biceps (elbow flexion with supination of the forearm) for 6 weeks and resisted biceps exercises or lifting and carrying weighted objects until 8 to 12 weeks postoperatively depending on the extent and type of biceps repair; then progress cautiously. • If the mechanism of injury was a fall onto the outstretched hand and arm causing joint compression, progress weightbearing exercises gradually. • If anterior instability is also present, follow precautions in Box 17.10.\n\n• Avoid positions of abduction combined with maximum external rotation as this places torsion forces on the base of the biceps attachment on the glenoid. • Perform latissimus dorsi strengthening (pull-down exercises) in front of the body rather than behind the head.\n\nMaintain mobility and control of structures proximal and distal to the shoulder."
+    ]
+  },
+  {
+    "id": "Q039",
+    "query_type": "multi-hop",
+    "condition": "anterior instability",
+    "layer": null,
+    "question": "In the arm position commonly associated with anterior shoulder instability, how does the long head of the biceps contribute to stability?",
+    "ground_truth_answer": "Anterior instability usually occurs when force is applied to the abducted and externally rotated arm. In that position the long head of the biceps contributes to anterior stability by resisting torsional forces.",
+    "reference_chunk_ids": [
+      "042886a9-01eb-511c-b6d0-74da8800b24a",
+      "35aa9464-cd18-5b5e-b7bd-f4771675a1b8"
+    ],
+    "reference_texts": [
+      "triceps brachii reinforce the capsule with their attachments and provide superior and inferior shoulder joint support, respectively, when functioning with elbow motions.96 The long head of the biceps in particular stabilizes against humeral elevation96 and contributes to anterior stability of the glenohumeral joint by resisting torsional forces when the shoulder is abducted and externally rotated.11,151 Neuromuscular control, including movement awareness and motor response, underlies coordination of the dynamic restraints.199,202",
+      "Anterior instability usually occurs with force against the arm when it is in an abducted and externally rotated position, and it frequently involves detachment of the anterior capsule and glenoid labrum (Bankart lesion). There may also be a fractured piece or flattening of the anterior lip of the glenoid.68 Positive signs include apprehension, load and shift, and anterior drawer tests.106,201 Posterior instability is the result of a forceful thrust against a forward-flexed humerus or fall on an outstretched arm. There is a positive posterior drawer sign.106,201 Inferior instability is the result of rotator cuff weakness/paralysis and is frequently seen in patients with hemiplegia.64 It is also prevalent in patients with multidirectional instability. This is detected with a positive sulcus sign.106,201"
+    ]
+  },
+  {
+    "id": "Q040",
+    "query_type": "multi-hop",
+    "condition": "traumatic anterior dislocation",
+    "layer": null,
+    "question": "How does the location of the lesion commonly accompanying traumatic anterior shoulder dislocation differ from the location of a SLAP lesion?",
+    "ground_truth_answer": "A Bankart lesion detaches the capsulolabral complex from the anterior glenoid rim. A SLAP lesion is a superior labral tear extending from anterior to posterior.",
+    "reference_chunk_ids": [
+      "085cdce3-17b5-55e9-9fd4-8da9443c478c",
+      "d7d64cd6-9d58-500e-b356-decf3eebb0c1"
+    ],
+    "reference_texts": [
+      "Bankart repair. A Bankart repair involves an open or arthroscopic repair of a Bankart lesion (detachment of the capsulolabral complex from the anterior rim of the glenoid) (see Fig. 17.19), which commonly accompanies a traumatic anterior dislocation. During the repair an anterior capsulolabral reconstruction is performed to reattach the labrum to the surface of the glenoid lip.‡\n\nSoft tissue transfers. Open transfer and realignment of the subscapularis tendon (Putti-Platt or Magnuson-Stack procedures) to stabilize the anterior capsule is rarely done today. This is because they have resulted in poor func-\n\n‡See references 5, 79, 86, 93, 110, 154, 158, 190.\n\n*See references 4, 65, 86, 110, 112, 142, 190, 207.\n\nWith an open repair, the humeral insertion of the subscapularis is detached (a takedown) or split longitudinally for access to the lesion and capsule,63,110,154,158 or occasionally access is achieved through the rotator cuff\n\ntional outcomes owing to significant loss of external rotation.110,112",
+      "Repair of a SLAP lesion. A tear of the superior labrum is classified as a SLAP lesion (superior labrum extending anterior to posterior).175,190,205 Some SLAP lesions are associated with a tear of the proximal attachment of the long head of the biceps and recurrent anterior instability of the GH joint. An arthroscopic repair involves débridement of the torn portion of the superior labrum, abrasion of the bony surface of the superior glenoid, and reattachment of the labrum and biceps tendon with tacks or suture anchors. Concomitant anterior stabilization is also performed if instability is present.\n\nPosition. The position in which the patient’s shoulder is immobilized after surgery is determined by the direction(s) of instability prior to surgery. After surgical reconstruction for recurrent anterior or anteroinferior instability, the shoulder is immobilized in a sling or splint in adduction (arm at the side) or varying degrees of abduction and in internal rotation (forearm across the abdomen) with the arm slightly anterior to the frontal plane of the body.86,110 After surgery for posterior or posteroinferior instability, the upper extremity is supported in an orthosis, and the shoulder is immobilized in the “handshake” position (neutral rotation to 10\u0002 to 20\u0002 of external rotaion, 20\u0002 to 30\u0002 of abduction, elbow flexed, and arm at the side or sometimes with the shoulder in slight extension).54,110,142"
+    ]
+  },
+  {
+    "id": "Q041",
+    "query_type": "unanswerable",
+    "condition": "rotator cuff",
+    "layer": 4,
+    "question": "What is the sensitivity of the empty-can test for a supraspinatus tear?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  },
+  {
+    "id": "Q042",
+    "query_type": "unanswerable",
+    "condition": "rotator cuff",
+    "layer": 4,
+    "question": "What is the specificity of the external-rotation lag sign for a rotator cuff tear?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  },
+  {
+    "id": "Q043",
+    "query_type": "unanswerable",
+    "condition": "AC joint",
+    "layer": 4,
+    "question": "What is the sensitivity of the cross-body adduction test for acromioclavicular joint pathology?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  },
+  {
+    "id": "Q044",
+    "query_type": "unanswerable",
+    "condition": "biceps tendinopathy",
+    "layer": 4,
+    "question": "What is the specificity of Speed's test for biceps tendinopathy?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  },
+  {
+    "id": "Q045",
+    "query_type": "unanswerable",
+    "condition": "biceps tendinopathy",
+    "layer": 4,
+    "question": "What is the positive likelihood ratio of Yergason's test for biceps tendinopathy?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  },
+  {
+    "id": "Q046",
+    "query_type": "unanswerable",
+    "condition": "SLAP tear",
+    "layer": 4,
+    "question": "What is the sensitivity of the active compression test for a SLAP lesion?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  },
+  {
+    "id": "Q047",
+    "query_type": "unanswerable",
+    "condition": "SLAP tear",
+    "layer": 4,
+    "question": "What is the specificity of the crank test for a SLAP lesion?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  },
+  {
+    "id": "Q048",
+    "query_type": "unanswerable",
+    "condition": "glenohumeral instability",
+    "layer": 4,
+    "question": "What is the sensitivity of the apprehension test for anterior glenohumeral instability?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  },
+  {
+    "id": "Q049",
+    "query_type": "unanswerable",
+    "condition": "glenohumeral instability",
+    "layer": 4,
+    "question": "What is the specificity of the sulcus sign for multidirectional glenohumeral instability?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  },
+  {
+    "id": "Q050",
+    "query_type": "unanswerable",
+    "condition": "frozen shoulder",
+    "layer": 3,
+    "question": "What is the sensitivity of restricted passive external rotation for diagnosing frozen shoulder?",
+    "ground_truth_answer": "No numerical value was found in the retrieved passages.",
+    "reference_chunk_ids": [],
+    "reference_texts": [],
+    "verified_absent": true,
+    "absence_method": "Top 20 vector hits and local keyword filtering of live Qdrant payloads; not exhaustive proof."
+  }
+]

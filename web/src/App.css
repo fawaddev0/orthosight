@@ -35,6 +35,10 @@
   align-items: center;
   gap: 12px;
 }
+.action-back,
+.actions > .assessment-button.back {
+  flex: 0 0 30%;
+}
 .action-main {
   flex: 1;
   min-width: 0;
@@ -357,3 +361,47 @@
 .navigation .assessment-button {
   width: auto;
 }
+
+.video-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(32px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  background: #fff;
+}
+.video-heading {
+  font-family: PlayfairDisplay, serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 500;
+  text-align: center;
+  color: #171717;
+}
+.video-content {
+  width: min(100%, 820px);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+.exercise-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 65dvh;
+  background: #171717;
+  border-radius: 12px;
+}
+.video-actions {
+  display: flex;
+  width: min(100%, 820px);
+  justify-content: space-between;
+  gap: 16px;
+}
+.video-actions .assessment-button {
+  width: min(180px, 50%);
+  justify-content: center;
+  text-align: center;
+}
+.video-actions .video-back { border-color: #203e2e; }

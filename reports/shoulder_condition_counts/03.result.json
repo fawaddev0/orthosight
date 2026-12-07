@@ -1,0 +1,204 @@
+{
+  "condition": "AC joint",
+  "status": "ready",
+  "exercise_count": 3,
+  "plan": {
+    "condition_id": "4840",
+    "status": "ready",
+    "exercises": [
+      {
+        "name": "Active ROM",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "Kisner|p344|749",
+        "source_book": "Kisner",
+        "source_page_start": 344,
+        "source_page_end": 344,
+        "evidence_quote": "2. Active ROM Joint-play mobilization techniques."
+      },
+      {
+        "name": "Low-intensity resistance exercises",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "Kisner|p344|749",
+        "source_book": "Kisner",
+        "source_page_start": 344,
+        "source_page_end": 344,
+        "evidence_quote": "5. Low-intensity resistance exercises and muscle repetitions."
+      },
+      {
+        "name": "Balance training activities",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "Kisner|p344|749",
+        "source_book": "Kisner",
+        "source_page_start": 344,
+        "source_page_end": 344,
+        "evidence_quote": "6. Balance training activities."
+      }
+    ],
+    "precautions": [
+      {
+        "text": "The patient with OA or RA should be cautioned to alternate activity with rest.",
+        "source_section_id": "Kisner|p724|1682",
+        "source_book": "Kisner",
+        "source_page_start": 724,
+        "source_page_end": 724,
+        "evidence_quote": "The patient with OA or RA should be cautioned to alternate activity with rest."
+      },
+      {
+        "text": "Do not stretch swollen joints or apply heavy resistance exercise that cause joint stress.",
+        "source_section_id": "Kisner|p341|743",
+        "source_book": "Kisner",
+        "source_page_start": 341,
+        "source_page_end": 341,
+        "evidence_quote": "Contraindications: Do not stretch swollen joints or apply heavy resistance exercise that cause joint stress."
+      }
+    ]
+  },
+  "raw_schema_valid": true,
+  "latency_seconds": 10.556,
+  "events": [
+    {
+      "event": "rag_evidence_selected",
+      "condition_id": "4840",
+      "diagnosis_title": "Home Exercise Plan: AC Joint Strain / Wear",
+      "retrieved_section_count": 12,
+      "conservative_section_count": 10,
+      "selected_section_count": 4,
+      "selected_sections": [
+        {
+          "section_id": "Kisner|p724|1682",
+          "book": "Kisner",
+          "page_start": 724,
+          "page_end": 724,
+          "score": 0.1978,
+          "text_chars": 2067
+        },
+        {
+          "section_id": "Kisner|p344|749",
+          "book": "Kisner",
+          "page_start": 344,
+          "page_end": 344,
+          "score": 0.1209,
+          "text_chars": 2189
+        },
+        {
+          "section_id": "Kisner|p341|743",
+          "book": "Kisner",
+          "page_start": 341,
+          "page_end": 341,
+          "score": 0.1037,
+          "text_chars": 2183
+        },
+        {
+          "section_id": "Kisner|p724|1683",
+          "book": "Kisner",
+          "page_start": 724,
+          "page_end": 725,
+          "score": 0.0405,
+          "text_chars": 2015
+        }
+      ]
+    },
+    {
+      "event": "rag_generation_payload_summary",
+      "condition_id": "4840",
+      "diagnosis": {
+        "id": "4840",
+        "title": "Home Exercise Plan: AC Joint Strain / Wear"
+      },
+      "payload_fields": [
+        "diagnosis",
+        "patient_history",
+        "questionnaire",
+        "evidence"
+      ],
+      "patient_history_chars": 1347,
+      "questionnaire_answer_count": 34,
+      "questionnaire_ids": [
+        "200",
+        "210",
+        "2420:1",
+        "2420:2",
+        "2420:3",
+        "2420:4",
+        "2420:5",
+        "2420:6",
+        "2420:7",
+        "2420:8",
+        "2420:9",
+        "2420:10",
+        "2420:11",
+        "2420:12",
+        "2420:13",
+        "2420:14",
+        "2420:15",
+        "2420:16",
+        "3000",
+        "3300",
+        "3400",
+        "3500",
+        "4500:1",
+        "4500:2",
+        "4500:3",
+        "4500:4",
+        "4500:5",
+        "4500:6",
+        "4500:7",
+        "4500:8",
+        "4500:9",
+        "4500:10",
+        "4500:11",
+        "4510"
+      ],
+      "evidence_section_count": 4,
+      "evidence_sections": [
+        {
+          "section_id": "Kisner|p724|1682",
+          "book": "Kisner",
+          "page_start": 724,
+          "page_end": 724,
+          "text_chars": 2067
+        },
+        {
+          "section_id": "Kisner|p344|749",
+          "book": "Kisner",
+          "page_start": 344,
+          "page_end": 344,
+          "text_chars": 2189
+        },
+        {
+          "section_id": "Kisner|p341|743",
+          "book": "Kisner",
+          "page_start": 341,
+          "page_end": 341,
+          "text_chars": 2183
+        },
+        {
+          "section_id": "Kisner|p724|1683",
+          "book": "Kisner",
+          "page_start": 724,
+          "page_end": 725,
+          "text_chars": 2015
+        }
+      ],
+      "prompt_chars": 15400,
+      "prompt_tokens": 16921
+    },
+    {
+      "event": "rag_plan_completed",
+      "condition_id": "4840",
+      "status": "ready",
+      "proposal_count": 3,
+      "rejected_proposal_count": 0,
+      "rejection_reasons": {},
+      "dropped_instruction_count": 0,
+      "duplicate_proposal_count": 0,
+      "exercise_count": 3
+    }
+  ]
+}
