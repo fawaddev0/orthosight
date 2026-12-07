@@ -5,6 +5,7 @@ import { NodeScreen } from "./features/assessment/NodeScreen";
 import type { Button } from "./features/assessment/NodeScreen";
 import { ConfirmationDialog } from "./features/assessment/ConfirmationDialog";
 import { useAssessmentNavigation } from "./features/assessment/useAssessmentNavigation";
+import { WorkoutScreen } from "./features/exercises/WorkoutScreen";
 import { apiBase } from "./api/client";
 import "./App.css";
 export default function App() {
@@ -12,6 +13,7 @@ export default function App() {
   const loading = assessment.busy || assessment.hydrating;
   const node = assessment.step?.node;
   const [video, setVideo] = useState<{status: "loading" | "ready" | "error"; url?: string} | null>(null);
+  const videoRequest = useRef<AbortController | null>(null);
   const [pending, setPending] = useState<{
     label: string;
     nodeId: string | undefined;
@@ -25,6 +27,16 @@ export default function App() {
     assessment.back,
   );
   const back = navigation.back;
+  const { normalizePresentation } = navigation;
+  useEffect(() => {
+    if (navigation.presentation === "assessment") {
+      videoRequest.current?.abort();
+      videoRequest.current = null;
+    } else if (!video || node?.id !== "4860" || (video.status === "loading" && !videoRequest.current) || (navigation.presentation === "workout" && video.status !== "ready")) {
+      normalizePresentation();
+    }
+  }, [navigation.presentation, video, node?.id, normalizePresentation]);
+  useEffect(() => () => videoRequest.current?.abort(), []);
   const lastNode = useRef<string | undefined>(undefined);
   useEffect(() => {
     if (node?.id !== lastNode.current) {
@@ -69,23 +81,30 @@ export default function App() {
   );
   const restart = () => setConfirmation("restart");
   async function playCrossoverVideo() {
-    setVideo({status: "loading"});
+    videoRequest.current?.abort();
+    const controller = new AbortController();
+    videoRequest.current = controller;
+    setVideo({ status: "loading" });
+    navigation.openPresentation("video");
     try {
-      const response = await fetch(`${apiBase}/v1/web/exercises/crossover-arm-stretch/video`, {signal: AbortSignal.timeout(15000)});
+      const response = await fetch(`${apiBase}/v1/web/exercises/crossover-arm-stretch/video`, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
       if (!response.ok) throw new Error("Video unavailable");
       const data: unknown = await response.json();
       if (typeof data !== "object" || data === null || !("url" in data) || typeof data.url !== "string") throw new Error("Invalid video URL");
-      setVideo({status: "ready", url: data.url});
-    } catch { setVideo({status: "error"}); }
+      if (!controller.signal.aborted && videoRequest.current === controller) setVideo({ status: "ready", url: data.url });
+    } catch {
+      if (!controller.signal.aborted && videoRequest.current === controller) setVideo({ status: "error" });
+    }
   }
-  if (video) return <main className="video-screen">
+  if (navigation.presentation === "workout" && video?.status === "ready" && node?.id === "4860") return <WorkoutScreen onBack={back} />;
+  if (navigation.presentation === "video" && video && node?.id === "4860") return <main className="video-screen">
     <h1 className="video-heading">Crossover Arm Stretch</h1>
     <div className="video-content">
       {video.status === "loading" && <p role="status">Loading video…</p>}
       {video.status === "error" && <div role="alert"><p>Could not load the video.</p><button type="button" onClick={() => void playCrossoverVideo()}>Try again</button></div>}
       {video.status === "ready" && <video className="exercise-video" src={video.url} controls autoPlay playsInline aria-label="Crossover Arm Stretch video" />}
     </div>
-    <div className="video-actions"><button className="assessment-button video-back" type="button">Back</button><button className="assessment-button primary" type="button">Continue</button></div>
+    <div className="video-actions"><button className="assessment-button video-back" type="button" onClick={back}>Back</button><button className="assessment-button primary" type="button" disabled={video.status !== "ready"} onClick={() => navigation.openPresentation("workout")}>Continue</button></div>
   </main>;
   return (
     <main className="assessment">

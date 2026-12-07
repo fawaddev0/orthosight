@@ -31,3 +31,7 @@ The reference report and screenshots are in `plans/web/mobile-decision-tree-pari
 ## Evidence limits
 
 Source and browser verification do not prove native pixel identity. Native comparison remains pending because the available Android emulator could not render the app without hardware acceleration. The reference report records completed checks and the remaining acceptance work. No backend, mobile, clinical dataset or deployment configuration changes are included.
+
+### SLAP posture coach
+
+On SLAP result 4860, play the Crossover Arm Stretch video and select Continue. The coach runs directly in the web app. Choose an arm and select Start session to request camera access. Back returns to the video and retained assessment. Camera frames are processed locally; the MediaPipe model and WASM files require network access. Camera access requires HTTPS or localhost.
