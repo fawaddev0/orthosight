@@ -1,0 +1,62 @@
+import type { ReactNode } from "react";
+import type { Node } from "../../api/contracts";
+import type { ScreenProps } from "./screen-contract";
+import { ExerciseList } from "./ExerciseList";
+export function ResultStep({
+  node,
+  plan,
+  error,
+  loadPlan,
+  submit,
+  restart,
+  button,
+  actions,
+}: Omit<ScreenProps, "node"> & {
+  node: Extract<Node, { type: "diagnosis" }>;
+  actions: (action: ReactNode) => ReactNode;
+}) {
+  return (
+    <>
+      <p className="body">{node.primaryDiagnosis}</p>
+      {node.nextSteps?.map((item) => (
+        <p key={item} className="body">
+          ✓ {item}
+        </p>
+      ))}
+      {!node.handoff && ["4810", "4820", "4910"].includes(node.id) && (
+        <div className="section">
+          {!plan &&
+            button(
+              error ? "Retry recommendations" : "Find exercise recommendations",
+              loadPlan,
+            )}
+          {plan && (
+            <>
+              <h2 className="label">Exercise recommendations</h2>
+              {plan.status === "insufficient_evidence" ? (
+                <p className="body">
+                  There is not enough evidence to recommend exercises at this
+                  time.
+                </p>
+              ) : (
+                <ExerciseList exercises={plan.exercises} />
+              )}
+            </>
+          )}
+        </div>
+      )}
+      {actions(
+        node.handoff
+          ? button(
+              "Continue Assessment",
+              () => submit({}),
+              false,
+              false,
+              "button",
+              true,
+            )
+          : button("Start Over", restart),
+      )}
+    </>
+  );
+}
