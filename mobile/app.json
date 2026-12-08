@@ -33,6 +33,14 @@
             "./assets/fonts/PlayfairDisplay-Variable.ttf"
           ]
         }
+      ],
+      "expo-video",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow OrthoSight to use the camera for on-device exercise coaching.",
+          "recordAudioAndroid": false
+        }
       ]
     ],
     "scheme": "orthosight"

@@ -1,17 +1,19 @@
-import { render } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ExerciseList } from '../../src/features/assessment/ExerciseList';
 import type { Plan } from '../../src/api/contracts';
 
-test('shows numbered exercises and only available dosage', async () => {
-  const exercises: Plan['exercises'] = [
-    {name:'Pendulum', sets:2, reps:10, instructions:'Move gently', source_book:'Source', source_section_id:'one', source_page_start:2, source_page_end:2, evidence_quote:'Evidence'},
-    {name:'Stretch', sets:null, reps:null, instructions:'Hold', source_book:'Source', source_section_id:'two', source_page_start:3, source_page_end:3, evidence_quote:'Quote'},
-    {name:'Rotation', sets:null, reps:5, instructions:'Turn', source_book:'Source', source_section_id:'three', source_page_start:4, source_page_end:4, evidence_quote:'Quote'},
-  ];
-  const screen = await render(<ExerciseList exercises={exercises} />);
-  expect(screen.getByText('1. Pendulum — 2 sets of 10 reps')).toBeTruthy();
-  expect(screen.getByText('2. Stretch')).toBeTruthy();
-  expect(screen.getByText('3. Rotation — 5 reps')).toBeTruthy();
-  expect(screen.queryByText('Move gently')).toBeNull();
-  expect(screen.queryByText('Evidence')).toBeNull();
+const exercise: Plan['exercises'][number] = {name:'Pendulum', sets:2, reps:10, instructions:'Move gently', source_book:'Source', source_section_id:'one', source_page_start:2, source_page_end:2, evidence_quote:'Evidence'};
+test('shows the website dosage and disables unavailable exercises', async () => {
+  const play = jest.fn();
+  await render(<ExerciseList exercises={[exercise, {...exercise, name:' Crossover Arm Stretch ', sets:null, reps:null}]} onPlay={play} />);
+  expect(screen.getByText('10 reps · 2 sets')).toBeTruthy();
+  expect(screen.getByText('Reps not specified · Sets not specified')).toBeTruthy();
+  expect(screen.getByRole('button', {name:'Play Pendulum'}).props.accessibilityState.disabled).toBe(true);
+  await fireEvent.press(screen.getByRole('button', {name:'Play Crossover Arm Stretch'}));
+  expect(play).toHaveBeenCalledTimes(1);
+});
+test('uses singular dosage and disables crossover without a handler', async () => {
+  await render(<ExerciseList exercises={[{...exercise, name:'Crossover Arm Stretch', sets:1, reps:1}]} />);
+  expect(screen.getByText('1 rep · 1 set')).toBeTruthy();
+  expect(screen.getByRole('button', {name:'Play Crossover Arm Stretch'}).props.accessibilityState.disabled).toBe(true);
 });

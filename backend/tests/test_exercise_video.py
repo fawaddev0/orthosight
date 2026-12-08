@@ -6,6 +6,11 @@ from urllib.error import HTTPError
 import pytest
 
 from api import exercise_video
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+app = FastAPI()
+app.include_router(exercise_video.router)
 
 
 class Response:
@@ -17,6 +22,15 @@ class Response:
 
     def read(self) -> bytes:
         return json.dumps({'signedURL': '/object/sign/exercises/crossover-arm-stretch.mp4?token=test-token'}).encode()
+
+
+@pytest.mark.parametrize('path', ['/api/v1/web/exercises/crossover-arm-stretch/video', '/api/v1/mobile/exercises/crossover-arm-stretch/video'])
+def test_video_routes_return_uncached_signed_url(monkeypatch: pytest.MonkeyPatch, path: str) -> None:
+    monkeypatch.setattr(exercise_video, 'get_crossover_video', lambda: exercise_video.VideoURL(url='https://example.com/video.mp4'))
+    response = TestClient(app).get(path)
+    assert response.status_code == 200
+    assert response.json() == {'url': 'https://example.com/video.mp4'}
+    assert response.headers['cache-control'] == 'no-store'
 
 
 def test_signs_crossover_video_using_server_key(monkeypatch: pytest.MonkeyPatch) -> None:

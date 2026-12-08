@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Alert, BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { DecisionRequest } from '../api/contracts';
-import { useAssessment } from '../features/assessment/useAssessment';
+import { useAssessmentContext } from '../features/assessment/AssessmentProvider';
 import { Movement } from '../features/assessment/Illustrations';
 import { ExerciseList } from '../features/assessment/ExerciseList';
 import { RegionPicker } from '../features/assessment/body-map/RegionPicker';
@@ -11,7 +12,7 @@ import Svg, { Path } from 'react-native-svg';
 import { FABQ_ITEMS, QUICKDASH_ITEMS } from '../features/assessment/questionnaires';
 
 export default function Index() {
-  const assessment = useAssessment();
+  const assessment = useAssessmentContext();
   const loading = assessment.busy || assessment.hydrating;
   const [pendingButton, setPendingButton] = useState<{label: string; nodeId: string | undefined} | null>(null);
   const { profile, flags, ratings } = assessment.draft;
@@ -19,7 +20,7 @@ export default function Index() {
   const setFlags = (flags: string[]) => assessment.setDraft({...assessment.draft, flags});
   const setRatings = (ratings: Record<number, number>) => assessment.setDraft({...assessment.draft, ratings});
   const node = assessment.step?.node;
-  useEffect(() => { const subscription = BackHandler.addEventListener('hardwareBackPress', () => { if (loading) return true; if (!assessment.history.length) return false; assessment.back(); return true; }); return () => subscription.remove(); }, [assessment]);
+  useFocusEffect(useCallback(() => { const subscription = BackHandler.addEventListener('hardwareBackPress', () => { if (loading) return true; if (!assessment.history.length) return false; assessment.back(); return true; }); return () => subscription.remove(); }, [assessment, loading]));
   const submit = (payload: DecisionRequest) => { void assessment.advance(payload); };
   const restart = () => Alert.alert('Start over?', 'Your current assessment will be discarded.', [{text: 'Cancel', style: 'cancel'}, {text: 'Start over', style: 'destructive', onPress: () => { void assessment.start(); }}]);
   const recover = () => Alert.alert('Discard saved assessment?', 'The unreadable assessment will be permanently removed.', [{text:'Cancel', style:'cancel'}, {text:'Discard and start new', style:'destructive', onPress: () => { void assessment.recoverStorage(); }}]);
@@ -50,7 +51,7 @@ export default function Index() {
         const labels = (id: number) => id <= 6 ? ['No difficulty', 'Mild difficulty', 'Moderate difficulty', 'Severe difficulty', 'Unable to do'] : id <= 8 || id === 11 ? ['Not at all', 'Slightly', 'Moderately', 'Quite a bit', 'Extremely / Unable'] : ['None', 'Mild', 'Moderate', 'Severe', 'Extreme'];
         return <><Text style={styles.body}>{fabq ? 'Choose how much you agree, from 0 (completely disagree) to 6 (completely agree). 3 means unsure.' : 'Think about your symptoms and activities over the past week.'}</Text>{items.map((item) => <View key={item.id} style={[styles.section, styles.questionSection]}><Text style={styles.label}>{item.id}. {item.text}</Text><View style={styles.ratings}>{(fabq ? ['0', '1', '2', '3', '4', '5', '6'] : labels(item.id)).map((label, index) => { const value = fabq ? index : index + 1; const selected = ratings[item.id] === value; const accessibleLabel = fabq ? `${item.text}: ${value}${value === 0 ? ', completely disagree' : value === 3 ? ', unsure' : value === 6 ? ', completely agree' : ''}` : `${value} — ${label}`; return <Pressable key={value} accessibilityRole="radio" accessibilityLabel={accessibleLabel} accessibilityState={{checked:selected, disabled:assessment.busy}} disabled={assessment.busy} onPress={() => setRatings({...ratings, [item.id]:value})} style={({pressed}) => [styles.rating, !fabq && styles.quickRating, selected && (fabq ? styles.ratingSelected : styles.quickSelected), pressed && styles.pressed]}><Text style={[styles.ratingText, selected && styles.ratingSelectedText]}>{fabq ? label : `${value} — ${label}`}</Text></Pressable>; })}</View></View>)}{actions(button('Continue', () => submit(fabq ? {fabqAnswers: ratings} : {quickdashAnswers: ratings}), false, items.some((item) => ratings[item.id] === undefined), 'button', true))}</>;
       })()}
-      {node.type === 'diagnosis' && <><Text style={styles.body}>{node.primaryDiagnosis}</Text>{node.nextSteps?.map((item) => <Text key={item} style={styles.body}>✓ {item}</Text>)}{!node.handoff && ['4810', '4820', '4860', '4910'].includes(node.id) && <View style={styles.section}>{!assessment.plan && button(assessment.error ? 'Retry recommendations' : 'Find exercise recommendations', () => { void assessment.loadPlan(); })}{assessment.plan && <><Text style={styles.label}>Exercise recommendations</Text>{assessment.plan.status === 'insufficient_evidence' ? <Text style={styles.body}>There is not enough evidence to recommend exercises at this time.</Text> : <ExerciseList exercises={assessment.plan.exercises} /> }</>}</View>}{actions(node.handoff ? button('Continue Assessment', () => submit({}), false, false, 'button', true) : button('Start Over', restart))}</>}
+      {node.type === 'diagnosis' && <><Text style={styles.body}>{node.primaryDiagnosis}</Text>{!['4820', '4860'].includes(node.id) && node.nextSteps?.map((item) => <Text key={item} style={styles.body}>✓ {item}</Text>)}{!node.handoff && ['4810', '4820', '4860', '4910'].includes(node.id) && <View style={styles.section}>{!assessment.plan && button(assessment.error ? 'Retry recommendations' : 'Find exercise recommendations', () => { void assessment.loadPlan(); })}{assessment.plan && <><Text style={styles.label}>Exercise recommendations</Text>{assessment.plan.status === 'insufficient_evidence' ? <Text style={styles.body}>There is not enough evidence to recommend exercises at this time.</Text> : <ExerciseList exercises={assessment.plan.exercises} onPlay={node.id === '4860' ? () => router.push('/exercises/crossover-arm-stretch/video') : undefined} /> }</>}</View>}{actions(node.handoff ? button('Continue Assessment', () => submit({}), false, false, 'button', true) : button('Start Over', restart))}</>}
       {node.type === 'info' && <>{node.patientText && <Text style={styles.body}>{node.patientText}</Text>}{actions(button('Start Over', restart))}</>}
       {assessment.history.length > 0 && (node.type === 'body_map' || node.type === 'question' || node.type === 'self_test' || node.type === 'router' || node.type === 'context_eval') && <View style={styles.actions}>{button('Back', assessment.back, false, false, 'button', false, true)}</View>}
     </View>}

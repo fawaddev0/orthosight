@@ -51,6 +51,7 @@ def get_crossover_video() -> VideoURL:
 
 
 @router.get('/api/v1/web/exercises/crossover-arm-stretch/video', response_model=VideoURL)
+@router.get('/api/v1/mobile/exercises/crossover-arm-stretch/video', response_model=VideoURL)
 def crossover_video(response: Response) -> VideoURL:
     response.headers['Cache-Control'] = 'no-store'
     return get_crossover_video()

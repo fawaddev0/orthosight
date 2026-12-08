@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+    "/api/v1/mobile/exercises/crossover-arm-stretch/video": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Crossover Video */
+        get: operations["crossover_video_api_v1_mobile_exercises_crossover_arm_stretch_video_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/web/exercises/crossover-arm-stretch/video": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Crossover Video */
+        get: operations["crossover_video_api_v1_web_exercises_crossover_arm_stretch_video_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -55,7 +89,7 @@ export interface paths {
         put?: never;
         /**
          * Get Exercise Plan
-         * @description Return evidence-backed exercises for diagnoses with a home-plan route.
+         * @description Return evidence-backed exercises for the supplied diagnosis.
          */
         post: operations["get_exercise_plan_api_exercise_plan_post"];
         delete?: never;
@@ -199,7 +233,10 @@ export interface components {
             clinicalDifferentials?: string[] | null;
             /** Nextsteps */
             nextSteps?: string[] | null;
-            contextUpdates?: { [key: string]: string | boolean } | null;
+            /** Contextupdates */
+            contextUpdates?: {
+                [key: string]: string | boolean;
+            } | null;
             handoff?: components["schemas"]["Handoff"] | null;
         };
         /** Exercise */
@@ -497,6 +534,11 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /** VideoURL */
+        VideoURL: {
+            /** Url */
+            url: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -506,6 +548,46 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    crossover_video_api_v1_mobile_exercises_crossover_arm_stretch_video_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoURL"];
+                };
+            };
+        };
+    };
+    crossover_video_api_v1_web_exercises_crossover_arm_stretch_video_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VideoURL"];
+                };
+            };
+        };
+    };
     health_check_api_health_get: {
         parameters: {
             query?: never;
