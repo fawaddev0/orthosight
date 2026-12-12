@@ -1,11 +1,16 @@
+import { ThemedText as Text } from '../../components/ui/ThemedText';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, AppState, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router';
 import { useCameraPermissions } from 'expo-camera';
 import { StatusBar } from 'expo-status-bar';
 import { type PoseFrame } from 'expo-mediapipe-pose';
 import { CoachCamera } from './CoachCamera';
+import { Button } from '../../components/ui/Button';
+import { Surface } from '../../components/ui/Surface';
+import { colors, radii, spacing } from '../../theme/tokens';
+import { fonts, typography } from '../../theme/typography';
 import { CrossoverTracker, type Arm, type Hold, type Point, type TrackingResult } from './core/tracker';
 import { PersonContinuity } from './core/continuity';
 import { CoachFeedback } from './core/feedback';
@@ -81,7 +86,7 @@ export function WorkoutScreen({ onBack }: {onBack:()=>void}) {
             {state === 'requesting' && <ActivityIndicator color="#fff" />}
           </View>
         </View>
-        {showSetup && <View style={styles.setup}>
+        {showSetup && <Surface style={styles.setup}>
           <ScrollView contentContainerStyle={styles.setupContent}>
             <Text accessibilityRole="header" style={styles.label}>Setup & details</Text>
             <Text style={styles.body}>Your video stays on this device. Frames are processed locally.</Text>
@@ -93,7 +98,7 @@ export function WorkoutScreen({ onBack }: {onBack:()=>void}) {
             <Text style={styles.body}>The camera measures visible stability; it cannot verify pressure, pain, passive force, or clinical range of motion.</Text>
             {holds.slice(-4).reverse().map((hold,index)=><Text key={`${hold.time}-${index}`} style={styles.body}>Rep {holds.length-index}: {hold.duration.toFixed(1)} seconds</Text>)}
           </ScrollView>
-        </View>}
+        </Surface>}
         <View style={styles.bottom} pointerEvents="box-none">
           <View style={styles.repCard}><Text style={styles.repCount}>{holds.length}</Text><Text style={styles.repLabel}>{holds.length === 1 ? 'REP' : 'REPS'}</Text></View>
           <View style={styles.row}>{state==='active' ? <Control label="End set" action={()=>stop('complete')} /> : <Control label="Start set" action={()=>{void start();}} disabled={state==='requesting'} />}<Control label="Reset" action={reset} disabled={state==='requesting'} /></View>
@@ -103,15 +108,17 @@ export function WorkoutScreen({ onBack }: {onBack:()=>void}) {
   </SafeAreaView>;
 }
 
-function Control({label, action, disabled=false, selected=false, light=false}: {label:string; action:()=>void; disabled?:boolean; selected?:boolean; light?:boolean}) { return <Pressable accessibilityRole="button" accessibilityState={{disabled,selected}} disabled={disabled} onPress={action} style={[styles.button,light&&styles.lightButton,selected&&styles.selected,disabled&&styles.disabled]}><Text style={[styles.buttonText,light&&styles.lightButtonText]}>{label}</Text></Pressable>; }
+function Control({label, action, disabled=false, selected=false, light=false}: {label:string; action:()=>void; disabled?:boolean; selected?:boolean; light?:boolean}) {
+  return <Button label={label} variant={light ? 'utility' : 'primary'} accessibilityState={{selected}} disabled={disabled} onPress={action} style={[styles.control, light && styles.lightControl, selected && styles.selected]} textStyle={light ? styles.lightControlText : undefined} />;
+}
 const styles=StyleSheet.create({
-  safe:{flex:1,backgroundColor:'#16271e'},stage:{flex:1,backgroundColor:'#16271e'},camera:{position:'absolute',top:0,right:0,bottom:0,left:0},
-  placeholder:{position:'absolute',top:0,right:0,bottom:0,left:0,justifyContent:'center',alignItems:'center',paddingHorizontal:32},placeholderText:{color:'#fff',fontFamily:'NotoSans-Regular',fontSize:16,lineHeight:24,textAlign:'center'},
-  overlay:{position:'absolute',top:0,right:0,bottom:0,left:0,padding:12},navigation:{flexDirection:'row',justifyContent:'space-between',gap:8},top:{alignItems:'center',marginTop:8},
-  statusCard:{backgroundColor:'rgba(16,35,25,0.92)',borderRadius:16,paddingHorizontal:14,paddingVertical:10,alignItems:'center',maxWidth:300,width:'100%',gap:4},
-  status:{fontFamily:'NotoSans-SemiBold',fontSize:13,color:'#b8dfc8'},timer:{fontFamily:'NotoSans-SemiBold',fontSize:30,color:'#fff'},cue:{fontFamily:'NotoSans-Regular',fontSize:14,lineHeight:20,color:'#fff',textAlign:'center'},
-  progress:{height:6,backgroundColor:'#789284',borderRadius:3,overflow:'hidden',width:'100%'},fill:{height:'100%',backgroundColor:'#dcece0'},
-  bottom:{position:'absolute',left:12,bottom:12,gap:8},repCard:{alignSelf:'flex-start',backgroundColor:'rgba(16,35,25,0.92)',borderRadius:14,paddingHorizontal:16,paddingVertical:8,alignItems:'center',minWidth:72},repCount:{fontFamily:'NotoSans-SemiBold',fontSize:28,color:'#fff'},repLabel:{fontFamily:'NotoSans-SemiBold',fontSize:12,color:'#b8dfc8'},
-  row:{flexDirection:'row',gap:8,flexWrap:'wrap'},button:{minHeight:48,backgroundColor:'#203e2e',borderWidth:1,borderColor:'#dcece0',borderRadius:14,paddingHorizontal:14,paddingVertical:10,justifyContent:'center'},buttonText:{fontFamily:'NotoSans-SemiBold',color:'#fff',textAlign:'center'},lightButton:{backgroundColor:'#fff',borderColor:'#203e2e'},lightButtonText:{color:'#203e2e'},selected:{backgroundColor:'#dcece0'},disabled:{opacity:.5},
-  setup:{position:'absolute',top:72,bottom:122,left:12,right:12,backgroundColor:'#fff',borderRadius:16,overflow:'hidden'},setupContent:{padding:16,gap:10},label:{fontFamily:'NotoSans-SemiBold',fontSize:16,color:'#203e2e'},body:{fontFamily:'NotoSans-Regular',fontSize:14,lineHeight:21,color:'#26382c'},
+  safe:{flex:1,backgroundColor:colors.ink},stage:{flex:1,backgroundColor:colors.ink},
+  placeholder:{position:'absolute',top:0,right:0,bottom:0,left:0,justifyContent:'center',alignItems:'center',paddingHorizontal:spacing.xxl},placeholderText:{...typography.body,color:colors.inverse,textAlign:'center'},
+  overlay:{position:'absolute',top:0,right:0,bottom:0,left:0,padding:spacing.md},navigation:{flexDirection:'row',justifyContent:'space-between',gap:spacing.sm,flexWrap:'wrap'},top:{alignItems:'center',marginTop:spacing.sm},
+  statusCard:{backgroundColor:colors.overlay,borderRadius:radii.panel,paddingHorizontal:spacing.base,paddingVertical:spacing.sm,alignItems:'center',maxWidth:360,width:'100%',gap:spacing.xs},
+  status:{...typography.eyebrow,color:colors.inverse},timer:{fontFamily:fonts.bold,fontSize:30,lineHeight:38,color:colors.inverse,fontVariant:['tabular-nums']},cue:{...typography.caption,color:colors.inverse,textAlign:'center'},
+  progress:{height:6,backgroundColor:colors.muted,borderRadius:3,overflow:'hidden',width:'100%'},fill:{height:'100%',backgroundColor:colors.primary},
+  bottom:{position:'absolute',left:spacing.md,right:spacing.md,bottom:spacing.md,gap:spacing.sm},repCard:{alignSelf:'flex-start',backgroundColor:colors.overlay,borderRadius:radii.panel,paddingHorizontal:spacing.base,paddingVertical:spacing.sm,alignItems:'center',minWidth:72},repCount:{fontFamily:fonts.semibold,fontSize:28,lineHeight:34,color:colors.inverse},repLabel:{...typography.eyebrow,color:colors.inverse},
+  row:{flexDirection:'row',gap:spacing.sm,flexWrap:'wrap'},control:{minHeight:48,paddingHorizontal:spacing.base,paddingVertical:spacing.sm},lightControl:{backgroundColor:colors.surface,borderColor:colors.primary},lightControlText:{color:colors.ink},selected:{backgroundColor:colors.selected,borderColor:colors.primary},
+  setup:{position:'absolute',top:72,bottom:122,left:spacing.md,right:spacing.md,borderRadius:radii.panel,overflow:'hidden'},setupContent:{padding:spacing.base,gap:spacing.md},label:{...typography.body,fontFamily:fonts.semibold},body:typography.caption,
 });

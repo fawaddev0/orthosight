@@ -1,3 +1,4 @@
+import { colors } from '../../theme/tokens';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Line } from 'react-native-svg';
@@ -66,8 +67,8 @@ export const CoachCamera = memo(function CoachCamera({ facing, arm, onFrame, onI
   return <View style={styles.camera} onLayout={onLayout}>
     {modelPath && !modelError && <PoseCameraView style={styles.camera} isActive cameraFacing={facing} maxPoses={1} poseModelVariant="lite" poseModelDelegate="GPU" poseModelAssetPath={modelPath} minPoseDetectionConfidence={.55} minPosePresenceConfidence={.55} minTrackingConfidence={.55} previewFps={30} frameLimit={15} callbackFps={15} skeleton={false} onLandmark={handleFrame} onInferenceError={failure} onPerformanceMetrics={logMetrics} />}
     {snapshot && size.width>0 && size.height>0 && <Svg style={styles.camera} width={size.width} height={size.height} pointerEvents="none" accessible={false}>
-      {links.map(([a,b]) => { const p=snapshot.points[a!], q=snapshot.points[b!]; if (!p || !q) return null; const x=project(p), y=project(q); return <Line key={`${a}-${b}`} x1={x.x} y1={x.y} x2={y.x} y2={y.y} stroke="#22c55e" strokeWidth={3} strokeLinecap="round" opacity={Math.min(opacity(p),opacity(q))} />; })}
-      {indexes.map(i => { const p=snapshot.points[i]; if(!p) return null; const v=project(p); return <Circle key={i} cx={v.x} cy={v.y} r={4} fill="#22c55e" opacity={opacity(p)} />; })}
+      {links.map(([a,b]) => { const p=snapshot.points[a!], q=snapshot.points[b!]; if (!p || !q) return null; const x=project(p), y=project(q); return <Line key={`${a}-${b}`} x1={x.x} y1={x.y} x2={y.x} y2={y.y} stroke={colors.landmark} strokeWidth={3} strokeLinecap="round" opacity={Math.min(opacity(p),opacity(q))} />; })}
+      {indexes.map(i => { const p=snapshot.points[i]; if(!p) return null; const v=project(p); return <Circle key={i} cx={v.x} cy={v.y} r={4} fill={colors.landmark} opacity={opacity(p)} />; })}
     </Svg>}
   </View>;
 });
