@@ -1,4 +1,5 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
+import { colors } from '../../../theme/tokens';
 import Svg, { Circle, Image as SvgImage } from 'react-native-svg';
 
 type Sex = 'male' | 'female';
@@ -19,14 +20,17 @@ const regions: Region[] = ['shoulder', 'shoulder', 'elbow', 'elbow', 'wrist', 'w
 
 export function BodyFigure({ sex, view, selected, enabled, disabled, onSelect }: Props) {
   const figure = figures[sex][view];
-  return <Svg width="100%" height={310} viewBox={`0 0 ${figure.width} 475`} accessibilityLabel={`${sex} body, ${view} view`}>
+  const [width, setWidth] = useState(0);
+  const scale = Math.min(width / figure.width, 310 / 475);
+  const hitRadius = scale > 0 ? Math.max(35, 22 / scale) : 35;
+  return <Svg onLayout={event => setWidth(event.nativeEvent.layout.width)} width="100%" height={310} viewBox={`0 0 ${figure.width} 475`} accessibilityLabel={`${sex} body, ${view} view`}>
     <SvgImage href={figure.image} x={0} y={0} width={figure.width} height={768} />
     {figure.points.map(([x, y], index) => {
       const region = regions[index];
       if (!region || !enabled.includes(region)) return null;
       const side: Side = (index % 2 === 0) === (view === 'back') ? 'left' : 'right';
       const active = selected?.region === region && selected.side === side;
-      return <Fragment key={`${region}-${side}`}><Circle cx={x} cy={y} r={31} fill="transparent" accessible accessibilityLabel={`${side} ${region}${active ? ", selected" : ""}`} onPress={disabled ? undefined : () => onSelect(region, side)} /><Circle cx={x} cy={y} r={15} fill={active ? '#568873' : '#ffffff'} fillOpacity={active ? 0.9 : 0.5} stroke="#203e2e" strokeWidth={4} pointerEvents="none" /></Fragment>;
+      return <Fragment key={`${region}-${side}`}><Circle cx={x} cy={y} r={hitRadius} fill="transparent" accessible accessibilityLabel={`${side} ${region}${active ? ", selected" : ""}`} onPress={disabled ? undefined : () => onSelect(region, side)} /><Circle cx={x} cy={y} r={15} fill={active ? colors.primary : colors.surface} fillOpacity={active ? 0.9 : 0.5} stroke={colors.primary} strokeWidth={4} pointerEvents="none" /></Fragment>;
     })}
   </Svg>;
 }

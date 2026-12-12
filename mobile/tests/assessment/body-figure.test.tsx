@@ -12,3 +12,12 @@ test('markers report anatomical side on both views', async () => {
   await fireEvent.press(screen.getByLabelText('left shoulder'));
   expect(onSelect).toHaveBeenLastCalledWith('shoulder', 'left');
 });
+
+
+test('hotspot touch diameter stays at least 44 units on a narrow figure', async () => {
+  await render(<BodyFigure sex="male" view="front" enabled={['shoulder']} disabled={false} onSelect={() => undefined} />);
+  await fireEvent(screen.getByLabelText('male body, front view'), 'layout', {nativeEvent:{layout:{width:200,height:310}}});
+  const marker = screen.getByLabelText('right shoulder');
+  const scale = 200 / 460;
+  expect(Number(marker.props.r) * 2 * scale).toBeGreaterThanOrEqual(44);
+});

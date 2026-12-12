@@ -1,0 +1,230 @@
+diff --git a/android/src/main/java/expo/modules/mediapipepose/ExpoMediaPipePoseModule.kt b/android/src/main/java/expo/modules/mediapipepose/ExpoMediaPipePoseModule.kt
+index 60818c1e83484cce5075fb55dd9116a2f7322aef..0010d9d6ae7e244cd140482de34a175f8f00c516 100644
+--- a/android/src/main/java/expo/modules/mediapipepose/ExpoMediaPipePoseModule.kt
++++ b/android/src/main/java/expo/modules/mediapipepose/ExpoMediaPipePoseModule.kt
+@@ -91,6 +91,9 @@ class ExpoMediaPipePoseModule : Module() {
+             Prop("maxPoses") { view: ExpoMediaPipePoseView, count: Int ->
+                 view.options = view.options.copy(maxPoses = count)
+             }
++            Prop("poseModelDelegate") { view: ExpoMediaPipePoseView, delegate: String ->
++                view.options = view.options.copy(modelDelegate = delegate)
++            }
+             Prop("poseModelVariant") { view: ExpoMediaPipePoseView, variant: String ->
+                 view.options = view.options.copy(modelVariant = variant)
+             }
+diff --git a/android/src/main/java/expo/modules/mediapipepose/ExpoMediaPipePoseView.kt b/android/src/main/java/expo/modules/mediapipepose/ExpoMediaPipePoseView.kt
+index c18d5b78fa99f820e3ca85551d7b344c6dce7cba..75997a1b1e83d86d7e7528c8b266d7f933d876f7 100644
+--- a/android/src/main/java/expo/modules/mediapipepose/ExpoMediaPipePoseView.kt
++++ b/android/src/main/java/expo/modules/mediapipepose/ExpoMediaPipePoseView.kt
+@@ -8,6 +8,7 @@ import android.graphics.Matrix
+ import android.os.Build
+ import android.os.PowerManager
+ import android.os.SystemClock
++import android.util.Log
+ import android.util.Range
+ import android.util.Size
+ import androidx.camera.core.CameraInfo
+@@ -25,6 +26,7 @@ import androidx.lifecycle.LifecycleOwner
+ import androidx.lifecycle.Observer
+ import com.google.mediapipe.framework.image.BitmapImageBuilder
+ import com.google.mediapipe.framework.image.MPImage
++import com.google.mediapipe.tasks.core.Delegate
+ import com.google.mediapipe.tasks.vision.core.RunningMode
+ import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarker
+ import expo.modules.kotlin.AppContext
+@@ -63,6 +65,7 @@ class ExpoMediaPipePoseView(context: Context, appContext: AppContext) :
+     private var destroyed = false
+     // Only worker accesses the detector, including initialization and close.
+     private var detector: PoseLandmarker? = null
++    private var activeDelegate: Delegate = Delegate.CPU
+ 
+     init {
+         addView(previewView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+@@ -177,10 +180,25 @@ class ExpoMediaPipePoseView(context: Context, appContext: AppContext) :
+     }
+ 
+     private fun openDetector(requested: PoseCameraOptions): PoseLandmarker {
++        if (requested.modelDelegate == "GPU") {
++            try {
++                val opened = createDetector(requested, Delegate.GPU)
++                activeDelegate = Delegate.GPU
++                return opened
++            } catch (error: Exception) {
++                Log.w("ExpoMediaPipePose", "GPU initialization failed; retrying with CPU", error)
++            }
++        }
++        val opened = createDetector(requested, Delegate.CPU)
++        activeDelegate = Delegate.CPU
++        return opened
++    }
++
++    private fun createDetector(requested: PoseCameraOptions, delegate: Delegate): PoseLandmarker {
+         return PoseLandmarker.createFromOptions(
+             context,
+             PoseLandmarker.PoseLandmarkerOptions.builder()
+-                .setBaseOptions(PoseModel.options(requested.modelVariant, requested.modelPath))
++                .setBaseOptions(PoseModel.options(requested.modelVariant, requested.modelPath, delegate))
+                 .setRunningMode(RunningMode.VIDEO)
+                 .setNumPoses(requested.maxPoses)
+                 .setOutputSegmentationMasks(requested.segmentationEnabled)
+@@ -331,7 +349,7 @@ class ExpoMediaPipePoseView(context: Context, appContext: AppContext) :
+                         "poseCount" to inference.landmarks().size,
+                         "luminance" to luminance(pixels),
+                         "thermalState" to thermalState(),
+-                        "poseModelDelegate" to "CPU",
++                        "poseModelDelegate" to activeDelegate.name,
+                         "poseModelVariant" to requested.modelVariant,
+                         "poseModelSource" to
+                             if (requested.modelPath == null) "bundled" else "local",
+diff --git a/android/src/main/java/expo/modules/mediapipepose/PoseCameraOptions.kt b/android/src/main/java/expo/modules/mediapipepose/PoseCameraOptions.kt
+index b558d877596fd1d21c79d83dfbe546430e2153dc..75f64a207511ea29f28b6278da55658ec8e60713 100644
+--- a/android/src/main/java/expo/modules/mediapipepose/PoseCameraOptions.kt
++++ b/android/src/main/java/expo/modules/mediapipepose/PoseCameraOptions.kt
+@@ -9,6 +9,7 @@ data class PoseCameraOptions(
+     val maskMaxDimension: Int = 256,
+     val maxPoses: Int = 1,
+     val modelVariant: String = "full",
++    val modelDelegate: String = "CPU",
+     val modelPath: String? = null,
+     val rotation: Int = 0,
+     val viewWidth: Int = 0,
+@@ -23,6 +24,7 @@ data class PoseCameraOptions(
+         if (facing !in listOf("front", "back")) return false
+         if (lens !in listOf("auto", "wide")) return false
+         if (modelVariant !in listOf("lite", "full", "heavy")) return false
++        if (modelDelegate !in listOf("CPU", "GPU")) return false
+         if (!zoom.isFinite() || zoom < 1) return false
+         if (previewFps !in 1..60) return false
+         val confidenceValues =
+diff --git a/android/src/main/java/expo/modules/mediapipepose/PoseModel.kt b/android/src/main/java/expo/modules/mediapipepose/PoseModel.kt
+index aff459002d985eba1450c8fdb4a9cebd5d4c210c..4d610997b9beed177b7e880c407676c4be8e3ba1 100644
+--- a/android/src/main/java/expo/modules/mediapipepose/PoseModel.kt
++++ b/android/src/main/java/expo/modules/mediapipepose/PoseModel.kt
+@@ -26,9 +26,9 @@ internal object PoseModel {
+         return file
+     }
+ 
+-    fun options(variant: String, path: String?): BaseOptions {
++    fun options(variant: String, path: String?, delegate: Delegate = Delegate.CPU): BaseOptions {
+         require(variant in listOf("lite", "full", "heavy"))
+-        val base = BaseOptions.builder().setDelegate(Delegate.CPU)
++        val base = BaseOptions.builder().setDelegate(delegate)
+         if (path == null) {
+             require(variant == "full") { "A local model is required for this variant" }
+             return base.setModelAssetPath("pose_landmarker_full.task").build()
+diff --git a/build/components/PoseCameraView.d.ts b/build/components/PoseCameraView.d.ts
+index fcf2ff323b672968931e21f5183e92bb462476a6..fcf7ca253e04210fa9d7bea6442aed1fde5bd788 100644
+--- a/build/components/PoseCameraView.d.ts
++++ b/build/components/PoseCameraView.d.ts
+@@ -12,6 +12,8 @@ interface CameraOptions {
+     previewFps?: number;
+     callbackFps?: number;
+     poseModelAssetPath?: string | null;
++    /** Android delegate preference; GPU initialization falls back to CPU. iOS uses its existing GPU default. */
++    poseModelDelegate?: "CPU" | "GPU";
+     poseModelVariant?: Schema.Schema.Type<typeof ModelVariant>;
+     minPoseDetectionConfidence?: number;
+     minPosePresenceConfidence?: number;
+@@ -27,6 +29,6 @@ export interface PoseCameraViewProps extends ViewProps, CameraOptions {
+     onLandmark?: (frame: PoseFrame) => void;
+     onPerformanceMetrics?: (metrics: PosePerformanceMetrics) => void;
+ }
+-export declare const PoseCameraView: ({ isActive, cameraFacing, cameraLens, cameraZoomFactor, frameLimit, previewFps, callbackFps, poseModelVariant, poseModelAssetPath, minPoseDetectionConfidence, minPosePresenceConfidence, minTrackingConfidence, maxPoses, segmentationEnabled, maskMaxDimension, skeleton, onCameraConfigured, onInferenceError, onLandmark, onPerformanceMetrics, style, onLayout, children, ...viewProps }: PoseCameraViewProps) => React.JSX.Element;
++export declare const PoseCameraView: ({ isActive, cameraFacing, cameraLens, cameraZoomFactor, frameLimit, previewFps, callbackFps, poseModelVariant, poseModelAssetPath, poseModelDelegate, minPoseDetectionConfidence, minPosePresenceConfidence, minTrackingConfidence, maxPoses, segmentationEnabled, maskMaxDimension, skeleton, onCameraConfigured, onInferenceError, onLandmark, onPerformanceMetrics, style, onLayout, children, ...viewProps }: PoseCameraViewProps) => React.JSX.Element;
+ export {};
+ //# sourceMappingURL=PoseCameraView.d.ts.map
+\ No newline at end of file
+diff --git a/build/components/PoseCameraView.d.ts.map b/build/components/PoseCameraView.d.ts.map
+index 7bc4df7ad35886b410752b91eeb11d9e1695d44d..5343723acf6b2f03842b442467b71cc1d6beebec 100644
+--- a/build/components/PoseCameraView.d.ts.map
++++ b/build/components/PoseCameraView.d.ts.map
+@@ -1 +1 @@
+-{"version":3,"file":"PoseCameraView.d.ts","sourceRoot":"","sources":["../../src/components/PoseCameraView.tsx"],"names":[],"mappings":"AAAA,OAAO,EAAU,MAAM,EAAE,MAAM,QAAQ,CAAC;AAExC,OAAO,KAAK,KAAK,MAAM,OAAO,CAAC;AAC/B,OAAO,EAIN,KAAK,SAAS,EACd,MAAM,cAAc,CAAC;AACtB,OAAO,EACN,mBAAmB,EACnB,KAAK,YAAY,EACjB,KAAK,UAAU,EACf,cAAc,EAEd,KAAK,YAAY,EACjB,SAAS,EACT,sBAAsB,EACtB,MAAM,cAAc,CAAC;AAKtB,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,kBAAkB,CAAC;AAGxD,UAAU,aAAa;IACtB,QAAQ,CAAC,EAAE,OAAO,CAAC;IACnB,YAAY,CAAC,EAAE,MAAM,CAAC,MAAM,CAAC,IAAI,CAAC,OAAO,YAAY,CAAC,CAAC;IACvD,UAAU,CAAC,EAAE,MAAM,CAAC,MAAM,CAAC,IAAI,CAAC,OAAO,UAAU,CAAC,CAAC;IACnD,gBAAgB,CAAC,EAAE,MAAM,CAAC;IAC1B,UAAU,CAAC,EAAE,MAAM,CAAC;IACpB,UAAU,CAAC,EAAE,MAAM,CAAC;IACpB,WAAW,CAAC,EAAE,MAAM,CAAC;IACrB,kBAAkB,CAAC,EAAE,MAAM,GAAG,IAAI,CAAC;IACnC,gBAAgB,CAAC,EAAE,MAAM,CAAC,MAAM,CAAC,IAAI,CAAC,OAAO,YAAY,CAAC,CAAC;IAC3D,0BAA0B,CAAC,EAAE,MAAM,CAAC;IACpC,yBAAyB,CAAC,EAAE,MAAM,CAAC;IACnC,qBAAqB,CAAC,EAAE,MAAM,CAAC;IAC/B,QAAQ,CAAC,EAAE,MAAM,CAAC;IAClB,mBAAmB,CAAC,EAAE,OAAO,CAAC;IAC9B,gBAAgB,CAAC,EAAE,MAAM,CAAC;CAC1B;AAED,MAAM,WAAW,mBAAoB,SAAQ,SAAS,EAAE,aAAa;IACpE,QAAQ,CAAC,EAAE,OAAO,GAAG,eAAe,CAAC;IACrC,kBAAkB,CAAC,EAAE,CAAC,aAAa,EAAE,mBAAmB,KAAK,IAAI,CAAC;IAClE,gBAAgB,CAAC,EAAE,CAAC,OAAO,EAAE,cAAc,KAAK,IAAI,CAAC;IACrD,UAAU,CAAC,EAAE,CAAC,KAAK,EAAE,SAAS,KAAK,IAAI,CAAC;IACxC,oBAAoB,CAAC,EAAE,CAAC,OAAO,EAAE,sBAAsB,KAAK,IAAI,CAAC;CACjE;AAoBD,eAAO,MAAM,cAAc,GAAI,+XAyB5B,mBAAmB,sBAoLrB,CAAC"}
+\ No newline at end of file
++{"version":3,"file":"PoseCameraView.d.ts","sourceRoot":"","sources":["../../src/components/PoseCameraView.tsx"],"names":[],"mappings":"AAAA,OAAO,EAAU,MAAM,EAAE,MAAM,QAAQ,CAAC;AAExC,OAAO,KAAK,KAAK,MAAM,OAAO,CAAC;AAC/B,OAAO,EAKN,KAAK,SAAS,EACd,MAAM,cAAc,CAAC;AACtB,OAAO,EACN,mBAAmB,EACnB,KAAK,YAAY,EACjB,KAAK,UAAU,EACf,cAAc,EAEd,KAAK,YAAY,EACjB,SAAS,EACT,sBAAsB,EACtB,MAAM,cAAc,CAAC;AAKtB,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,kBAAkB,CAAC;AAGxD,UAAU,aAAa;IACtB,QAAQ,CAAC,EAAE,OAAO,CAAC;IACnB,YAAY,CAAC,EAAE,MAAM,CAAC,MAAM,CAAC,IAAI,CAAC,OAAO,YAAY,CAAC,CAAC;IACvD,UAAU,CAAC,EAAE,MAAM,CAAC,MAAM,CAAC,IAAI,CAAC,OAAO,UAAU,CAAC,CAAC;IACnD,gBAAgB,CAAC,EAAE,MAAM,CAAC;IAC1B,UAAU,CAAC,EAAE,MAAM,CAAC;IACpB,UAAU,CAAC,EAAE,MAAM,CAAC;IACpB,WAAW,CAAC,EAAE,MAAM,CAAC;IACrB,kBAAkB,CAAC,EAAE,MAAM,GAAG,IAAI,CAAC;IACnC,4GAA4G;IAC5G,iBAAiB,CAAC,EAAE,KAAK,GAAG,KAAK,CAAC;IAClC,gBAAgB,CAAC,EAAE,MAAM,CAAC,MAAM,CAAC,IAAI,CAAC,OAAO,YAAY,CAAC,CAAC;IAC3D,0BAA0B,CAAC,EAAE,MAAM,CAAC;IACpC,yBAAyB,CAAC,EAAE,MAAM,CAAC;IACnC,qBAAqB,CAAC,EAAE,MAAM,CAAC;IAC/B,QAAQ,CAAC,EAAE,MAAM,CAAC;IAClB,mBAAmB,CAAC,EAAE,OAAO,CAAC;IAC9B,gBAAgB,CAAC,EAAE,MAAM,CAAC;CAC1B;AAED,MAAM,WAAW,mBAAoB,SAAQ,SAAS,EAAE,aAAa;IACpE,QAAQ,CAAC,EAAE,OAAO,GAAG,eAAe,CAAC;IACrC,kBAAkB,CAAC,EAAE,CAAC,aAAa,EAAE,mBAAmB,KAAK,IAAI,CAAC;IAClE,gBAAgB,CAAC,EAAE,CAAC,OAAO,EAAE,cAAc,KAAK,IAAI,CAAC;IACrD,UAAU,CAAC,EAAE,CAAC,KAAK,EAAE,SAAS,KAAK,IAAI,CAAC;IACxC,oBAAoB,CAAC,EAAE,CAAC,OAAO,EAAE,sBAAsB,KAAK,IAAI,CAAC;CACjE;AAoBD,eAAO,MAAM,cAAc,GAAI,kZA0B5B,mBAAmB,sBAsLrB,CAAC"}
+\ No newline at end of file
+diff --git a/build/components/PoseCameraView.js b/build/components/PoseCameraView.js
+index c2a65638b034825b8b0aae078faccd77159ac59a..6409dde7136e6f329a943ad0dbf9b9ef1b4d0376 100644
+--- a/build/components/PoseCameraView.js
++++ b/build/components/PoseCameraView.js
+@@ -54,7 +54,7 @@ const styles = react_native_1.StyleSheet.create({
+     container: { overflow: "hidden" },
+     overlay: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
+ });
+-const PoseCameraView = ({ isActive = true, cameraFacing = "front", cameraLens = "auto", cameraZoomFactor = 1, frameLimit = 30, previewFps = 30, callbackFps = 30, poseModelVariant = "full", poseModelAssetPath = null, minPoseDetectionConfidence = 0.35, minPosePresenceConfidence = 0.35, minTrackingConfidence = 0.35, maxPoses = 1, segmentationEnabled = false, maskMaxDimension = 256, skeleton = true, onCameraConfigured, onInferenceError, onLandmark, onPerformanceMetrics, style, onLayout, children, ...viewProps }) => {
++const PoseCameraView = ({ isActive = true, cameraFacing = "front", cameraLens = "auto", cameraZoomFactor = 1, frameLimit = 30, previewFps = 30, callbackFps = 30, poseModelVariant = "full", poseModelAssetPath = null, poseModelDelegate, minPoseDetectionConfidence = 0.35, minPosePresenceConfidence = 0.35, minTrackingConfidence = 0.35, maxPoses = 1, segmentationEnabled = false, maskMaxDimension = 256, skeleton = true, onCameraConfigured, onInferenceError, onLandmark, onPerformanceMetrics, style, onLayout, children, ...viewProps }) => {
+     effect_1.Schema.decodeUnknownSync(contracts_1.MaxPoses)(maxPoses);
+     effect_1.Schema.decodeUnknownSync(segmentation_2.MaskMaxDimension)(maskMaxDimension);
+     if (segmentationEnabled && !onLandmark)
+@@ -74,6 +74,7 @@ const PoseCameraView = ({ isActive = true, cameraFacing = "front", cameraLens =
+         previewFps,
+         poseModelVariant,
+         poseModelAssetPath,
++        poseModelDelegate,
+         minPoseDetectionConfidence,
+         minPosePresenceConfidence,
+         minTrackingConfidence,
+@@ -168,7 +169,7 @@ const PoseCameraView = ({ isActive = true, cameraFacing = "front", cameraLens =
+         });
+         onLayout?.(event);
+     }, [onLayout]);
+-    return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { ...viewProps, style: [styles.container, style], onLayout: handleLayout, children: [(0, jsx_runtime_1.jsx)(NativeCamera, { style: react_native_1.StyleSheet.absoluteFill, isActive: isActive, cameraFacing: cameraFacing, cameraLens: cameraLens, cameraZoomFactor: cameraZoomFactor, frameLimit: frameLimit, previewFps: previewFps, callbackFps: callbackFps, performanceMetricsEnabled: onPerformanceMetrics !== undefined, onPerformanceMetrics: handleMetrics, poseModelVariant: poseModelVariant, poseModelAssetPath: poseModelAssetPath, minPoseDetectionConfidence: minPoseDetectionConfidence, minPosePresenceConfidence: minPosePresenceConfidence, minTrackingConfidence: minTrackingConfidence, maxPoses: maxPoses, segmentationEnabled: segmentationEnabled, maskMaxDimension: maskMaxDimension, onLandmark: handleFrame, onCameraConfigured: handleConfiguration, onInferenceError: handleFailure }), skeletonFrame && ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: styles.overlay, pointerEvents: "none", children: (0, jsx_runtime_1.jsx)(PoseSkeleton_1.PoseSkeleton, { ...skeletonOptions, frame: skeletonFrame, ...size }) })), children] }));
++    return ((0, jsx_runtime_1.jsxs)(react_native_1.View, { ...viewProps, style: [styles.container, style], onLayout: handleLayout, children: [(0, jsx_runtime_1.jsx)(NativeCamera, { style: react_native_1.StyleSheet.absoluteFill, isActive: isActive, cameraFacing: cameraFacing, cameraLens: cameraLens, cameraZoomFactor: cameraZoomFactor, frameLimit: frameLimit, previewFps: previewFps, callbackFps: callbackFps, performanceMetricsEnabled: onPerformanceMetrics !== undefined, onPerformanceMetrics: handleMetrics, poseModelVariant: poseModelVariant, poseModelAssetPath: poseModelAssetPath, ...(react_native_1.Platform.OS === "android" ? { poseModelDelegate: poseModelDelegate ?? "CPU" } : {}), minPoseDetectionConfidence: minPoseDetectionConfidence, minPosePresenceConfidence: minPosePresenceConfidence, minTrackingConfidence: minTrackingConfidence, maxPoses: maxPoses, segmentationEnabled: segmentationEnabled, maskMaxDimension: maskMaxDimension, onLandmark: handleFrame, onCameraConfigured: handleConfiguration, onInferenceError: handleFailure }), skeletonFrame && ((0, jsx_runtime_1.jsx)(react_native_1.View, { style: styles.overlay, pointerEvents: "none", children: (0, jsx_runtime_1.jsx)(PoseSkeleton_1.PoseSkeleton, { ...skeletonOptions, frame: skeletonFrame, ...size }) })), children] }));
+ };
+ exports.PoseCameraView = PoseCameraView;
+ //# sourceMappingURL=PoseCameraView.js.map
+\ No newline at end of file
+diff --git a/build/components/PoseCameraView.js.map b/build/components/PoseCameraView.js.map
+index af602a89d00b7f0747be365a009e455e165148bd..5f3186f3a16a8af1981e8086b1f0a35cbeca444f 100644
+--- a/build/components/PoseCameraView.js.map
++++ b/build/components/PoseCameraView.js.map
+@@ -1 +1 @@
+-{"version":3,"file":"PoseCameraView.js","sourceRoot":"","sources":["../../src/components/PoseCameraView.tsx"],"names":[],"mappings":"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"}
+\ No newline at end of file
++{"version":3,"file":"PoseCameraView.js","sourceRoot":"","sources":["../../src/components/PoseCameraView.tsx"],"names":[],"mappings":";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA,mCAAwC;AACxC,+BAAyC;AACzC,6CAA+B;AAC/B,+CAMsB;AACtB,4CASsB;AACtB,sEAAmE;AACnE,yDAAmE;AACnE,mDAA4D;AAC5D,uDAAwD;AAExD,iDAA8C;AAsC9C,MAAM,YAAY,GAAG,IAAA,wBAAiB,EAAoB,mBAAmB,CAAC,CAAC;AAC/E,MAAM,WAAW,GAAG,eAAM,CAAC,mBAAmB,CAAC,qBAAS,CAAC,CAAC;AAC1D,MAAM,mBAAmB,GAAG,eAAM,CAAC,mBAAmB,CAAC,+BAAmB,CAAC,CAAC;AAC5E,MAAM,aAAa,GAAG,eAAM,CAAC,mBAAmB,CAAC,0BAAc,CAAC,CAAC;AACjE,MAAM,aAAa,GAAG,eAAM,CAAC,mBAAmB,CAAC,kCAAsB,CAAC,CAAC;AACzE,MAAM,MAAM,GAAG,yBAAU,CAAC,MAAM,CAAC;IAChC,SAAS,EAAE,EAAE,QAAQ,EAAE,QAAQ,EAAE;IACjC,OAAO,EAAE,EAAE,QAAQ,EAAE,UAAU,EAAE,GAAG,EAAE,CAAC,EAAE,KAAK,EAAE,CAAC,EAAE,MAAM,EAAE,CAAC,EAAE,IAAI,EAAE,CAAC,EAAE;CACvE,CAAC,CAAC;AAEI,MAAM,cAAc,GAAG,CAAC,EAC9B,QAAQ,GAAG,IAAI,EACf,YAAY,GAAG,OAAO,EACtB,UAAU,GAAG,MAAM,EACnB,gBAAgB,GAAG,CAAC,EACpB,UAAU,GAAG,EAAE,EACf,UAAU,GAAG,EAAE,EACf,WAAW,GAAG,EAAE,EAChB,gBAAgB,GAAG,MAAM,EACzB,kBAAkB,GAAG,IAAI,EACzB,iBAAiB,EACjB,0BAA0B,GAAG,IAAI,EACjC,yBAAyB,GAAG,IAAI,EAChC,qBAAqB,GAAG,IAAI,EAC5B,QAAQ,GAAG,CAAC,EACZ,mBAAmB,GAAG,KAAK,EAC3B,gBAAgB,GAAG,GAAG,EACtB,QAAQ,GAAG,IAAI,EACf,kBAAkB,EAClB,gBAAgB,EAChB,UAAU,EACV,oBAAoB,EACpB,KAAK,EACL,QAAQ,EACR,QAAQ,EACR,GAAG,SAAS,EACS,EAAE,EAAE;IACzB,eAAM,CAAC,iBAAiB,CAAC,oBAAQ,CAAC,CAAC,QAAQ,CAAC,CAAC;IAC7C,eAAM,CAAC,iBAAiB,CAAC,+BAAgB,CAAC,CAAC,gBAAgB,CAAC,CAAC;IAC7D,IAAI,mBAAmB,IAAI,CAAC,UAAU;QACrC,MAAM,IAAI,KAAK,CACd,sEAAsE,CACtE,CAAC;IACH,MAAM,mBAAmB,GAAG,IAAA,mCAAsB,EAAC;QAClD,UAAU;QACV,UAAU;QACV,WAAW;KACX,CAAC,CAAC;IACH,MAAM,EACL,KAAK,EACL,MAAM,EAAE,aAAa,EACrB,KAAK,GACL,GAAG,IAAA,yCAAmB,EAAC,mBAAmB,CAAC,CAAC;IAC7C,MAAM,CAAC,IAAI,EAAE,OAAO,CAAC,GAAG,KAAK,CAAC,QAAQ,CAAC,EAAE,KAAK,EAAE,CAAC,EAAE,MAAM,EAAE,CAAC,EAAE,CAAC,CAAC;IAEhE,MAAM,eAAe,GAAG,IAAI,CAAC,SAAS,CAAC;QACtC,QAAQ;QACR,YAAY;QACZ,UAAU;QACV,gBAAgB;QAChB,UAAU;QACV,gBAAgB;QAChB,kBAAkB;QAClB,iBAAiB;QACjB,0BAA0B;QAC1B,yBAAyB;QACzB,qBAAqB;QACrB,QAAQ;QACR,mBAAmB;QACnB,gBAAgB;KAChB,CAAC,CAAC;IACH,MAAM,uBAAuB,GAAG,KAAK,CAAC,MAAM,CAAC,eAAe,CAAC,CAAC;IAC9D,KAAK,CAAC,eAAe,CAAC,GAAG,EAAE;QAC1B,IAAI,uBAAuB,CAAC,OAAO,KAAK,eAAe,EAAE,CAAC;YACzD,uBAAuB,CAAC,OAAO,GAAG,eAAe,CAAC;YAClD,KAAK,EAAE,CAAC;QACT,CAAC;IACF,CAAC,EAAE,CAAC,eAAe,EAAE,KAAK,CAAC,CAAC,CAAC;IAE7B,MAAM,eAAe,GAAG,QAAQ,KAAK,KAAK,CAAC;IAC3C,KAAK,CAAC,eAAe,CAAC,GAAG,EAAE;QAC1B,IAAI,CAAC,eAAe;YAAE,KAAK,EAAE,CAAC;IAC/B,CAAC,EAAE,CAAC,eAAe,EAAE,KAAK,CAAC,CAAC,CAAC;IAC7B,MAAM,aAAa,GAAG,QAAQ,IAAI,eAAe,CAAC,CAAC,CAAC,KAAK,CAAC,CAAC,CAAC,IAAI,CAAC;IACjE,MAAM,eAAe,GAAG,OAAO,QAAQ,KAAK,QAAQ,CAAC,CAAC,CAAC,QAAQ,CAAC,CAAC,CAAC,EAAE,CAAC;IAErE,MAAM,WAAW,GAAG,KAAK,CAAC,WAAW,CACpC,CAAC,KAA+B,EAAE,EAAE;QACnC,MAAM,OAAO,GAAG,GAAG,EAAE;YACpB,KAAK,IAAA,wCAAyB,EAAC,KAAK,CAAC,WAAW,CAAC,CAAC,KAAK,CAAC,GAAG,EAAE,CAC5D,gBAAgB,EAAE,CAAC,EAAE,IAAI,EAAE,qBAAqB,EAAE,CAAC,CACnD,CAAC;QACH,CAAC,CAAC;QACF,IAAI,CAAC,QAAQ,EAAE,CAAC;YACf,OAAO,EAAE,CAAC;YACV,OAAO;QACR,CAAC;QACD,MAAM,OAAO,GAAG,WAAW,CAAC,KAAK,CAAC,WAAW,CAAC,CAAC;QAC/C,IAAI,eAAM,CAAC,MAAM,CAAC,OAAO,CAAC,EAAE,CAAC;YAC5B,KAAK,EAAE,CAAC;YACR,OAAO,EAAE,CAAC;YACV,gBAAgB,EAAE,CAAC,EAAE,IAAI,EAAE,oBAAoB,EAAE,CAAC,CAAC;YACnD,OAAO;QACR,CAAC;QACD,IAAI,eAAe,EAAE,CAAC;YACrB,aAAa,CAAC,OAAO,CAAC,KAAK,CAAC,CAAC;QAC9B,CAAC;QACD,IAAI,CAAC,UAAU,EAAE,CAAC;YACjB,OAAO,EAAE,CAAC;YACV,OAAO;QACR,CAAC;QACD,IAAI,CAAC;YACJ,UAAU,CAAC,OAAO,CAAC,KAAK,CAAC,CAAC;QAC3B,CAAC;QAAC,OAAO,KAAK,EAAE,CAAC;YAChB,OAAO,EAAE,CAAC;YACV,MAAM,KAAK,CAAC;QACb,CAAC;IACF,CAAC,EACD;QACC,QAAQ;QACR,eAAe;QACf,KAAK;QACL,gBAAgB;QAChB,UAAU;QACV,aAAa;KACb,CACD,CAAC;IACF,MAAM,aAAa,GAAG,KAAK,CAAC,WAAW,CACtC,CAAC,KAA+B,EAAE,EAAE;QACnC,IAAI,CAAC,QAAQ;YAAE,OAAO;QACtB,MAAM,OAAO,GAAG,aAAa,CAAC,KAAK,CAAC,WAAW,CAAC,CAAC;QACjD,IAAI,eAAM,CAAC,MAAM,CAAC,OAAO,CAAC,EAAE,CAAC;YAC5B,gBAAgB,EAAE,CAAC,EAAE,IAAI,EAAE,oBAAoB,EAAE,CAAC,CAAC;YACnD,OAAO;QACR,CAAC;QACD,oBAAoB,EAAE,CAAC,OAAO,CAAC,KAAK,CAAC,CAAC;IACvC,CAAC,EACD,CAAC,QAAQ,EAAE,gBAAgB,EAAE,oBAAoB,CAAC,CAClD,CAAC;IAEF,MAAM,mBAAmB,GAAG,KAAK,CAAC,WAAW,CAC5C,CAAC,KAA+B,EAAE,EAAE;QACnC,KAAK,EAAE,CAAC;QACR,MAAM,OAAO,GAAG,mBAAmB,CAAC,KAAK,CAAC,WAAW,CAAC,CAAC;QACvD,IAAI,eAAM,CAAC,MAAM,CAAC,OAAO,CAAC,EAAE,CAAC;YAC5B,gBAAgB,EAAE,CAAC,EAAE,IAAI,EAAE,oBAAoB,EAAE,CAAC,CAAC;YACnD,OAAO;QACR,CAAC;QACD,kBAAkB,EAAE,CAAC,OAAO,CAAC,KAAK,CAAC,CAAC;IACrC,CAAC,EACD,CAAC,KAAK,EAAE,kBAAkB,EAAE,gBAAgB,CAAC,CAC7C,CAAC;IAEF,MAAM,aAAa,GAAG,KAAK,CAAC,WAAW,CACtC,CAAC,KAA+B,EAAE,EAAE;QACnC,KAAK,EAAE,CAAC;QACR,MAAM,OAAO,GAAG,aAAa,CAAC,KAAK,CAAC,WAAW,CAAC,CAAC;QACjD,gBAAgB,EAAE,CACjB,eAAM,CAAC,OAAO,CAAC,OAAO,CAAC;YACtB,CAAC,CAAC,OAAO,CAAC,KAAK;YACf,CAAC,CAAC,EAAE,IAAI,EAAE,oBAAoB,EAAE,CACjC,CAAC;IACH,CAAC,EACD,CAAC,KAAK,EAAE,gBAAgB,CAAC,CACzB,CAAC;IAEF,MAAM,YAAY,GAAG,KAAK,CAAC,WAAW,CACrC,CAAC,KAAwB,EAAE,EAAE;QAC5B,MAAM,EAAE,KAAK,EAAE,MAAM,EAAE,GAAG,KAAK,CAAC,WAAW,CAAC,MAAM,CAAC;QACnD,OAAO,CAAC,CAAC,QAAQ,EAAE,EAAE;YACpB,MAAM,aAAa,GAClB,QAAQ,CAAC,KAAK,KAAK,KAAK,IAAI,QAAQ,CAAC,MAAM,KAAK,MAAM,CAAC;YACxD,IAAI,aAAa;gBAAE,OAAO,QAAQ,CAAC;YACnC,OAAO,EAAE,KAAK,EAAE,MAAM,EAAE,CAAC;QAC1B,CAAC,CAAC,CAAC;QACH,QAAQ,EAAE,CAAC,KAAK,CAAC,CAAC;IACnB,CAAC,EACD,CAAC,QAAQ,CAAC,CACV,CAAC;IAEF,OAAO,CACN,wBAAC,mBAAI,OACA,SAAS,EACb,KAAK,EAAE,CAAC,MAAM,CAAC,SAAS,EAAE,KAAK,CAAC,EAChC,QAAQ,EAAE,YAAY,aAEtB,uBAAC,YAAY,IACZ,KAAK,EAAE,yBAAU,CAAC,YAAY,EAC9B,QAAQ,EAAE,QAAQ,EAClB,YAAY,EAAE,YAAY,EAC1B,UAAU,EAAE,UAAU,EACtB,gBAAgB,EAAE,gBAAgB,EAClC,UAAU,EAAE,UAAU,EACtB,UAAU,EAAE,UAAU,EACtB,WAAW,EAAE,WAAW,EACxB,yBAAyB,EAAE,oBAAoB,KAAK,SAAS,EAC7D,oBAAoB,EAAE,aAAa,EACnC,gBAAgB,EAAE,gBAAgB,EAClC,kBAAkB,EAAE,kBAAkB,KAClC,CAAC,uBAAQ,CAAC,EAAE,KAAK,SAAS,CAAC,CAAC,CAAC,EAAE,iBAAiB,EAAE,iBAAiB,IAAI,KAAK,EAAE,CAAC,CAAC,CAAC,EAAE,CAAC,EACxF,0BAA0B,EAAE,0BAA0B,EACtD,yBAAyB,EAAE,yBAAyB,EACpD,qBAAqB,EAAE,qBAAqB,EAC5C,QAAQ,EAAE,QAAQ,EAClB,mBAAmB,EAAE,mBAAmB,EACxC,gBAAgB,EAAE,gBAAgB,EAClC,UAAU,EAAE,WAAW,EACvB,kBAAkB,EAAE,mBAAmB,EACvC,gBAAgB,EAAE,aAAa,GAC9B,EACD,aAAa,IAAI,CACjB,uBAAC,mBAAI,IAAC,KAAK,EAAE,MAAM,CAAC,OAAO,EAAE,aAAa,EAAC,MAAM,YAChD,uBAAC,2BAAY,OAAK,eAAe,EAAE,KAAK,EAAE,aAAa,KAAM,IAAI,GAAI,GAC/D,CACP,EACA,QAAQ,IACH,CACP,CAAC;AACH,CAAC,CAAC;AAhNW,QAAA,cAAc,kBAgNzB"}
+\ No newline at end of file
+diff --git a/src/components/PoseCameraView.tsx b/src/components/PoseCameraView.tsx
+index 41e7f1ffbecc573744245e5a248e3066d9f2747a..022bbaf26c88216e1a0dd02dc657b44d275c66ca 100644
+--- a/src/components/PoseCameraView.tsx
++++ b/src/components/PoseCameraView.tsx
+@@ -3,6 +3,7 @@ import { requireNativeView } from "expo";
+ import * as React from "react";
+ import {
+ 	type LayoutChangeEvent,
++	Platform,
+ 	StyleSheet,
+ 	View,
+ 	type ViewProps,
+@@ -33,6 +34,8 @@ interface CameraOptions {
+ 	previewFps?: number;
+ 	callbackFps?: number;
+ 	poseModelAssetPath?: string | null;
++	/** Android delegate preference; GPU initialization falls back to CPU. iOS uses its existing GPU default. */
++	poseModelDelegate?: "CPU" | "GPU";
+ 	poseModelVariant?: Schema.Schema.Type<typeof ModelVariant>;
+ 	minPoseDetectionConfidence?: number;
+ 	minPosePresenceConfidence?: number;
+@@ -78,6 +81,7 @@ export const PoseCameraView = ({
+ 	callbackFps = 30,
+ 	poseModelVariant = "full",
+ 	poseModelAssetPath = null,
++	poseModelDelegate,
+ 	minPoseDetectionConfidence = 0.35,
+ 	minPosePresenceConfidence = 0.35,
+ 	minTrackingConfidence = 0.35,
+@@ -120,6 +124,7 @@ export const PoseCameraView = ({
+ 		previewFps,
+ 		poseModelVariant,
+ 		poseModelAssetPath,
++		poseModelDelegate,
+ 		minPoseDetectionConfidence,
+ 		minPosePresenceConfidence,
+ 		minTrackingConfidence,
+@@ -255,6 +260,7 @@ export const PoseCameraView = ({
+ 				onPerformanceMetrics={handleMetrics}
+ 				poseModelVariant={poseModelVariant}
+ 				poseModelAssetPath={poseModelAssetPath}
++				{...(Platform.OS === "android" ? { poseModelDelegate: poseModelDelegate ?? "CPU" } : {})}
+ 				minPoseDetectionConfidence={minPoseDetectionConfidence}
+ 				minPosePresenceConfidence={minPosePresenceConfidence}
+ 				minTrackingConfidence={minTrackingConfidence}

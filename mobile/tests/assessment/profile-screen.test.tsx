@@ -5,6 +5,8 @@ import { useAssessment } from '../../src/features/assessment/useAssessment';
 import type { Node } from '../../src/api/contracts';
 import cases from '../fixtures/decision-cases.json';
 jest.mock('../../src/features/assessment/useAssessment');
+jest.mock('../../src/features/assessment/AssessmentProvider', () => ({ useAssessmentContext: () => jest.requireMock<typeof import('../../src/features/assessment/useAssessment')>('../../src/features/assessment/useAssessment').useAssessment() }));
+jest.mock('expo-router', () => ({ router: { push: jest.fn() }, useFocusEffect: (callback: () => void) => { const React = jest.requireActual<typeof import('react')>('react'); React.useEffect(callback, [callback]); } }));
 jest.mock('../../src/features/assessment/body-map/BodyFigure', () => ({ BodyFigure: ({ onSelect, sex, view }: { onSelect: (region: string, side: string) => void; sex: string; view: string }) => { const ReactNative = jest.requireActual<typeof import('react-native')>('react-native'); return <><ReactNative.Text>{sex} {view} model</ReactNative.Text><ReactNative.Pressable accessibilityRole="button" accessibilityLabel="right shoulder" onPress={() => onSelect('shoulder', 'right')} /></>; } }));
 jest.mock('react-native-safe-area-context', () => { const ReactNative = jest.requireActual<typeof import('react-native')>('react-native'); return {SafeAreaView: ReactNative.View}; });
 const profileNode: Node = {id:'0210', type:'patient_profile', title:'History', nextNodeId:'0800', fields:[{key:'healthHistory', label:'Health history', required:true, inputType:'multi_select', options:[{value:'none', label:'None'}, {value:'diabetes', label:'Diabetes'}]}]};

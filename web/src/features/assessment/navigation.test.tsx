@@ -87,3 +87,48 @@ test("resume without browser entries creates one per step; direct root Back does
   rerender({ depth: 3 });
   expect(push).toHaveBeenCalledTimes(3);
 });
+test('presentation history moves without undoing assessment answers', () => {
+  const back = vi.fn()
+  const push = vi.spyOn(window.history, 'pushState')
+  const { result, rerender } = renderHook(({ depth }) => useAssessmentNavigation(depth, false, back), { initialProps: { depth: 0 } })
+  rerender({ depth: 1 })
+  const assessment = push.mock.calls[0]![0]
+  act(() => result.current.openPresentation('video'))
+  const video = push.mock.calls[1]![0]
+  act(() => result.current.openPresentation('workout'))
+  act(() => window.dispatchEvent(new PopStateEvent('popstate', { state: video })))
+  expect(result.current.presentation).toBe('video')
+  expect(back).not.toHaveBeenCalled()
+  act(() => window.dispatchEvent(new PopStateEvent('popstate', { state: assessment })))
+  expect(result.current.presentation).toBe('assessment')
+  act(() => window.dispatchEvent(new PopStateEvent('popstate', { state: null })))
+  expect(back).toHaveBeenCalledOnce()
+})
+test('forward restores video and workout without changing assessment, and reset includes presentation entries', async () => {
+  const back = vi.fn()
+  const push = vi.spyOn(window.history, 'pushState')
+  const go = vi.spyOn(window.history, 'go').mockImplementation(() => {})
+  const { result, rerender } = renderHook(({ depth }) => useAssessmentNavigation(depth, false, back), { initialProps: { depth: 0 } })
+  rerender({ depth: 1 })
+  const root = push.mock.calls[0]![0]
+  act(() => result.current.openPresentation('video'))
+  const video = push.mock.calls[1]![0]
+  act(() => result.current.openPresentation('workout'))
+  const workout = push.mock.calls[2]![0]
+  act(() => window.dispatchEvent(new PopStateEvent('popstate', {state: root})))
+  act(() => window.dispatchEvent(new PopStateEvent('popstate', {state: video})))
+  act(() => window.dispatchEvent(new PopStateEvent('popstate', {state: workout})))
+  expect(result.current.presentation).toBe('workout')
+  expect(back).not.toHaveBeenCalled()
+  let reset: Promise<void> = Promise.resolve()
+  act(() => { reset = result.current.reset() })
+  expect(go).toHaveBeenCalledWith(-3)
+  await act(async () => { window.dispatchEvent(new PopStateEvent('popstate', {state: null})); await reset })
+  expect(result.current.presentation).toBe('assessment')
+})
+test('reload normalizes transient presentation', () => {
+  window.history.replaceState({assessment: 'session', depth: 2, presentation: 'workout'}, '')
+  const { result } = renderHook(() => useAssessmentNavigation(0, false, vi.fn()))
+  expect(result.current.presentation).toBe('assessment')
+  expect(window.history.state.presentation).toBeUndefined()
+})
