@@ -22,7 +22,6 @@ VECTOR_SIZE = 384
 BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 MAX_INPUT_TOKENS = 512
 COLLECTION_PREFIX = "physio_sections_"
-ACTIVE_ALIAS = "physio_sections_active"
 ACTIVE_COLLECTION = "physio_v3"
 
 
@@ -168,48 +167,18 @@ def index_sections(
     return count
 
 
-def activate_collection(
-    version: str,
-    expected_count: int,
-    *,
-    client: QdrantClient | None = None,
-) -> None:
-    """Switch active alias after checking collection completeness and dimensions."""
-    if expected_count < 1:
-        raise ValueError("Expected section count must be positive")
-    name = collection_name(version)
-    if client is None:
-        client = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ.get("QDRANT_API_KEY"))
-    info = client.get_collection(name)
-    if client.count(name, exact=True).count != expected_count:
-        raise ValueError(f"Collection {name} has unexpected section count")
-    params = info.config.params.vectors
-    if not isinstance(params, models.VectorParams) or params.size != VECTOR_SIZE:
-        raise ValueError(f"Collection {name} has incompatible vector size")
-    aliases = client.get_aliases().aliases
-    actions: list[models.AliasOperations] = []
-    if any(alias.alias_name == ACTIVE_ALIAS for alias in aliases):
-        actions.append(models.DeleteAliasOperation(delete_alias=models.DeleteAlias(alias_name=ACTIVE_ALIAS)))
-    actions.append(models.CreateAliasOperation(create_alias=models.CreateAlias(collection_name=name, alias_name=ACTIVE_ALIAS)))
-    client.update_collection_aliases(change_aliases_operations=actions)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Index complete book sections")
-    parser.add_argument("path", type=Path, nargs="?", help="sections.jsonl file or processed books directory")
+    parser.add_argument("path", type=Path, help="sections.jsonl file or processed books directory")
     parser.add_argument("--version", required=True, help="Collection version, such as v1")
-    parser.add_argument("--activate", action="store_true", help="Point active alias to this verified collection")
-    parser.add_argument("--expected-count", type=int, help="Required section count when activating an existing collection")
+    parser.add_argument("--parent-child", action="store_true", help="Stage children backed by Supabase parents")
     args = parser.parse_args()
-    if args.path is None:
-        if not args.activate or args.expected_count is None:
-            parser.error("Use a path to index, or --activate --expected-count to promote an existing collection")
-        activate_collection(args.version, args.expected_count)
-        print(f"Activated {collection_name(args.version)}")
+    if args.parent_child:
+        from rag.linked_index import stage
+        count = stage(args.path, args.version)
+        print(f"Staged {count} child chunks")
         return
     count = index_sections(args.path, args.version)
-    if args.activate:
-        activate_collection(args.version, count)
     print(f"Indexed {count} sections in {collection_name(args.version)}")
 
 

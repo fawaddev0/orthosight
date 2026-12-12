@@ -1227,7 +1227,37 @@ def process_book(path: Path, out_root: Path, cfg: Config, debug: bool = False) -
     blocks = order_layout(blocks, report)
     report.pop('_page_order_overrides',None)
     detect_headings(blocks, body, cfg, doc)
+    # Capture the structural stream before the legacy assembler mutates blocks.
+    import copy
+    import hashlib
+    import importlib.util
+    chunking_available = importlib.util.find_spec("tokenizers") is not None
+    if chunking_available:
+        if __package__:
+            from .book_chunks import build_chunks, write_manifests
+        else:
+            from book_chunks import build_chunks, write_manifests
+        parents, children = build_chunks(copy.deepcopy(blocks), book, hashlib.sha256(path.read_bytes()).hexdigest())
     records = assemble(blocks, cfg, report, book)                    # stages 7-9
+    if chunking_available:
+        reviewed_sources = {
+            source['source_id']
+            for record in records if record['ready_for_embedding']
+            for paragraph in record['paragraphs'] for source in paragraph['sources']
+        }
+        for parent in parents:
+            parent.ready_for_embedding = not parent.needs_review and all(
+                source_id in reviewed_sources
+                for child in children if child.parent_id == parent.id
+                for source_id in child.source_ids
+            )
+        write_manifests(out, parents, children)
+        report['structural_fallback_parents'] = sum(parent.fallback for parent in parents)
+    else:
+        for manifest in ('parents.jsonl', 'children.jsonl'):
+            (out / manifest).write_text('', encoding='utf-8')
+        report['parent_child_export_status'] = 'tokenizer_not_installed'
+        log.warning('Parent-child export unavailable: install the ingestion dependency group')
     # Only join literal line-end hyphens in join_lines(). Vocabulary guessing can
     # silently corrupt medical compounds and is deliberately not used.
     report["hyphen_breaks_repaired"] = 0

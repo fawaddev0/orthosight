@@ -18,3 +18,21 @@ Strict mypy and Ruff checks for `src/rag` currently report existing issues. Run 
 uv run mypy --strict src/rag
 uv run ruff check src/rag
 ```
+
+Parent-child ingestion writes `parents.jsonl` and `children.jsonl` alongside the
+existing extraction output. Install the `ingestion` dependency group to use the
+pinned BGE tokenizer. The linked mode reads the hosted Qdrant URL and key from
+`QDRANT_URL` and `QDRANT_API_KEY`, and uses `SUPABASE_URL` and
+`SUPABASE_PRIVATE_KEY` to verify parent records.
+
+After applying `supabase/migrations/20261213000000_create_rag_context_parents.sql`
+to the intended Supabase project, stage a build with:
+
+```bash
+PYTHONPATH=src uv run --group ingestion python -m rag.embedding_generator /path/to/processed --version v1 --parent-child
+```
+
+The staged collection uses a content-addressed `physio_children_v1_` name.
+Retry the identical command after a partial failure. Conflicting parents or
+points stop the run. Parent lookup and serving integration require a subsequent
+change; this command does not change a serving collection.

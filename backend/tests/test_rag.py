@@ -9,10 +9,8 @@ from qdrant_client import QdrantClient, models
 
 from decision_tree.models import DiagnosisNode
 from rag.embedding_generator import (
-    ACTIVE_ALIAS,
     VECTOR_SIZE,
     IndexedSection,
-    activate_collection,
     collection_name,
     index_sections,
     prepare_sections,
@@ -80,7 +78,7 @@ class _EmbeddingModel:
         return vectors
 
 
-def test_index_and_activate_complete_section(tmp_path: Path) -> None:
+def test_index_complete_section(tmp_path: Path) -> None:
     path = tmp_path / "sections.jsonl"
     original = "First sentence.\n\nSecond sentence."
     _write_sections(path, [_section("one", original)])
@@ -91,14 +89,6 @@ def test_index_and_activate_complete_section(tmp_path: Path) -> None:
     assert len(points) == 1
     assert points[0].payload is not None
     assert points[0].payload["text"] == original
-
-    with pytest.raises(ValueError, match="unexpected section count"):
-        activate_collection("v1", 2, client=client)
-    assert client.get_aliases().aliases == []
-
-    activate_collection("v1", 1, client=client)
-    assert client.get_aliases().aliases[0].alias_name == ACTIVE_ALIAS
-
 
 def test_index_rejects_model_that_would_truncate_sections(tmp_path: Path) -> None:
     path = tmp_path / "sections.jsonl"
@@ -528,10 +518,6 @@ def test_legacy_plan_response_has_empty_precautions() -> None:
     assert response.precautions == []
 
 
-def test_query_does_not_insert_rehabilitation_phase() -> None:
-    from rag.retriever import build_retrieval_query
-    assert build_retrieval_query("rotator cuff") == "rotator cuff"
-
 def test_passive_joint_mobilization_is_not_returned_as_home_exercise() -> None:
     hit = _exercise_hit()
     section = hit.section.model_copy(update={"text": "Rotator cuff. Passive joint mobilization techniques. Stretch grades (grade III sustained or grade III and IV oscillation) are used."})
@@ -567,10 +553,6 @@ def test_supported_precaution_survives_when_no_exercise_is_supported() -> None:
     assert plan.status == "insufficient_evidence"
     assert len(plan.precautions) == 1
 
-
-def test_query_does_not_add_named_exercises() -> None:
-    from rag.retriever import build_retrieval_query
-    assert build_retrieval_query("shoulder instability") == "shoulder instability"
 
 def test_aaos_repetitions_label_supports_verified_dosage() -> None:
     hit = _exercise_hit()

@@ -1,8 +1,8 @@
 # Run the RAG pipeline with Docker
 
 Run commands from `backend`. Docker Compose starts Qdrant, preprocesses
-the four included digital PDF excerpts, indexes ready sections, and activates
-the collection. The first build and model downloads can take time.
+the four included digital PDF excerpts and indexes ready sections. The first
+build and model downloads can take time.
 
 ```bash
 docker compose run --build --rm rag

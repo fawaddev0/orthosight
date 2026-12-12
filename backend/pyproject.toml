@@ -13,6 +13,9 @@ dependencies = [
 ]
 
 [dependency-groups]
+ingestion = [
+    "tokenizers==0.23.3",
+]
 dev = [
     "mypy>=1.18,<3",
     "pytest>=8,<10",

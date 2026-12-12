@@ -27,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'src'))
 from decision_tree.models import DiagnosisNode
 from rag.cloudflare_ai import EMBEDDING_MODEL, RERANKER_MODEL, create_embeddings, rerank
-from rag.embedding_generator import ACTIVE_ALIAS, ACTIVE_COLLECTION, BGE_QUERY_PREFIX
+from rag.embedding_generator import ACTIVE_COLLECTION, BGE_QUERY_PREFIX
 from rag.response_generator import (
     SYSTEM_PROMPT,
     AnswerRequest,
@@ -194,7 +194,7 @@ def main() -> int:
     args = parser.parse_args()
     items = [Item.model_validate(x) for x in json.loads((HERE / 'shoulder_golden_dataset.json').read_text())]
     client = QdrantClient(url=os.environ['QDRANT_URL'], api_key=os.environ.get('QDRANT_API_KEY'), timeout=45)
-    collection = ACTIVE_ALIAS if client.collection_exists(ACTIVE_ALIAS) else ACTIVE_COLLECTION
+    collection = ACTIVE_COLLECTION
     info = client.get_collection(collection)
     params = info.config.params.vectors
     if not isinstance(params, models.VectorParams):

@@ -19,4 +19,4 @@ CMD set -e; \
       sleep 2; \
     done; \
     python src/rag/book_preprocessor.py /app/books -o "/app/processed/$RAG_COLLECTION_VERSION" --no-ocr; \
-    python src/rag/embedding_generator.py "/app/processed/$RAG_COLLECTION_VERSION" --version "$RAG_COLLECTION_VERSION" --activate
+    python src/rag/embedding_generator.py "/app/processed/$RAG_COLLECTION_VERSION" --version "$RAG_COLLECTION_VERSION"
