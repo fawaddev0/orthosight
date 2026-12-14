@@ -11,6 +11,16 @@ from pydantic import BaseModel, Field
 
 from rag.book_preprocessor import Config, join_lines, process_book
 
+
+def test_pdf_glyph_repair_uses_the_embedded_font_subset() -> None:
+    from rag.book_preprocessor import _restore_pdf_glyphs
+
+    repairs = {"FIRSTA": {"\ue01b": "fi"}, "SECOND": {"\ue01b": "ft"}}
+    font = "SubsetFont-Regular"
+    assert _restore_pdf_glyphs("\ue01bx", font, [f"FIRSTA+{font}"], repairs) == "fix"
+    assert _restore_pdf_glyphs("a\ue01ber", font, [f"SECOND+{font}"], repairs) == "after"
+    assert _restore_pdf_glyphs("a\ue01ber", font, ["SECOND+OtherFont"], repairs) == "a\ue01ber"
+
 BOOKS = Path(__file__).resolve().parents[1] / "src" / "rag" / "test_books"
 PAGE_COUNTS = {
     "shoulder_joint_pathologies": 21,

@@ -58,7 +58,7 @@ except ImportError:  # older installs
     import fitz  # type: ignore
 
 log = logging.getLogger("bookprep")
-PIPELINE_VERSION = '2026.10.28.3'
+PIPELINE_VERSION = '2026.12.15.1'
 
 
 # --------------------------------------------------------------------------- #
@@ -130,6 +130,7 @@ class Config:
     ])
 
     # --- text cleanup
+    glyph_replacements: dict[str, dict[str, str]] = field(default_factory=dict)
     strip_superscript_citations: bool = True  # raised reference numbers: "...trunk.30,37"
     strip_figure_refs: bool = True         # "(see Fig. 5.22)", "VIDEO 17.2"
     callout_labels: list = field(default_factory=lambda: [
@@ -223,6 +224,23 @@ def _alnum(s: str) -> str:
 # --------------------------------------------------------------------------- #
 SUP_RE = re.compile(r"^[\d,\s\u2013\-]+$")
 UNIT_PREV = re.compile(r"(?:^|\s)(?:m|cm|mm|km|ft|in)$")
+
+
+def _restore_pdf_glyphs(
+    text: str, font: str, embedded_fonts: list[str], replacements: dict[str, dict[str, str]],
+) -> str:
+    # PyMuPDF reports the base font name, which can be truncated. The subset
+    # prefix distinguishes different private-use mappings of the same font.
+    subsets: set[str] = set()
+    for name in embedded_fonts:
+        prefix, separator, base = name.partition('+')
+        if separator and base.startswith(font):
+            subsets.add(prefix)
+    if not subsets.intersection(replacements):
+        return text
+    if len(subsets) != 1:
+        raise ValueError(f'Ambiguous glyph mapping for PDF font {font}')
+    return text.translate(str.maketrans(replacements[subsets.pop()]))
 
 
 def _line_spans(l, strip_sup: bool):
@@ -340,6 +358,17 @@ def extract_pages(doc, cfg: Config, report: dict):
                 report.setdefault("extraction_warnings", []).append({"page": pno+1, "reason": "ocr_failed", "error": str(e)})
         if n_chars < cfg.min_chars_per_page and not ocr_used:
             report.setdefault("extraction_warnings", []).append({"page": pno+1, "reason": "sparse_page_without_ocr"})
+
+        if cfg.glyph_replacements and not ocr_used:
+            embedded_fonts = [entry[3] for entry in page.get_fonts() if entry[5] == 'Identity-H']
+            for block in d['blocks']:
+                if block['type'] != 0:
+                    continue
+                for line in block['lines']:
+                    for span in line['spans']:
+                        span['text'] = _restore_pdf_glyphs(
+                            span['text'], span['font'], embedded_fonts, cfg.glyph_replacements,
+                        )
 
         # Enclosing single rectangular borders represent independent callouts.
         # Filled title bars alone are not independent regions.

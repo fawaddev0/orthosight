@@ -42,6 +42,22 @@ def test_heading_boundary_keeps_next_page_text_separate() -> None:
     assert children[1].page_start == 2
 
 
+@pytest.mark.parametrize('title', ['REFERENCES', 'Further Reading', 'Suggested Readings', 'Bibliography'])
+def test_structural_index_skips_bibliography_sections(title: str) -> None:
+    parents, children = build_chunks([
+        block('Elbow', kind='heading', level=1),
+        block('Exercises and instructions.'),
+        block(title, kind='heading', level=2),
+        block('A citation to prior work.'),
+        block('Related journals', kind='heading', level=3),
+        block('Another citation.', page=1),
+        block('Next chapter', page=2, kind='heading', level=1),
+        block('New material.', page=2),
+    ], 'book', 'a' * 64)
+    assert [parent.text for parent in parents] == ['Exercises and instructions.', 'New material.']
+    assert [child.heading_path for child in children] == [['Elbow'], ['Next chapter']]
+
+
 def test_callouts_close_in_the_kisner_structural_manifest(tmp_path: Path) -> None:
     from rag.book_preprocessor import Config, process_book
 

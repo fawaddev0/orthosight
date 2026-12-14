@@ -19,6 +19,10 @@ else:
 
 TOKENIZER_REVISION = '9b09f79fe618f3969e13e52f12c01de64145ebc0'
 TOKENIZER_PATH = Path(__file__).parent / 'assets/bge-small-en-v1.5/tokenizer.json'
+BIBLIOGRAPHY_HEADING = re.compile(
+    r'(?:references?|bibliography|further reading|suggested readings?|recommended readings?|works cited):?',
+    re.IGNORECASE,
+)
 
 
 class ParsedBlock(Protocol):
@@ -133,6 +137,7 @@ def build_chunks(
     current_path: list[str] = []
     fallback = True
     in_callout = False
+    bibliography_level: int | None = None
 
     def flush() -> None:
         nonlocal current
@@ -147,8 +152,15 @@ def build_chunks(
         text = join_lines(lines, compound_prefixes)
         if not text:
             continue
+        if bibliography_level is not None:
+            if block.kind != 'heading' or block.level > bibliography_level:
+                continue
+            bibliography_level = None
         if block.kind == 'heading':
             flush()
+            if BIBLIOGRAPHY_HEADING.fullmatch(text):
+                bibliography_level = block.level
+                continue
             in_callout = is_bounded_callout(text)
             if in_callout:
                 current_path = [title for _, title in stack] + [text]
