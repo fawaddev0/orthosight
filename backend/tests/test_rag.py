@@ -18,7 +18,6 @@ from rag.embedding_generator import (
 from rag.response_generator import AnswerRequest, QuestionnaireResponse, generate_plan
 from rag.retriever import (
     RetrievedSection,
-    _section_from_payload,
     retrieve,
 )
 
@@ -126,35 +125,119 @@ class _Reranker:
         return np.array([float(pair[1].split("rank ")[-1]) for pair in pairs], dtype=np.float32)
 
 
-def test_retrieve_reranks_sections_across_books() -> None:
+def _parent(number: int, book: str = "book"):
+    from rag.parent_store import ParentRow
+
+    return ParentRow(id=f"00000000-0000-0000-0000-{number:012d}", build_id="build",
+                     book=book, source_sha256="source", heading_path=["Shoulder"],
+                     page_start=10, page_end=12, text=f"Complete parent exercise rank {number}")
+
+
+class _ParentStore:
+    def __init__(self, rows):
+        self.rows = rows
+        self.requested = []
+
+    def fetch(self, parent_ids):
+        self.requested = parent_ids
+        return list(reversed(self.rows))
+
+
+def _linked_client(rows):
     client = QdrantClient(":memory:")
-    client.create_collection("physio_v3", vectors_config=models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE))
-    for rank, book in enumerate(("guideline", "new textbook")):
-        client.upsert("physio_v3", points=[models.PointStruct(
-            id=rank + 1, vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
-            payload={"book": book, "section_id": f"section-{rank}",
-                     "heading_path": ["Shoulder"], "text": f"Shoulder exercise rank {rank}",
-                     "page_start": 1, "page_end": 1},
-        )])
-    hits = retrieve("rotator cuff", client=client, embedder=_QueryEmbedder(), reranker=_Reranker())
+    client.create_collection("orthosight_rag", vectors_config=models.VectorParams(
+        size=VECTOR_SIZE, distance=models.Distance.COSINE))
+    for number, row in enumerate(rows):
+        client.upsert("orthosight_rag", points=[models.PointStruct(
+            id=number + 1, vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
+            payload={"parent_id": row.id, "build_id": row.build_id, "text": "child"})])
+    return client
+
+
+def test_retrieve_reranks_sections_across_books() -> None:
+    rows = [_parent(1, "guideline"), _parent(2, "new textbook")]
+    store = _ParentStore(rows)
+    reranker = _Reranker()
+    hits = retrieve("rotator cuff", client=_linked_client(rows), embedder=_QueryEmbedder(),
+                    reranker=reranker, parent_store=store)
     assert [hit.section.book for hit in hits] == ["new textbook", "guideline"]
+    assert all(pair[0] == "rotator cuff" and "Complete parent" in pair[1] for pair in reranker.pairs)
+    assert hits[0].section.section_id == rows[1].id
+    assert hits[0].section.page_start == 10 and hits[0].section.page_end == 12
 
-def test_section_payload_uses_complete_parent_text_and_stable_parent_id() -> None:
-    section = _section_from_payload({
-        "book": "Kisner",
-        "text": "Pendulum exercises can be used for joint stretching.",
-        "parent_text": "Adhesive capsulitis treatment. Pendulum exercises can be used for joint stretching.",
-        "parent_id": "Kisner|p491|118",
-        "child_idx": 2,
-        "section_path": "Shoulder > Adhesive Capsulitis",
-        "pdf_page": 491,
-        "page_start": 491,
-        "page_end": 491,
-    })
 
-    assert section.section_id == "Kisner|p491|118"
-    assert section.heading_path == ["Shoulder", "Adhesive Capsulitis"]
-    assert section.text.startswith("Adhesive capsulitis treatment.")
+def test_retrieve_caps_unique_parents_and_queries_48(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows = [_parent(number) for number in range(1, 15)]
+    client = _linked_client([rows[0], *rows])
+    query_points = client.query_points
+    limits = []
+
+    def recorded(*args, **kwargs):
+        limits.append(kwargs["limit"])
+        return query_points(*args, **kwargs)
+
+    monkeypatch.setattr(client, "query_points", recorded)
+    store = _ParentStore([])
+    store.fetch = lambda parent_ids: [row for row in rows if row.id in parent_ids]
+    hits = retrieve("shoulder", client=client, embedder=_QueryEmbedder(),
+                    reranker=_Reranker(), parent_store=store)
+    assert limits == [48]
+    assert len(hits) == 12
+    assert len({hit.section.section_id for hit in hits}) == 12
+
+
+def test_retrieve_empty_does_not_fetch_parents() -> None:
+    store = _ParentStore([])
+    assert retrieve("shoulder", client=_linked_client([]), embedder=_QueryEmbedder(),
+                    reranker=_Reranker(), parent_store=store) == []
+    assert store.requested == []
+
+
+@pytest.mark.parametrize("case", ["missing", "build", "invalid"])
+def test_retrieve_rejects_invalid_parent_linkage(case: str) -> None:
+    row = _parent(1)
+    client = _linked_client([row])
+    store = _ParentStore([] if case == "missing" else [row])
+    if case == "build":
+        store.rows = [row.model_copy(update={"build_id": "other"})]
+    if case == "invalid":
+        client.set_payload("orthosight_rag", {"parent_id": "bad"}, points=[1])
+    with pytest.raises(RuntimeError):
+        retrieve("shoulder", client=client, embedder=_QueryEmbedder(),
+                 reranker=_Reranker(), parent_store=store)
+
+
+def test_parent_store_fetch_uses_one_get(monkeypatch: pytest.MonkeyPatch) -> None:
+    from urllib.parse import parse_qs, urlparse
+    from rag.parent_store import SupabaseParentStore
+
+    rows = [_parent(1), _parent(2)]
+    requests = []
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def read(self):
+            return json.dumps([row.model_dump() for row in reversed(rows)]).encode()
+
+    def open_request(request, timeout):
+        requests.append(request)
+        return Response()
+
+    monkeypatch.setenv("SUPABASE_URL", "https://example.test")
+    monkeypatch.setenv("SUPABASE_PRIVATE_KEY", "secret")
+    monkeypatch.setattr("rag.parent_store.urlopen", open_request)
+    result = SupabaseParentStore().fetch([row.id for row in rows])
+    assert result == list(reversed(rows))
+    assert len(requests) == 1
+    assert requests[0].get_method() == "GET"
+    assert urlparse(requests[0].full_url).path == "/rest/v1/rag_context_parents"
+    assert parse_qs(urlparse(requests[0].full_url).query)["id"] == [
+        "in.(" + ",".join(row.id for row in rows) + ")"]
 
 
 def test_retrieve_rejects_empty_condition_before_search() -> None:
@@ -593,16 +676,10 @@ def test_arbitrary_condition_retrieves_all_books_without_patient_history(monkeyp
 
 
 def test_retrieve_accepts_new_textbook_and_unlisted_condition() -> None:
-    client = QdrantClient(':memory:')
-    client.create_collection('physio_v3', vectors_config=models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE))
-    client.upsert('physio_v3', points=[models.PointStruct(
-        id=1, vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
-        payload={'book': 'New Textbook', 'section_id': 'new-source',
-                 'heading_path': ['Shoulder'], 'text': 'Shoulder exercise rank 1',
-                 'page_start': 1, 'page_end': 1},
-    )])
-    hits = retrieve('Glenohumeral osteoarthritis', client=client, embedder=_QueryEmbedder(), reranker=_Reranker())
-    assert [hit.section.book for hit in hits] == ['New Textbook']
+    row = _parent(1, "New Textbook")
+    hits = retrieve("Glenohumeral osteoarthritis", client=_linked_client([row]),
+                    embedder=_QueryEmbedder(), reranker=_Reranker(), parent_store=_ParentStore([row]))
+    assert [hit.section.book for hit in hits] == ["New Textbook"]
 
 
 def test_serialized_screening_remains_structured_in_generation_prompt() -> None:

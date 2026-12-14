@@ -22,7 +22,7 @@ VECTOR_SIZE = 384
 BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 MAX_INPUT_TOKENS = 512
 COLLECTION_PREFIX = "physio_sections_"
-ACTIVE_COLLECTION = "physio_v3"
+ACTIVE_COLLECTION = "orthosight_rag"
 
 
 class EmbeddingModel(Protocol):

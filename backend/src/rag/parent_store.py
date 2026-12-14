@@ -6,7 +6,7 @@ import os
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from pydantic import BaseModel, TypeAdapter
+from pydantic import BaseModel, TypeAdapter, ValidationError
 
 
 class ParentRow(BaseModel):
@@ -27,6 +27,20 @@ class SupabaseParentStore:
         self.headers = {'apikey': key, 'Content-Type': 'application/json'}
         if not key.startswith('sb_secret_'):
             self.headers['Authorization'] = f'Bearer {key}'
+
+    def fetch(self, parent_ids: list[str]) -> list[ParentRow]:
+        if not parent_ids:
+            return []
+        query = urlencode({'id': 'in.(' + ','.join(parent_ids) + ')', 'select': '*'})
+        request = Request(self.url + '?' + query, headers=self.headers, method='GET')
+        with urlopen(request, timeout=30) as response:
+            try:
+                rows = TypeAdapter(list[ParentRow]).validate_json(response.read())
+            except ValidationError as exc:
+                raise RuntimeError('Invalid Supabase parent response') from exc
+        if len(rows) != len(parent_ids) or {row.id for row in rows} != set(parent_ids):
+            raise RuntimeError('Supabase parent response does not match requested IDs')
+        return rows
 
     def ensure(self, rows: list[ParentRow]) -> None:
         for start in range(0, len(rows), 100):

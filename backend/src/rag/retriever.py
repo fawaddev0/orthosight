@@ -8,9 +8,11 @@ import os
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Literal, Protocol
+from uuid import UUID
 
 import numpy as np
 from numpy.typing import NDArray
+from pydantic import BaseModel, Field, ValidationError
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
@@ -23,6 +25,7 @@ from rag.embedding_generator import (
     CloudflareEmbeddingModel,
     IndexedSection,
 )
+from rag.parent_store import ParentRow, SupabaseParentStore
 
 logger = logging.getLogger(__name__)
 RERANK_MODEL = RERANKER_MODEL
@@ -84,41 +87,13 @@ def _load_reranker() -> Reranker:
     return CloudflareReranker()
 
 
-def _section_from_payload(payload: dict[str, object]) -> IndexedSection:
-    """Normalize chunk payloads and retain their complete parent section as evidence."""
-    book = payload.get("book")
-    text = payload.get("text")
-    parent_text = payload.get("parent_text")
-    section_id = payload.get("section_id")
-    if not isinstance(section_id, str):
-        parent_id = payload.get("parent_id")
-        child_idx = payload.get("child_idx")
-        if not isinstance(parent_id, str) or not isinstance(child_idx, int):
-            raise TypeError("Qdrant payload has no stable section identifier")
-        section_id = parent_id
+class ParentLink(BaseModel):
+    parent_id: UUID
+    build_id: str = Field(min_length=1)
 
-    heading_path = payload.get("heading_path", payload.get("section_path", []))
-    if isinstance(heading_path, str):
-        heading_path = [part.strip() for part in heading_path.split(">") if part.strip()]
-    if not isinstance(heading_path, list) or not all(isinstance(part, str) for part in heading_path):
-        raise ValueError(f"Qdrant payload has invalid section path: {section_id}")
 
-    page_start = payload.get("page_start", payload.get("pdf_page"))
-    page_end = payload.get("page_end", payload.get("pdf_page"))
-    if not isinstance(book, str) or not isinstance(text, str):
-        raise TypeError(f"Qdrant payload is missing book or text: {section_id}")
-    if not isinstance(page_start, int) or not isinstance(page_end, int):
-        raise TypeError(f"Qdrant payload is missing page range: {section_id}")
-    evidence_text = parent_text if isinstance(parent_text, str) and parent_text.strip() else text
-
-    return IndexedSection(
-        book=book,
-        section_id=section_id,
-        heading_path=heading_path,
-        text=evidence_text,
-        page_start=page_start,
-        page_end=page_end,
-    )
+class ParentStore(Protocol):
+    def fetch(self, parent_ids: list[str]) -> list[ParentRow]: ...
 
 
 def retrieve(
@@ -127,6 +102,7 @@ def retrieve(
     client: QdrantClient | None = None,
     embedder: QueryEmbedder | None = None,
     reranker: Reranker | None = None,
+    parent_store: ParentStore | None = None,
 ) -> list[RetrievedSection]:
     """Search by final diagnosis and return reranked candidates for safety filtering."""
     query = build_retrieval_query(condition)
@@ -134,8 +110,6 @@ def retrieve(
         client = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ.get("QDRANT_API_KEY"), timeout=30)
     if embedder is None:
         embedder = _load_embedder()
-    if reranker is None:
-        reranker = _load_reranker()
 
     vector = embedder.encode(BGE_QUERY_PREFIX + query, normalize_embeddings=True).tolist()
     collection = ACTIVE_COLLECTION
@@ -174,17 +148,41 @@ def retrieve(
         "collection": collection,
         "point_count": len(points),
     }, separators=(",", ":")))
-    sections: list[IndexedSection] = []
-    seen_sections: set[str] = set()
+    links: dict[str, str] = {}
     for point in points:
-        section = _section_from_payload(dict(point.payload or {}))
-        if section.section_id not in seen_sections:
-            seen_sections.add(section.section_id)
-            sections.append(section)
-        if len(sections) == CANDIDATE_LIMIT:
+        try:
+            link = ParentLink.model_validate(point.payload or {})
+        except ValidationError as exc:
+            raise RuntimeError("Invalid Qdrant parent link") from exc
+        parent_id = str(link.parent_id)
+        if parent_id in links and links[parent_id] != link.build_id:
+            raise RuntimeError("Conflicting Qdrant parent builds")
+        links[parent_id] = link.build_id
+        if len(links) == CANDIDATE_LIMIT:
             break
-    if not sections:
+    if not links:
         return []
+    if parent_store is None:
+        parent_store = SupabaseParentStore()
+    parents = parent_store.fetch(list(links))
+    parents_by_id = {parent.id: parent for parent in parents}
+    if len(parents) != len(links) or set(parents_by_id) != set(links):
+        raise RuntimeError("Supabase parent response does not match requested IDs")
+    sections: list[IndexedSection] = []
+    for parent_id, build_id in links.items():
+        parent = parents_by_id[parent_id]
+        if parent.build_id != build_id:
+            raise RuntimeError("Supabase parent build does not match Qdrant")
+        sections.append(IndexedSection(
+            book=parent.book,
+            section_id=parent.id,
+            heading_path=parent.heading_path,
+            text=parent.text,
+            page_start=parent.page_start,
+            page_end=parent.page_end,
+        ))
+    if reranker is None:
+        reranker = _load_reranker()
     pairs = [[query, section.embedding_text] for section in sections]
     scores = reranker.predict(pairs)
     ranked = sorted(
