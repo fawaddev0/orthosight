@@ -426,11 +426,29 @@ def test_page_continuation_merges_only_within_same_heading_and_region() -> None:
     assert parents[0].text == 'Maintain stability with'
 
 
-def test_callout_does_not_bleed_into_main_parent() -> None:
+def test_callout_is_excluded_without_interrupting_main_section() -> None:
     callout = block('Warning: move gently.')
     callout.region = 'box-p1-1'
-    parents, _ = build_chunks([block('Topic', kind='heading', level=1),
-                              block('Exercise instructions.'), callout], 'book', 'b' * 64)
-    assert parents[0].text == 'Exercise instructions.'
-    assert parents[1].text == 'Warning: move gently.'
-    assert parents[1].needs_review
+    parents, children = build_chunks([
+        block('Topic', kind='heading', level=1),
+        block('Maintain stability with'), callout,
+        block('gentle exercise.', page=1),
+        block('Progression', page=1, kind='heading', level=2),
+        block('Increase repetitions.', page=1),
+    ], 'book', 'b' * 64)
+    assert [(parent.heading_path, parent.text) for parent in parents] == [
+        (['Topic'], 'Maintain stability with gentle exercise.'),
+        (['Topic', 'Progression'], 'Increase repetitions.'),
+    ]
+    assert all(callout.source_id not in child.source_ids for child in children)
+
+
+@pytest.mark.parametrize('with_heading', [False, True])
+def test_wrapped_words_are_repaired_in_parent_and_child_text(with_heading: bool) -> None:
+    wrapped = block('Wrapped paragraph')
+    wrapped.lines = ['The joint can-', 'not tolerate this movement without self-', 'support.']
+    blocks = [block('Topic', kind='heading', level=1), wrapped] if with_heading else [wrapped]
+    parents, children = build_chunks(blocks, 'book', 'b' * 64)
+    expected = 'The joint cannot tolerate this movement without self-support.'
+    assert [parent.text for parent in parents] == [expected]
+    assert [child.text for child in children] == [expected]

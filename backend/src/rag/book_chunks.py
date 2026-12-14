@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import uuid
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -10,6 +11,11 @@ from typing import Protocol
 
 from pydantic import BaseModel, Field
 from tokenizers import Tokenizer
+
+if __package__:
+    from .text_boundaries import join_lines
+else:
+    from text_boundaries import join_lines
 
 TOKENIZER_REVISION = '9b09f79fe618f3969e13e52f12c01de64145ebc0'
 TOKENIZER_PATH = Path(__file__).parent / 'assets/bge-small-en-v1.5/tokenizer.json'
@@ -58,7 +64,6 @@ class Fragment:
     text: str
     source_ids: tuple[str, ...]
     pages: tuple[int, ...]
-    region: str
 
 
 @lru_cache(maxsize=1)
@@ -116,14 +121,16 @@ def _split_text(text: str, prefix: str) -> list[str]:
     return parts
 
 
-def build_chunks(blocks: list[ParsedBlock], book: str, source_sha256: str) -> tuple[list[Parent], list[Child]]:
+def build_chunks(
+    blocks: list[ParsedBlock], book: str, source_sha256: str, *,
+    compound_prefixes: Iterable[str] | None = None,
+) -> tuple[list[Parent], list[Child]]:
     """Build sections from headings before any cross-page continuation repair."""
     sections: list[tuple[list[str], list[Fragment], bool]] = []
     stack: list[tuple[int, str]] = []
     current: list[Fragment] = []
     current_path: list[str] = []
     fallback = True
-    current_region = "main"
 
     def flush() -> None:
         nonlocal current
@@ -132,18 +139,12 @@ def build_chunks(blocks: list[ParsedBlock], book: str, source_sha256: str) -> tu
             current = []
 
     for block in blocks:
-        if block.kind == 'dropped':
+        if block.kind == 'dropped' or block.region != 'main':
             continue
         lines = [line.strip() for line in block.lines if line.strip()]
-        text = ' '.join(lines).strip()
+        text = join_lines(lines, compound_prefixes)
         if not text:
             continue
-        if block.region != current_region:
-            flush()
-            current_region = block.region
-            stack = []
-            current_path = []
-            fallback = True
         if block.kind == 'heading':
             flush()
             while stack and stack[-1][0] >= block.level:
@@ -153,12 +154,13 @@ def build_chunks(blocks: list[ParsedBlock], book: str, source_sha256: str) -> tu
             fallback = False
         elif block.kind == 'text':
             # Retain distinct blocks and source IDs; page and heading boundaries are never inferred.
-            fragments: list[str] = []
+            units: list[list[str]] = []
             for line in lines:
-                if fragments and not re.match(r'^\s*(?:[-*•]|\d+[.)])\s+', line):
-                    fragments[-1] += ' ' + line
+                if units and not re.match(r'^\s*(?:[-*•]|\d+[.)])\s+', line):
+                    units[-1].append(line)
                 else:
-                    fragments.append(line)
+                    units.append([line])
+            fragments = [join_lines(unit, compound_prefixes) for unit in units]
             if fallback:
                 fragments = []
                 rest = text
@@ -177,16 +179,14 @@ def build_chunks(blocks: list[ParsedBlock], book: str, source_sha256: str) -> tu
                     flush()
                 page = block.page + 1
                 previous = current[-1] if current else None
-                if (previous and previous.region == block.region and previous.pages[-1] + 1 == page
+                if (previous and previous.pages[-1] + 1 == page
                         and re.search(r'(?:[A-Za-z]-|\b(?:and|or|the|of|to|with|for|in|that|this|a|an))$', previous.text, re.IGNORECASE)
                         and item[:1].islower()):
-                    joiner = '' if previous.text.endswith('-') else ' '
-                    preceding = previous.text[:-1] if not joiner else previous.text
-                    current[-1] = Fragment(preceding + joiner + item,
+                    current[-1] = Fragment(join_lines([previous.text, item], compound_prefixes),
                                            (*previous.source_ids, block.source_id),
-                                           (*previous.pages, page), block.region)
+                                           (*previous.pages, page))
                 else:
-                    current.append(Fragment(item, (block.source_id,), (page,), block.region))
+                    current.append(Fragment(item, (block.source_id,), (page,)))
     flush()
     parents: list[Parent] = []
     children: list[Child] = []
@@ -196,7 +196,7 @@ def build_chunks(blocks: list[ParsedBlock], book: str, source_sha256: str) -> tu
                         heading_path=path, page_start=min(page for f in section_fragments for page in f.pages),
                         page_end=max(page for f in section_fragments for page in f.pages),
                         text='\n\n'.join(f.text for f in section_fragments), fallback=is_fallback,
-                        needs_review=any(f.region != 'main' or re.search(
+                        needs_review=any(re.search(
                             r'(?:[A-Za-z]-|\b(?:and|or|the|of|to|with|for|in|that|this|a|an))$', f.text, re.IGNORECASE)
                             for f in section_fragments))
         parents.append(parent)

@@ -1237,7 +1237,10 @@ def process_book(path: Path, out_root: Path, cfg: Config, debug: bool = False) -
             from .book_chunks import build_chunks, write_manifests
         else:
             from book_chunks import build_chunks, write_manifests
-        parents, children = build_chunks(copy.deepcopy(blocks), book, hashlib.sha256(path.read_bytes()).hexdigest())
+        parents, children = build_chunks(
+            copy.deepcopy(blocks), book, hashlib.sha256(path.read_bytes()).hexdigest(),
+            compound_prefixes=cfg.compound_prefixes,
+        )
     records = assemble(blocks, cfg, report, book)                    # stages 7-9
     if chunking_available:
         reviewed_sources = {
