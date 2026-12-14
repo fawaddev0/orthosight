@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Literal, Protocol
@@ -12,8 +13,8 @@ from uuid import UUID
 
 import numpy as np
 from numpy.typing import NDArray
-from pydantic import BaseModel, Field, ValidationError
-from qdrant_client import QdrantClient
+from pydantic import BaseModel, Field, TypeAdapter, ValidationError
+from qdrant_client import QdrantClient, models
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
 from rag.cloudflare_ai import RERANKER_MODEL
@@ -26,12 +27,24 @@ from rag.embedding_generator import (
     IndexedSection,
 )
 from rag.parent_store import ParentRow, SupabaseParentStore
+from rag.text_boundaries import is_bounded_callout
 
 logger = logging.getLogger(__name__)
 RERANK_MODEL = RERANKER_MODEL
 CANDIDATE_LIMIT = 12
 QDRANT_SEARCH_LIMIT = 48
 RESULT_LIMIT = 4
+MANAGEMENT_RESULT_LIMIT = 4
+EXERCISE_TOPIC = "rehabilitation exercises pendulum wand stretching isometric strengthening"
+PRECAUTIONS_TOPIC = "nonoperative exercise precautions pain during stretching"
+ADJUSTMENTS_TOPIC = "exercise modifications symptom irritability pain tolerance"
+RETRIEVAL_TOPICS = (EXERCISE_TOPIC, PRECAUTIONS_TOPIC, ADJUSTMENTS_TOPIC)
+EXERCISE_HEADINGS = ("Exercise Techniques", "Exercises to Develop")
+MANAGEMENT_HEADING = "Nonoperative Management"
+POSTOPERATIVE_HEADING = "Postoperative Management"
+DISLOCATION_HEADING = "Closed Reduction of"
+DISLOCATION_CONDITION = re.compile(r"\b(?:dislocations?|instabilit(?:y|ies))\b", re.IGNORECASE)
+HEADING_PATH = TypeAdapter(list[str])
 RehabPhase = Literal["protection", "controlled_motion", "return_to_function"]
 
 
@@ -40,6 +53,46 @@ def build_retrieval_query(condition: str) -> str:
     if not query:
         raise ValueError("A diagnosed condition is required")
     return query
+
+
+def _heading_filter(client: QdrantClient, collection: str, query: str) -> tuple[models.Filter, int]:
+    normalized_query = query.casefold()
+    exercise_only = normalized_query.endswith(f" {EXERCISE_TOPIC}")
+    management_only = normalized_query.endswith((f" {PRECAUTIONS_TOPIC}", f" {ADJUSTMENTS_TOPIC}"))
+    dislocation_allowed = bool(DISLOCATION_CONDITION.search(query))
+    exercise_prefixes = tuple(prefix.casefold() for prefix in EXERCISE_HEADINGS)
+    ids: list[models.ExtendedPointId] = []
+    offset: models.ExtendedPointId | None = None
+    # Existing Cloud collections lack a heading index. Read only that payload
+    # field and give Qdrant the eligible IDs before it runs vector search.
+    while True:
+        points, next_offset = client.scroll(
+            collection, offset=offset, limit=512, with_payload=["heading_path"], with_vectors=False,
+        )
+        for point in points:
+            headings = [heading.strip().casefold() for heading in
+                        HEADING_PATH.validate_python((point.payload or {}).get("heading_path", []))]
+            if any(POSTOPERATIVE_HEADING.casefold() in heading for heading in headings):
+                continue
+            if not dislocation_allowed and any(heading.startswith(DISLOCATION_HEADING.casefold())
+                                               for heading in headings):
+                continue
+            if exercise_only:
+                if any(is_bounded_callout(heading) for heading in headings):
+                    continue
+                if not any(heading.startswith(exercise_prefixes) for heading in headings):
+                    continue
+            if management_only and not any(MANAGEMENT_HEADING.casefold() in heading for heading in headings):
+                continue
+            ids.append(point.id)
+        if next_offset is None:
+            break
+        if next_offset == offset:
+            raise RuntimeError("Qdrant heading scroll did not advance")
+        offset = next_offset
+    return models.Filter(must=[models.HasIdCondition(has_id=ids)]), (
+        MANAGEMENT_RESULT_LIMIT if management_only else CANDIDATE_LIMIT
+    )
 
 
 class QueryEmbedder(Protocol):
@@ -103,16 +156,17 @@ def retrieve(
     embedder: QueryEmbedder | None = None,
     reranker: Reranker | None = None,
     parent_store: ParentStore | None = None,
+    collection: str = ACTIVE_COLLECTION,
 ) -> list[RetrievedSection]:
     """Search by final diagnosis and return reranked candidates for safety filtering."""
     query = build_retrieval_query(condition)
     if client is None:
         client = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ.get("QDRANT_API_KEY"), timeout=30)
+    heading_filter, result_limit = _heading_filter(client, collection, query)
     if embedder is None:
         embedder = _load_embedder()
 
     vector = embedder.encode(BGE_QUERY_PREFIX + query, normalize_embeddings=True).tolist()
-    collection = ACTIVE_COLLECTION
     logger.info("%s", json.dumps({
         "event": "rag_retrieval_started",
         "condition": query,
@@ -129,6 +183,7 @@ def retrieve(
             points = client.query_points(
                 collection,
                 query=vector,
+                query_filter=heading_filter,
                 limit=QDRANT_SEARCH_LIMIT,
                 with_payload=True,
                 timeout=30,
@@ -203,9 +258,7 @@ def retrieve(
                 "page_end": hit.section.page_end,
                 "score": round(hit.score, 4),
             }
-            for hit in ranked[:CANDIDATE_LIMIT]
+            for hit in ranked[:result_limit]
         ],
     }, separators=(",", ":")))
-    # Return reranked candidates before the condition safety filter runs.
-    # Otherwise an irrelevant top-four hit can hide a useful candidate below it.
-    return ranked[:CANDIDATE_LIMIT]
+    return ranked[:result_limit]

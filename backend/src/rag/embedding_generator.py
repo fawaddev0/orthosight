@@ -1,4 +1,4 @@
-"""Embed complete, reviewed book sections in a versioned Qdrant collection."""
+"""Embed complete book sections in a versioned Qdrant collection."""
 
 from __future__ import annotations
 
@@ -105,19 +105,17 @@ def prepare_sections(
     records: list[IndexedSection] = []
     seen: set[str] = set()
     for section in read_sections(path):
-        if not section.ready_for_embedding:
-            continue
         if section.section_id in seen:
             raise ValueError(f"Duplicate section ID: {section.section_id}")
         seen.add(section.section_id)
         record = IndexedSection.model_validate(section.model_dump(exclude={"ready_for_embedding"}))
         if not record.text.strip():
-            raise ValueError(f"Empty ready section: {record.section_id}")
+            raise ValueError(f"Empty section: {record.section_id}")
         if count_tokens is not None and count_tokens(record.embedding_text) > max_tokens:
             raise ValueError(f"Section exceeds {max_tokens} embedding tokens: {record.section_id}")
         records.append(record)
     if not records:
-        raise ValueError("No sections marked ready_for_embedding")
+        raise ValueError("No sections found")
     return records
 
 
@@ -128,7 +126,7 @@ def index_sections(
     model: EmbeddingModel | None = None,
     client: QdrantClient | None = None,
 ) -> int:
-    """Create new collection only after every ready section passes preflight."""
+    """Create a new collection after every section passes preflight."""
     if model is None:
         model = CloudflareEmbeddingModel()
 

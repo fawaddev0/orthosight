@@ -10,7 +10,7 @@ uv run python src/rag/book_preprocessor.py src/rag/test_books -o /tmp/orthosight
 
 `uv.lock` records resolved package versions. The local `.venv` is ignored by Git.
 
-The PDF preprocessing tests use four digital shoulder-book excerpts in `src/rag/test_books`. OCR on scanned PDFs requires Tesseract and language data, which this project does not install. Processing reports may still require manual review.
+The PDF preprocessing tests use four digital shoulder-book excerpts in `src/rag/test_books`. OCR on scanned PDFs requires Tesseract and language data, which this project does not install. Processing reports record quality flags for troubleshooting. Indexing includes every generated chunk that passes structural validation.
 
 Strict mypy and Ruff checks for `src/rag` currently report existing issues. Run them with:
 

@@ -2,8 +2,8 @@
 """
 book_preprocessor.py - generic book -> clean text pipeline for RAG.
 
-Layout-aware book preprocessing. Heuristic results require review, especially
-for OCR, unconventional layouts, formulas, and inferred heading hierarchies.
+Layout-aware book preprocessing. Diagnostics flag potential issues with OCR,
+unconventional layouts, formulas, and inferred heading hierarchies.
 
 Usage
 -----
@@ -58,7 +58,7 @@ except ImportError:  # older installs
     import fitz  # type: ignore
 
 log = logging.getLogger("bookprep")
-PIPELINE_VERSION = '2026.10.28.2'
+PIPELINE_VERSION = '2026.10.28.3'
 
 
 # --------------------------------------------------------------------------- #
@@ -141,7 +141,7 @@ class Config:
     strip_footnote_markers: bool = True
     min_paragraph_words: int = 4
     min_alpha_ratio: float = 0.5
-    fail_on_review: bool = False
+    fail_on_review: bool = False  # Accepted for legacy configs. Quality flags are informational.
     page_order_overrides: dict = field(default_factory=dict)
     compound_prefixes: list = field(default_factory=lambda:['self','well','ill'])
     flag_repeated_sentences: bool = True
@@ -181,6 +181,7 @@ class Block:
     column: str = ""
     font: str = ""
     color: int = 0
+    closes_callout: bool = False
 
     @property
     def text(self) -> str:
@@ -751,7 +752,7 @@ def detect_headings(blocks: list[Block], body: float, cfg: Config, doc):
             return False
         # bold-only headings must be (almost) fully bold and a single phrase; a bold lead-in
         # followed by regular text ("Median nerve. The most common ...") is a run-in, not a heading
-        bold_short = (b.bold_frac >= 0.9 and b.size >= body * 0.95 and b.n_words <= 12
+        bold_short = (b.bold_frac >= 0.9 and round(b.size * 2) / 2 >= body * 0.95 and b.n_words <= 12
                       and not t.endswith(".") and not re.search(r"[.!?]\s+[A-Z]", t))
         chapter_word = re.match(r"^(chapter|part|unit|section)\s+(\d+|[ivxlc]+)\b", t, re.I) \
             and b.size >= body
@@ -797,6 +798,32 @@ def detect_headings(blocks: list[Block], body: float, cfg: Config, doc):
             prev = b
         elif b.kind == "text":
             prev = None
+
+    mark_callout_exits(blocks, body, callout_res)
+
+
+def mark_callout_exits(blocks: list[Block], body: float, labels: list[re.Pattern[str]]) -> None:
+    """Mark body text resuming after an unboxed callout."""
+    active = False
+    previous: Block | None = None
+    for block in blocks:
+        if block.region != "main" or block.kind == "dropped":
+            continue
+        if block.kind == "heading":
+            active = text_boundaries.is_bounded_callout(block.text)
+            previous = None
+        elif active and block.kind == "text":
+            if previous is not None:
+                previous_text = previous.text.rstrip()
+                complete = text_boundaries.completed_sentence_prefix(previous_text) == previous_text
+                label, separator, _ = block.text.partition(":")
+                new_label = bool(separator) and any(pattern.fullmatch(label.strip()) for pattern in labels)
+                same_column = block.page == previous.page and block.column == previous.column
+                gap = block.bbox[1] - previous.bbox[3]
+                if complete and (new_label or (same_column and gap > body * 1.8)):
+                    block.closes_callout = True
+                    active = False
+            previous = block
 
 
 # --------------------------------------------------------------------------- #
@@ -1168,7 +1195,7 @@ def assemble(blocks: list[Block], cfg: Config, report: dict, book: str):
                                'text':t,'sources':p['sources']})
         r['text']='\n\n'.join(p['text'] for p in r['paragraphs'])
         r['n_chars']=len(r['text'])
-        r['ready_for_embedding'] = all(not p['quality_flags'] for p in r['paragraphs'])
+        r['ready_for_embedding'] = True
         for n in nodes:
             if n['node_id']==r['heading_id']:
                 n['page_end']=max(n['page_end'],r['page_end'])
@@ -1243,17 +1270,6 @@ def process_book(path: Path, out_root: Path, cfg: Config, debug: bool = False) -
         )
     records = assemble(blocks, cfg, report, book)                    # stages 7-9
     if chunking_available:
-        reviewed_sources = {
-            source['source_id']
-            for record in records if record['ready_for_embedding']
-            for paragraph in record['paragraphs'] for source in paragraph['sources']
-        }
-        for parent in parents:
-            parent.ready_for_embedding = not parent.needs_review and all(
-                source_id in reviewed_sources
-                for child in children if child.parent_id == parent.id
-                for source_id in child.source_ids
-            )
         write_manifests(out, parents, children)
         report['structural_fallback_parents'] = sum(parent.fallback for parent in parents)
     else:
@@ -1341,8 +1357,6 @@ def process_book(path: Path, out_root: Path, cfg: Config, debug: bool = False) -
     log.info("%s: %d pages -> %d sections, %d chars kept", book, report["pages"],
              len(records), report["chars_kept"])
     doc.close()
-    if cfg.fail_on_review and report['quality_status'] != 'checks_passed':
-        raise RuntimeError(f"{book}: extraction saved but requires review; see review.jsonl and report.json")
     return report
 
 

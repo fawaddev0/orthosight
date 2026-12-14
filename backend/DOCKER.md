@@ -1,7 +1,7 @@
 # Run the RAG pipeline with Docker
 
 Run commands from `backend`. Docker Compose starts Qdrant, preprocesses
-the four included digital PDF excerpts and indexes ready sections. The first
+the four included digital PDF excerpts and indexes the generated sections. The first
 build and model downloads can take time.
 
 ```bash
@@ -22,8 +22,8 @@ RAG_BOOKS_DIR=/absolute/path/to/books docker compose run --build --rm rag
 ```
 
 Set a new `RAG_COLLECTION_VERSION` for each indexing run. Processing output
-and review files remain under that version in the `processed_data` Docker volume. Only sections
-marked `ready_for_embedding` are indexed. The container disables OCR, so use
+and quality reports remain under that version in the `processed_data` Docker volume.
+Quality flags are informational. The container disables OCR, so use
 digital PDFs or EPUBs with extractable text. The retriever searches only books
 named `shoulder_joint_pathologies` and `shoulder_rotatory_cuff` and supports
 diagnosis IDs `4810` and `4820`.

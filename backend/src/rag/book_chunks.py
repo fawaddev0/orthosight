@@ -7,15 +7,15 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
 from pydantic import BaseModel, Field
 from tokenizers import Tokenizer
 
-if __package__:
-    from .text_boundaries import join_lines
+if TYPE_CHECKING or __package__:
+    from .text_boundaries import is_bounded_callout, join_lines
 else:
-    from text_boundaries import join_lines
+    from text_boundaries import is_bounded_callout, join_lines
 
 TOKENIZER_REVISION = '9b09f79fe618f3969e13e52f12c01de64145ebc0'
 TOKENIZER_PATH = Path(__file__).parent / 'assets/bge-small-en-v1.5/tokenizer.json'
@@ -28,6 +28,7 @@ class ParsedBlock(Protocol):
     source_id: str
     region: str
     lines: list[str]
+    closes_callout: bool
 
 
 class Parent(BaseModel):
@@ -40,7 +41,7 @@ class Parent(BaseModel):
     text: str = Field(min_length=1)
     fallback: bool
     needs_review: bool = False
-    ready_for_embedding: bool = False
+    ready_for_embedding: bool = True
 
 
 class Child(BaseModel):
@@ -131,6 +132,7 @@ def build_chunks(
     current: list[Fragment] = []
     current_path: list[str] = []
     fallback = True
+    in_callout = False
 
     def flush() -> None:
         nonlocal current
@@ -147,12 +149,22 @@ def build_chunks(
             continue
         if block.kind == 'heading':
             flush()
+            in_callout = is_bounded_callout(text)
+            if in_callout:
+                current_path = [title for _, title in stack] + [text]
+                fallback = False
+                continue
             while stack and stack[-1][0] >= block.level:
                 stack.pop()
             stack.append((block.level, text))
             current_path = [title for _, title in stack]
             fallback = False
         elif block.kind == 'text':
+            if in_callout and block.closes_callout:
+                flush()
+                current_path = [title for _, title in stack]
+                fallback = not stack
+                in_callout = False
             # Retain distinct blocks and source IDs; page and heading boundaries are never inferred.
             units: list[list[str]] = []
             for line in lines:

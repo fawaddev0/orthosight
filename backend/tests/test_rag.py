@@ -39,14 +39,14 @@ def _section(section_id: str, text: str, ready: bool = True) -> dict[str, object
     }
 
 
-def test_prepare_sections_preserves_ready_section_without_splitting(tmp_path: Path) -> None:
+def test_prepare_sections_includes_review_flagged_sections_without_splitting(tmp_path: Path) -> None:
     path = tmp_path / "sections.jsonl"
     text = "First complete sentence.\n\nSecond complete sentence."
     _write_sections(path, [_section("one", text), _section("two", "Flagged.", False)])
 
     records = prepare_sections(path, lambda value: len(value.split()), max_tokens=20)
 
-    assert len(records) == 1
+    assert [record.section_id for record in records] == ["one", "two"]
     assert records[0].section_id == "one"
     assert records[0].text == text
     assert records[0].heading_path == ["Shoulder", "Exercises"]
@@ -150,7 +150,8 @@ def _linked_client(rows):
     for number, row in enumerate(rows):
         client.upsert("orthosight_rag", points=[models.PointStruct(
             id=number + 1, vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
-            payload={"parent_id": row.id, "build_id": row.build_id, "text": "child"})])
+            payload={"parent_id": row.id, "build_id": row.build_id, "text": "child",
+                     "heading_path": row.heading_path})])
     return client
 
 
@@ -164,6 +165,45 @@ def test_retrieve_reranks_sections_across_books() -> None:
     assert all(pair[0] == "rotator cuff" and "Complete parent" in pair[1] for pair in reranker.pairs)
     assert hits[0].section.section_id == rows[1].id
     assert hits[0].section.page_start == 10 and hits[0].section.page_end == 12
+
+
+@pytest.mark.parametrize(("condition", "topic", "expected"), [
+    ("Rotator cuff tendinopathy", 0, [7, 6]),
+    ("Rotator cuff tendinopathy", 1, [5, 4, 3, 2]),
+    ("Frozen shoulder", 2, [5, 4, 3, 2]),
+    ("Shoulder instability", 1, [8, 5, 4, 3]),
+    ("Glenohumeral osteoarthritis", None, [11, 7, 6, 5, 4, 3, 2, 1]),
+])
+def test_retrieval_filters_headings_before_parent_fetch_and_reranking(
+    condition: str, topic: int | None, expected: list[int],
+) -> None:
+    from rag.response_generator import RETRIEVAL_TOPICS
+
+    rows = [_parent(i).model_copy(update={
+        "heading_path": ["Chapter 17", "Joint Hypomobility: Nonoperative Management", f"Management {i}"],
+    }) for i in range(1, 6)]
+    for i, heading in enumerate((
+        ["Chapter 17", "Exercise Techniques to Increase Flexibility", "Pendulum Exercises"],
+        ["Exercises to Develop and Improve Muscle Performance", "Resisted External Rotation"],
+        ["Shoulder Instabilities: Nonoperative Management", "Closed Reduction of Anterior Dislocation"],
+        ["Chapter 17", "Glenohumeral Joint Surgery and Postoperative Management", "CLINICAL TIP"],
+        ["Postoperative Management", "Rotator Cuff Repair"],
+        ["Exercise Techniques to Increase Flexibility", "Pendulum Exercises", "FOCUS ON EVIDENCE"],
+    ), start=6):
+        rows.append(_parent(i).model_copy(update={"heading_path": heading}))
+    by_id = {row.id: row for row in rows}
+    store = _ParentStore([])
+    def fetch(parent_ids: list[str]):
+        store.requested = parent_ids
+        return [by_id[parent_id] for parent_id in parent_ids]
+    store.fetch = fetch
+    reranker = _Reranker()
+    query = condition if topic is None else f"{condition} {RETRIEVAL_TOPICS[topic]}"
+    hits = retrieve(query, client=_linked_client(rows), embedder=_QueryEmbedder(),
+                    reranker=reranker, parent_store=store)
+    assert [int(hit.section.section_id.split("-")[-1]) for hit in hits] == expected
+    assert all("Postoperative" not in pair[1] for pair in reranker.pairs)
+    assert {rows[8].id, rows[9].id}.isdisjoint(store.requested)
 
 
 def test_retrieve_caps_unique_parents_and_queries_48(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -555,18 +595,40 @@ def test_retrieval_query_rejects_blank_condition() -> None:
     with pytest.raises(ValueError, match="diagnosed condition"):
         build_retrieval_query("  ")
 
-def test_phase_goes_to_generation_not_retrieval(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize(("clinical_name", "title", "condition"), [
+    ("Conservative Home Program - Adhesive Capsulitis", "Home Exercise Plan: Frozen Shoulder", "Adhesive Capsulitis"),
+    (None, "Conservative Home Exerices Plan: Frozen Shoulder", "Frozen Shoulder"),
+])
+def test_plan_searches_three_topics_using_only_the_condition(
+    monkeypatch: pytest.MonkeyPatch, clinical_name: str | None, title: str, condition: str,
+) -> None:
     from rag import response_generator
     seen: list[str] = []
-    def recorded(condition: str) -> list[RetrievedSection]:
-        seen.append(condition)
-        return [_exercise_hit()]
+    def recorded(query: str) -> list[RetrievedSection]:
+        seen.append(query)
+        shared = _exercise_hit()
+        unique = shared.section.model_copy(update={"section_id": f"topic-{len(seen)}"})
+        return [shared, RetrievedSection(section=unique, score=0.8)]
     monkeypatch.setattr(response_generator, "retrieve", recorded)
-    request = _answer_request().model_copy(update={"rehab_phase": "controlled_motion"})
+    request = _answer_request().model_copy(update={
+        "diagnosis": _answer_request().diagnosis.model_copy(update={
+            "title": title,
+            "clinical_name": clinical_name,
+        }),
+        "rehab_phase": "controlled_motion",
+    })
     generator = _Generator({"exercises": []})
     response_generator.generate_plan(request, generator=generator)
-    assert seen == ["Rotator cuff tendinopathy"]
-    assert json.loads(generator.prompt)['rehab_phase'] == 'controlled_motion'
+    assert seen == [
+        f"{condition} rehabilitation exercises pendulum wand stretching isometric strengthening",
+        f"{condition} nonoperative exercise precautions pain during stretching",
+        f"{condition} exercise modifications symptom irritability pain tolerance",
+    ]
+    prompt = json.loads(generator.prompt)
+    assert "rehab_phase" not in prompt
+    assert {hit["section_id"] for hit in prompt["evidence"]} == {
+        "exercise-1", "topic-1", "topic-2", "topic-3",
+    }
 
 def test_plan_returns_only_source_supported_precautions() -> None:
     hit = _exercise_hit()
@@ -670,9 +732,9 @@ def test_arbitrary_condition_retrieves_all_books_without_patient_history(monkeyp
     })
     generator = _Generator({'exercises': []})
     generate_plan(request, generator=generator)
-    assert seen == ['Glenohumeral osteoarthritis']
+    assert seen == [f'Glenohumeral osteoarthritis {phrase}' for phrase in response_generator.RETRIEVAL_TOPICS]
     assert request.patient_history in generator.prompt
-    assert 'controlled_motion' in generator.prompt
+    assert 'rehab_phase' not in json.loads(generator.prompt)
 
 
 def test_retrieve_accepts_new_textbook_and_unlisted_condition() -> None:

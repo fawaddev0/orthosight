@@ -54,11 +54,6 @@ def read_manifests(path: Path) -> tuple[list[Parent], list[Child]]:
         pieces = [child.text for child in children if child.parent_id == parent.id]
         if ''.join(''.join(pieces).split()) != ''.join(parent.text.split()):
             raise ValueError(f'Children do not reconstruct parent {parent.id}')
-    eligible_ids = {p.id for p in parents if p.ready_for_embedding}
-    parents = [parent for parent in parents if parent.ready_for_embedding]
-    children = [child for child in children if child.parent_id in eligible_ids]
-    if not parents or not children:
-        raise ValueError('No reviewed parent or child records')
     return parents, children
 
 
