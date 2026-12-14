@@ -6,7 +6,6 @@ import json
 import logging
 import re
 from collections.abc import Callable
-from itertools import zip_longest
 from typing import Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
@@ -14,8 +13,6 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from decision_tree.models import DiagnosisNode
 from rag import cloudflare_ai
 from rag.retriever import (
-    RESULT_LIMIT,
-    RETRIEVAL_TOPICS,
     RehabPhase,
     RetrievedSection,
     retrieve,
@@ -28,6 +25,10 @@ MAX_QUOTE_CHARS = 500
 PLAN_LABEL_PREFIX = re.compile(
     r"^(?:conservative (?:3-phase |multimodal )?home program\s*[-:]\s*"
     r"|(?:conservative )?home (?:exercises?|exerices) plan:\s*)",
+    re.IGNORECASE,
+)
+PLAN_LABEL_SUFFIX = re.compile(
+    r"\s*\([^()]*(?:Track|CPG Aligned|Co-Management Recommended)\)$",
     re.IGNORECASE,
 )
 NON_CONSERVATIVE_TERMS = (
@@ -334,7 +335,7 @@ def _prompt(request: AnswerRequest, hits: list[RetrievedSection]) -> str:
 
 def _retrieval_condition(diagnosis: DiagnosisNode) -> str:
     label = (diagnosis.clinical_name or "").strip() or diagnosis.title.strip()
-    condition = PLAN_LABEL_PREFIX.sub("", label).strip()
+    condition = PLAN_LABEL_SUFFIX.sub("", PLAN_LABEL_PREFIX.sub("", label)).strip()
     if condition.casefold() == "non-operative slap management":
         return "SLAP lesion"
     return condition
@@ -352,28 +353,19 @@ def generate_plan(
     if not condition:
         raise ValueError("A diagnosed condition is required")
     search = retrieve if retrieve_sections is None else retrieve_sections
-    retrieved = [search(f"{condition} {topic}") for topic in RETRIEVAL_TOPICS]
-    exercise_hits, *other_hits = [
-        [hit for hit in group if _conservative_section(hit)] for group in retrieved
-    ]
-    exercise_hits.sort(
+    retrieved = search(condition)
+    hits = sorted(
+        (hit for hit in retrieved if _conservative_section(hit)),
         key=lambda hit: any(term in _fold(hit.section.text) for term in GENERIC_HOME_ACTIVITY_TERMS),
         reverse=True,
     )
-    # Interleave ranks so one search cannot take all the evidence slots.
-    conservative_hits: dict[str, RetrievedSection] = {}
-    for row in zip_longest(exercise_hits, *other_hits):
-        for hit in row:
-            if hit is not None:
-                conservative_hits.setdefault(hit.section.section_id, hit)
-    hits = list(conservative_hits.values())[:RESULT_LIMIT]
     empty = PlanResponse(condition_id=condition_id, status="insufficient_evidence", exercises=[])
     logger.info("%s", json.dumps({
         "event": "rag_evidence_selected",
         "condition_id": condition_id,
         "diagnosis_title": request.diagnosis.title,
-        "retrieved_section_count": sum(map(len, retrieved)),
-        "conservative_section_count": len(conservative_hits),
+        "retrieved_section_count": len(retrieved),
+        "conservative_section_count": len(hits),
         "selected_section_count": len(hits),
         "selected_sections": [
             {

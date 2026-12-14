@@ -27,20 +27,11 @@ from rag.embedding_generator import (
     IndexedSection,
 )
 from rag.parent_store import ParentRow, SupabaseParentStore
-from rag.text_boundaries import is_bounded_callout
 
 logger = logging.getLogger(__name__)
 RERANK_MODEL = RERANKER_MODEL
 CANDIDATE_LIMIT = 12
 QDRANT_SEARCH_LIMIT = 48
-RESULT_LIMIT = 4
-MANAGEMENT_RESULT_LIMIT = 4
-EXERCISE_TOPIC = "rehabilitation exercises pendulum wand stretching isometric strengthening"
-PRECAUTIONS_TOPIC = "nonoperative exercise precautions pain during stretching"
-ADJUSTMENTS_TOPIC = "exercise modifications symptom irritability pain tolerance"
-RETRIEVAL_TOPICS = (EXERCISE_TOPIC, PRECAUTIONS_TOPIC, ADJUSTMENTS_TOPIC)
-EXERCISE_HEADINGS = ("Exercise Techniques", "Exercises to Develop")
-MANAGEMENT_HEADING = "Nonoperative Management"
 POSTOPERATIVE_HEADING = "Postoperative Management"
 DISLOCATION_HEADING = "Closed Reduction of"
 DISLOCATION_CONDITION = re.compile(r"\b(?:dislocations?|instabilit(?:y|ies))\b", re.IGNORECASE)
@@ -55,12 +46,8 @@ def build_retrieval_query(condition: str) -> str:
     return query
 
 
-def _heading_filter(client: QdrantClient, collection: str, query: str) -> tuple[models.Filter, int]:
-    normalized_query = query.casefold()
-    exercise_only = normalized_query.endswith(f" {EXERCISE_TOPIC}")
-    management_only = normalized_query.endswith((f" {PRECAUTIONS_TOPIC}", f" {ADJUSTMENTS_TOPIC}"))
+def _heading_filter(client: QdrantClient, collection: str, query: str) -> models.Filter:
     dislocation_allowed = bool(DISLOCATION_CONDITION.search(query))
-    exercise_prefixes = tuple(prefix.casefold() for prefix in EXERCISE_HEADINGS)
     ids: list[models.ExtendedPointId] = []
     offset: models.ExtendedPointId | None = None
     # Existing Cloud collections lack a heading index. Read only that payload
@@ -77,12 +64,11 @@ def _heading_filter(client: QdrantClient, collection: str, query: str) -> tuple[
             if not dislocation_allowed and any(heading.startswith(DISLOCATION_HEADING.casefold())
                                                for heading in headings):
                 continue
-            if exercise_only:
-                if any(is_bounded_callout(heading) for heading in headings):
-                    continue
-                if not any(heading.startswith(exercise_prefixes) for heading in headings):
-                    continue
-            if management_only and not any(MANAGEMENT_HEADING.casefold() in heading for heading in headings):
+            if any(
+                heading in ("focus on evidence", "evidence in focus")
+                or heading.startswith("the clinical practice guidelines")
+                for heading in headings
+            ):
                 continue
             ids.append(point.id)
         if next_offset is None:
@@ -90,9 +76,7 @@ def _heading_filter(client: QdrantClient, collection: str, query: str) -> tuple[
         if next_offset == offset:
             raise RuntimeError("Qdrant heading scroll did not advance")
         offset = next_offset
-    return models.Filter(must=[models.HasIdCondition(has_id=ids)]), (
-        MANAGEMENT_RESULT_LIMIT if management_only else CANDIDATE_LIMIT
-    )
+    return models.Filter(must=[models.HasIdCondition(has_id=ids)])
 
 
 class QueryEmbedder(Protocol):
@@ -162,7 +146,7 @@ def retrieve(
     query = build_retrieval_query(condition)
     if client is None:
         client = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ.get("QDRANT_API_KEY"), timeout=30)
-    heading_filter, result_limit = _heading_filter(client, collection, query)
+    heading_filter = _heading_filter(client, collection, query)
     if embedder is None:
         embedder = _load_embedder()
 
@@ -258,7 +242,7 @@ def retrieve(
                 "page_end": hit.section.page_end,
                 "score": round(hit.score, 4),
             }
-            for hit in ranked[:result_limit]
+            for hit in ranked
         ],
     }, separators=(",", ":")))
-    return ranked[:result_limit]
+    return ranked

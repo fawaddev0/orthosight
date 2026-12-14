@@ -145,10 +145,10 @@ class _ParentStore:
 
 def _linked_client(rows):
     client = QdrantClient(":memory:")
-    client.create_collection("orthosight_rag", vectors_config=models.VectorParams(
+    client.create_collection("physio_rag_new", vectors_config=models.VectorParams(
         size=VECTOR_SIZE, distance=models.Distance.COSINE))
     for number, row in enumerate(rows):
-        client.upsert("orthosight_rag", points=[models.PointStruct(
+        client.upsert("physio_rag_new", points=[models.PointStruct(
             id=number + 1, vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
             payload={"parent_id": row.id, "build_id": row.build_id, "text": "child",
                      "heading_path": row.heading_path})])
@@ -167,18 +167,13 @@ def test_retrieve_reranks_sections_across_books() -> None:
     assert hits[0].section.page_start == 10 and hits[0].section.page_end == 12
 
 
-@pytest.mark.parametrize(("condition", "topic", "expected"), [
-    ("Rotator cuff tendinopathy", 0, [7, 6]),
-    ("Rotator cuff tendinopathy", 1, [5, 4, 3, 2]),
-    ("Frozen shoulder", 2, [5, 4, 3, 2]),
-    ("Shoulder instability", 1, [8, 5, 4, 3]),
-    ("Glenohumeral osteoarthritis", None, [11, 7, 6, 5, 4, 3, 2, 1]),
+@pytest.mark.parametrize(("condition", "expected"), [
+    ("Glenohumeral osteoarthritis", [7, 6, 5, 4, 3, 2, 1]),
+    ("Shoulder instability", [8, 7, 6, 5, 4, 3, 2, 1]),
 ])
 def test_retrieval_filters_headings_before_parent_fetch_and_reranking(
-    condition: str, topic: int | None, expected: list[int],
+    condition: str, expected: list[int],
 ) -> None:
-    from rag.response_generator import RETRIEVAL_TOPICS
-
     rows = [_parent(i).model_copy(update={
         "heading_path": ["Chapter 17", "Joint Hypomobility: Nonoperative Management", f"Management {i}"],
     }) for i in range(1, 6)]
@@ -198,12 +193,41 @@ def test_retrieval_filters_headings_before_parent_fetch_and_reranking(
         return [by_id[parent_id] for parent_id in parent_ids]
     store.fetch = fetch
     reranker = _Reranker()
-    query = condition if topic is None else f"{condition} {RETRIEVAL_TOPICS[topic]}"
-    hits = retrieve(query, client=_linked_client(rows), embedder=_QueryEmbedder(),
+    hits = retrieve(condition, client=_linked_client(rows), embedder=_QueryEmbedder(),
                     reranker=reranker, parent_store=store)
     assert [int(hit.section.section_id.split("-")[-1]) for hit in hits] == expected
     assert all("Postoperative" not in pair[1] for pair in reranker.pairs)
     assert {rows[8].id, rows[9].id}.isdisjoint(store.requested)
+
+
+def test_condition_search_excludes_evidence_and_guideline_callouts() -> None:
+    rows = [_parent(i).model_copy(update={"heading_path": path}) for i, path in enumerate((
+        ["Joint Hypomobility: Nonoperative Management", "Protection Phase"],
+        ["Joint Hypomobility: Nonoperative Management", "FOCUS ON EVIDENCE"],
+        ["Joint Hypomobility: Nonoperative Management", "The Clinical Practice Guidelines (CPGs) for Shoulder Pain"],
+        ["Joint Hypomobility: Nonoperative Management", "CLINICAL TIP"],
+    ), 1)]
+    store = _ParentStore(rows)
+    store.fetch = lambda ids: [row for row in rows if row.id in ids]
+    hits = retrieve("Adhesive Capsulitis",
+                    client=_linked_client(rows), embedder=_QueryEmbedder(),
+                    reranker=_Reranker(), parent_store=store)
+    assert [hit.section.section_id for hit in hits] == [rows[3].id, rows[0].id]
+
+
+def test_plan_includes_six_low_scoring_exercise_sections() -> None:
+    exercise = _exercise_hit()
+    exercises = [RetrievedSection(section=exercise.section.model_copy(update={
+        "section_id": f"exercise-{i}",
+    }), score=0.001) for i in range(6)]
+    management = RetrievedSection(section=exercise.section.model_copy(update={
+        "section_id": "management",
+    }), score=0.9)
+    generator = _Generator({"exercises": []})
+    generate_plan(_answer_request(), retrieve_sections=lambda condition: [management, *exercises],
+                  generator=generator)
+    ids = {section["section_id"] for section in json.loads(generator.prompt)["evidence"]}
+    assert ids == {"management", *(f"exercise-{i}" for i in range(6))}
 
 
 def test_retrieve_caps_unique_parents_and_queries_48(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -241,7 +265,7 @@ def test_retrieve_rejects_invalid_parent_linkage(case: str) -> None:
     if case == "build":
         store.rows = [row.model_copy(update={"build_id": "other"})]
     if case == "invalid":
-        client.set_payload("orthosight_rag", {"parent_id": "bad"}, points=[1])
+        client.set_payload("physio_rag_new", {"parent_id": "bad"}, points=[1])
     with pytest.raises(RuntimeError):
         retrieve("shoulder", client=client, embedder=_QueryEmbedder(),
                  reranker=_Reranker(), parent_store=store)
@@ -598,8 +622,16 @@ def test_retrieval_query_rejects_blank_condition() -> None:
 @pytest.mark.parametrize(("clinical_name", "title", "condition"), [
     ("Conservative Home Program - Adhesive Capsulitis", "Home Exercise Plan: Frozen Shoulder", "Adhesive Capsulitis"),
     (None, "Conservative Home Exerices Plan: Frozen Shoulder", "Frozen Shoulder"),
+    ("Conservative Home Program - Lateral Elbow Tendinopathy (BESS CPG Aligned)",
+     "Elbow plan", "Lateral Elbow Tendinopathy"),
+    ("Conservative 3-Phase Home Program - Medial Elbow Tendinopathy",
+     "Elbow plan", "Medial Elbow Tendinopathy"),
+    ("Conservative Home Program - Mild Carpal Tunnel Syndrome (Standard Track)",
+     "Wrist plan", "Mild Carpal Tunnel Syndrome"),
+    ("Conservative Multimodal Home Program - De Quervain's Tenosynovitis (Standard Track)",
+     "Wrist plan", "De Quervain's Tenosynovitis"),
 ])
-def test_plan_searches_three_topics_using_only_the_condition(
+def test_plan_searches_once_using_only_the_condition(
     monkeypatch: pytest.MonkeyPatch, clinical_name: str | None, title: str, condition: str,
 ) -> None:
     from rag import response_generator
@@ -607,7 +639,7 @@ def test_plan_searches_three_topics_using_only_the_condition(
     def recorded(query: str) -> list[RetrievedSection]:
         seen.append(query)
         shared = _exercise_hit()
-        unique = shared.section.model_copy(update={"section_id": f"topic-{len(seen)}"})
+        unique = shared.section.model_copy(update={"section_id": "second-section"})
         return [shared, RetrievedSection(section=unique, score=0.8)]
     monkeypatch.setattr(response_generator, "retrieve", recorded)
     request = _answer_request().model_copy(update={
@@ -619,15 +651,11 @@ def test_plan_searches_three_topics_using_only_the_condition(
     })
     generator = _Generator({"exercises": []})
     response_generator.generate_plan(request, generator=generator)
-    assert seen == [
-        f"{condition} rehabilitation exercises pendulum wand stretching isometric strengthening",
-        f"{condition} nonoperative exercise precautions pain during stretching",
-        f"{condition} exercise modifications symptom irritability pain tolerance",
-    ]
+    assert seen == [condition]
     prompt = json.loads(generator.prompt)
     assert "rehab_phase" not in prompt
     assert {hit["section_id"] for hit in prompt["evidence"]} == {
-        "exercise-1", "topic-1", "topic-2", "topic-3",
+        "exercise-1", "second-section",
     }
 
 def test_plan_returns_only_source_supported_precautions() -> None:
@@ -732,7 +760,7 @@ def test_arbitrary_condition_retrieves_all_books_without_patient_history(monkeyp
     })
     generator = _Generator({'exercises': []})
     generate_plan(request, generator=generator)
-    assert seen == [f'Glenohumeral osteoarthritis {phrase}' for phrase in response_generator.RETRIEVAL_TOPICS]
+    assert seen == ['Glenohumeral osteoarthritis']
     assert request.patient_history in generator.prompt
     assert 'rehab_phase' not in json.loads(generator.prompt)
 
