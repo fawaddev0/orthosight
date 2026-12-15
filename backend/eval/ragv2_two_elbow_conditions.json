@@ -1,0 +1,82 @@
+[
+  {
+    "condition": "Lateral elbow tendinopathy (tennis elbow)",
+    "collection": "ragv2",
+    "synthetic_case": true,
+    "request": {
+      "diagnosis": {
+        "id": "ragv2-elbow-1",
+        "type": "diagnosis",
+        "title": "Lateral elbow tendinopathy (tennis elbow)",
+        "primaryDiagnosis": "Lateral elbow tendinopathy (tennis elbow)",
+        "differentials": [],
+        "confidenceScore": 90,
+        "icdCode": null,
+        "patientTitle": null,
+        "clinicalName": null,
+        "clinicalDifferentials": null,
+        "nextSteps": null,
+        "contextUpdates": null,
+        "handoff": null
+      },
+      "rehab_phase": "controlled_motion",
+      "patient_history": "Synthetic test case. Elbow pain and difficulty gripping. No recent surgery or acute trauma.",
+      "questionnaire": [
+        {
+          "question_id": "limitations",
+          "question": "Activity limitations?",
+          "answer": "Pain with gripping and lifting. Home exercises without equipment preferred."
+        }
+      ]
+    },
+    "response": {
+      "condition_id": "ragv2-elbow-1",
+      "status": "insufficient_evidence",
+      "exercises": [],
+      "precautions": []
+    },
+    "seconds": 15.51,
+    "final_llm_called": false,
+    "llm_calls": []
+  },
+  {
+    "condition": "Medial elbow tendinopathy (golfer\u2019s elbow)",
+    "collection": "ragv2",
+    "synthetic_case": true,
+    "request": {
+      "diagnosis": {
+        "id": "ragv2-elbow-2",
+        "type": "diagnosis",
+        "title": "Medial elbow tendinopathy (golfer\u2019s elbow)",
+        "primaryDiagnosis": "Medial elbow tendinopathy (golfer\u2019s elbow)",
+        "differentials": [],
+        "confidenceScore": 90,
+        "icdCode": null,
+        "patientTitle": null,
+        "clinicalName": null,
+        "clinicalDifferentials": null,
+        "nextSteps": null,
+        "contextUpdates": null,
+        "handoff": null
+      },
+      "rehab_phase": "controlled_motion",
+      "patient_history": "Synthetic test case. Elbow pain and difficulty gripping. No recent surgery or acute trauma.",
+      "questionnaire": [
+        {
+          "question_id": "limitations",
+          "question": "Activity limitations?",
+          "answer": "Pain with gripping and lifting. Home exercises without equipment preferred."
+        }
+      ]
+    },
+    "response": {
+      "condition_id": "ragv2-elbow-2",
+      "status": "insufficient_evidence",
+      "exercises": [],
+      "precautions": []
+    },
+    "seconds": 15.69,
+    "final_llm_called": false,
+    "llm_calls": []
+  }
+]

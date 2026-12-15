@@ -1,0 +1,337 @@
+[
+  {
+    "condition_id": "Adhesive capsulitis",
+    "status": "ready",
+    "exercises": [
+      {
+        "name": "pendulum exercises",
+        "sets": null,
+        "reps": null,
+        "instructions": "Perform within the tolerance of pain to avoid overaggressive treatment to inflamed tissue.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Shoulder shrugs",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      }
+    ],
+    "precautions": [
+      {
+        "text": "Stretching or ROM exercises should be symptom-limited to avoid exacerbation.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "text": "Aggressive, painful stretching is often poorly tolerated and may exacerbate the synovial pathology and subsequent fibrosis.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "text": "Exercises should be performed within the tolerance of pain to avoid overaggressive treatment to inflamed tissue.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "text": "If the patient has high irritability (pain easily aggravated with movement), perform only brief bouts of low-intensity self-stretching or ROM exercise through a limited arc.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "text": "Stretching below the onset of pain is preferred over stretching beyond the pain threshold.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      }
+    ]
+  },
+  {
+    "condition_id": "Anterior shoulder instability",
+    "status": "ready",
+    "exercises": [
+      {
+        "name": "Scapular retraction or posture correction (middle trapezius and rhomboids) in seated (gravity eliminated) position with upper extremity in neutral",
+        "sets": null,
+        "reps": null,
+        "instructions": "Perform in a seated position with the upper extremity in neutral.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Scapular protraction (serratus anterior)",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Grip strengthening",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      }
+    ],
+    "precautions": [
+      {
+        "text": "Avoid provocative positions of the shoulder that risk recurrent instability: External rotation, Abduction, Distraction.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      }
+    ]
+  },
+  {
+    "condition_id": "Posterior shoulder instability",
+    "status": "ready",
+    "exercises": [
+      {
+        "name": "Stationary bike",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Walking on level surface",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Hand gripping exercises",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Wrist exion/extension ROM",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Codman’s/pendulums",
+        "sets": null,
+        "reps": null,
+        "instructions": "PASSIVE only",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "PROM elbow and hand",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      }
+    ],
+    "precautions": [
+      {
+        "text": "Flexion 90 degrees",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "text": "Abduction 60 degrees",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "text": "ER 30 degrees",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "text": "NO INTERNAL ROTATION FOR 6 WEEKS",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "text": "Avoid posterior capsule stretch by avoiding active ER or passive IR",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      }
+    ]
+  },
+  {
+    "condition_id": "AC joint osteoarthritis",
+    "status": "ready",
+    "exercises": [
+      {
+        "name": "wall push-ups",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "quadruped drills",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      }
+    ],
+    "precautions": []
+  },
+  {
+    "condition_id": "Glenohumeral osteoarthritis",
+    "status": "ready",
+    "exercises": [
+      {
+        "name": "Scapular retraction",
+        "sets": null,
+        "reps": null,
+        "instructions": "Perform in seated (gravity eliminated) position with upper extremity in neutral.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Scapular protraction",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Grip strengthening",
+        "sets": null,
+        "reps": null,
+        "instructions": "",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Cross-body stretch",
+        "sets": 3,
+        "reps": 5,
+        "instructions": "Perform with a 15-second hold.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Thumb up the back towel stretch",
+        "sets": 3,
+        "reps": 5,
+        "instructions": "Perform with a 15-second hold.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      },
+      {
+        "name": "Sleeper stretch",
+        "sets": 3,
+        "reps": 5,
+        "instructions": "Perform with a 15-second hold.",
+        "source_section_id": "",
+        "source_book": "",
+        "source_page_start": 0,
+        "source_page_end": 0,
+        "evidence_quote": ""
+      }
+    ],
+    "precautions": []
+  }
+]

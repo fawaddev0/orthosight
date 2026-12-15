@@ -1,0 +1,1924 @@
+{
+  "captured_at_utc": "2026-12-15T16:45:19.469493+00:00",
+  "input_kind": "synthetic patient profiles",
+  "filter_configuration": "condition-family and rehab-phase filters bypassed in memory; other safeguards unchanged",
+  "cases": [
+    {
+      "condition": "Carpal tunnel syndrome (CTS)",
+      "seconds": 33.17,
+      "http_status": 200,
+      "input": {
+        "diagnosis": {
+          "id": "wrist-ragv2-1",
+          "type": "diagnosis",
+          "title": "Carpal tunnel syndrome (CTS)",
+          "primaryDiagnosis": "Carpal tunnel syndrome (CTS)",
+          "differentials": [],
+          "confidenceScore": 90,
+          "icdCode": null,
+          "patientTitle": null,
+          "clinicalName": null,
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "contextUpdates": null,
+          "handoff": null
+        },
+        "rehab_phase": "controlled_motion",
+        "patient_history": "Synthetic test patient. No additional clinical history provided.",
+        "questionnaire": [
+          {
+            "question_id": "activity",
+            "question": "Activity limitation?",
+            "answer": "Hand and wrist symptoms interfere with daily activities. No exercise equipment available."
+          }
+        ]
+      },
+      "output": {
+        "condition_id": "wrist-ragv2-1",
+        "status": "ready",
+        "exercises": [
+          {
+            "name": "pinch/grip strengthening",
+            "sets": null,
+            "reps": null,
+            "instructions": "Begin pinch/grip strengthening.",
+            "source_section_id": "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "source_book": "wrist-1",
+            "source_page_start": 46,
+            "source_page_end": 46,
+            "evidence_quote": "Begin pinch/grip strengthening with Baltimore erapeutic Equipment work-simulator activities."
+          }
+        ],
+        "precautions": [
+          {
+            "text": "Avoid prolonged flexion or extension of the wrists during sleep.",
+            "source_section_id": "bbd8fb79-ed0a-56ac-b6a3-72716f507766",
+            "source_book": "wrist-1",
+            "source_page_start": 37,
+            "source_page_end": 38,
+            "evidence_quote": "The posturing with prolonged exion or extension of the wrists during sleep is believed to contribute to the progression of nocturnal symptoms via carpal tunnel pressure changes"
+          }
+        ]
+      },
+      "events": [
+        {
+          "event": "rag_retrieval_collections",
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ]
+        },
+        {
+          "event": "rag_query_plan",
+          "origin": "model"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20598.632470711
+        },
+        {
+          "event": "rag_search_started",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20598.633442049
+        },
+        {
+          "event": "rag_search_started",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20598.634273563
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20600.97702052,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 72,
+          "reranked": 72,
+          "candidate_bytes": 12355,
+          "reranked_bytes": 12355,
+          "selected": [
+            {
+              "point_id": "a60102a3-4c1b-56d1-8629-82bf01af1cf3",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "e297fa1c-4dc6-5465-9d1f-ec1bc2063c1f",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "5882482d-c7ba-58a1-b0b5-baca7fcc710a",
+              "book": "shoulder-2",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20600.978837364,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 73,
+          "reranked": 73,
+          "candidate_bytes": 11547,
+          "reranked_bytes": 11547,
+          "selected": [
+            {
+              "point_id": "a60102a3-4c1b-56d1-8629-82bf01af1cf3",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "e297fa1c-4dc6-5465-9d1f-ec1bc2063c1f",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "d1990f40-03bc-5a30-81dd-5ce9f1c84198",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20601.138755989,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 71,
+          "reranked": 71,
+          "candidate_bytes": 10205,
+          "reranked_bytes": 10205,
+          "selected": [
+            {
+              "point_id": "a60102a3-4c1b-56d1-8629-82bf01af1cf3",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "e297fa1c-4dc6-5465-9d1f-ec1bc2063c1f",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "5c5024d2-e61b-5fce-94f6-d2866f7cc623",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 1,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "da982803-40ae-5319-8f3f-e9d3683a3432",
+            "bbd8fb79-ed0a-56ac-b6a3-72716f507766",
+            "dcde2533-bc8f-5426-9f40-312b1c10e085"
+          ],
+          "text_bytes": 6893
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 2,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "da982803-40ae-5319-8f3f-e9d3683a3432",
+            "bbd8fb79-ed0a-56ac-b6a3-72716f507766",
+            "1e7c6fe6-230c-5399-863a-214f7259ad8f"
+          ],
+          "text_bytes": 11516
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 3,
+          "requested": 3,
+          "retained": 2,
+          "parent_ids": [
+            "da982803-40ae-5319-8f3f-e9d3683a3432",
+            "bbd8fb79-ed0a-56ac-b6a3-72716f507766"
+          ],
+          "text_bytes": 6492
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "search",
+          "search": 4,
+          "intent": "workouts"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20603.369146936
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20605.410729146,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 73,
+          "reranked": 73,
+          "candidate_bytes": 13868,
+          "reranked_bytes": 13868,
+          "selected": [
+            {
+              "point_id": "56de53d3-f159-5326-bc44-7af449f14711",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "a60102a3-4c1b-56d1-8629-82bf01af1cf3",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "e297fa1c-4dc6-5465-9d1f-ec1bc2063c1f",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 4,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "da982803-40ae-5319-8f3f-e9d3683a3432",
+            "bbd8fb79-ed0a-56ac-b6a3-72716f507766"
+          ],
+          "text_bytes": 7817
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "repeated_query"
+        },
+        {
+          "event": "rag_final_context",
+          "available": 5,
+          "selected": 5,
+          "parent_ids": [
+            "da982803-40ae-5319-8f3f-e9d3683a3432",
+            "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "bbd8fb79-ed0a-56ac-b6a3-72716f507766",
+            "dcde2533-bc8f-5426-9f40-312b1c10e085",
+            "1e7c6fe6-230c-5399-863a-214f7259ad8f"
+          ],
+          "parent_text_bytes": 13242,
+          "matches": [
+            [
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 1
+              },
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 1
+              },
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 1
+              },
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 2
+              }
+            ],
+            [
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 1
+              }
+            ],
+            [
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 2
+              },
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 2
+              },
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 2
+              },
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 3
+              }
+            ],
+            [
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 3
+              }
+            ],
+            [
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 3
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "Wartenberg's syndrome",
+      "seconds": 26.21,
+      "http_status": 200,
+      "input": {
+        "diagnosis": {
+          "id": "wrist-ragv2-2",
+          "type": "diagnosis",
+          "title": "Wartenberg's syndrome",
+          "primaryDiagnosis": "Wartenberg's syndrome",
+          "differentials": [],
+          "confidenceScore": 90,
+          "icdCode": null,
+          "patientTitle": null,
+          "clinicalName": null,
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "contextUpdates": null,
+          "handoff": null
+        },
+        "rehab_phase": "controlled_motion",
+        "patient_history": "Synthetic test patient. No additional clinical history provided.",
+        "questionnaire": [
+          {
+            "question_id": "activity",
+            "question": "Activity limitation?",
+            "answer": "Hand and wrist symptoms interfere with daily activities. No exercise equipment available."
+          }
+        ]
+      },
+      "output": {
+        "condition_id": "wrist-ragv2-2",
+        "status": "ready",
+        "exercises": [
+          {
+            "name": "gentle wrist extension and exion exercises",
+            "sets": null,
+            "reps": null,
+            "instructions": "Perform gentle wrist extension and exion exercises.",
+            "source_section_id": "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "source_book": "wrist-1",
+            "source_page_start": 46,
+            "source_page_end": 46,
+            "evidence_quote": "Encourage gentle wrist extension and exion exercises and full nger exion and extension exercises immediately aer surgery in the postsurgical dressing."
+          },
+          {
+            "name": "full nger exion and extension exercises",
+            "sets": null,
+            "reps": null,
+            "instructions": "Perform full finger flexion and extension exercises.",
+            "source_section_id": "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "source_book": "wrist-1",
+            "source_page_start": 46,
+            "source_page_end": 46,
+            "evidence_quote": "Encourage gentle wrist extension and exion exercises and full nger exion and extension exercises immediately aer surgery in the postsurgical dressing."
+          }
+        ],
+        "precautions": [
+          {
+            "text": "Permit the patient to use the hand in activities of daily living as pain allows.",
+            "source_section_id": "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "source_book": "wrist-1",
+            "source_page_start": 46,
+            "source_page_end": 46,
+            "evidence_quote": "Permit the patient to use the hand in activities of daily living as pain allows."
+          }
+        ]
+      },
+      "events": [
+        {
+          "event": "rag_retrieval_collections",
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ]
+        },
+        {
+          "event": "rag_query_plan",
+          "origin": "model"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20632.649633913
+        },
+        {
+          "event": "rag_search_started",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20632.650358069
+        },
+        {
+          "event": "rag_search_started",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20632.651161854
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20635.002290761,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 72,
+          "reranked": 72,
+          "candidate_bytes": 9481,
+          "reranked_bytes": 9481,
+          "selected": [
+            {
+              "point_id": "b91f11cf-9cc1-59e0-a61d-611c2be905cc",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "4b17a8b3-8b90-5218-86a9-a5efdbf898dc",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "add6665f-f227-5f55-97a4-99c536544615",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20635.005614074,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 85,
+          "reranked": 85,
+          "candidate_bytes": 10501,
+          "reranked_bytes": 10501,
+          "selected": [
+            {
+              "point_id": "56de53d3-f159-5326-bc44-7af449f14711",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "b91f11cf-9cc1-59e0-a61d-611c2be905cc",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "add6665f-f227-5f55-97a4-99c536544615",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20635.308606062,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 83,
+          "reranked": 83,
+          "candidate_bytes": 18841,
+          "reranked_bytes": 18841,
+          "selected": [
+            {
+              "point_id": "add6665f-f227-5f55-97a4-99c536544615",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "b91f11cf-9cc1-59e0-a61d-611c2be905cc",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "b88fa1d5-5c02-50f7-ba11-c135e01a9009",
+              "book": "elbow-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 1,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "fc4e1011-d003-5fae-b38f-f2f8f65ae3bf",
+            "79158913-30c2-5d19-ac24-8bb039821acd"
+          ],
+          "text_bytes": 7617
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 2,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "fc4e1011-d003-5fae-b38f-f2f8f65ae3bf",
+            "045c5cf3-c715-55dd-97e4-6642ebca05ba",
+            "79158913-30c2-5d19-ac24-8bb039821acd"
+          ],
+          "text_bytes": 9602
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 3,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "79158913-30c2-5d19-ac24-8bb039821acd",
+            "fc4e1011-d003-5fae-b38f-f2f8f65ae3bf",
+            "b4a41988-bc48-5b86-ab02-5a4aa672481c"
+          ],
+          "text_bytes": 9449
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "search",
+          "search": 4,
+          "intent": "workouts"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20637.257507423
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20639.304779091,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 94,
+          "reranked": 94,
+          "candidate_bytes": 14285,
+          "reranked_bytes": 14285,
+          "selected": [
+            {
+              "point_id": "56de53d3-f159-5326-bc44-7af449f14711",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "9ddc9f1b-6317-5f6f-965c-81d0cb5a6279",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "334097f9-31f9-5b17-a225-691a683892dc",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 4,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "7ec6eb4a-b95d-580b-8262-cb946c53e733",
+            "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b"
+          ],
+          "text_bytes": 5875
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "search",
+          "search": 5,
+          "intent": "workouts"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 5,
+          "intent": "workouts",
+          "time": 20641.148420282
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 5,
+          "intent": "workouts",
+          "time": 20643.524772384,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 82,
+          "reranked": 82,
+          "candidate_bytes": 22985,
+          "reranked_bytes": 22985,
+          "selected": [
+            {
+              "point_id": "d6d51a98-093e-50a0-9d42-5f3c788d4f14",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "56de53d3-f159-5326-bc44-7af449f14711",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "b91f11cf-9cc1-59e0-a61d-611c2be905cc",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 5,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "aec1e9a6-7194-5b7f-9b23-e06f8a2f817b",
+            "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "fc4e1011-d003-5fae-b38f-f2f8f65ae3bf"
+          ],
+          "text_bytes": 8176
+        },
+        {
+          "event": "rag_final_context",
+          "available": 8,
+          "selected": 8,
+          "parent_ids": [
+            "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "fc4e1011-d003-5fae-b38f-f2f8f65ae3bf",
+            "79158913-30c2-5d19-ac24-8bb039821acd",
+            "aec1e9a6-7194-5b7f-9b23-e06f8a2f817b",
+            "045c5cf3-c715-55dd-97e4-6642ebca05ba",
+            "7ec6eb4a-b95d-580b-8262-cb946c53e733",
+            "b4a41988-bc48-5b86-ab02-5a4aa672481c",
+            "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b"
+          ],
+          "parent_text_bytes": 22330,
+          "matches": [
+            [
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 1
+              },
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 1
+              },
+              {
+                "search": 5,
+                "intent": "workouts",
+                "rank": 2
+              }
+            ],
+            [
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 1
+              },
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 2
+              },
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 2
+              },
+              {
+                "search": 5,
+                "intent": "workouts",
+                "rank": 3
+              }
+            ],
+            [
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 1
+              },
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 3
+              },
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 3
+              }
+            ],
+            [
+              {
+                "search": 5,
+                "intent": "workouts",
+                "rank": 1
+              }
+            ],
+            [
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 2
+              }
+            ],
+            [
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 2
+              }
+            ],
+            [
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 3
+              }
+            ],
+            [
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 3
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "Bowler's thumb",
+      "seconds": 16.59,
+      "http_status": 200,
+      "input": {
+        "diagnosis": {
+          "id": "wrist-ragv2-3",
+          "type": "diagnosis",
+          "title": "Bowler's thumb",
+          "primaryDiagnosis": "Bowler's thumb",
+          "differentials": [],
+          "confidenceScore": 90,
+          "icdCode": null,
+          "patientTitle": null,
+          "clinicalName": null,
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "contextUpdates": null,
+          "handoff": null
+        },
+        "rehab_phase": "controlled_motion",
+        "patient_history": "Synthetic test patient. No additional clinical history provided.",
+        "questionnaire": [
+          {
+            "question_id": "activity",
+            "question": "Activity limitation?",
+            "answer": "Hand and wrist symptoms interfere with daily activities. No exercise equipment available."
+          }
+        ]
+      },
+      "output": {
+        "condition_id": "wrist-ragv2-3",
+        "status": "insufficient_evidence",
+        "exercises": [],
+        "precautions": [
+          {
+            "text": "Relative rest from bowling or offending activity",
+            "source_section_id": "0270c915-ae0d-5811-9a86-27385d1e7bc4",
+            "source_book": "wrist-1",
+            "source_page_start": 43,
+            "source_page_end": 43,
+            "evidence_quote": "Relative rest from bowling or offending activity"
+          },
+          {
+            "text": "Avoiding full insertion of the thumb into the thumbhole",
+            "source_section_id": "0270c915-ae0d-5811-9a86-27385d1e7bc4",
+            "source_book": "wrist-1",
+            "source_page_start": 43,
+            "source_page_end": 43,
+            "evidence_quote": "Avoiding full insertion of the thumb into the thumbhole"
+          }
+        ]
+      },
+      "events": [
+        {
+          "event": "rag_retrieval_collections",
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ]
+        },
+        {
+          "event": "rag_query_plan",
+          "origin": "model"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20657.837254797
+        },
+        {
+          "event": "rag_search_started",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20657.838076765
+        },
+        {
+          "event": "rag_search_started",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20657.838903257
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20659.887751331,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 75,
+          "reranked": 75,
+          "candidate_bytes": 7290,
+          "reranked_bytes": 7290,
+          "selected": [
+            {
+              "point_id": "b6141032-58cc-5cc6-98ce-2516d7f779f2",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "334097f9-31f9-5b17-a225-691a683892dc",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "c5fdefbb-8f03-523e-bb1c-7aaa908a69b4",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20660.072121305,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 75,
+          "reranked": 75,
+          "candidate_bytes": 9317,
+          "reranked_bytes": 9317,
+          "selected": [
+            {
+              "point_id": "3823fcb5-b62e-5f6b-bb64-933df5d3e930",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "9c46b8c1-64c8-52a1-b4f2-7c20ba40ea61",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "2291a083-ece6-5f1a-b3d4-7012d03ce938",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20660.499645638,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 79,
+          "reranked": 79,
+          "candidate_bytes": 10677,
+          "reranked_bytes": 10677,
+          "selected": [
+            {
+              "point_id": "4c83d48c-f532-5553-82a3-ae54dc33f7f1",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "c5fdefbb-8f03-523e-bb1c-7aaa908a69b4",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "9c46b8c1-64c8-52a1-b4f2-7c20ba40ea61",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 1,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "554ae914-c1e9-51cf-814a-cf26c5bff6fa",
+            "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b",
+            "3a475918-a60a-5c8e-8e33-c953938a58a7"
+          ],
+          "text_bytes": 7825
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 2,
+          "requested": 3,
+          "retained": 2,
+          "parent_ids": [
+            "3a475918-a60a-5c8e-8e33-c953938a58a7",
+            "0270c915-ae0d-5811-9a86-27385d1e7bc4"
+          ],
+          "text_bytes": 1965
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 3,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "3a2b18df-05e3-59d9-823c-6464d9cb281c",
+            "3a475918-a60a-5c8e-8e33-c953938a58a7",
+            "0270c915-ae0d-5811-9a86-27385d1e7bc4"
+          ],
+          "text_bytes": 5694
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "search",
+          "search": 4,
+          "intent": "workouts"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20662.343190021
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20664.191153364,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 86,
+          "reranked": 86,
+          "candidate_bytes": 6727,
+          "reranked_bytes": 6727,
+          "selected": [
+            {
+              "point_id": "d6883054-c981-5ab4-83e2-433ab65bb0f4",
+              "book": "elbow-1",
+              "rank": 1
+            },
+            {
+              "point_id": "334097f9-31f9-5b17-a225-691a683892dc",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "b6141032-58cc-5cc6-98ce-2516d7f779f2",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 4,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "c17c4482-b5f8-55de-83dd-db97579720b6",
+            "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b",
+            "554ae914-c1e9-51cf-814a-cf26c5bff6fa"
+          ],
+          "text_bytes": 12753
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "repeated_query"
+        },
+        {
+          "event": "rag_final_context",
+          "available": 6,
+          "selected": 6,
+          "parent_ids": [
+            "554ae914-c1e9-51cf-814a-cf26c5bff6fa",
+            "3a475918-a60a-5c8e-8e33-c953938a58a7",
+            "3a2b18df-05e3-59d9-823c-6464d9cb281c",
+            "c17c4482-b5f8-55de-83dd-db97579720b6",
+            "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b",
+            "0270c915-ae0d-5811-9a86-27385d1e7bc4"
+          ],
+          "parent_text_bytes": 18447,
+          "matches": [
+            [
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 1
+              },
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 3
+              }
+            ],
+            [
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 1
+              },
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 2
+              },
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 3
+              }
+            ],
+            [
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 1
+              }
+            ],
+            [
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 1
+              }
+            ],
+            [
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 2
+              },
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 2
+              }
+            ],
+            [
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 2
+              },
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 3
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "Guyon's canal syndrome",
+      "seconds": 14.75,
+      "http_status": 200,
+      "input": {
+        "diagnosis": {
+          "id": "wrist-ragv2-4",
+          "type": "diagnosis",
+          "title": "Guyon's canal syndrome",
+          "primaryDiagnosis": "Guyon's canal syndrome",
+          "differentials": [],
+          "confidenceScore": 90,
+          "icdCode": null,
+          "patientTitle": null,
+          "clinicalName": null,
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "contextUpdates": null,
+          "handoff": null
+        },
+        "rehab_phase": "controlled_motion",
+        "patient_history": "Synthetic test patient. No additional clinical history provided.",
+        "questionnaire": [
+          {
+            "question_id": "activity",
+            "question": "Activity limitation?",
+            "answer": "Hand and wrist symptoms interfere with daily activities. No exercise equipment available."
+          }
+        ]
+      },
+      "output": {
+        "condition_id": "wrist-ragv2-4",
+        "status": "ready",
+        "exercises": [
+          {
+            "name": "gentle wrist extension and flexion exercises",
+            "sets": null,
+            "reps": null,
+            "instructions": "Perform gentle wrist extension and flexion exercises.",
+            "source_section_id": "4689ccda-1cf5-5414-969f-af9ddd514d5a",
+            "source_book": "wrist-1",
+            "source_page_start": 46,
+            "source_page_end": 46,
+            "evidence_quote": "Encourage gentle wrist extension and flexion exercises and full finger flexion and extension exercises immediately after surgery in the postsurgical dressing."
+          },
+          {
+            "name": "full finger flexion and extension exercises",
+            "sets": null,
+            "reps": null,
+            "instructions": "Perform full finger flexion and extension exercises.",
+            "source_section_id": "4689ccda-1cf5-5414-969f-af9ddd514d5a",
+            "source_book": "wrist-1",
+            "source_page_start": 46,
+            "source_page_end": 46,
+            "evidence_quote": "Encourage gentle wrist extension and flexion exercises and full finger flexion and extension exercises immediately after surgery in the postsurgical dressing."
+          }
+        ],
+        "precautions": [
+          {
+            "text": "Permit the patient to use the hand in activities of daily living as pain allows.",
+            "source_section_id": "4689ccda-1cf5-5414-969f-af9ddd514d5a",
+            "source_book": "wrist-1",
+            "source_page_start": 46,
+            "source_page_end": 46,
+            "evidence_quote": "Permit the patient to use the hand in activities of daily living as pain allows."
+          }
+        ]
+      },
+      "events": [
+        {
+          "event": "rag_retrieval_collections",
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ]
+        },
+        {
+          "event": "rag_query_plan",
+          "origin": "model"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20674.018368386
+        },
+        {
+          "event": "rag_search_started",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20674.019183721
+        },
+        {
+          "event": "rag_search_started",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20674.019966014
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20675.860083254,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 80,
+          "reranked": 80,
+          "candidate_bytes": 6453,
+          "reranked_bytes": 6453,
+          "selected": [
+            {
+              "point_id": "a13f76a3-a563-5c5a-8c16-15aee381a86a",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "66f9b3ff-0ff1-5803-a285-0780fddbf374",
+              "book": "shoulder-2",
+              "rank": 2
+            },
+            {
+              "point_id": "0e4667f4-7284-5b79-9e68-b6e1633f8aab",
+              "book": "shoulder-2",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20675.864828612,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 80,
+          "reranked": 80,
+          "candidate_bytes": 8265,
+          "reranked_bytes": 8265,
+          "selected": [
+            {
+              "point_id": "135acb3d-5d5a-5fbf-9597-aab0bfd3083a",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "f9311d81-489b-5d85-a9c1-11ef75549232",
+              "book": "shoulder-2",
+              "rank": 2
+            },
+            {
+              "point_id": "d41d3e91-a05e-5f80-922a-c7ba08d81f9c",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20675.981614566,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 81,
+          "reranked": 81,
+          "candidate_bytes": 10490,
+          "reranked_bytes": 10490,
+          "selected": [
+            {
+              "point_id": "56de53d3-f159-5326-bc44-7af449f14711",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "2581b6cf-9fe0-59d1-a990-76f0bdc57acc",
+              "book": "elbow-1",
+              "rank": 2
+            },
+            {
+              "point_id": "135acb3d-5d5a-5fbf-9597-aab0bfd3083a",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 1,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "8283aac2-2484-5052-9c00-b190d7acc6da",
+            "20df1e81-59de-5cb2-b9da-4192f9d5d242",
+            "4689ccda-1cf5-5414-969f-af9ddd514d5a"
+          ],
+          "text_bytes": 14311
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 2,
+          "requested": 3,
+          "retained": 2,
+          "parent_ids": [
+            "4689ccda-1cf5-5414-969f-af9ddd514d5a",
+            "5682687b-f24c-5c44-99e1-23320161da87"
+          ],
+          "text_bytes": 2233
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 3,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "31ea7076-2070-560f-9dff-75feaa42893c",
+            "8283aac2-2484-5052-9c00-b190d7acc6da"
+          ],
+          "text_bytes": 7611
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "search",
+          "search": 4,
+          "intent": "workouts"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20677.805688711
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20679.653003819,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 78,
+          "reranked": 78,
+          "candidate_bytes": 6792,
+          "reranked_bytes": 6792,
+          "selected": [
+            {
+              "point_id": "56de53d3-f159-5326-bc44-7af449f14711",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "5882482d-c7ba-58a1-b0b5-baca7fcc710a",
+              "book": "shoulder-2",
+              "rank": 2
+            },
+            {
+              "point_id": "b6141032-58cc-5cc6-98ce-2516d7f779f2",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 4,
+          "requested": 3,
+          "retained": 2,
+          "parent_ids": [
+            "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "554ae914-c1e9-51cf-814a-cf26c5bff6fa"
+          ],
+          "text_bytes": 4734
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "repeated_query"
+        },
+        {
+          "event": "rag_final_context",
+          "available": 7,
+          "selected": 7,
+          "parent_ids": [
+            "8283aac2-2484-5052-9c00-b190d7acc6da",
+            "4689ccda-1cf5-5414-969f-af9ddd514d5a",
+            "572951f4-f234-5f01-9d4e-ebb98e3ac6da",
+            "20df1e81-59de-5cb2-b9da-4192f9d5d242",
+            "5682687b-f24c-5c44-99e1-23320161da87",
+            "31ea7076-2070-560f-9dff-75feaa42893c",
+            "554ae914-c1e9-51cf-814a-cf26c5bff6fa"
+          ],
+          "parent_text_bytes": 24707,
+          "matches": [
+            [
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 1
+              },
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 3
+              }
+            ],
+            [
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 1
+              },
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 3
+              }
+            ],
+            [
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 1
+              },
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 1
+              }
+            ],
+            [
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 2
+              }
+            ],
+            [
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 2
+              }
+            ],
+            [
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 2
+              }
+            ],
+            [
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 2
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "condition": "Zone 5 extensor subluxation",
+      "seconds": 30.2,
+      "http_status": 200,
+      "input": {
+        "diagnosis": {
+          "id": "wrist-ragv2-5",
+          "type": "diagnosis",
+          "title": "Zone 5 extensor subluxation",
+          "primaryDiagnosis": "Zone 5 extensor subluxation",
+          "differentials": [],
+          "confidenceScore": 90,
+          "icdCode": null,
+          "patientTitle": null,
+          "clinicalName": null,
+          "clinicalDifferentials": null,
+          "nextSteps": null,
+          "contextUpdates": null,
+          "handoff": null
+        },
+        "rehab_phase": "controlled_motion",
+        "patient_history": "Synthetic test patient. No additional clinical history provided.",
+        "questionnaire": [
+          {
+            "question_id": "activity",
+            "question": "Activity limitation?",
+            "answer": "Hand and wrist symptoms interfere with daily activities. No exercise equipment available."
+          }
+        ]
+      },
+      "output": {
+        "condition_id": "wrist-ragv2-5",
+        "status": "ready",
+        "exercises": [
+          {
+            "name": "PIP joint exercises",
+            "sets": null,
+            "reps": null,
+            "instructions": "Begin active flexion and extension exercises of the PIP joint.",
+            "source_section_id": "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b",
+            "source_book": "wrist-1",
+            "source_page_start": 17,
+            "source_page_end": 18,
+            "evidence_quote": "Begin active exion and extension exercises of the PIP joint."
+          },
+          {
+            "name": "MCP and wrist joint active flexion exercises",
+            "sets": null,
+            "reps": null,
+            "instructions": "Begin MCP and wrist joint active flexion exercises with interval and night splinting with the wrist in neutral position.",
+            "source_section_id": "554ae914-c1e9-51cf-814a-cf26c5bff6fa",
+            "source_book": "wrist-1",
+            "source_page_start": 17,
+            "source_page_end": 18,
+            "evidence_quote": "Begin MCP and wrist joint active exion exercises with interval and night splinting with the wrist in neutral position."
+          }
+        ],
+        "precautions": [
+          {
+            "text": "Keep the MCP joints in full extension and the wrist in neutral position.",
+            "source_section_id": "554ae914-c1e9-51cf-814a-cf26c5bff6fa",
+            "source_book": "wrist-1",
+            "source_page_start": 17,
+            "source_page_end": 18,
+            "evidence_quote": "Keep the MCP joints in full extension and the wrist in neutral position."
+          }
+        ]
+      },
+      "events": [
+        {
+          "event": "rag_retrieval_collections",
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ]
+        },
+        {
+          "event": "rag_query_plan",
+          "origin": "model"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20688.565872218
+        },
+        {
+          "event": "rag_search_started",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20688.566590988
+        },
+        {
+          "event": "rag_search_started",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20688.567260989
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 2,
+          "intent": "precautions",
+          "time": 20690.53726618,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 73,
+          "reranked": 73,
+          "candidate_bytes": 8732,
+          "reranked_bytes": 8732,
+          "selected": [
+            {
+              "point_id": "7f607b03-ead3-56b7-a930-0002abbce5d1",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "8c6000b3-ad0f-521e-bea2-25d5da3c66a0",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "46b2c0a4-35a6-5619-9018-c9993bf89a5c",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 3,
+          "intent": "adjustments",
+          "time": 20690.59781417,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 73,
+          "reranked": 73,
+          "candidate_bytes": 7852,
+          "reranked_bytes": 7852,
+          "selected": [
+            {
+              "point_id": "334097f9-31f9-5b17-a225-691a683892dc",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "8c6000b3-ad0f-521e-bea2-25d5da3c66a0",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "46b2c0a4-35a6-5619-9018-c9993bf89a5c",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 1,
+          "intent": "workouts",
+          "time": 20690.810124495,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 66,
+          "reranked": 66,
+          "candidate_bytes": 5713,
+          "reranked_bytes": 5713,
+          "selected": [
+            {
+              "point_id": "7f607b03-ead3-56b7-a930-0002abbce5d1",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "8c6000b3-ad0f-521e-bea2-25d5da3c66a0",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "46b2c0a4-35a6-5619-9018-c9993bf89a5c",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 1,
+          "requested": 3,
+          "retained": 1,
+          "parent_ids": [
+            "4bdd287b-0622-5581-b4da-b86aa327c7c5"
+          ],
+          "text_bytes": 820
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 2,
+          "requested": 3,
+          "retained": 1,
+          "parent_ids": [
+            "4bdd287b-0622-5581-b4da-b86aa327c7c5"
+          ],
+          "text_bytes": 820
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 3,
+          "requested": 3,
+          "retained": 1,
+          "parent_ids": [
+            "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b"
+          ],
+          "text_bytes": 3435
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "search",
+          "search": 4,
+          "intent": "workouts"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20693.888424827
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 4,
+          "intent": "workouts",
+          "time": 20695.622679355,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 68,
+          "reranked": 68,
+          "candidate_bytes": 4024,
+          "reranked_bytes": 4024,
+          "selected": [
+            {
+              "point_id": "334097f9-31f9-5b17-a225-691a683892dc",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "7f607b03-ead3-56b7-a930-0002abbce5d1",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "b6141032-58cc-5cc6-98ce-2516d7f779f2",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 4,
+          "requested": 3,
+          "retained": 3,
+          "parent_ids": [
+            "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b",
+            "4bdd287b-0622-5581-b4da-b86aa327c7c5",
+            "554ae914-c1e9-51cf-814a-cf26c5bff6fa"
+          ],
+          "text_bytes": 7664
+        },
+        {
+          "event": "rag_follow_up",
+          "decision": "search",
+          "search": 5,
+          "intent": "workouts"
+        },
+        {
+          "event": "rag_search_started",
+          "search": 5,
+          "intent": "workouts",
+          "time": 20697.057110704
+        },
+        {
+          "event": "rag_search_completed",
+          "search": 5,
+          "intent": "workouts",
+          "time": 20698.797151448,
+          "collections": [
+            "ragv2",
+            "ragwrist"
+          ],
+          "candidates": 69,
+          "reranked": 69,
+          "candidate_bytes": 3243,
+          "reranked_bytes": 3243,
+          "selected": [
+            {
+              "point_id": "334097f9-31f9-5b17-a225-691a683892dc",
+              "book": "wrist-1",
+              "rank": 1
+            },
+            {
+              "point_id": "b6141032-58cc-5cc6-98ce-2516d7f779f2",
+              "book": "wrist-1",
+              "rank": 2
+            },
+            {
+              "point_id": "8c6000b3-ad0f-521e-bea2-25d5da3c66a0",
+              "book": "wrist-1",
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "event": "rag_parents_hydrated",
+          "search": 5,
+          "requested": 3,
+          "retained": 2,
+          "parent_ids": [
+            "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b",
+            "554ae914-c1e9-51cf-814a-cf26c5bff6fa"
+          ],
+          "text_bytes": 6844
+        },
+        {
+          "event": "rag_final_context",
+          "available": 3,
+          "selected": 3,
+          "parent_ids": [
+            "4bdd287b-0622-5581-b4da-b86aa327c7c5",
+            "c92cf381-ddf2-5c35-8be7-3e6ec4305f0b",
+            "554ae914-c1e9-51cf-814a-cf26c5bff6fa"
+          ],
+          "parent_text_bytes": 7664,
+          "matches": [
+            [
+              {
+                "search": 1,
+                "intent": "workouts",
+                "rank": 1
+              },
+              {
+                "search": 2,
+                "intent": "precautions",
+                "rank": 1
+              },
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 2
+              }
+            ],
+            [
+              {
+                "search": 3,
+                "intent": "adjustments",
+                "rank": 1
+              },
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 1
+              },
+              {
+                "search": 5,
+                "intent": "workouts",
+                "rank": 1
+              }
+            ],
+            [
+              {
+                "search": 5,
+                "intent": "workouts",
+                "rank": 2
+              },
+              {
+                "search": 4,
+                "intent": "workouts",
+                "rank": 3
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
