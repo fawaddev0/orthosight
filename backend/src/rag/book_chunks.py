@@ -7,14 +7,16 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import TYPE_CHECKING, Protocol
+from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, Field
 from tokenizers import Tokenizer
 
 if TYPE_CHECKING or __package__:
+    from .protocol_phases import ParsedBlock, phase_blocks
     from .text_boundaries import is_bounded_callout, join_lines
 else:
+    from protocol_phases import ParsedBlock, phase_blocks
     from text_boundaries import is_bounded_callout, join_lines
 
 TOKENIZER_REVISION = '9b09f79fe618f3969e13e52f12c01de64145ebc0'
@@ -23,16 +25,6 @@ BIBLIOGRAPHY_HEADING = re.compile(
     r'(?:references?|bibliography|further reading|suggested readings?|recommended readings?|works cited):?',
     re.IGNORECASE,
 )
-
-
-class ParsedBlock(Protocol):
-    page: int
-    kind: str
-    level: int
-    source_id: str
-    region: str
-    lines: list[str]
-    closes_callout: bool
 
 
 class Parent(BaseModel):
@@ -145,7 +137,7 @@ def build_chunks(
             sections.append((current_path.copy(), current, fallback))
             current = []
 
-    for block in blocks:
+    for block in phase_blocks(blocks):
         if block.kind == 'dropped' or block.region != 'main':
             continue
         lines = [line.strip() for line in block.lines if line.strip()]
@@ -153,9 +145,14 @@ def build_chunks(
         if not text:
             continue
         if bibliography_level is not None:
-            if block.kind != 'heading' or block.level > bibliography_level:
+            caption = re.match(
+                r'^(?:fig(?:ure)?s?|table|plate|photo(?:graph)?|illustration|image|diagram|chart|graph)\.?\s*[\dIVXivx]+',
+                text, re.IGNORECASE,
+            )
+            if block.kind == 'heading' and block.level <= bibliography_level:
+                bibliography_level = None
+            elif not caption:
                 continue
-            bibliography_level = None
         if block.kind == 'heading':
             flush()
             if BIBLIOGRAPHY_HEADING.fullmatch(text):

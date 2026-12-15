@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import uuid
 from pathlib import Path
 from typing import Protocol
@@ -15,7 +16,6 @@ from rag.embedding_generator import (
     VECTOR_SIZE,
     CloudflareEmbeddingModel,
     EmbeddingModel,
-    collection_name,
 )
 from rag.parent_store import ParentRow, SupabaseParentStore
 
@@ -42,11 +42,14 @@ def read_manifests(path: Path) -> tuple[list[Parent], list[Child]]:
         raise ValueError('Duplicate manifest IDs')
     if not parents or not children:
         raise ValueError('No parent or child records')
+    if any(re.search(r'[\ue000-\ue0ff]', parent.text + ' '.join(parent.heading_path)) for parent in parents):
+        raise ValueError('Unresolved private-use glyphs in parent manifest')
     by_id = {p.id: p for p in parents}
     for child in children:
         parent = by_id.get(child.parent_id)
         if (parent is None or child.book != parent.book or child.heading_path != parent.heading_path
-                or not child.source_ids or child.page_start > child.page_end
+                or not child.source_ids or any(not source.strip() for source in child.source_ids)
+                or child.page_start > child.page_end
                 or child.page_start < parent.page_start or child.page_end > parent.page_end
                 or count_tokens(child.embedding_text) > 512):
             raise ValueError(f'Invalid child {child.id}')
@@ -57,16 +60,22 @@ def read_manifests(path: Path) -> tuple[list[Parent], list[Child]]:
     return parents, children
 
 
-def stage(path: Path, version: str, *, parent_store: ParentStore | None = None,
+def stage(path: Path, version: str, *, collection: str | None = None, parent_store: ParentStore | None = None,
           client: QdrantClient | None = None, model: EmbeddingModel | None = None) -> int:
-    collection_name(version)  # Validate version using the legacy contract.
+    if re.fullmatch(r"v[1-9][0-9]*", version) is None:
+        raise ValueError("Build version must look like v1 or v2")
+    if collection is not None and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", collection) is None:
+        raise ValueError("Invalid collection name")
     parents, children = read_manifests(path)
-    manifest = {'schema': 1, 'tokenizer': TOKENIZER_REVISION,
+    children = [child for child in children if len(child.text.split()) > 1]
+    if not children:
+        raise ValueError('No searchable child records')
+    manifest = {'schema': 2, 'tokenizer': TOKENIZER_REVISION,
                 'parents': [p.model_dump() for p in parents],
                 'children': [c.model_dump() for c in children]}
     build = hashlib.sha256(json.dumps(manifest, sort_keys=True, ensure_ascii=False,
                                      separators=(',', ':')).encode()).hexdigest()
-    name = f'physio_children_{version}_{build}'
+    name = collection or f'physio_children_{version}_{build}'
     parent_ids = {p.id: str(uuid.uuid5(uuid.NAMESPACE_URL, f'{build}:{p.id}')) for p in parents}
     rows = [ParentRow(id=parent_ids[p.id], build_id=build, book=p.book,
                       source_sha256=p.source_sha256, heading_path=p.heading_path,
@@ -95,7 +104,11 @@ def stage(path: Path, version: str, *, parent_store: ParentStore | None = None,
             existing[str(point.id)] = dict(point.payload or {})
         if offset is None:
             break
-    if any(pid not in payloads or payloads[pid] != payload for pid, payload in existing.items()):
+    if any((pid in payloads and payloads[pid] != payload)
+           or (pid not in payloads and (collection is None or not payload.get('source_ids')
+               or not payload.get('parent_id') or not payload.get('build_id')
+               or payload.get('book') in {parent.book for parent in parents}))
+           for pid, payload in existing.items()):
         raise ValueError(f'Conflicting staged collection {name}')
     pending = [(pid, child) for pid, child in zip(payloads, children, strict=True) if pid not in existing]
     for start in range(0, len(pending), 16):
@@ -111,6 +124,7 @@ def stage(path: Path, version: str, *, parent_store: ParentStore | None = None,
         stored.update({str(point.id): dict(point.payload or {}) for point in points})
         if offset is None:
             break
-    if stored != payloads or client.count(name, exact=True).count != len(payloads):
+    expected = {**existing, **payloads}
+    if stored != expected or client.count(name, exact=True).count != len(expected):
         raise ValueError(f'Incomplete staged collection {name}')
     return len(payloads)

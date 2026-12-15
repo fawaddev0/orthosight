@@ -108,6 +108,21 @@ def test_staging_is_retryable_and_stores_only_children(tmp_path: Path) -> None:
     assert points[0].payload['parent_id'] == store.rows[0].id
 
 
+def test_staging_excludes_single_token_children_without_losing_parent_text(tmp_path: Path) -> None:
+    parents, children = build_chunks([
+        block('Shoulder', kind='heading', level=1), block('Exercises'),
+        block('Pendulum exercises improve motion.'), block('.'),
+    ], 'book', 'a' * 64)
+    write_manifests(tmp_path, parents, children)
+    store = Store()
+    client = QdrantClient(':memory:')
+    assert stage(tmp_path, 'v1', parent_store=store, client=client, model=Embedder()) == 1
+    name = client.get_collections().collections[0].name
+    points, _ = client.scroll(name, with_payload=True)
+    assert [p.payload['text'] for p in points if p.payload] == ['Pendulum exercises improve motion.']
+    assert 'Exercises' in store.rows[0].text
+
+
 def test_staging_includes_children_from_legacy_review_flagged_parents(tmp_path: Path) -> None:
     parents, children = build_chunks([block('Some evidence ending with')], 'book', 'a' * 64)
     assert parents[0].needs_review
@@ -347,7 +362,7 @@ def test_parent_store_rejects_conflicting_record(monkeypatch: pytest.MonkeyPatch
 
 def test_changed_input_uses_different_stage(tmp_path: Path) -> None:
     client = QdrantClient(':memory:')
-    for source in ('One.', 'Two.'):
+    for source in ('First passage.', 'Second passage.'):
         parents, children = build_chunks([block(source)], 'book', 'a' * 64)
         for parent in parents:
             parent.ready_for_embedding = True
@@ -510,3 +525,77 @@ def test_wrapped_words_are_repaired_in_parent_and_child_text(with_heading: bool)
     expected = 'The joint cannot tolerate this movement without self-support.'
     assert [parent.text for parent in parents] == [expected]
     assert [child.text for child in children] == [expected]
+
+
+@pytest.mark.parametrize("sources", [[], [""], ["   "]])
+def test_invalid_source_ids_fail_before_storage(tmp_path: Path, sources: list[str]) -> None:
+    parents, children = build_chunks([block("Some clinical evidence.")], "book", "a" * 64)
+    children[0].source_ids = sources
+    write_manifests(tmp_path, parents, children)
+    store = Store()
+    client = QdrantClient(":memory:")
+    with pytest.raises(ValueError):
+        stage(tmp_path, "v2", parent_store=store, client=client, model=Embedder())
+    assert not store.rows
+    assert not client.get_collections().collections
+
+
+def test_named_collection_contains_verified_child_provenance(tmp_path: Path) -> None:
+    parents, children = build_chunks([block("Caption: Raise the arm slowly.")], "book", "a" * 64)
+    write_manifests(tmp_path, parents, children)
+    client = QdrantClient(":memory:")
+    assert stage(tmp_path, "v2", collection="ragv2", parent_store=Store(),
+                 client=client, model=Embedder()) == 1
+    points, _ = client.scroll("ragv2", with_payload=True)
+    assert points[0].payload["source_ids"] == children[0].source_ids
+    assert points[0].payload["parent_id"]
+    assert points[0].payload["build_id"]
+
+
+def test_captions_survive_pdf_to_child_pipeline(tmp_path: Path) -> None:
+    import pymupdf
+    from rag.book_preprocessor import Config, process_book
+
+    pdf = tmp_path / "captions.pdf"
+    caption = "Figure 1.2 Raise the arm slowly while supporting the shoulder."
+    with pymupdf.open() as document:
+        page = document.new_page()
+        page.insert_text((72, 72), "Shoulder exercises", fontsize=18)
+        page.insert_text((72, 120), "Use controlled movement and avoid painful exercise.")
+        page.insert_text((72, 170), caption, fontsize=9)
+        document.save(pdf)
+    process_book(pdf, tmp_path / "output", Config(ocr=False))
+    parents, children = read_manifests(tmp_path / "output")
+    assert any(caption in parent.text for parent in parents)
+    assert any(caption in child.text and child.source_ids for child in children)
+
+
+
+def test_named_collection_preserves_other_books(tmp_path: Path) -> None:
+    client = QdrantClient(":memory:")
+    for book in ("elbow", "shoulder"):
+        folder = tmp_path / book
+        folder.mkdir()
+        parents, children = build_chunks([block(f"Evidence for {book} exercises.")], book, book * 16)
+        write_manifests(folder, parents, children)
+        assert stage(folder, "v2", collection="ragv2", parent_store=Store(),
+                     client=client, model=Embedder()) == 1
+    points, _ = client.scroll("ragv2", with_payload=True)
+    assert {point.payload["book"] for point in points} == {"elbow", "shoulder"}
+    assert stage(tmp_path / "shoulder", "v2", collection="ragv2", parent_store=Store(),
+                 client=client, model=Embedder()) == 1
+    assert client.count("ragv2", exact=True).count == 2
+
+
+def test_caption_after_references_still_enters_manifest() -> None:
+    caption = 'Fig. 2.3 Shoulder strengthening with an exercise band.'
+    parents, children = build_chunks([
+        block('Shoulder', kind='heading', level=1),
+        block('Exercises improve movement.'),
+        block('References', kind='heading', level=2),
+        block('Author A. Clinical textbook.'),
+        block(caption, page=1),
+    ], 'book', 'a' * 64)
+    assert any(caption in parent.text for parent in parents)
+    assert any(caption in child.text for child in children)
+    assert not any('Author A.' in parent.text for parent in parents)

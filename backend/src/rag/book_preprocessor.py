@@ -42,7 +42,7 @@ import sys
 import unicodedata
 from statistics import median
 from collections import Counter
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field, asdict, replace
 from pathlib import Path
 
 if __package__:
@@ -58,7 +58,7 @@ except ImportError:  # older installs
     import fitz  # type: ignore
 
 log = logging.getLogger("bookprep")
-PIPELINE_VERSION = '2026.12.15.1'
+PIPELINE_VERSION = '2026.12.15.3'
 
 
 # --------------------------------------------------------------------------- #
@@ -97,7 +97,7 @@ class Config:
     use_pdf_outline: bool = True
 
     # --- noise
-    drop_captions: bool = True
+    drop_captions: bool = False
     drop_question_lists: bool = True
     drop_copyright_lines: bool = True
     drop_chapter_summaries: bool = True
@@ -236,7 +236,8 @@ def _restore_pdf_glyphs(
         prefix, separator, base = name.partition('+')
         if separator and base.startswith(font):
             subsets.add(prefix)
-    if not subsets.intersection(replacements):
+    subsets.intersection_update(replacements)
+    if not subsets:
         return text
     if len(subsets) != 1:
         raise ValueError(f'Ambiguous glyph mapping for PDF font {font}')
@@ -578,6 +579,10 @@ def extract_pages(doc, cfg: Config, report: dict):
                     x.kind,x.reason='dropped','citation_note'
                 elif not re.match(cfg.caption_regex,x.text.strip(),re.I):
                     x.region=f'footnotes-p{pno+1}'
+        if not cfg.drop_captions:
+            for caption in page_blocks:
+                if re.match(cfg.caption_regex, caption.text.strip(), re.I):
+                    caption.kind, caption.reason, caption.region = 'text', '', 'main'
         blocks.extend(page_blocks)
 
     report["pages"] = len(doc)
@@ -866,6 +871,8 @@ def drop_block_noise(blocks: list[Block], body: float, cfg: Config):
         if b.kind != "text":
             continue
         t = b.text.strip()
+        if not cfg.drop_captions and cap_re.match(t):
+            continue
         if cfg.drop_footnotes and b.region.startswith('footnotes-'):
             b.kind,b.reason='dropped','footnote'
             continue
@@ -1256,6 +1263,9 @@ def assemble(blocks: list[Block], cfg: Config, report: dict, book: str):
 # --------------------------------------------------------------------------- #
 def process_book(path: Path, out_root: Path, cfg: Config, debug: bool = False) -> dict:
     book = path.stem
+    profile = Path(__file__).parent / 'profiles' / f'{book}.json'
+    if not cfg.glyph_replacements and profile.exists():
+        cfg = replace(cfg, glyph_replacements=Config.load(str(profile)).glyph_replacements)
     out = out_root / re.sub(r"[^\w\-]+", "_", book)
     out.mkdir(parents=True, exist_ok=True)
     existing=out/'report.json'
@@ -1264,6 +1274,7 @@ def process_book(path: Path, out_root: Path, cfg: Config, debug: bool = False) -
         if Path(previous['source']).resolve()!=path.resolve():
             raise ValueError(f'Output name collision for {path.name}; use a separate output root or unique filenames')
     report: dict = {"book": book, "source": str(path), "output_dir":str(out.resolve()), "_removed": Counter()}
+    report['glyph_replacement_subsets'] = sorted(cfg.glyph_replacements)
     report['pipeline_version']=PIPELINE_VERSION
 
     doc = fitz.open(path)
@@ -1283,7 +1294,7 @@ def process_book(path: Path, out_root: Path, cfg: Config, debug: bool = False) -
     blocks = order_layout(blocks, report)
     report.pop('_page_order_overrides',None)
     detect_headings(blocks, body, cfg, doc)
-    # Capture the structural stream before the legacy assembler mutates blocks.
+    # Capture the structural stream before the diagnostic assembler mutates blocks.
     import copy
     import hashlib
     import importlib.util
