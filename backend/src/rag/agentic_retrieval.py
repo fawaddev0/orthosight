@@ -1,4 +1,4 @@
-"""Condition-agnostic retrieval of full Qdrant chunks for exercise plans."""
+"""Search child vectors and hydrate full parent passages for exercise plans."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import os
 import re
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor, wait
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import ceil, isfinite, sqrt
 from time import monotonic
 from typing import Literal
@@ -19,6 +19,8 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 
 from rag import cloudflare_ai
 from rag.embedding_generator import ACTIVE_COLLECTION, BGE_QUERY_PREFIX, VECTOR_SIZE
+from rag.parent_store import ParentRow, SupabaseParentStore
+from rag.protocol_phases import phase_priority
 
 logger = logging.getLogger(__name__)
 Intent = Literal["workouts", "precautions", "adjustments"]
@@ -29,11 +31,12 @@ INTENT_TERMS: dict[Intent, str] = {
     "adjustments": "exercise modification graded loading range symptoms functional limitations",
 }
 TOP_CHUNKS = 3
-CANDIDATES_PER_COLLECTION = 12
+CANDIDATES_PER_COLLECTION = 48
 MAX_FOLLOW_UPS = 2
 COLLECTION_NAME = re.compile(r"[\w.-]{1,255}", re.ASCII)
 SEARCH_TERMS = re.compile(r"[\w'’ ().,+/–-]{1,160}")
 POSTOPERATIVE_HEADING = re.compile(r"\b(?:post[- ]?operativ\w*|post[- ]?surgical|after surgery)\b", re.IGNORECASE)
+POSTOPERATIVE_CONTENT = re.compile(r"\b(?:post[- ]?operativ\w*|post[- ]?surgical|after (?:surgery|surgical repair|open release)|arthroscopic|reconstruction|arthroplasty|sutures?)\b", re.IGNORECASE)
 
 QUERY_SYSTEM = (
     "Write three different short textbook search phrases for this diagnosis: home workouts, safety precautions, "
@@ -71,6 +74,8 @@ class ChunkPayload(BaseModel):
     text: str = Field(min_length=1)
     page_start: int = Field(ge=1)
     page_end: int = Field(ge=1)
+    parent_id: str = ""
+    build_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -78,9 +83,11 @@ class Search:
     number: int
     intent: Intent
     terms: str
+    rehab_phase: str | None = None
 
     def query(self, condition: str) -> str:
-        return f"{condition} {self.terms}"
+        phases = " Phase II Phase III Phase IVa" if self.rehab_phase == "controlled_motion" else ""
+        return f"{condition} {self.terms}{phases}"
 
 
 @dataclass(frozen=True)
@@ -110,6 +117,30 @@ class ContextChunk(BaseModel):
     heading_path: list[str]
     text: str
     matches: list[Match]
+    section_id: str = ""
+    page_start: int = 0
+    page_end: int = 0
+
+
+def hydrate_parents(links: Sequence[tuple[str, str]], parents: Sequence[ParentRow]) -> list[ContextChunk]:
+    by_id = {parent.id: parent for parent in parents}
+    result: list[ContextChunk] = []
+    seen: set[str] = set()
+    for identifier, build in links:
+        if identifier in seen:
+            continue
+        parent = by_id.get(identifier)
+        if parent is None or parent.build_id != build:
+            raise RuntimeError("Parent passage missing or build mismatch")
+        seen.add(identifier)
+        # A treatment section can compare conservative care with surgery later.
+        # Classify its heading and opening paragraph, retaining the full passage.
+        if (POSTOPERATIVE_CONTENT.search(" ".join(parent.heading_path))
+                or POSTOPERATIVE_CONTENT.search(parent.text.split("\n\n", 1)[0])):
+            continue
+        result.append(ContextChunk(section_id=parent.id, book=parent.book, heading_path=parent.heading_path,
+                                   text=parent.text, page_start=parent.page_start, page_end=parent.page_end, matches=[]))
+    return result
 
 
 CONTEXT_CHUNKS = TypeAdapter(list[ContextChunk])
@@ -221,8 +252,15 @@ def _search(condition: str, search: Search, collections: tuple[str, ...], deadli
     chunks = list(candidates.values())
     contexts = [chunk.payload.text for chunk in chunks]
     scores = cloudflare_ai.rerank(query, contexts, deadline=deadline)
-    ranked = sorted(zip(chunks, scores, strict=True), key=lambda item: item[1], reverse=True)[:TOP_CHUNKS]
-    selected = tuple(chunk for chunk, _ in ranked)
+    ranked = sorted(zip(chunks, scores, strict=True), key=lambda item: (
+        phase_priority(item[0].payload.heading_path, search.rehab_phase), -item[1]))
+    distinct: dict[str, Chunk] = {}
+    for chunk, _ in ranked:
+        if phase_priority(chunk.payload.heading_path, search.rehab_phase) < 2:
+            distinct.setdefault(chunk.payload.parent_id or chunk.point_id, chunk)
+        if len(distinct) == TOP_CHUNKS:
+            break
+    selected = tuple(distinct.values())
     _event(
         "rag_search_completed", search=search.number, intent=search.intent, time=monotonic(), collections=succeeded,
         candidates=len(chunks), reranked=len(contexts),
@@ -244,7 +282,8 @@ def ranked_context(results: Sequence[SearchResult]) -> list[ContextChunk]:
             chunk = result.chunks[index]
             if chunk.key not in chunks:
                 chunks[chunk.key] = ContextChunk(book=chunk.payload.book, heading_path=chunk.payload.heading_path,
-                                                 text=chunk.payload.text, matches=[])
+                                                 text=chunk.payload.text, matches=[], section_id=chunk.payload.parent_id,
+                                                 page_start=chunk.payload.page_start, page_end=chunk.payload.page_end)
             chunks[chunk.key].matches.append(Match(search=result.search.number, intent=result.search.intent, rank=index + 1))
     return list(chunks.values())
 
@@ -306,7 +345,7 @@ def retrieve_context(
     clinical: dict[str, object] = {"condition": condition, "rehab_phase": rehab_phase, "limitations": limitations}
     collections = _collections()
     _event("rag_retrieval_collections", collections=collections)
-    searches = _initial(clinical, deadline)
+    searches = [replace(search, rehab_phase=rehab_phase) for search in _initial(clinical, deadline)]
     results: list[SearchResult] = []
     executor = ThreadPoolExecutor(max_workers=len(INTENTS))
 
@@ -318,7 +357,21 @@ def retrieve_context(
             _event("rag_search_timed_out", search=futures[future].number)
         for future in sorted(done, key=lambda item: futures[item].number):
             try:
-                results.append(future.result())
+                result = future.result()
+                links = [(chunk.payload.parent_id, chunk.payload.build_id) for chunk in result.chunks
+                         if chunk.payload.parent_id and chunk.payload.build_id]
+                if not links:
+                    continue
+                parent_rows = SupabaseParentStore().fetch(list(dict.fromkeys(identifier for identifier, _ in links)))
+                parents = hydrate_parents(links, parent_rows)
+                _event("rag_parents_hydrated", search=result.search.number, requested=len(parent_rows),
+                       retained=len(parents), parent_ids=[parent.section_id for parent in parents],
+                       text_bytes=sum(len(parent.text.encode()) for parent in parents))
+                chunks = tuple(Chunk(parent.section_id, ChunkPayload(
+                    book=parent.book, heading_path=parent.heading_path, text=parent.text,
+                    page_start=parent.page_start, page_end=parent.page_end, parent_id=parent.section_id,
+                )) for parent in parents)
+                results.append(SearchResult(result.search, chunks))
             except cloudflare_ai.CloudflareUnavailable:
                 raise
             except (RuntimeError, TimeoutError) as exc:
@@ -330,8 +383,12 @@ def retrieve_context(
             follow_up = _next_search(clinical, searches, results, deadline)
             if follow_up is None:
                 break
+            follow_up = replace(follow_up, rehab_phase=rehab_phase)
             searches.append(follow_up)
+            before = {chunk.section_id for chunk in ranked_context(results)}
             run([follow_up])
+            if not ({chunk.section_id for chunk in ranked_context(results)} - before):
+                break
     finally:
         executor.shutdown(wait=False, cancel_futures=True)
     return ranked_context(results)

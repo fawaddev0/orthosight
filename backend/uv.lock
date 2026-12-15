@@ -458,6 +458,7 @@ dependencies = [
     { name = "pymupdf" },
     { name = "python-dotenv" },
     { name = "qdrant-client" },
+    { name = "tokenizers" },
     { name = "uvicorn" },
 ]
 
@@ -467,9 +468,6 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
-ingestion = [
-    { name = "tokenizers" },
-]
 
 [package.metadata]
 requires-dist = [
@@ -478,6 +476,7 @@ requires-dist = [
     { name = "pymupdf", specifier = ">=1.28.2,<2" },
     { name = "python-dotenv", specifier = ">=1,<2" },
     { name = "qdrant-client", specifier = ">=1.20.0" },
+    { name = "tokenizers", specifier = "==0.23.3" },
     { name = "uvicorn", specifier = ">=0.34,<1" },
 ]
 
@@ -487,7 +486,7 @@ dev = [
     { name = "pytest", specifier = ">=8,<10" },
     { name = "ruff", specifier = ">=0.14,<1" },
 ]
-ingestion = [{ name = "tokenizers", specifier = "==0.23.3" }]
+ingestion = []
 
 [[package]]
 name = "packaging"

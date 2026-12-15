@@ -9,12 +9,11 @@ dependencies = [
     "python-dotenv>=1,<2",
     "pymupdf>=1.28.2,<2",
     "qdrant-client>=1.20.0",
+    "tokenizers==0.23.3",
 ]
 
 [dependency-groups]
-ingestion = [
-    "tokenizers==0.23.3",
-]
+ingestion = []
 dev = [
     "mypy>=1.18,<3",
     "pytest>=8,<10",

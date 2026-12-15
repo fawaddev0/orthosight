@@ -11,9 +11,6 @@ from decision_tree.models import DiagnosisNode
 from rag.embedding_generator import (
     VECTOR_SIZE,
     IndexedSection,
-    collection_name,
-    index_sections,
-    prepare_sections,
 )
 from rag.response_generator import AnswerRequest, QuestionnaireResponse, generate_plan
 from rag.retriever import (
@@ -22,83 +19,53 @@ from rag.retriever import (
 )
 
 
-def _write_sections(path: Path, rows: list[dict[str, object]]) -> None:
-    path.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+def test_hydrate_parent_context_deduplicates_and_excludes_postoperative() -> None:
+    from rag.agentic_retrieval import hydrate_parents
+    from rag.parent_store import ParentRow
+
+    def parent(identifier: str, text: str) -> ParentRow:
+        return ParentRow(id=identifier, build_id="build", book="book", source_sha256="hash",
+                         heading_path=["Shoulder"], page_start=1, page_end=2, text=text)
+
+    parents = [parent("safe", "Pendulum exercises improve motion."),
+               parent("surgery", "After surgical repair use a sling.")]
+    result = hydrate_parents([("safe", "build"), ("safe", "build"), ("surgery", "build")], parents)
+    assert [item.section_id for item in result] == ["safe"]
+    assert result[0].text == "Pendulum exercises improve motion."
 
 
-def _section(section_id: str, text: str, ready: bool = True) -> dict[str, object]:
-    return {
-        "book": "shoulder_book",
-        "section_id": section_id,
-        "heading_path": ["Shoulder", "Exercises"],
-        "page_start": 3,
-        "page_end": 4,
-        "text": text,
-        "ready_for_embedding": ready,
-        "paragraphs": [],
-    }
+def test_agentic_requires_citations_in_generated_schema() -> None:
+    from rag.response_generator import PlanDraft
+
+    with pytest.raises(ValueError):
+        PlanDraft.model_validate({"exercises": [{"name": "Pendulum exercise", "sets": None,
+            "reps": None, "instructions": ""}], "precautions": ["Avoid pain."]})
 
 
-def test_prepare_sections_includes_review_flagged_sections_without_splitting(tmp_path: Path) -> None:
-    path = tmp_path / "sections.jsonl"
-    text = "First complete sentence.\n\nSecond complete sentence."
-    _write_sections(path, [_section("one", text), _section("two", "Flagged.", False)])
+def test_agentic_plan_requires_specific_names_present_in_evidence(monkeypatch: pytest.MonkeyPatch) -> None:
+    from rag import agentic_retrieval, cloudflare_ai
 
-    records = prepare_sections(path, lambda value: len(value.split()), max_tokens=20)
-
-    assert [record.section_id for record in records] == ["one", "two"]
-    assert records[0].section_id == "one"
-    assert records[0].text == text
-    assert records[0].heading_path == ["Shoulder", "Exercises"]
-    assert records[0].page_start == 3
-    assert records[0].page_end == 4
-
-
-def test_prepare_sections_rejects_oversized_section_before_indexing(tmp_path: Path) -> None:
-    path = tmp_path / "sections.jsonl"
-    _write_sections(path, [_section("too-long", "one two three four five six")])
-
-    with pytest.raises(ValueError, match="too-long"):
-        prepare_sections(path, lambda value: len(value.split()), max_tokens=4)
-
-
-class _Tokenizer:
-    def encode(self, text: str, *, add_special_tokens: bool) -> list[int]:
-        return list(range(len(text.split())))
-
-
-class _EmbeddingModel:
-    tokenizer = _Tokenizer()
-    max_seq_length = 8192
-
-    def encode(self, texts: list[str], *, normalize_embeddings: bool) -> np.ndarray:
-        vectors = np.zeros((len(texts), VECTOR_SIZE), dtype=np.float32)
-        vectors[:, 0] = 1.0
-        return vectors
-
-
-def test_index_complete_section(tmp_path: Path) -> None:
-    path = tmp_path / "sections.jsonl"
-    original = "First sentence.\n\nSecond sentence."
-    _write_sections(path, [_section("one", original)])
-    client = QdrantClient(":memory:")
-
-    assert index_sections(path, "v1", model=_EmbeddingModel(), client=client) == 1
-    points, _ = client.scroll(collection_name("v1"), with_payload=True)
-    assert len(points) == 1
-    assert points[0].payload is not None
-    assert points[0].payload["text"] == original
-
-def test_index_rejects_model_that_would_truncate_sections(tmp_path: Path) -> None:
-    path = tmp_path / "sections.jsonl"
-    _write_sections(path, [_section("one", "one two three four five")])
-    client = QdrantClient(":memory:")
-    model = _EmbeddingModel()
-    model.max_seq_length = 4
-
-    with pytest.raises(ValueError, match="4 embedding tokens"):
-        index_sections(path, "v1", model=model, client=client)
-    assert not client.collection_exists(collection_name("v1"))
+    chunk = agentic_retrieval.ContextChunk(book="book", heading_path=[], matches=[], section_id="s1",
+        page_start=1, page_end=2, text=(
+        "Frozen shoulder. Rotator cuff strengthening includes pendulum exercise. Active ROM exercises may be used. Avoid pain."
+    ))
+    monkeypatch.setattr(agentic_retrieval, "retrieve_context", lambda *args, **kwargs: [chunk])
+    proposals = [{"name": name, "sets": None, "reps": None, "instructions": "",
+                  "source_section_id": "s1", "evidence_quote": name} for name in (
+        "Rotator cuff strengthening", "Active ROM exercises", "Invented wall slides", "pendulum exercise"
+    )]
+    monkeypatch.setattr(cloudflare_ai, "generate_json", lambda *args, **kwargs: json.dumps({
+        "exercises": proposals, "precautions": [{"text":"Avoid pain.", "source_section_id":"s1",
+                                                    "evidence_quote":"Avoid pain."}]
+    }))
+    request = AnswerRequest(
+        diagnosis=DiagnosisNode(id="test", type="diagnosis", title="Frozen shoulder",
+                                primaryDiagnosis="Frozen shoulder", differentials=(), confidenceScore=90),
+        patient_history="Not provided.",
+        questionnaire=[QuestionnaireResponse(question_id="history", question="History?", answer="Not provided.")],
+    )
+    plan = generate_plan(request)
+    assert [exercise.name for exercise in plan.exercises] == ["pendulum exercise"]
 
 
 class _QueryEmbedder:
@@ -145,10 +112,10 @@ class _ParentStore:
 
 def _linked_client(rows):
     client = QdrantClient(":memory:")
-    client.create_collection("physio_rag_new", vectors_config=models.VectorParams(
+    client.create_collection("ragv2", vectors_config=models.VectorParams(
         size=VECTOR_SIZE, distance=models.Distance.COSINE))
     for number, row in enumerate(rows):
-        client.upsert("physio_rag_new", points=[models.PointStruct(
+        client.upsert("ragv2", points=[models.PointStruct(
             id=number + 1, vector=[1.0] + [0.0] * (VECTOR_SIZE - 1),
             payload={"parent_id": row.id, "build_id": row.build_id, "text": "child",
                      "heading_path": row.heading_path})])
@@ -265,7 +232,7 @@ def test_retrieve_rejects_invalid_parent_linkage(case: str) -> None:
     if case == "build":
         store.rows = [row.model_copy(update={"build_id": "other"})]
     if case == "invalid":
-        client.set_payload("physio_rag_new", {"parent_id": "bad"}, points=[1])
+        client.set_payload("ragv2", {"parent_id": "bad"}, points=[1])
     with pytest.raises(RuntimeError):
         retrieve("shoulder", client=client, embedder=_QueryEmbedder(),
                  reranker=_Reranker(), parent_store=store)
