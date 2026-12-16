@@ -6,8 +6,8 @@ from pydantic import ValidationError
 from api import main
 from decision_tree.core import DecisionTree
 from decision_tree.models import DiagnosisNode
+from rag.phased_plan import PhasedPlan
 from rag.response_generator import AnswerRequest
-from rag.phased_plan import PhasedPlan, ExercisePhase, PhasedExercise
 
 
 def test_exercise_plan_phase_and_precaution_contract(monkeypatch: object) -> None:
@@ -18,7 +18,7 @@ def test_exercise_plan_phase_and_precaution_contract(monkeypatch: object) -> Non
 
     def generate(request: AnswerRequest) -> PhasedPlan:
         observed.append(request.rehab_phase)
-        return PhasedPlan(condition_id=request.diagnosis.id, status="ready", phases=[ExercisePhase(name="Phase II", exercises=[PhasedExercise(name="Stretch", source_section_id="s1", evidence_quote="Stretch", precautions=["Avoid weights."])])])
+        return PhasedPlan(exercises=["Stretch"], precautions=["Avoid weights."], instructions=[])
 
     monkeypatch.setattr(main, "generate_phased_plan", generate)
     diagnosis = DecisionTree().get_node("4810")
@@ -27,17 +27,17 @@ def test_exercise_plan_phase_and_precaution_contract(monkeypatch: object) -> Non
                "questionnaire": [{"question_id": "q", "question": "Phase?", "answer": "Unknown"}]}
     legacy = main.get_exercise_plan(AnswerRequest.model_validate(payload))
     assert observed == [None]
-    assert legacy.phases[0].exercises[0].precautions == ["Avoid weights."]
+    assert legacy.precautions == ["Avoid weights."]
     payload["rehab_phase"] = "controlled_motion"
     phased = main.get_exercise_plan(AnswerRequest.model_validate(payload))
-    assert phased.status == "ready"
+    assert phased.exercises == ["Stretch"]
     assert observed[-1] == "controlled_motion"
     payload["rehab_phase"] = "invalid"
     with pytest.raises(ValidationError):
         AnswerRequest.model_validate(payload)
     schemas = main.app.openapi()["components"]["schemas"]
     assert "rehab_phase" in schemas["AnswerRequest"]["properties"]
-    assert "precautions" in schemas["PhasedExercise"]["properties"]
+    assert "precautions" in schemas["PhasedPlan"]["properties"]
 
 
 def test_http_legacy_and_phase_requests(monkeypatch: object) -> None:
@@ -51,7 +51,7 @@ def test_http_legacy_and_phase_requests(monkeypatch: object) -> None:
     assert isinstance(monkeypatch, MonkeyPatch)
 
     def generate(request: AnswerRequest) -> PhasedPlan:
-        return PhasedPlan(condition_id=request.diagnosis.id, status="insufficient_evidence", phases=[])
+        return PhasedPlan(exercises=[], precautions=[], instructions=[])
 
     async def inline(target: object, *args: object, **kwargs: object) -> object:
         from collections.abc import Callable
@@ -70,7 +70,7 @@ def test_http_legacy_and_phase_requests(monkeypatch: object) -> None:
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=main.app), base_url="http://test") as client:
             legacy = await client.post("/api/exercise-plan", json=payload)
             assert legacy.status_code == 200, legacy.text
-            assert legacy.json()["phases"] == []
+            assert legacy.json()["exercises"] == []
             payload["rehab_phase"] = "return_to_function"
             assert (await client.post("/api/exercise-plan", json=payload)).status_code == 200
             payload["rehab_phase"] = "invalid"
@@ -87,6 +87,6 @@ def test_exercise_plan_accepts_other_shoulder_diagnosis(monkeypatch: pytest.Monk
         {'question_id': 'q', 'question': 'Pain?', 'answer': 'Yes'}
     ])
     monkeypatch.setattr(main, 'generate_phased_plan', lambda value: PhasedPlan(
-        condition_id=value.diagnosis.id, status='insufficient_evidence', phases=[]
+        exercises=[], precautions=[], instructions=[]
     ))
-    assert main.get_exercise_plan(request).condition_id == 'new-condition'
+    assert main.get_exercise_plan(request).exercises == []

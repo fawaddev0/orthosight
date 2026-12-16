@@ -770,29 +770,6 @@
         ],
         "title": "DiagnosisNode"
       },
-      "ExercisePhase": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Name"
-          },
-          "exercises": {
-            "items": {
-              "$ref": "#/components/schemas/PhasedExercise"
-            },
-            "type": "array",
-            "title": "Exercises"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "name",
-          "exercises"
-        ],
-        "title": "ExercisePhase"
-      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1050,46 +1027,15 @@
         ],
         "title": "PatientProfileNode"
       },
-      "PhasedExercise": {
+      "PhasedPlan": {
         "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Name"
-          },
-          "sets": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Sets"
-          },
-          "reps": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reps"
-          },
-          "dosage": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Dosage"
+          "exercises": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Exercises"
           },
           "precautions": {
             "items": {
@@ -1098,54 +1044,20 @@
             "type": "array",
             "title": "Precautions"
           },
-          "source_section_id": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Source Section Id"
-          },
-          "evidence_quote": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Evidence Quote"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "name",
-          "source_section_id",
-          "evidence_quote"
-        ],
-        "title": "PhasedExercise"
-      },
-      "PhasedPlan": {
-        "properties": {
-          "condition_id": {
-            "type": "string",
-            "title": "Condition Id"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "ready",
-              "insufficient_evidence"
-            ],
-            "title": "Status"
-          },
-          "phases": {
+          "instructions": {
             "items": {
-              "$ref": "#/components/schemas/ExercisePhase"
+              "type": "string"
             },
             "type": "array",
-            "title": "Phases"
+            "title": "Instructions"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "condition_id",
-          "status",
-          "phases"
+          "exercises",
+          "precautions",
+          "instructions"
         ],
         "title": "PhasedPlan"
       },

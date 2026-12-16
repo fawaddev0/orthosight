@@ -30,13 +30,11 @@ INTENT_TERMS: dict[Intent, str] = {
     "precautions": "rehabilitation exercise precautions contraindications avoid",
     "adjustments": "exercise modification graded loading range symptoms functional limitations",
 }
-TOP_CHUNKS = 3
+TOP_CHUNKS = 5
 CANDIDATES_PER_COLLECTION = 48
 MAX_FOLLOW_UPS = 2
 COLLECTION_NAME = re.compile(r"[\w.-]{1,255}", re.ASCII)
 SEARCH_TERMS = re.compile(r"[\w'’ ().,+/–-]{1,160}")
-POSTOPERATIVE_HEADING = re.compile(r"\b(?:post[- ]?operativ\w*|post[- ]?surgical|after surgery)\b", re.IGNORECASE)
-POSTOPERATIVE_CONTENT = re.compile(r"\b(?:post[- ]?operativ\w*|post[- ]?surgical|after (?:surgery|surgical repair|open release)|arthroscopic|reconstruction|arthroplasty|sutures?)\b", re.IGNORECASE)
 
 QUERY_SYSTEM = (
     "Write three different short textbook search phrases for this diagnosis: home workouts, safety precautions, "
@@ -137,11 +135,6 @@ def hydrate_parents(links: Sequence[tuple[str, str]], parents: Sequence[ParentRo
         if parent is None or parent.build_id != build:
             raise RuntimeError("Parent passage missing or build mismatch")
         seen.add(identifier)
-        # A treatment section can compare conservative care with surgery later.
-        # Classify its heading and opening paragraph, retaining the full passage.
-        if (POSTOPERATIVE_CONTENT.search(" ".join(parent.heading_path))
-                or POSTOPERATIVE_CONTENT.search(parent.text.split("\n", 1)[0])):
-            continue
         text = parent.text
         if rehab_phase and PHASE_NUMBER.search(" ".join(parent.heading_path) + " " + parent.text):
             matching = [chunk.payload for chunk in chunks if chunk.payload.parent_id == identifier]
@@ -276,8 +269,7 @@ def _search(condition: str, search: Search, collections: tuple[str, ...], deadli
                     payload = ChunkPayload.model_validate(point.payload)
                 except ValidationError:
                     continue
-                if (not payload.text.strip() or payload.page_end < payload.page_start
-                        or any(POSTOPERATIVE_HEADING.search(heading) for heading in payload.heading_path)):
+                if not payload.text.strip() or payload.page_end < payload.page_start:
                     continue
                 if not re.search(family, " ".join(payload.heading_path) + " " + payload.text,
                                  re.IGNORECASE | re.DOTALL):

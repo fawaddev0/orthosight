@@ -14,11 +14,10 @@ test('rejects malformed display and result fields at the boundary', () => {
   expect(() => parseDecisionResponse({...root, route:{sourceNodeId:3}})).toThrow();
 });
 
-test('validates phased exercise precautions', () => {
-  const exercise = { name: 'Pendulum', sets: null, reps: null, dosage: null, precautions: ['Avoid pain'], source_section_id: 's1', evidence_quote: 'Pendulum' };
-  const plan = { condition_id: '4810', status: 'ready', phases: [{name: 'Phase I', exercises: [exercise]}] };
-  expect(parsePlan(plan).phases[0]?.exercises[0]?.precautions).toEqual(['Avoid pain']);
-  expect(() => parsePlan({...plan, phases: [{name: 'Phase I', exercises: [{...exercise, precautions: [3]}]}]})).toThrow();
+test('validates exercise plan lists', () => {
+  const plan = { exercises: ['Pendulum'], precautions: ['Avoid pain'], instructions: [] };
+  expect(parsePlan(plan).precautions).toEqual(['Avoid pain']);
+  expect(() => parsePlan({...plan, precautions: [3]})).toThrow();
 });
 
 test('accepts boolean risk flags in patient context', () => {

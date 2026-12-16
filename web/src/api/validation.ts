@@ -120,16 +120,7 @@ export function parseDecisionResponse(value: unknown): DecisionResponse {
   return value as DecisionResponse;
 }
 export function parsePlan(value: unknown): import("./contracts").Plan {
-  if (!object(value) || typeof value.condition_id !== "string" ||
-      (value.status !== "ready" && value.status !== "insufficient_evidence") ||
-      !Array.isArray(value.phases) || !value.phases.every((phase: unknown) =>
-        object(phase) && typeof phase.name === "string" && Array.isArray(phase.exercises) &&
-        phase.exercises.every((item: unknown) => object(item) && typeof item.name === "string" &&
-          (item.sets == null || typeof item.sets === "number") &&
-          (item.reps == null || typeof item.reps === "string") &&
-          (item.dosage == null || typeof item.dosage === "string") &&
-          Array.isArray(item.precautions) && item.precautions.every((p: unknown) => typeof p === "string") &&
-          typeof item.source_section_id === "string" && typeof item.evidence_quote === "string")))
+  if (!object(value) || !strings(value.exercises) || !strings(value.precautions) || !strings(value.instructions))
     throw new Error("The server returned incompatible recommendations.");
   return value as import("./contracts").Plan;
 }

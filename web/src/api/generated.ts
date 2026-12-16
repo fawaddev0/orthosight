@@ -346,15 +346,9 @@ export interface components {
         };
         /** PhasedPlan */
         PhasedPlan: {
-            /** Condition Id */
-            condition_id: string;
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "ready" | "insufficient_evidence";
-            /** Phases */
-            phases: components["schemas"]["ExercisePhase"][];
+            exercises: string[];
+            precautions: string[];
+            instructions: string[];
         };
         /** ProfileField */
         ProfileField: {

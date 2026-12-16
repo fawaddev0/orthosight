@@ -40,13 +40,13 @@ export function ResultStep({
               <h2 className="exercise-recommendations-heading">
                 Exercise recommendations
               </h2>
-              {plan.status === "insufficient_evidence" ? (
+              {plan.exercises.length === 0 ? (
                 <p className="body">
                   There is not enough evidence to recommend exercises at this
                   time.
                 </p>
               ) : (
-                <>{plan.phases.map((phase) => <section key={phase.name}><h3>{phase.name}</h3><ExerciseList exercises={phase.exercises} onPlay={playCrossoverVideo} /></section>)}</>
+                <><ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />{plan.precautions.map((item) => <p key={item}>{item}</p>)}{plan.instructions.map((item) => <p key={item}>{item}</p>)}</>
               )}
             </>
           )}
