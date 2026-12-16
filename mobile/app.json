@@ -24,14 +24,12 @@
     },
     "plugins": [
       "expo-router",
+      "expo-video",
       [
-        "expo-font",
+        "expo-camera",
         {
-          "fonts": [
-            "./assets/fonts/NotoSans-Regular.ttf",
-            "./assets/fonts/NotoSans-SemiBold.ttf",
-            "./assets/fonts/PlayfairDisplay-Variable.ttf"
-          ]
+          "cameraPermission": "Allow OrthoSight to use the camera for on-device exercise coaching.",
+          "recordAudioAndroid": false
         }
       ]
     ],

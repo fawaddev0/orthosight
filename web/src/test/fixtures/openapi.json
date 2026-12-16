@@ -5,6 +5,42 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/v1/mobile/exercises/crossover-arm-stretch/video": {
+      "get": {
+        "summary": "Crossover Video",
+        "operationId": "crossover_video_api_v1_mobile_exercises_crossover_arm_stretch_video_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoURL"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/web/exercises/crossover-arm-stretch/video": {
+      "get": {
+        "summary": "Crossover Video",
+        "operationId": "crossover_video_api_v1_web_exercises_crossover_arm_stretch_video_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoURL"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "summary": "Health Check",
@@ -70,7 +106,7 @@
     "/api/exercise-plan": {
       "post": {
         "summary": "Get Exercise Plan",
-        "description": "Return evidence-backed exercises for diagnoses with a home-plan route.",
+        "description": "Return evidence-backed exercises for the supplied diagnosis.",
         "operationId": "get_exercise_plan_api_exercise_plan_post",
         "requestBody": {
           "content": {
@@ -88,7 +124,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlanResponse"
+                  "$ref": "#/components/schemas/PhasedPlan"
                 }
               }
             }
@@ -690,16 +726,6 @@
             ],
             "title": "Nextsteps"
           },
-          "handoff": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Handoff"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "contextUpdates": {
             "anyOf": [
               {
@@ -720,6 +746,16 @@
               }
             ],
             "title": "Contextupdates"
+          },
+          "handoff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Handoff"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -733,74 +769,6 @@
           "confidenceScore"
         ],
         "title": "DiagnosisNode"
-      },
-      "Exercise": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "sets": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Sets"
-          },
-          "reps": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reps"
-          },
-          "instructions": {
-            "type": "string",
-            "title": "Instructions"
-          },
-          "source_section_id": {
-            "type": "string",
-            "title": "Source Section Id"
-          },
-          "source_book": {
-            "type": "string",
-            "title": "Source Book"
-          },
-          "source_page_start": {
-            "type": "integer",
-            "title": "Source Page Start"
-          },
-          "source_page_end": {
-            "type": "integer",
-            "title": "Source Page End"
-          },
-          "evidence_quote": {
-            "type": "string",
-            "title": "Evidence Quote"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "name",
-          "instructions",
-          "source_section_id",
-          "source_book",
-          "source_page_start",
-          "source_page_end",
-          "evidence_quote"
-        ],
-        "title": "Exercise"
       },
       "HTTPValidationError": {
         "properties": {
@@ -1059,82 +1027,39 @@
         ],
         "title": "PatientProfileNode"
       },
-      "PlanResponse": {
+      "PhasedPlan": {
         "properties": {
-          "condition_id": {
-            "type": "string",
-            "title": "Condition Id"
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "ready",
-              "insufficient_evidence"
-            ],
-            "title": "Status"
-          },
           "exercises": {
             "items": {
-              "$ref": "#/components/schemas/Exercise"
+              "type": "string"
             },
             "type": "array",
+            "maxItems": 5,
             "title": "Exercises"
           },
           "precautions": {
             "items": {
-              "$ref": "#/components/schemas/Precaution"
+              "type": "string"
             },
             "type": "array",
             "title": "Precautions"
+          },
+          "instructions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Instructions"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "condition_id",
-          "status",
-          "exercises"
+          "exercises",
+          "precautions",
+          "instructions"
         ],
-        "title": "PlanResponse"
-      },
-      "Precaution": {
-        "properties": {
-          "text": {
-            "type": "string",
-            "title": "Text"
-          },
-          "source_section_id": {
-            "type": "string",
-            "title": "Source Section Id"
-          },
-          "source_book": {
-            "type": "string",
-            "title": "Source Book"
-          },
-          "source_page_start": {
-            "type": "integer",
-            "title": "Source Page Start"
-          },
-          "source_page_end": {
-            "type": "integer",
-            "title": "Source Page End"
-          },
-          "evidence_quote": {
-            "type": "string",
-            "title": "Evidence Quote"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "text",
-          "source_section_id",
-          "source_book",
-          "source_page_start",
-          "source_page_end",
-          "evidence_quote"
-        ],
-        "title": "Precaution"
+        "title": "PhasedPlan"
       },
       "ProfileField": {
         "properties": {
@@ -1680,6 +1605,19 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VideoURL": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "title": "VideoURL"
       }
     }
   }

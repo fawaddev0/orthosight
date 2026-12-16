@@ -1,0 +1,143 @@
+{
+  "drop_captions": false,
+  "glyph_replacements": {
+    "FPCBOS": {
+      "\ue019": "ffi",
+      "\ue01a": "fi",
+      "\ue01b": "fl",
+      "\ue01c": "ff",
+      "\ue01d": "Th",
+      "\ue01e": "ft"
+    },
+    "RLVXIM": {
+      "\ue01f": "Th"
+    },
+    "WEBKLG": {
+      "\ue01a": "ffi",
+      "\ue01b": "fl",
+      "\ue01c": "ft",
+      "\ue01d": "ff",
+      "\ue01e": "fi",
+      "\ue01f": "Th"
+    },
+    "HSVTUU": {
+      "\ue019": "ffi",
+      "\ue01a": "ft",
+      "\ue01c": "fl",
+      "\ue01d": "fi",
+      "\ue01e": "ff",
+      "\ue01f": "Th"
+    },
+    "PXLJHZ": {
+      "\ue01f": "Th"
+    },
+    "BRYECJ": {
+      "\ue019": "fl",
+      "\ue01a": "ffi",
+      "\ue01b": "ft",
+      "\ue01c": "fi",
+      "\ue01d": "Th",
+      "\ue01f": "ff"
+    },
+    "GSQJBO": {
+      "\ue01e": "Th"
+    },
+    "XKHQQP": {
+      "\ue019": "ffi",
+      "\ue01a": "ft",
+      "\ue01b": "ff",
+      "\ue01c": "Th",
+      "\ue01d": "fi",
+      "\ue01e": "fl"
+    },
+    "LWFXDF": {
+      "\ue01f": "ft"
+    },
+    "BKAMFW": {
+      "\ue019": "ffi",
+      "\ue01b": "fl",
+      "\ue01c": "Th",
+      "\ue01d": "ff",
+      "\ue01e": "ft",
+      "\ue01f": "fi"
+    },
+    "AZUNYV": {
+      "\ue019": "ffi",
+      "\ue01a": "fl",
+      "\ue01c": "Th",
+      "\ue01d": "ff",
+      "\ue01e": "fi",
+      "\ue01f": "ft"
+    },
+    "JTFGOU": {
+      "\ue01f": "Th"
+    },
+    "TDIZJU": {
+      "\ue019": "ft",
+      "\ue01a": "fl",
+      "\ue01b": "ff",
+      "\ue01d": "fi",
+      "\ue01e": "Th",
+      "\ue01f": "ffi"
+    },
+    "VOWKQE": {
+      "\ue019": "ffi",
+      "\ue01a": "Th",
+      "\ue01b": "ft",
+      "\ue01c": "fi",
+      "\ue01e": "fl",
+      "\ue01f": "ff"
+    },
+    "NDVAOX": {
+      "\ue01e": "Th"
+    },
+    "IGZHTZ": {
+      "\ue019": "fl",
+      "\ue01a": "Th",
+      "\ue01b": "ff",
+      "\ue01c": "ffi",
+      "\ue01d": "fi",
+      "\ue01f": "ft"
+    },
+    "YHDVXP": {
+      "\ue019": "fl",
+      "\ue01a": "ffi",
+      "\ue01b": "fi",
+      "\ue01d": "ft",
+      "\ue01e": "ff",
+      "\ue01f": "Th"
+    },
+    "YWUQGI": {
+      "\ue017": "ffi",
+      "\ue019": "ft",
+      "\ue01a": "ff",
+      "\ue01b": "fl",
+      "\ue01d": "ff",
+      "\ue01e": "fi",
+      "\ue01f": "Th"
+    },
+    "VCWRGE": {
+      "\ue01f": "Th"
+    },
+    "PPANGM": {
+      "\ue01a": "ft",
+      "\ue01b": "fi",
+      "\ue01c": "fl",
+      "\ue01d": "ff",
+      "\ue01e": "ffi",
+      "\ue01f": "Th"
+    },
+    "DNXCEM": {
+      "\ue01a": "fl",
+      "\ue01b": "ft",
+      "\ue01c": "ffi",
+      "\ue01d": "fi",
+      "\ue01e": "ff",
+      "\ue01f": "Th"
+    },
+    "JDOGOY": {
+      "\ue01d": "Th",
+      "\ue01f": "ft"
+    }
+  }
+}

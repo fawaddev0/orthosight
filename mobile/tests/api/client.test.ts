@@ -1,4 +1,4 @@
-import { decision, exercisePlan } from '../../src/api/client';
+import { crossoverVideo, decision, exercisePlan } from '../../src/api/client';
 import cases from '../fixtures/decision-cases.json';
 
 afterEach(() => jest.restoreAllMocks());
@@ -24,4 +24,20 @@ test('posts full diagnosis and history to exercise endpoint', async () => {
 test('rejects incompatible exercise recommendations', async () => {
   jest.spyOn(globalThis, 'fetch').mockResolvedValue({ok:true, json:async () => ({status:'ready', exercises:[{}]})} as Response);
   await expect(exercisePlan({diagnosis:{id:'4810', type:'diagnosis', title:'Result', primaryDiagnosis:'Result', differentials:[], confidenceScore:1}, patient_history:'', questionnaire:[]})).rejects.toThrow();
+});
+
+test('fetches a fresh mobile video URL and rejects unsafe responses', async () => {
+  const fetchMock = jest.spyOn(globalThis, 'fetch').mockResolvedValueOnce({ok:true, json:async () => ({url:'https://storage.example.com/video?token=abc'})} as Response).mockResolvedValueOnce({ok:true, json:async () => ({url:'http://example.com/video'})} as Response);
+  await expect(crossoverVideo()).resolves.toBe('https://storage.example.com/video?token=abc');
+  expect(fetchMock).toHaveBeenCalledWith('http://10.0.2.2:8000/api/v1/mobile/exercises/crossover-arm-stretch/video', expect.objectContaining({signal:expect.anything()}));
+  await expect(crossoverVideo()).rejects.toThrow();
+});
+test('aborts video request when cancelled', async () => {
+  const controller = new AbortController();
+  jest.spyOn(globalThis, 'fetch').mockImplementation((_url, options) => new Promise((_resolve, reject) => {
+    options?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+  }));
+  const request = crossoverVideo(controller.signal);
+  controller.abort();
+  await expect(request).rejects.toThrow('aborted');
 });

@@ -24,7 +24,7 @@ export function ResultStep({
           ✓ {item}
         </p>
       ))}
-      {!node.handoff && ["4810", "4820", "4860", "4910"].includes(node.id) && (
+      {!node.handoff && (
         <div className="section">
           {!plan &&
             button(
@@ -40,13 +40,14 @@ export function ResultStep({
               <h2 className="exercise-recommendations-heading">
                 Exercise recommendations
               </h2>
-              {plan.status === "insufficient_evidence" ? (
+              {plan.exercises.length === 0 ? (
                 <p className="body">
-                  There is not enough evidence to recommend exercises at this
-                  time.
+                  {node.clinicalName && !node.clinicalName.toLowerCase().startsWith("conservative")
+                    ? "Follow the assessment's recommended next steps before starting exercises."
+                    : "There is not enough evidence to recommend exercises at this time."}
                 </p>
               ) : (
-                <ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />
+                <><ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />{plan.precautions.map((item) => <p key={item}>{item}</p>)}{plan.instructions.map((item) => <p key={item}>{item}</p>)}</>
               )}
             </>
           )}

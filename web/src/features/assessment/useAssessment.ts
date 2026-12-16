@@ -302,7 +302,7 @@ export function useAssessment() {
     if (
       !state ||
       state.step.node.type !== "diagnosis" ||
-      !["4810", "4820", "4860", "4910"].includes(state.step.node.id) ||
+      state.step.node.handoff ||
       pending.current
     )
       return;

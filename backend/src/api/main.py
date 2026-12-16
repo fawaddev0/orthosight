@@ -8,7 +8,6 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from api.exercise_video import router as exercise_video_router
-from api.manual_recommendations import add_slap_exercise
 from decision_tree import (
     DecisionTree,
     DiagnosisNode,
@@ -18,7 +17,11 @@ from decision_tree import (
     NodeNotFoundError,
     evaluate_step,
 )
-from rag.response_generator import AnswerRequest, PlanResponse, generate_plan
+from rag.phased_plan import (
+    PhasedPlan,
+    generate_phased_plan,
+)
+from rag.response_generator import AnswerRequest
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 logger = logging.getLogger(__name__)
@@ -150,11 +153,11 @@ def get_decision_tree(request: DecisionTreeRequest) -> DecisionTreeResponse:
     )
 
 
-@app.post("/api/exercise-plan", response_model=PlanResponse)
-def get_exercise_plan(request: AnswerRequest) -> PlanResponse:
+@app.post("/api/exercise-plan", response_model=PhasedPlan)
+def get_exercise_plan(request: AnswerRequest) -> PhasedPlan:
     """Return evidence-backed exercises for the supplied diagnosis."""
     try:
-        return add_slap_exercise(request, generate_plan(request))
+        return generate_phased_plan(request)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:

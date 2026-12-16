@@ -1,0 +1,16 @@
+{
+  "glyph_replacements": {
+    "KMAJVV": {"\ue01b": "fi", "\ue01c": "ff", "\ue01d": "ft", "\ue01e": "fl", "\ue01f": "Th"},
+    "OOHNGA": {"\ue01a": "ff", "\ue01b": "fl", "\ue01c": "ffi", "\ue01d": "ft", "\ue01e": "fi", "\ue01f": "Th"},
+    "OZTZBJ": {"\ue01a": "ft", "\ue01b": "fl", "\ue01c": "Th", "\ue01d": "fi", "\ue01f": "ff"},
+    "PWSFAB": {"\ue019": "ff", "\ue01a": "ft", "\ue01b": "ffi", "\ue01c": "fi", "\ue01d": "fl", "\ue01f": "Th"},
+    "RLVXIM": {"\ue01f": "Th"},
+    "BCDMLR": {"\ue01a": "fi", "\ue01c": "fl", "\ue01d": "ff", "\ue01e": "Th", "\ue01f": "ft"},
+    "FJWYFQ": {"\ue019": "ffi", "\ue01a": "ft", "\ue01b": "ff", "\ue01d": "fi", "\ue01e": "fl", "\ue01f": "Th"},
+    "JPVCQG": {"\ue01b": "ff", "\ue01d": "fi", "\ue01f": "Th"},
+    "GBNLGG": {"\ue019": "ffi", "\ue01a": "fi", "\ue01b": "ft", "\ue01c": "fl", "\ue01d": "Th", "\ue01f": "ff"},
+    "LWFXDF": {"\ue01f": "ft"},
+    "IBNPNF": {"\ue019": "ffi", "\ue01b": "ft", "\ue01c": "fl", "\ue01d": "ff", "\ue01e": "Th", "\ue01f": "fi"},
+    "COHOEA": {"\ue01a": "fl", "\ue01b": "ft", "\ue01c": "ff", "\ue01d": "Th", "\ue01f": "fi"}
+  }
+}
