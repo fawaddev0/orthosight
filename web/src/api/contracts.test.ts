@@ -14,13 +14,11 @@ test('rejects malformed display and result fields at the boundary', () => {
   expect(() => parseDecisionResponse({...root, route:{sourceNodeId:3}})).toThrow();
 });
 
-test('validates precaution records while retaining legacy plan responses', () => {
-  const plan = { condition_id: '4810', status: 'ready', exercises: [] };
-  const precaution = { text: 'Avoid weights.', source_section_id: 's1', source_book: 'book', source_page_start: 1, source_page_end: 1, evidence_quote: 'Avoid weights.' };
-  expect(parsePlan(plan).condition_id).toBe('4810');
-  expect(parsePlan({ ...plan, precautions: [precaution] }).precautions).toHaveLength(1);
-  expect(() => parsePlan({ ...plan, precautions: [{ ...precaution, evidence_quote: 3 }] })).toThrow();
-  expect(() => parsePlan({ ...plan, precautions: 'invalid' })).toThrow();
+test('validates phased exercise precautions', () => {
+  const exercise = { name: 'Pendulum', sets: null, reps: null, dosage: null, precautions: ['Avoid pain'], source_section_id: 's1', evidence_quote: 'Pendulum' };
+  const plan = { condition_id: '4810', status: 'ready', phases: [{name: 'Phase I', exercises: [exercise]}] };
+  expect(parsePlan(plan).phases[0]?.exercises[0]?.precautions).toEqual(['Avoid pain']);
+  expect(() => parsePlan({...plan, phases: [{name: 'Phase I', exercises: [{...exercise, precautions: [3]}]}]})).toThrow();
 });
 
 test('accepts boolean risk flags in patient context', () => {

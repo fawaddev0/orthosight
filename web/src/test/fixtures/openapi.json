@@ -124,7 +124,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlanResponse"
+                  "$ref": "#/components/schemas/PhasedPlan"
                 }
               }
             }
@@ -770,73 +770,28 @@
         ],
         "title": "DiagnosisNode"
       },
-      "Exercise": {
+      "ExercisePhase": {
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
-          "sets": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Sets"
-          },
-          "reps": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reps"
-          },
-          "instructions": {
-            "type": "string",
-            "title": "Instructions"
-          },
-          "source_section_id": {
-            "type": "string",
-            "title": "Source Section Id"
-          },
-          "source_book": {
-            "type": "string",
-            "title": "Source Book"
-          },
-          "source_page_start": {
-            "type": "integer",
-            "title": "Source Page Start"
-          },
-          "source_page_end": {
-            "type": "integer",
-            "title": "Source Page End"
-          },
-          "evidence_quote": {
-            "type": "string",
-            "title": "Evidence Quote"
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/PhasedExercise"
+            },
+            "type": "array",
+            "title": "Exercises"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
           "name",
-          "instructions",
-          "source_section_id",
-          "source_book",
-          "source_page_start",
-          "source_page_end",
-          "evidence_quote"
+          "exercises"
         ],
-        "title": "Exercise"
+        "title": "ExercisePhase"
       },
       "HTTPValidationError": {
         "properties": {
@@ -1095,7 +1050,75 @@
         ],
         "title": "PatientProfileNode"
       },
-      "PlanResponse": {
+      "PhasedExercise": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Name"
+          },
+          "sets": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sets"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "dosage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dosage"
+          },
+          "precautions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Precautions"
+          },
+          "source_section_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source Section Id"
+          },
+          "evidence_quote": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Evidence Quote"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "source_section_id",
+          "evidence_quote"
+        ],
+        "title": "PhasedExercise"
+      },
+      "PhasedPlan": {
         "properties": {
           "condition_id": {
             "type": "string",
@@ -1109,19 +1132,12 @@
             ],
             "title": "Status"
           },
-          "exercises": {
+          "phases": {
             "items": {
-              "$ref": "#/components/schemas/Exercise"
+              "$ref": "#/components/schemas/ExercisePhase"
             },
             "type": "array",
-            "title": "Exercises"
-          },
-          "precautions": {
-            "items": {
-              "$ref": "#/components/schemas/Precaution"
-            },
-            "type": "array",
-            "title": "Precautions"
+            "title": "Phases"
           }
         },
         "additionalProperties": false,
@@ -1129,48 +1145,9 @@
         "required": [
           "condition_id",
           "status",
-          "exercises"
+          "phases"
         ],
-        "title": "PlanResponse"
-      },
-      "Precaution": {
-        "properties": {
-          "text": {
-            "type": "string",
-            "title": "Text"
-          },
-          "source_section_id": {
-            "type": "string",
-            "title": "Source Section Id"
-          },
-          "source_book": {
-            "type": "string",
-            "title": "Source Book"
-          },
-          "source_page_start": {
-            "type": "integer",
-            "title": "Source Page Start"
-          },
-          "source_page_end": {
-            "type": "integer",
-            "title": "Source Page End"
-          },
-          "evidence_quote": {
-            "type": "string",
-            "title": "Evidence Quote"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "text",
-          "source_section_id",
-          "source_book",
-          "source_page_start",
-          "source_page_end",
-          "evidence_quote"
-        ],
-        "title": "Precaution"
+        "title": "PhasedPlan"
       },
       "ProfileField": {
         "properties": {

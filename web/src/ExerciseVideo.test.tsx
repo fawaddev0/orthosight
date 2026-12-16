@@ -6,7 +6,7 @@ vi.mock('./features/assessment/useAssessment', () => ({
   useAssessment: () => ({
     step: {node: {id:'4860',type:'diagnosis',title:'SLAP',primaryDiagnosis:'Shoulder',differentials:[],confidenceScore:75}},
     history: [], busy: false, hydrating: false, error: null, saveError: null, saved: null, storageError: false,
-    draft: {profile:{}, flags:[]}, plan: {status:'ready',exercises:[{name:'Crossover Arm Stretch',sets:null,reps:null,source_section_id:'aaos'}]},
+    draft: {profile:{}, flags:[]}, plan: {status:'ready',phases:[{name:'Unassigned',exercises:[{name:'Crossover Arm Stretch',sets:null,reps:null,source_section_id:'aaos',precautions:[]}]}]},
     back: vi.fn(), setDraft: vi.fn(), advance: vi.fn(), loadPlan: vi.fn(), retry: vi.fn(), retrySave: vi.fn(), start: vi.fn(), recoverStorage: vi.fn(),
   }),
 }))

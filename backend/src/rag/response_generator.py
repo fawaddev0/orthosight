@@ -24,7 +24,6 @@ from tokenizers import Tokenizer
 
 from decision_tree.models import DiagnosisNode
 from rag import agentic_retrieval, cloudflare_ai
-from rag.protocol_phases import phase_priority
 from rag.retriever import (
     RehabPhase,
     RetrievedSection,
@@ -50,7 +49,7 @@ AGENTIC_SYSTEM_PROMPT = (
     "or when the supplied chunks do not support a safe home program. Include sets and reps only when both are explicitly "
     "stated and applicable; otherwise return null for both. Copy each exact name of a specific, individually "
     "performable exercise from the supplied chunks. Do not invent, rename, or infer exercise names. "
-    "Omit broad categories such as rotator cuff strengthening, scapular stabilizer strengthening, active ROM "
+    "Split combined movements into separate exercises when the source identifies each movement. Omit broad categories such as rotator cuff strengthening, scapular stabilizer strengthening, active ROM "
     "exercises, active-assisted ROM exercises, and self-stretching. If no specific exercise is named, return an "
     "empty exercises list. Include up to six distinct exercises. Return only the "
     "requested JSON. When the questionnaire prefers no-equipment exercise, prioritize supported bodyweight and "
@@ -491,8 +490,6 @@ def _agentic_plan(request: AnswerRequest, condition: str) -> PlanResponse:
             return empty
         chunks = [chunk for chunk in chunks if re.search(family, " ".join(chunk.heading_path) + " " + chunk.text,
                                                          re.IGNORECASE | re.DOTALL)]
-        chunks = [chunk for chunk in chunks if phase_priority(chunk.heading_path, request.rehab_phase) < 2]
-        chunks.sort(key=lambda chunk: phase_priority(chunk.heading_path, request.rehab_phase))
     original = json.dumps(request.model_dump(by_alias=True), ensure_ascii=False, separators=(",", ":"))
     prefix = original[:-1] + ',"chunks":'
     system = AGENTIC_SYSTEM_PROMPT

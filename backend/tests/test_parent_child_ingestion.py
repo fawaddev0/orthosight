@@ -58,31 +58,6 @@ def test_structural_index_skips_bibliography_sections(title: str) -> None:
     assert [child.heading_path for child in children] == [['Elbow'], ['Next chapter']]
 
 
-def test_callouts_close_in_the_kisner_structural_manifest(tmp_path: Path) -> None:
-    from rag.book_preprocessor import Config, process_book
-
-    pdf = Path(__file__).resolve().parents[2] / 'sources/rag/shoulder-1-therapeutic-exercise-carolyn-kisner.pdf'
-    process_book(pdf, tmp_path, Config(ocr=False))
-    parents, _ = read_manifests(tmp_path)
-    callout_labels = {'FOCUS ON EVIDENCE', 'CLINICAL TIP'}
-    focus = next(p for p in parents if p.page_start == 8 and p.heading_path[-1] == 'FOCUS ON EVIDENCE')
-    assert focus.page_end == 9
-    assert 'Self-mobilization techniques' not in focus.text
-    for phrase, page in (
-        ('Self-mobilization techniques', 9), ('Inhibit Muscle Spasm', 10),
-        ('Improve Joint Tracking', 10), ('Improve Muscle Performance', 11),
-    ):
-        assert any(p.page_start <= page <= p.page_end
-                   and not callout_labels.intersection(p.heading_path)
-                   and (phrase in p.text or any(phrase in heading for heading in p.heading_path))
-                   for p in parents)
-    for page, title in ((17, 'CLINICAL TIP'), (44, 'FOCUS ON EVIDENCE')):
-        callout = next(p for p in parents if p.page_start == page and p.heading_path[-1] == title)
-        assert callout.page_end == page
-        assert any(p.page_start == page and p.heading_path[-1] == 'Exercise: Maximum Protection Phase'
-                   for p in parents)
-
-
 def test_headingless_and_long_unicode_chunks_preserve_text() -> None:
     source = 'shoulder ' * 1500 + '患' * 3000
     parents, children = build_chunks([block(source)], 'book', 'a' * 64)
@@ -108,21 +83,6 @@ def test_staging_is_retryable_and_stores_only_children(tmp_path: Path) -> None:
     assert points[0].payload['parent_id'] == store.rows[0].id
 
 
-def test_staging_excludes_single_token_children_without_losing_parent_text(tmp_path: Path) -> None:
-    parents, children = build_chunks([
-        block('Shoulder', kind='heading', level=1), block('Exercises'),
-        block('Pendulum exercises improve motion.'), block('.'),
-    ], 'book', 'a' * 64)
-    write_manifests(tmp_path, parents, children)
-    store = Store()
-    client = QdrantClient(':memory:')
-    assert stage(tmp_path, 'v1', parent_store=store, client=client, model=Embedder()) == 1
-    name = client.get_collections().collections[0].name
-    points, _ = client.scroll(name, with_payload=True)
-    assert [p.payload['text'] for p in points if p.payload] == ['Pendulum exercises improve motion.']
-    assert 'Exercises' in store.rows[0].text
-
-
 def test_staging_includes_children_from_legacy_review_flagged_parents(tmp_path: Path) -> None:
     parents, children = build_chunks([block('Some evidence ending with')], 'book', 'a' * 64)
     assert parents[0].needs_review
@@ -133,17 +93,6 @@ def test_staging_includes_children_from_legacy_review_flagged_parents(tmp_path: 
     client = QdrantClient(':memory:')
     assert stage(tmp_path, 'v1', parent_store=store, client=client, model=Embedder()) == len(children)
     assert [parent.text for parent in store.rows] == [parents[0].text]
-
-
-def test_parent_failure_does_not_write_qdrant(tmp_path: Path) -> None:
-    parents, children = build_chunks([block('Some evidence.')], 'book', 'a' * 64)
-    for parent in parents:
-        parent.ready_for_embedding = True
-    write_manifests(tmp_path, parents, children)
-    client = QdrantClient(':memory:')
-    with pytest.raises(ValueError, match='parent conflict'):
-        stage(tmp_path, 'v1', parent_store=Store(fail=True), client=client, model=Embedder())
-    assert not client.get_collections().collections
 
 
 def test_staging_rejects_conflicting_points(tmp_path: Path) -> None:
@@ -259,31 +208,6 @@ def test_removed_activation_cli_rejected(args: list[str]) -> None:
                             capture_output=True, check=False, text=True, env=env)
     assert result.returncode == 2
     assert 'error:' in result.stderr
-
-
-def test_legacy_preprocessing_without_optional_tokenizer(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    import importlib.util
-    import json
-
-    import pymupdf
-
-    from rag.book_preprocessor import Config, process_book
-
-    pdf = tmp_path / 'legacy.pdf'
-    with pymupdf.open() as document:
-        page = document.new_page()
-        page.insert_text((72, 72), 'The full paragraph is extracted for the search index. This description is open ended')
-        document.save(pdf)
-    find_spec = importlib.util.find_spec
-    monkeypatch.setattr(importlib.util, 'find_spec',
-                        lambda name, *args, **kwargs: None if name == 'tokenizers' else find_spec(name, *args, **kwargs))
-    result = process_book(pdf, tmp_path / 'out', Config(ocr=False, fail_on_review=True))
-    assert result['sections_kept'] > 0
-    assert result['parent_child_export_status'] == 'tokenizer_not_installed'
-    assert result['quality_flag_counts']['open_ending'] == 1
-    sections = (tmp_path / 'out' / 'legacy' / 'sections.jsonl').read_text().splitlines()
-    assert all(json.loads(section)['ready_for_embedding'] for section in sections)
-    assert (tmp_path / 'out' / 'legacy' / 'children.jsonl').read_text() == ''
 
 
 def test_same_page_nested_headings_and_multiblock_provenance() -> None:

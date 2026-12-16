@@ -46,7 +46,7 @@ export function ResultStep({
                   time.
                 </p>
               ) : (
-                <ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />
+                <>{plan.phases.map((phase) => <section key={phase.name}><h3>{phase.name}</h3><ExerciseList exercises={phase.exercises} onPlay={playCrossoverVideo} /></section>)}</>
               )}
             </>
           )}

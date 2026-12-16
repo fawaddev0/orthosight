@@ -50,6 +50,8 @@ class Child(BaseModel):
     source_ids: list[str]
     page_start: int = Field(ge=1)
     page_end: int = Field(ge=1)
+    span_start: int | None = Field(default=None, ge=0)
+    span_end: int | None = Field(default=None, ge=0)
 
     @property
     def embedding_text(self) -> str:

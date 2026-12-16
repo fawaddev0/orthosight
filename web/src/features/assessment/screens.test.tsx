@@ -359,7 +359,7 @@ test("recommendations preserve insufficient-evidence wording and dose formatting
   setup(node, emptyDraft(), {
     condition_id: "4810",
     status: "insufficient_evidence",
-    exercises: [],
+    phases: [],
   });
   expect(
     screen.getByText(

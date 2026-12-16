@@ -1,53 +1,20 @@
 # OrthoSight backend
 
-This project uses Python 3.15.2 and [uv](https://docs.astral.sh/uv/getting-started/installation/). Run these commands from `backend/`:
+This project uses Python 3.15.2 and [uv](https://docs.astral.sh/uv/getting-started/installation/). Install the ingestion group to preprocess local PDF books with Docling:
 
 ```bash
-uv sync --group dev
-uv run pytest tests/test_book_preprocessing.py -v
-uv run python src/rag/book_preprocessor.py src/rag/test_books -o /tmp/orthosight-processed --no-ocr
-```
-
-`uv.lock` records resolved package versions. The local `.venv` is ignored by Git.
-
-The PDF preprocessing tests use four digital shoulder-book excerpts in `src/rag/test_books`. OCR on scanned PDFs requires Tesseract and language data, which this project does not install. Processing reports record quality flags for troubleshooting. Indexing includes every generated chunk that passes structural validation.
-
-Strict mypy and Ruff checks for `src/rag` currently report existing issues. Run them with:
-
-```bash
-uv run mypy --strict src/rag
-uv run ruff check src/rag
-```
-
-Parent-child ingestion is the only indexing path. PDF extraction retains figure
-and table captions by default and exports `parents.jsonl` and `children.jsonl`
-alongside diagnostic Markdown and layout reports. Install the `ingestion`
-dependency group for the pinned BGE tokenizer.
-
-```bash
-uv run --group ingestion python src/rag/book_preprocessor.py ../sources/rag/shoulder-2.pdf -o /tmp/orthosight-ragv2 --no-ocr
+uv sync --group ingestion
+uv run --group ingestion python src/rag/book_preprocessor.py ../sources/rag/shoulder-2.pdf -o /tmp/orthosight-ragv2
 PYTHONPATH=src uv run --group ingestion python -m rag.embedding_generator /tmp/orthosight-ragv2 --collection ragv2 --version v2
 ```
 
-The indexer uses `QDRANT_URL`, `QDRANT_API_KEY`, `SUPABASE_URL`, and
-`SUPABASE_PRIVATE_KEY`. Apply the parent-store migration before ingestion.
-Parents are verified in Supabase before child vectors are written to Qdrant.
-Every child requires nonblank source IDs, valid pages, a matching parent, and an
-embedding input of at most 512 tokens. Stored payloads and counts are verified.
+Docling downloads local layout, table and OCR models on first use. Native PDF text is parsed with OCR for affected regions and pages. If a detectable defect remains, recovery retries only its source page and requires a unique position and readable-context match. A book with unresolved defects fails before manifests are published. Source PDFs are never modified.
 
-Named collections preserve other books and support retrying the same build.
-A different build of an already indexed book fails rather than silently mixing
-revisions. The retired section-only indexer and `--parent-child` switch are removed.
-Retrieval defaults to `ragv2`; agentic retrieval also discovers distinct alias
-targets. `RAG_COLLECTIONS` can explicitly override those targets. Restart running
-backend processes after changing the serving default.
+Each output directory contains `parents.jsonl`, `children.jsonl`, `clean.md`, and `report.json`. Children retain Docling's source page ranges, including ranges spanning multiple pages. The indexer validates source references, page ranges, parent-child spans and embedding limits before connecting to external services. It uses `QDRANT_URL`, `QDRANT_API_KEY`, `SUPABASE_URL`, `SUPABASE_PRIVATE_KEY`, `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_WORKER_AI_TOKEN`. Apply the parent-store migration before indexing.
 
-`clean.md` is a review export, not an ingestion input. Markdown ingestion needs
-an explicit source-block and page mapping to preserve provenance.
+A changed build of an already indexed book cannot be mixed into the same collection. Choose a new collection when reindexing a book after changing the parser or source. Preprocessing itself makes no hosted indexing calls.
 
-Final plan generation uses the full text of retrieved Supabase parents, with
-parent IDs and source pages, rather than the matched child excerpts. Parents
-are deduplicated across searches. Surgical headings and surgical opening
+Final plan generation uses retrieved Supabase parents with parent IDs and source pages. For phase-filtered passages containing phase markers, it exposes only validated child spans associated with permitted phases. Parents are deduplicated across searches. Surgical headings and surgical opening
 paragraphs remain excluded; a later discussion of surgery does not discard an
 otherwise conservative treatment section. The model is instructed to exclude
 postoperative protocols from home plans. Context budgeting admits whole parents
@@ -60,8 +27,7 @@ Run `uv run pytest tests/test_parent_context_generation.py tests/test_rag.py -q`
 to verify full-parent delivery, deduplication, source metadata, and surgical exclusions.
 
 
-ragv2 protocol handling splits parent passages at Phase I–VI labels, preserving
-source blocks and page ranges across continued protocol titles. For
+Protocol handling retains full parent passages and assigns phase labels to child spans. For
 `controlled_motion`, search prefers Phases II–IVa and excludes IVb–VI from final
 context. Retrieval has a 21-second budget; final generation starts a separate
 40-second budget after context selection.
@@ -72,11 +38,6 @@ multiset word overlap against the cited parent. Invalid citations remove only
 the affected item; a ready plan still requires valid exercises and precautions.
 Literal `None` and `N/A` instruction strings become empty strings. The generation
 prompt prioritizes supported bodyweight exercises for no-equipment preferences.
-
-The `shoulder-2` profile repairs private-use ligatures by embedded font subset.
-Extraction automatically loads these glyph mappings for that filename. Ingestion
-rejects parent manifests containing unresolved U+E000–U+E0FF characters.
-Run `uv run pytest tests/test_rag_v2_fixes.py -q` for these regressions.
 
 
 Cloudflare documents a 256,000-token context window for Gemma 4 26B A4B.

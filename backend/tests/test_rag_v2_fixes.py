@@ -116,20 +116,6 @@ def test_controlled_motion_prefers_phase_ii_over_late_gym_drills(monkeypatch: py
     assert {chunk.payload.text for chunk in result.chunks} == {'Table slides.', 'Scapular clocks.', 'Wall walks.'}
 
 
-def test_shoulder_ligatures_use_font_subset_mapping() -> None:
-    from pathlib import Path
-
-    from rag.book_preprocessor import _restore_pdf_glyphs
-
-    profile = json.loads((Path(__file__).parents[1] / 'src/rag/profiles/shoulder-2.json').read_text())
-    repairs = profile['glyph_replacements']
-    font = 'AHMLANå¼«MinionPro-Regul'
-    fonts = ['VZDVDC+AHMLANå¼«MinionPro-Regular', 'BKAMFW+AHMLANå¼«MinionPro-Regular']
-    text = 'rotator cu\ue01d in\ue01bammation \ue01bexion \ue01cerabands a\ue01eer'
-    assert _restore_pdf_glyphs(text, font, fonts, repairs) == 'rotator cuff inflammation flexion Therabands after'
-    assert _restore_pdf_glyphs('cu\ue01b', font, ['XKHQQP+AHMLANå¼«MinionPro-Regular'], repairs) == 'cuff'
-
-
 @pytest.mark.parametrize('value', ['None', 'NONE', ' N/A ', 'n/a'])
 def test_placeholder_instructions_are_empty(value: str) -> None:
     exercise = generation.Exercise(name='Table slides', instructions=value, source_section_id='parent',

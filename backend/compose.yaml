@@ -16,6 +16,11 @@ services:
       QDRANT_URL: http://qdrant:6333
       HF_HOME: /models
       RAG_COLLECTION_VERSION: ${RAG_COLLECTION_VERSION:-v1}
+      RAG_COLLECTION: ${RAG_COLLECTION:-ragv2}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_PRIVATE_KEY: ${SUPABASE_PRIVATE_KEY:-}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      CLOUDFLARE_WORKER_AI_TOKEN: ${CLOUDFLARE_WORKER_AI_TOKEN:-}
     volumes:
       - ${RAG_BOOKS_DIR:-./src/rag/test_books}:/app/books:ro
       - processed_data:/app/processed

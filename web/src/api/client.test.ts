@@ -23,7 +23,7 @@ test("rejects server errors and invalid responses", async () => {
   await expect(decision({})).rejects.toThrow();
 });
 test("posts full diagnosis and history to exercise endpoint", async () => {
-  const response = { condition_id: "shoulder", status: "ready", exercises: [] };
+  const response = { condition_id: "shoulder", status: "ready", phases: [] };
   const fetchMock = vi
     .spyOn(globalThis, "fetch")
     .mockResolvedValue({ ok: true, json: async () => response } as Response);

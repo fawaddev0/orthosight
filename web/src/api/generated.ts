@@ -239,26 +239,12 @@ export interface components {
             } | null;
             handoff?: components["schemas"]["Handoff"] | null;
         };
-        /** Exercise */
-        Exercise: {
+        /** ExercisePhase */
+        ExercisePhase: {
             /** Name */
             name: string;
-            /** Sets */
-            sets?: number | null;
-            /** Reps */
-            reps?: number | null;
-            /** Instructions */
-            instructions: string;
-            /** Source Section Id */
-            source_section_id: string;
-            /** Source Book */
-            source_book: string;
-            /** Source Page Start */
-            source_page_start: number;
-            /** Source Page End */
-            source_page_end: number;
-            /** Evidence Quote */
-            evidence_quote: string;
+            /** Exercises */
+            exercises: components["schemas"]["PhasedExercise"][];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -341,8 +327,25 @@ export interface components {
             /** Nextnodeid */
             nextNodeId: string;
         };
-        /** PlanResponse */
-        PlanResponse: {
+        /** PhasedExercise */
+        PhasedExercise: {
+            /** Name */
+            name: string;
+            /** Sets */
+            sets?: number | null;
+            /** Reps */
+            reps?: string | null;
+            /** Dosage */
+            dosage?: string | null;
+            /** Precautions */
+            precautions?: string[];
+            /** Source Section Id */
+            source_section_id: string;
+            /** Evidence Quote */
+            evidence_quote: string;
+        };
+        /** PhasedPlan */
+        PhasedPlan: {
             /** Condition Id */
             condition_id: string;
             /**
@@ -350,25 +353,8 @@ export interface components {
              * @enum {string}
              */
             status: "ready" | "insufficient_evidence";
-            /** Exercises */
-            exercises: components["schemas"]["Exercise"][];
-            /** Precautions */
-            precautions?: components["schemas"]["Precaution"][];
-        };
-        /** Precaution */
-        Precaution: {
-            /** Text */
-            text: string;
-            /** Source Section Id */
-            source_section_id: string;
-            /** Source Book */
-            source_book: string;
-            /** Source Page Start */
-            source_page_start: number;
-            /** Source Page End */
-            source_page_end: number;
-            /** Evidence Quote */
-            evidence_quote: string;
+            /** Phases */
+            phases: components["schemas"]["ExercisePhase"][];
         };
         /** ProfileField */
         ProfileField: {
@@ -662,7 +648,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PlanResponse"];
+                    "application/json": components["schemas"]["PhasedPlan"];
                 };
             };
             /** @description Validation Error */

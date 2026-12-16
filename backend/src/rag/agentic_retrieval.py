@@ -20,7 +20,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 from rag import cloudflare_ai
 from rag.embedding_generator import ACTIVE_COLLECTION, BGE_QUERY_PREFIX, VECTOR_SIZE
 from rag.parent_store import ParentRow, SupabaseParentStore
-from rag.protocol_phases import phase_priority
+from rag.protocol_phases import PHASE_NUMBER, phase_priority
 
 logger = logging.getLogger(__name__)
 Intent = Literal["workouts", "precautions", "adjustments"]
@@ -76,6 +76,8 @@ class ChunkPayload(BaseModel):
     page_end: int = Field(ge=1)
     parent_id: str = ""
     build_id: str = ""
+    span_start: int | None = Field(default=None, ge=0)
+    span_end: int | None = Field(default=None, ge=0)
 
 
 @dataclass(frozen=True)
@@ -86,8 +88,9 @@ class Search:
     rehab_phase: str | None = None
 
     def query(self, condition: str) -> str:
-        phases = " Phase II Phase III Phase IVa" if self.rehab_phase == "controlled_motion" else ""
-        return f"{condition} {self.terms}{phases}"
+        if self.terms.casefold().startswith(condition.casefold()):
+            return self.terms
+        return f"{condition} {self.terms}"
 
 
 @dataclass(frozen=True)
@@ -122,7 +125,8 @@ class ContextChunk(BaseModel):
     page_end: int = 0
 
 
-def hydrate_parents(links: Sequence[tuple[str, str]], parents: Sequence[ParentRow]) -> list[ContextChunk]:
+def hydrate_parents(links: Sequence[tuple[str, str]], parents: Sequence[ParentRow],
+                    chunks: Sequence[Chunk] = (), rehab_phase: str | None = None) -> list[ContextChunk]:
     by_id = {parent.id: parent for parent in parents}
     result: list[ContextChunk] = []
     seen: set[str] = set()
@@ -136,10 +140,37 @@ def hydrate_parents(links: Sequence[tuple[str, str]], parents: Sequence[ParentRo
         # A treatment section can compare conservative care with surgery later.
         # Classify its heading and opening paragraph, retaining the full passage.
         if (POSTOPERATIVE_CONTENT.search(" ".join(parent.heading_path))
-                or POSTOPERATIVE_CONTENT.search(parent.text.split("\n\n", 1)[0])):
+                or POSTOPERATIVE_CONTENT.search(parent.text.split("\n", 1)[0])):
+            continue
+        text = parent.text
+        if rehab_phase and PHASE_NUMBER.search(" ".join(parent.heading_path) + " " + parent.text):
+            matching = [chunk.payload for chunk in chunks if chunk.payload.parent_id == identifier]
+            excerpts: list[ChunkPayload] = []
+            for payload in matching:
+                if (payload.span_start is None or payload.span_end is None
+                        or payload.span_end > len(parent.text)
+                        or parent.text[payload.span_start:payload.span_end] != payload.text):
+                    continue
+                labels = [heading for heading in payload.heading_path if PHASE_NUMBER.search(heading)]
+                if not labels or phase_priority(labels, rehab_phase) != 0:
+                    continue
+                if any(phase_priority([match.group()], rehab_phase) != 0 for match in PHASE_NUMBER.finditer(payload.text)):
+                    continue
+                excerpts.append(payload)
+            if not excerpts:
+                continue
+            seen_spans: set[tuple[int | None, int | None]] = set()
+            for excerpt in excerpts:
+                span = (excerpt.span_start, excerpt.span_end)
+                if span in seen_spans:
+                    continue
+                seen_spans.add(span)
+                result.append(ContextChunk(section_id=f"{parent.id}:{excerpt.span_start}:{excerpt.span_end}",
+                                           book=parent.book, heading_path=parent.heading_path, text=excerpt.text, page_start=excerpt.page_start,
+                                           page_end=excerpt.page_end, matches=[]))
             continue
         result.append(ContextChunk(section_id=parent.id, book=parent.book, heading_path=parent.heading_path,
-                                   text=parent.text, page_start=parent.page_start, page_end=parent.page_end, matches=[]))
+                                   text=text, page_start=parent.page_start, page_end=parent.page_end, matches=[]))
     return result
 
 
@@ -219,6 +250,10 @@ def _search(condition: str, search: Search, collections: tuple[str, ...], deadli
         raise RuntimeError("Workers AI returned a non-finite or zero query embedding")
     vector = [value / norm for value in vectors[0]]
 
+    from rag.response_generator import CONDITION_FAMILIES
+
+    family = next((evidence for diagnosis, evidence in CONDITION_FAMILIES
+                   if re.search(diagnosis, condition, re.IGNORECASE)), re.escape(condition))
     candidates: dict[tuple[str, int, int, str], Chunk] = {}
     succeeded: list[str] = []
     client = _qdrant()
@@ -244,20 +279,21 @@ def _search(condition: str, search: Search, collections: tuple[str, ...], deadli
                 if (not payload.text.strip() or payload.page_end < payload.page_start
                         or any(POSTOPERATIVE_HEADING.search(heading) for heading in payload.heading_path)):
                     continue
+                if not re.search(family, " ".join(payload.heading_path) + " " + payload.text,
+                                 re.IGNORECASE | re.DOTALL):
+                    continue
                 chunk = Chunk(str(point.id), payload)
                 candidates.setdefault(chunk.key, chunk)
     finally:
         client.close()
 
     chunks = list(candidates.values())
-    contexts = [chunk.payload.text for chunk in chunks]
+    contexts = [" > ".join(chunk.payload.heading_path) + "\n" + chunk.payload.text for chunk in chunks]
     scores = cloudflare_ai.rerank(query, contexts, deadline=deadline)
-    ranked = sorted(zip(chunks, scores, strict=True), key=lambda item: (
-        phase_priority(item[0].payload.heading_path, search.rehab_phase), -item[1]))
+    ranked = sorted(zip(chunks, scores, strict=True), key=lambda item: -item[1])
     distinct: dict[str, Chunk] = {}
     for chunk, _ in ranked:
-        if phase_priority(chunk.payload.heading_path, search.rehab_phase) < 2:
-            distinct.setdefault(chunk.payload.parent_id or chunk.point_id, chunk)
+        distinct.setdefault(chunk.payload.parent_id or chunk.point_id, chunk)
         if len(distinct) == TOP_CHUNKS:
             break
     selected = tuple(distinct.values())
@@ -345,7 +381,7 @@ def retrieve_context(
     clinical: dict[str, object] = {"condition": condition, "rehab_phase": rehab_phase, "limitations": limitations}
     collections = _collections()
     _event("rag_retrieval_collections", collections=collections)
-    searches = [replace(search, rehab_phase=rehab_phase) for search in _initial(clinical, deadline)]
+    searches = [Search(1, "workouts", "rehabilitation protocol")]
     results: list[SearchResult] = []
     executor = ThreadPoolExecutor(max_workers=len(INTENTS))
 
@@ -363,7 +399,7 @@ def retrieve_context(
                 if not links:
                     continue
                 parent_rows = SupabaseParentStore().fetch(list(dict.fromkeys(identifier for identifier, _ in links)))
-                parents = hydrate_parents(links, parent_rows)
+                parents = hydrate_parents(links, parent_rows, result.chunks, None)
                 _event("rag_parents_hydrated", search=result.search.number, requested=len(parent_rows),
                        retained=len(parents), parent_ids=[parent.section_id for parent in parents],
                        text_bytes=sum(len(parent.text.encode()) for parent in parents))
@@ -379,7 +415,7 @@ def retrieve_context(
 
     try:
         run(searches)
-        for _ in range(MAX_FOLLOW_UPS):
+        for _ in range(0 if len(searches) == 1 else MAX_FOLLOW_UPS):
             follow_up = _next_search(clinical, searches, results, deadline)
             if follow_up is None:
                 break

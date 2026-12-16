@@ -42,7 +42,7 @@ def test_full_parent_text_reaches_final_llm(monkeypatch: pytest.MonkeyPatch, con
         assert payload['chunks'][0]['section_id'] == parent.id
         assert payload['chunks'][0]['page_start'] == 10
         assert len(payload['chunks']) == 1
-        assert len(payload['chunks'][0]['matches']) == 3
+        assert len(payload['chunks'][0]['matches']) == 1
         calls.append(payload)
         return json.dumps({'exercises': [{'name': 'Pendulum exercise', 'sets': None, 'reps': None,
             'instructions': 'Move the arm gently.', 'source_section_id': 'parent',

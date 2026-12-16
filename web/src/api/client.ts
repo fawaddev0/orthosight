@@ -35,7 +35,7 @@ async function post(
     signal?.addEventListener("abort", cancel, {
       once: true,
     });
-  const timer = setTimeout(cancel, 35000);
+  const timer = setTimeout(cancel, path === "/exercise-plan" ? 120000 : 35000);
   try {
     const response = await fetch(`${apiBase}${path}`, {
       method: "POST",

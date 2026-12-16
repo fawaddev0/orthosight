@@ -7,14 +7,18 @@ dependencies = [
     "uvicorn>=0.34,<1",
     "pydantic>=2,<3",
     "python-dotenv>=1,<2",
-    "pymupdf>=1.28.2,<2",
     "qdrant-client>=1.20.0",
     "tokenizers==0.23.3",
 ]
 
 [dependency-groups]
-ingestion = []
+ingestion = [
+    "langchain-docling[local]==3.0.0",
+    "torch>=2.2.2,<3",
+    "torchvision<1",
+]
 dev = [
+    "pymupdf>=1.28.2,<2",
     "mypy>=1.18,<3",
     "pytest>=8,<10",
     "ruff>=0.14,<1",
@@ -22,6 +26,15 @@ dev = [
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

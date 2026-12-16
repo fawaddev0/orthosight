@@ -47,16 +47,38 @@ def read_manifests(path: Path) -> tuple[list[Parent], list[Child]]:
     by_id = {p.id: p for p in parents}
     for child in children:
         parent = by_id.get(child.parent_id)
-        if (parent is None or child.book != parent.book or child.heading_path != parent.heading_path
+        if (parent is None or child.book != parent.book
                 or not child.source_ids or any(not source.strip() for source in child.source_ids)
                 or child.page_start > child.page_end
                 or child.page_start < parent.page_start or child.page_end > parent.page_end
-                or count_tokens(child.embedding_text) > 512):
+                or count_tokens(child.embedding_text) > (150 if child.span_start is not None else 512)):
             raise ValueError(f'Invalid child {child.id}')
+        if child.span_start is None or child.span_end is None:
+            if child.span_start is not None or child.span_end is not None or child.heading_path != parent.heading_path:
+                raise ValueError(f'Invalid legacy child {child.id}')
+        elif (child.heading_path[:len(parent.heading_path)] != parent.heading_path
+              or child.span_end <= child.span_start or child.span_end > len(parent.text)
+              or parent.text[child.span_start:child.span_end] != child.text):
+            raise ValueError(f'Invalid source span for child {child.id}')
     for parent in parents:
-        pieces = [child.text for child in children if child.parent_id == parent.id]
-        if ''.join(''.join(pieces).split()) != ''.join(parent.text.split()):
-            raise ValueError(f'Children do not reconstruct parent {parent.id}')
+        parent_children = [child for child in children if child.parent_id == parent.id]
+        pieces = [child.text for child in parent_children]
+        if all(child.span_start is None for child in parent_children):
+            if ''.join(''.join(pieces).split()) != ''.join(parent.text.split()):
+                raise ValueError(f'Children do not reconstruct parent {parent.id}')
+        else:
+            headings = {heading for child in parent_children
+                        for heading in child.heading_path[len(parent.heading_path):]}
+            position = 0
+            for child in parent_children:
+                if child.span_start is None or child.span_end is None or child.span_start < position:
+                    raise ValueError(f'Children do not reconstruct parent {parent.id}')
+                gap = parent.text[position:child.span_start]
+                if any(line.strip() and line.strip() not in headings for line in gap.splitlines()):
+                    raise ValueError(f'Children do not reconstruct parent {parent.id}')
+                position = child.span_end
+            if parent.text[position:].strip():
+                raise ValueError(f'Children do not reconstruct parent {parent.id}')
     return parents, children
 
 
@@ -67,9 +89,6 @@ def stage(path: Path, version: str, *, collection: str | None = None, parent_sto
     if collection is not None and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", collection) is None:
         raise ValueError("Invalid collection name")
     parents, children = read_manifests(path)
-    children = [child for child in children if len(child.text.split()) > 1]
-    if not children:
-        raise ValueError('No searchable child records')
     manifest = {'schema': 2, 'tokenizer': TOKENIZER_REVISION,
                 'parents': [p.model_dump() for p in parents],
                 'children': [c.model_dump() for c in children]}
@@ -83,9 +102,6 @@ def stage(path: Path, version: str, *, collection: str | None = None, parent_sto
     payloads = {str(uuid.uuid5(uuid.NAMESPACE_URL, f'{build}:{c.id}')):
                 {**c.model_dump(exclude={'id', 'parent_id'}), 'parent_id': parent_ids[c.parent_id],
                  'build_id': build, 'child_id': c.id} for c in children}
-    if parent_store is None:
-        parent_store = SupabaseParentStore()
-    parent_store.ensure(rows)
     if client is None:
         client = QdrantClient(url=os.environ['QDRANT_URL'], api_key=os.environ.get('QDRANT_API_KEY'))
     if model is None:
@@ -110,6 +126,9 @@ def stage(path: Path, version: str, *, collection: str | None = None, parent_sto
                or payload.get('book') in {parent.book for parent in parents}))
            for pid, payload in existing.items()):
         raise ValueError(f'Conflicting staged collection {name}')
+    if parent_store is None:
+        parent_store = SupabaseParentStore()
+    parent_store.ensure(rows)
     pending = [(pid, child) for pid, child in zip(payloads, children, strict=True) if pid not in existing]
     for start in range(0, len(pending), 16):
         batch = pending[start:start + 16]

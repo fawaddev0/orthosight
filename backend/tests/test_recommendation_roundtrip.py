@@ -11,7 +11,8 @@ from pydantic import ValidationError
 
 from api import main
 from decision_tree.models import DiagnosisNode
-from rag.response_generator import AnswerRequest, PlanResponse
+from rag.response_generator import AnswerRequest
+from rag.phased_plan import PhasedPlan
 
 
 @pytest.mark.parametrize("node_id", ["4810", "4820"])
@@ -23,15 +24,15 @@ def test_diagnosis_http_roundtrip_into_exercise_plan(
 ) -> None:
     observed: list[DiagnosisNode] = []
 
-    def generate(request: AnswerRequest) -> PlanResponse:
+    def generate(request: AnswerRequest) -> PhasedPlan:
         observed.append(request.diagnosis)
-        return PlanResponse(condition_id=request.diagnosis.id, status="insufficient_evidence", exercises=[])
+        return PhasedPlan(condition_id=request.diagnosis.id, status="insufficient_evidence", phases=[])
 
     async def inline(target: object, *args: object, **kwargs: object) -> object:
         # Avoid the Python 3.15 TestClient/threadpool hang, as in other API tests.
         return cast(Callable[..., object], target)(*args, **kwargs)
 
-    monkeypatch.setattr(main, "generate_plan", generate)
+    monkeypatch.setattr(main, "generate_phased_plan", generate)
     monkeypatch.setattr(fastapi.routing, "run_in_threadpool", inline)
 
     async def check() -> None:

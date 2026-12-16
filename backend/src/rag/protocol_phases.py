@@ -6,7 +6,7 @@ from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
-PHASE_LABEL = re.compile(r'^\s*(?:[•*-]\s*)?Phase\s+(?:VI|IV|V|III|II|I|[1-6])[ab]?(?:\s*:.*)?\s*$', re.IGNORECASE)
+PHASE_LABEL = re.compile(r'^\s*(?:[•*-]\s*)?Phase\s+(?:VI|IV|V|III|II|I|[1-6])[ab]?(?:\s*[:—–-]\s*.*)?\s*$', re.IGNORECASE)
 PHASE_NUMBER = re.compile(r'\bphase\s+(VI|IV|V|III|II|I|[1-6])([ab]?)(?=\W|$)', re.IGNORECASE)
 CONTINUED = re.compile(r'\s*[—–-]\s*cont[’\']?d\s*$', re.IGNORECASE)
 PREFERRED_PHASES: dict[str, set[str]] = {

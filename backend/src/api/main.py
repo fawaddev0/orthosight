@@ -18,7 +18,13 @@ from decision_tree import (
     NodeNotFoundError,
     evaluate_step,
 )
-from rag.response_generator import AnswerRequest, PlanResponse, generate_plan
+from rag.phased_plan import (
+    ExercisePhase,
+    PhasedExercise,
+    PhasedPlan,
+    generate_phased_plan,
+)
+from rag.response_generator import AnswerRequest, PlanResponse
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 logger = logging.getLogger(__name__)
@@ -150,11 +156,25 @@ def get_decision_tree(request: DecisionTreeRequest) -> DecisionTreeResponse:
     )
 
 
-@app.post("/api/exercise-plan", response_model=PlanResponse)
-def get_exercise_plan(request: AnswerRequest) -> PlanResponse:
+@app.post("/api/exercise-plan", response_model=PhasedPlan)
+def get_exercise_plan(request: AnswerRequest) -> PhasedPlan:
     """Return evidence-backed exercises for the supplied diagnosis."""
     try:
-        return add_slap_exercise(request, generate_plan(request))
+        plan = generate_phased_plan(request)
+        manual = add_slap_exercise(request, PlanResponse(condition_id=request.diagnosis.id,
+                                                          status="insufficient_evidence", exercises=[]))
+        if manual.exercises and not any(
+            item.name.casefold().strip() == "crossover arm stretch"
+            for phase in plan.phases for item in phase.exercises
+        ):
+            item = manual.exercises[0]
+            exercise = PhasedExercise(name=item.name, sets=item.sets, reps=None, dosage=None,
+                                      precautions=[], source_section_id=item.source_section_id,
+                                      evidence_quote=item.evidence_quote)
+            plan = plan.model_copy(update={"status": "ready", "phases": [
+                *plan.phases, ExercisePhase(name="Unassigned", exercises=[exercise])
+            ]})
+        return plan
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:

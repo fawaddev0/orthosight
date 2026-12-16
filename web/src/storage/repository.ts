@@ -183,6 +183,9 @@ export function parseSnapshot(value: unknown): Snapshot {
     )
       throw new Error("Saved questionnaire is incompatible.");
   }
+  if (object(value.plan) && Array.isArray(value.plan.exercises) && !Array.isArray(value.plan.phases)) {
+    value.plan = null;
+  }
   if (value.plan !== null) parsePlan(value.plan);
   return value as unknown as Snapshot;
 }
