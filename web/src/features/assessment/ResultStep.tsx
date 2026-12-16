@@ -59,7 +59,7 @@ export function ResultStep({
       {actions(
         node.handoff
           ? button(
-              "Continue Assessment",
+              "Continue",
               () => submit({}),
               false,
               false,

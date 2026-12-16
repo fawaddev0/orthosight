@@ -635,3 +635,7 @@
 .toast--error { background: var(--signature-coral); border-color: var(--signature-coral); color: white; }
 .toast--info { background: var(--surface-soft); border-color: var(--info); color: var(--ink); }
 .toast--warning { background: var(--signature-cream); border-color: var(--ink-muted); color: var(--ink); }
+/* Center short assessment steps while allowing longer forms to scroll. */
+#root:has(.assessment) { display: flex; flex-direction: column; min-height: 100dvh; }
+.assessment { display: flex; flex: 1; min-height: 0; }
+.assessment-content { justify-content: center; }

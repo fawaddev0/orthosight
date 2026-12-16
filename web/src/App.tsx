@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 import { useAssessment } from "./features/assessment/useAssessment";
@@ -159,7 +159,8 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
           });
         if (role === "button" && node && "options" in node && node.options?.some((option) => option.label === label) && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
           outgoingMotion.current?.kill();
-          outgoingMotion.current = gsap.to(motionRoot.current?.querySelectorAll(".motion-option") ?? [], { opacity: 0, duration: 0.15, onComplete: () => { if (!assessment.busy) gsap.set(motionRoot.current?.querySelectorAll(".motion-option") ?? [], { clearProps: "opacity" }); } });
+          const outgoing = motionRoot.current?.querySelectorAll(".motion-option") ?? [];
+          outgoingMotion.current = gsap.to(outgoing, { opacity: 0, duration: 0.15, onComplete: () => gsap.set(outgoing, { clearProps: "opacity" }) });
         }
         onClick();
       }}
@@ -169,7 +170,9 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
   );
   const motionRoot = useRef<HTMLDivElement>(null);
   const nodeId = node?.id;
-  useEffect(() => {
+  useLayoutEffect(() => {
+    outgoingMotion.current?.kill();
+    outgoingMotion.current = null;
     if (!nodeId || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const context = gsap.context(() => {
       gsap.fromTo(".motion-option", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.42, stagger: 0.06, clearProps: "opacity,transform" });
