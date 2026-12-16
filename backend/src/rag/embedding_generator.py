@@ -15,7 +15,7 @@ from rag.cloudflare_ai import EMBEDDING_MODEL, create_embeddings
 EMBED_MODEL = EMBEDDING_MODEL
 VECTOR_SIZE = 384
 BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
-ACTIVE_COLLECTION = "ragv2"
+ACTIVE_COLLECTION = "ragv4"
 
 
 class EmbeddingModel(Protocol):

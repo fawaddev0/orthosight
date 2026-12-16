@@ -483,13 +483,9 @@ def _agentic_plan(request: AnswerRequest, condition: str) -> PlanResponse:
     chunks = agentic_retrieval.retrieve_context(
         normalized_condition, search_phase, limitations, deadline=retrieval_deadline,
     )
-    family = next((evidence for diagnosis, evidence in CONDITION_FAMILIES
-                   if re.search(diagnosis, condition, re.IGNORECASE)), None)
-    if not bypass_elbow:
-        if family is None:
-            return empty
-        chunks = [chunk for chunk in chunks if re.search(family, " ".join(chunk.heading_path) + " " + chunk.text,
-                                                         re.IGNORECASE | re.DOTALL)]
+    if not bypass_elbow and not any(re.search(diagnosis, condition, re.IGNORECASE)
+                                    for diagnosis, _ in CONDITION_FAMILIES):
+        return empty
     original = json.dumps(request.model_dump(by_alias=True), ensure_ascii=False, separators=(",", ":"))
     prefix = original[:-1] + ',"chunks":'
     system = AGENTIC_SYSTEM_PROMPT

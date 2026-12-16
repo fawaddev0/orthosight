@@ -6,6 +6,36 @@ from rag.phased_plan import generate_phased_plan
 from rag.response_generator import AnswerRequest, QuestionnaireResponse
 
 
+def test_instability_retrieval_uses_recorded_direction(monkeypatch):
+    observed = []
+    monkeypatch.setattr(agentic_retrieval, "retrieve_context", lambda condition, *args, **kwargs: observed.append(condition) or [])
+    diagnosis = DiagnosisNode(id="4870", type="diagnosis", title="Stability plan",
+        clinicalName="Conservative Home Program - Shoulder Instability", primaryDiagnosis="Stability",
+        differentials=(), confidenceScore=90)
+    for answer in ["Slips forward reaching overhead and back", "Back aches, clunks, or feels unsteady"]:
+        generate_phased_plan(AnswerRequest(diagnosis=diagnosis, patient_history="Synthetic",
+            questionnaire=[QuestionnaireResponse(question_id="3520", question="Shoulder feeling?", answer=answer)]))
+    assert observed == ["Anterior shoulder instability", "Posterior shoulder instability"]
+
+
+def test_retrieval_uses_only_ragv4_even_with_old_configuration(monkeypatch):
+    monkeypatch.setenv("RAG_COLLECTIONS", "ragv2,ragv3")
+    assert agentic_retrieval._collections() == ("ragv4",)
+
+
+def test_referral_result_never_generates_exercises(monkeypatch):
+    def unexpected(*args, **kwargs):
+        raise AssertionError("Referral must not search for a home program")
+    monkeypatch.setattr(agentic_retrieval, "retrieve_context", unexpected)
+    request = AnswerRequest(
+        diagnosis=DiagnosisNode(id="4910", type="diagnosis", title="Significant tendon tear",
+                                clinicalName="Specialist Referral - Suspected Full-Thickness Rotator Cuff Tear",
+                                primaryDiagnosis="Specialist evaluation", differentials=(), confidenceScore=90),
+        patient_history="Synthetic", questionnaire=[QuestionnaireResponse(
+            question_id="q", question="History?", answer="None")])
+    assert generate_phased_plan(request).exercises == []
+
+
 def test_plan_returns_requested_lists(monkeypatch):
     source = agentic_retrieval.ContextChunk(
         section_id="parent", book="book", heading_path=["Phase I"], page_start=1, page_end=1,

@@ -1,5 +1,8 @@
 # OrthoSight backend
 
+Exercise-plan retrieval searches the `ragv4` Qdrant collection only. Older
+`RAG_COLLECTIONS` settings do not change the serving collection.
+
 This project uses Python 3.15.2 and [uv](https://docs.astral.sh/uv/getting-started/installation/). Install the ingestion group to preprocess local PDF books with Docling:
 
 ```bash

@@ -33,7 +33,6 @@ INTENT_TERMS: dict[Intent, str] = {
 TOP_CHUNKS = 5
 CANDIDATES_PER_COLLECTION = 48
 MAX_FOLLOW_UPS = 2
-COLLECTION_NAME = re.compile(r"[\w.-]{1,255}", re.ASCII)
 SEARCH_TERMS = re.compile(r"[\w'’ ().,+/–-]{1,160}")
 
 QUERY_SYSTEM = (
@@ -182,29 +181,7 @@ def _qdrant() -> QdrantClient:
 
 
 def _collections() -> tuple[str, ...]:
-    configured = os.environ.get("RAG_COLLECTIONS")
-    if configured is not None:
-        names = tuple(dict.fromkeys(name.strip() for name in configured.split(",")))
-        if not all(COLLECTION_NAME.fullmatch(name) for name in names):
-            raise RuntimeError("RAG_COLLECTIONS must contain comma-separated Qdrant names")
-        return names
-
-    client = _qdrant()
-    try:
-        aliases = client.get_aliases().aliases
-    except (ResponseHandlingException, UnexpectedResponse):
-        logger.warning("Qdrant alias discovery failed; using the serving collection")
-        return (ACTIVE_COLLECTION,)
-    finally:
-        client.close()
-    targets = {next((alias.collection_name for alias in aliases if alias.alias_name == ACTIVE_COLLECTION),
-                    ACTIVE_COLLECTION)}
-    names_with_aliases = [ACTIVE_COLLECTION]
-    for alias in sorted(aliases, key=lambda entry: entry.alias_name):
-        if alias.collection_name not in targets:
-            targets.add(alias.collection_name)
-            names_with_aliases.append(alias.alias_name)
-    return tuple(names_with_aliases)
+    return (ACTIVE_COLLECTION,)
 
 
 def _terms_key(terms: str) -> str:
@@ -243,10 +220,6 @@ def _search(condition: str, search: Search, collections: tuple[str, ...], deadli
         raise RuntimeError("Workers AI returned a non-finite or zero query embedding")
     vector = [value / norm for value in vectors[0]]
 
-    from rag.response_generator import CONDITION_FAMILIES
-
-    family = next((evidence for diagnosis, evidence in CONDITION_FAMILIES
-                   if re.search(diagnosis, condition, re.IGNORECASE)), re.escape(condition))
     candidates: dict[tuple[str, int, int, str], Chunk] = {}
     succeeded: list[str] = []
     client = _qdrant()
@@ -270,9 +243,6 @@ def _search(condition: str, search: Search, collections: tuple[str, ...], deadli
                 except ValidationError:
                     continue
                 if not payload.text.strip() or payload.page_end < payload.page_start:
-                    continue
-                if not re.search(family, " ".join(payload.heading_path) + " " + payload.text,
-                                 re.IGNORECASE | re.DOTALL):
                     continue
                 chunk = Chunk(str(point.id), payload)
                 candidates.setdefault(chunk.key, chunk)

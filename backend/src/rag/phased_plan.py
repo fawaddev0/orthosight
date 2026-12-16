@@ -45,11 +45,25 @@ PROMPT = (
 
 
 def generate_phased_plan(request: AnswerRequest) -> PhasedPlan:
+    empty = PhasedPlan(exercises=[], precautions=[], instructions=[])
+    clinical_name = request.diagnosis.clinical_name
+    if clinical_name and not clinical_name.strip().casefold().startswith("conservative"):
+        return empty
     condition = _retrieval_condition(request.diagnosis)
+    if request.diagnosis.id == "4870":
+        directions = {
+            "Slips forward reaching overhead and back": "Anterior shoulder instability",
+            "Back aches, clunks, or feels unsteady": "Posterior shoulder instability",
+            "Loose in more than one direction": "Multidirectional shoulder instability",
+        }
+        matches = {directions[item.answer] for item in request.questionnaire
+                   if item.question_id == "3520" and item.answer in directions}
+        if len(matches) != 1:
+            return empty
+        condition = matches.pop()
     if not condition:
         raise ValueError("A diagnosed condition is required")
     chunks = agentic_retrieval.retrieve_context(condition, None, [], deadline=monotonic() + 21)
-    empty = PhasedPlan(exercises=[], precautions=[], instructions=[])
     if not chunks:
         return empty
     payload = json.dumps({"request": request.model_dump(by_alias=True),

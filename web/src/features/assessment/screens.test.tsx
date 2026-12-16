@@ -288,8 +288,8 @@ test("FABQ arm wording, endpoints and fallback only when ID absent", () => {
     }),
   ).toHaveLength(16);
 });
-test.each(["4810", "4820", "4910"])(
-  "only eligible terminal result %s offers recommendation action",
+test.each(["4810", "4820", "4830", "4840", "4850", "4860", "4870", "4910", "E4810", "W4810"])(
+  "terminal result %s offers recommendation action",
   (id) => {
     setup({
       id,

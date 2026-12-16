@@ -15,7 +15,7 @@ from rag.response_generator import AnswerRequest
 from rag.phased_plan import PhasedPlan
 
 
-@pytest.mark.parametrize("node_id", ["4810", "4820"])
+@pytest.mark.parametrize("node_id", ["4810", "4820", "4840", "4870", "E4810", "W4810"])
 @pytest.mark.parametrize("clinical_differentials", [None, ["Alternative diagnosis"]])
 def test_diagnosis_http_roundtrip_into_exercise_plan(
     monkeypatch: pytest.MonkeyPatch,
@@ -26,7 +26,7 @@ def test_diagnosis_http_roundtrip_into_exercise_plan(
 
     def generate(request: AnswerRequest) -> PhasedPlan:
         observed.append(request.diagnosis)
-        return PhasedPlan(condition_id=request.diagnosis.id, status="insufficient_evidence", phases=[])
+        return PhasedPlan(exercises=[], precautions=[], instructions=[])
 
     async def inline(target: object, *args: object, **kwargs: object) -> object:
         # Avoid the Python 3.15 TestClient/threadpool hang, as in other API tests.
@@ -48,7 +48,7 @@ def test_diagnosis_http_roundtrip_into_exercise_plan(
                 "questionnaire": [{"question_id": "q1", "question": "Pain?", "answer": "3"}],
             })
             assert response.status_code == 200, response.text
-            assert response.json()["condition_id"] == node_id
+            assert response.json() == {"exercises": [], "precautions": [], "instructions": []}
             assert len(observed) == 1
             assert observed[0].next_steps == tuple(diagnosis["nextSteps"])
             assert observed[0].clinical_differentials == (
