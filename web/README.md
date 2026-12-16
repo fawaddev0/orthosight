@@ -41,3 +41,11 @@ The workout skeleton uses a display-only cache in `src/features/exercises/core/s
 The crossover workout focuses on both shoulders and hips and the selected arm's elbow and wrist. The fixed guide is a positioning aid; the display-only skeleton uses those landmarks. The model still estimates the full pose. The large status distinguishes visible joints from an actively measured hold or rest.
 
 A hold requires 10 observed seconds. Every completed hold counts; its stability rating is recorded separately. During a brief uncertain position or missing required landmark, the timer pauses and retains compatible progress for up to 800 ms. A definite release must persist for 300 ms before an unfinished hold resets. Rest likewise requires 10 observed seconds with the arm released. When the person leaves the frame, rest progress pauses and resumes after they return in the released position. Camera gaps never add hold or rest time. Posture corrections require 2 seconds of continuous observations, and ordinary coaching notes remain visible for at least 3 seconds; completion, camera errors, and person discontinuities can interrupt them. Timing and geometry settings are in `src/features/exercises/core/tracking-policy.js`. Real-camera review and tuning remain necessary.
+
+### Accounts and saved exercises
+
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `web/.env.local` for the target Supabase project. Apply the saved-exercises migration and enable email/password authentication. Email confirmation may be required depending on project settings.
+
+For a demo build, provision a dedicated unprivileged account in the demo project and set `VITE_DEMO_EMAIL` and `VITE_DEMO_PASSWORD`. These values are public in the browser bundle. Anyone using the button shares that account and its saved workout playlist, so use synthetic data only. Signing out only ends the current browser session. Leave the demo variables unset to hide the button in other builds.
+
+Every successful save replaces that account's previous workout playlist. Database row-level security restricts each playlist to its owner. Browser assessment drafts are scoped to the account; legacy unowned drafts are not migrated.

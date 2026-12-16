@@ -1,3 +1,4 @@
+import { ToastQueue } from '../../components/ToastQueue'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FilesetResolver, PoseLandmarker } from '@mediapipe/tasks-vision'
 import { toPixelPoints } from './core/geometry.js'
@@ -164,6 +165,7 @@ export function WorkoutScreen({ onBack }) {
       </section>
       <div className="workout-controls">
         <section className="workout-panel workout-readout" aria-label="Workout guidance">
+          <h2>Coach’s note</h2>
           <div className="workout-readout-status">{status === 'active' ? statusLabel : snapshot.phase === 'COMPLETE' ? 'Complete' : 'Ready'}</div>
           {(snapshot.phase === 'HOLD' || snapshot.phase === 'REST') && <div className="workout-readout-timer" aria-label={`${snapshot.phase === 'REST' ? 'Rest' : 'Hold'} remaining`}>{snapshot.depth}</div>}
           <p className="workout-readout-cue" aria-live="polite" aria-atomic="true">{snapshot.cue}</p>
@@ -173,7 +175,7 @@ export function WorkoutScreen({ onBack }) {
           <label>Camera<select aria-label="Camera" value={cameraId} onChange={e => setCameraId(e.target.value)} disabled={status !== 'ready'}><option value="">Default camera</option>{cameraList.map(d => <option key={d.deviceId} value={d.deviceId}>{d.label || 'Camera'}</option>)}</select></label>
           <label>Moving arm<select aria-label="Moving arm" value={arm} disabled={status !== 'ready'} onChange={e => { reset(); setArm(e.target.value) }}><option value="left">Left arm</option><option value="right">Right arm</option></select></label>
           <p>Choose your own left or right arm, even in the mirrored preview. Changing arm starts a new set.</p>
-          {error && <p role="alert" className="workout-error">{error}</p>}
+          <div className="toast-stack"><ToastQueue variant="error" message={error || null} /></div>
           <div className="workout-actions">{status === 'active' ? <><button type="button" onClick={reset}>Reset</button><button type="button" onClick={finish}>Finish set</button></> : <button type="button" onClick={start} disabled={status === 'loading'}>{status === 'loading' ? 'Starting…' : 'Start session'}</button>}</div>
         </section>
         <section className="workout-panel"><div className="workout-row"><h2>Live session</h2><span>{snapshot.phase} · {time}</span></div>

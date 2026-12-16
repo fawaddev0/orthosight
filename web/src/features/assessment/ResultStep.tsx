@@ -8,6 +8,8 @@ export function ResultStep({
   error,
   loadPlan,
   playCrossoverVideo,
+  saveExercises,
+  savingExercises,
   submit,
   restart,
   button,
@@ -26,9 +28,9 @@ export function ResultStep({
       ))}
       {!node.handoff && (
         <div className="section">
-          {!plan &&
+          {!plan && !error &&
             button(
-              error ? "Retry recommendations" : "Find exercise recommendations",
+              "Find exercise recommendations",
               loadPlan,
               false,
               false,
@@ -53,6 +55,7 @@ export function ResultStep({
           )}
         </div>
       )}
+      {!node.handoff && !!plan?.exercises.length && saveExercises && button("Save exercises", saveExercises, false, savingExercises, "button", true)}
       {actions(
         node.handoff
           ? button(

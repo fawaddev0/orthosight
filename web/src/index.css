@@ -1,21 +1,22 @@
-@font-face {
-  font-family: NotoSans;
-  src: url("/assets/fonts/NotoSans-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
+@font-face { font-family: Inter; src: url("/assets/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url("/assets/fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Inter; src: url("/assets/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Inter; src: url("/assets/fonts/Inter-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --primary: #181d26; --primary-active: #0d1218; --ink: #181d26;
+  --ink-secondary: #333840; --ink-muted: #41454d; --ink-faint: #41454d;
+  --hairline: #ddd; --border-strong: #9297a0; --canvas: #fff; --canvas-soft: #fff;
+  --surface: #fff; --surface-soft: #f8fafc; --surface-strong: #e0e2e6;
+  --signature-cream: #f5e9d4; --signature-coral: #aa2d00; --signature-forest: #0a2e0e;
+  --signature-peach: #fcab79; --signature-mint: #a8d8c4; --signature-yellow: #f4d35e; --signature-mustard: #d9a441;
+  --link: #1b61c9; --link-active: #1a3866; --info: #254fad; --info-border: #458fff;
+  --success: #006400; --success-border: #39bf45;
+  --space-xxs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-xxl: 48px; --space-section: 96px;
+  --radius-xs: 2px; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 12px; --radius-full: 9999px;
+  --shadow-soft: 0 2px 8px rgba(27, 97, 201, .12);
 }
-@font-face {
-  font-family: NotoSans;
-  src: url("/assets/fonts/NotoSans-SemiBold.ttf") format("truetype");
-  font-weight: 500 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: PlayfairDisplay;
-  src: url("/assets/fonts/PlayfairDisplay-Variable.ttf") format("truetype");
-  font-weight: 400 900;
-  font-display: swap;
-}
+
 * {
   box-sizing: border-box;
 }
@@ -27,10 +28,11 @@ body,
   width: 100%;
 }
 body {
-  font-family: NotoSans, sans-serif;
+  font-family: Inter, -apple-system, system-ui, "Segoe UI", sans-serif;
   font-size: 14px;
-  background: #fff;
-  color: #171717;
+  line-height: 1.4;
+  background: var(--canvas-soft);
+  color: var(--ink);
 }
 button {
   font: inherit;
@@ -44,9 +46,12 @@ h1,
 h2 {
   margin: 0;
 }
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid #43765b;
+  outline: 3px solid var(--info);
   outline-offset: 3px;
 }
 fieldset {
