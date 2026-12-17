@@ -1,294 +1,10 @@
 {
   "id": "wrist_3",
   "region": "wrist",
-  "conditionScope": "Carpal Tunnel Syndrome (CTS) & De Quervain's Tenosynovitis (DQT)",
-  "version": "1.0.0",
-  "rootNodeId": "W3000",
+  "conditionScope": "Carpal tunnel syndrome, De Quervain's tenosynovitis, rheumatoid arthritis, wrist or hand tendinopathy, simple wrist or hand ligament sprain, and osteoarthritis",
+  "version": "2.2.0",
+  "rootNodeId": "W3500",
   "nodes": {
-    "W3000": {
-      "id": "W3000",
-      "type": "question",
-      "title": "Finger Symptoms Check",
-      "questionText": "Which symptom pattern fits best?",
-      "patientText": "• Tingling/numbness affects thumb, index, or middle fingers.\n• May affect thumb-side half of ring finger.\n• The little finger is usually spared.\n• Symptoms may wake you at night.\n• Shaking your hand may briefly ease symptoms.\n• Symptoms can occur driving or holding a phone.\n• Or general palm/wrist aching or vague whole-hand tingling.",
-      "clinicalMeta": {
-        "testName": "Median Sensory Distribution & Flick Sign",
-        "purpose": "Core CTS clinical history marker (94% sensory prevalence in proven CTS)"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Specific finger symptoms or relief by shaking",
-          "nextNodeId": "W3050"
-        },
-        {
-          "value": "2",
-          "label": "General ache or whole-hand tingling",
-          "nextNodeId": "W3060"
-        }
-      ]
-    },
-    "W3050": {
-      "id": "W3050",
-      "type": "self_test",
-      "title": "Hands-Overhead Hold Check",
-      "questionText": "Did thumb, index, or middle fingers tingle or feel numb?",
-      "patientText": "1. Sit or stand; raise both hands overhead, elbows relaxed.\n2. Hold up to 60 seconds; stop if familiar tingling starts.",
-      "safetyCue": "Lower your arms immediately as soon as you feel tingling or shoulder strain.",
-      "media": {
-        "type": "placeholder",
-        "asset": "wrist_hand_elevation_test",
-        "alt": "Person holding both hands raised overhead above head level for up to 60 seconds"
-      },
-      "clinicalMeta": {
-        "testName": "Hand Elevation Test (HET)",
-        "purpose": "Top-performing active CTS screening maneuver (pooled diagnostic odds ratio 128.63)"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — tingling or numbness",
-          "nextNodeId": "W3100"
-        },
-        {
-          "value": "2",
-          "label": "No finger tingling",
-          "nextNodeId": "W3150"
-        }
-      ]
-    },
-    "W3060": {
-      "id": "W3060",
-      "type": "self_test",
-      "title": "Hands-Overhead Hold Check",
-      "questionText": "Did thumb, index, or middle fingers tingle or feel numb?",
-      "patientText": "1. Sit or stand; raise both hands overhead, elbows relaxed.\n2. Hold up to 60 seconds; stop if familiar tingling starts.",
-      "safetyCue": "Lower your arms immediately as soon as you feel tingling or shoulder strain.",
-      "media": {
-        "type": "placeholder",
-        "asset": "wrist_hand_elevation_test",
-        "alt": "Person holding both hands raised overhead above head level for up to 60 seconds"
-      },
-      "clinicalMeta": {
-        "testName": "Hand Elevation Test (HET — when classic history sign was absent)",
-        "purpose": "High-accuracy active screen for atypical CTS presentations"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — tingling or numbness",
-          "nextNodeId": "W3150"
-        },
-        {
-          "value": "2",
-          "label": "No finger tingling",
-          "nextNodeId": "W3160"
-        }
-      ]
-    },
-    "W3100": {
-      "id": "W3100",
-      "type": "self_test",
-      "title": "Reverse-Prayer Wrist-Bend Check",
-      "questionText": "Did thumb, index, or middle fingers tingle or feel numb?",
-      "patientText": "1. Press the backs of your hands together in front of your chest.\n2. Point your fingers down, gently bending your wrists toward 90 degrees.\n3. Hold for up to 60 seconds; stop as soon as tingling starts.",
-      "safetyCue": "Do not push hard—stop as soon as mild tingling starts.",
-      "media": {
-        "type": "placeholder",
-        "asset": "wrist_phalen_test",
-        "alt": "Person pressing the backs of both hands together in front of chest with wrists flexed downward"
-      },
-      "clinicalMeta": {
-        "testName": "Phalen's Maneuver (2 prior CTS signs positive)",
-        "purpose": "Highest combined sensitivity/specificity CTS-6 exam maneuver (median Sn 0.70, Sp 0.80)"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — tingling or numbness",
-          "nextNodeId": "W3400"
-        },
-        {
-          "value": "2",
-          "label": "No finger tingling",
-          "nextNodeId": "W3200"
-        }
-      ]
-    },
-    "W3150": {
-      "id": "W3150",
-      "type": "self_test",
-      "title": "Reverse-Prayer Wrist-Bend Check",
-      "questionText": "Did thumb, index, or middle fingers tingle or feel numb?",
-      "patientText": "1. Press the backs of your hands together in front of your chest.\n2. Point your fingers down, gently bending your wrists toward 90 degrees.\n3. Hold for up to 60 seconds; stop as soon as tingling starts.",
-      "safetyCue": "Do not push hard—stop as soon as mild tingling starts.",
-      "media": {
-        "type": "placeholder",
-        "asset": "wrist_phalen_test",
-        "alt": "Person pressing the backs of both hands together in front of chest with wrists flexed downward"
-      },
-      "clinicalMeta": {
-        "testName": "Phalen's Maneuver (1 prior CTS sign positive)",
-        "purpose": "Distinguishes multi-sign CTS cluster from early/indeterminate presentations"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — tingling or numbness",
-          "nextNodeId": "W3200"
-        },
-        {
-          "value": "2",
-          "label": "No finger tingling",
-          "nextNodeId": "W3260"
-        }
-      ]
-    },
-    "W3160": {
-      "id": "W3160",
-      "type": "self_test",
-      "title": "Reverse-Prayer Wrist-Bend Check",
-      "questionText": "Did your thumb, index, or middle fingers tingle?",
-      "patientText": "1. Press the backs of your hands together in front of your chest.\n2. Point your fingers down, gently bending your wrists toward 90 degrees.\n3. Hold for up to 60 seconds.",
-      "safetyCue": "Stop immediately if tingling or sharp wrist pain starts.",
-      "media": {
-        "type": "placeholder",
-        "asset": "wrist_phalen_test",
-        "alt": "Person pressing the backs of both hands together in front of chest with wrists flexed downward"
-      },
-      "clinicalMeta": {
-        "testName": "Phalen's Maneuver (0 prior CTS signs positive)",
-        "purpose": "Final sensitive rule-out screen before classifying as indeterminate"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — finger tingling",
-          "nextNodeId": "W3260"
-        },
-        {
-          "value": "2",
-          "label": "No finger tingling",
-          "nextNodeId": "W3950"
-        }
-      ]
-    },
-    "W3200": {
-      "id": "W3200",
-      "type": "self_test",
-      "title": "Palm-Crease Thumb Press Check",
-      "questionText": "Did thumb, index, or middle fingers tingle?",
-      "patientText": "1. Rest your sore hand palm-up on your lap.\n2. Press your wrist crease below the palm with your other thumb.\n3. Apply steady, moderate pressure for up to 30 seconds.",
-      "safetyCue": "Release pressure right away as soon as tingling or numbness starts.",
-      "media": {
-        "type": "placeholder",
-        "asset": "wrist_durkan_compression",
-        "alt": "Person pressing opposite thumb steadily over the center of the palm-side wrist crease"
-      },
-      "clinicalMeta": {
-        "testName": "Self-Applied Durkan's Carpal Compression Test (2 prior signs positive)",
-        "purpose": "High-specificity tie-breaker (median Sn 0.67, Sp 0.74-0.83) separating classic CTS from probable/early CTS"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — finger tingling",
-          "nextNodeId": "W3400"
-        },
-        {
-          "value": "2",
-          "label": "No finger tingling",
-          "nextNodeId": "W3410"
-        }
-      ]
-    },
-    "W3260": {
-      "id": "W3260",
-      "type": "self_test",
-      "title": "Palm-Crease Thumb Press Check",
-      "questionText": "Did thumb, index, or middle fingers tingle?",
-      "patientText": "1. Rest your sore hand palm-up on your lap.\n2. Press your wrist crease below the palm with your other thumb.\n3. Apply steady, moderate pressure for up to 30 seconds.",
-      "safetyCue": "Release pressure right away as soon as tingling or numbness starts.",
-      "media": {
-        "type": "placeholder",
-        "asset": "wrist_durkan_compression",
-        "alt": "Person pressing opposite thumb steadily over the center of the palm-side wrist crease"
-      },
-      "clinicalMeta": {
-        "testName": "Self-Applied Durkan's Carpal Compression Test (1 prior sign positive)",
-        "purpose": "Separates probable/early CTS (2/4 positive) from indeterminate wrist pain (1/4)"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — finger tingling",
-          "nextNodeId": "W3410"
-        },
-        {
-          "value": "2",
-          "label": "No finger tingling",
-          "nextNodeId": "W3950"
-        }
-      ]
-    },
-    "W3400": {
-      "id": "W3400",
-      "type": "self_test",
-      "title": "Thumb-Lift & Coin-Pinch Strength Check",
-      "questionText": "Can your thumb hold up and pinch a coin?",
-      "patientText": "1. Rest your hand palm-up on a table.\n2. Lift your thumb straight up. Use your other index finger to gently press your thumb down while you try to hold it up.\n3. Try picking up a coin or fastening buttons; compare hands.",
-      "safetyCue": "Use light fingertip pressure only and compare against your other hand.",
-      "media": {
-        "type": "placeholder",
-        "asset": "wrist_thumb_abduction_strength",
-        "alt": "Person resting back of hand on a table palm-up and lifting thumb straight toward the ceiling against light opposite-finger resistance"
-      },
-      "clinicalMeta": {
-        "testName": "Abductor Pollicis Brevis (APB) Strength & Coin Pick-Up Screen",
-        "purpose": "Screens for median motor weakness requiring prompt specialist evaluation rather than home splinting alone"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Holds firm and pinches coin cleanly",
-          "nextNodeId": "W3910"
-        },
-        {
-          "value": "2",
-          "label": "Thumb weaker or fine tasks difficult",
-          "nextNodeId": "W3940"
-        }
-      ]
-    },
-    "W3410": {
-      "id": "W3410",
-      "type": "self_test",
-      "title": "Thumb-Lift & Coin-Pinch Strength Check",
-      "questionText": "Can your thumb hold up and pinch a coin?",
-      "patientText": "1. Rest your hand palm-up on a table.\n2. Lift your thumb straight up. Use your other index finger to gently press your thumb down while you try to hold it up.\n3. Try picking up a coin or fastening buttons; compare hands.",
-      "safetyCue": "Use light fingertip pressure only and compare against your other hand.",
-      "media": {
-        "type": "placeholder",
-        "asset": "wrist_thumb_abduction_strength",
-        "alt": "Person resting back of hand on a table palm-up and lifting thumb straight toward the ceiling against light opposite-finger resistance"
-      },
-      "clinicalMeta": {
-        "testName": "Abductor Pollicis Brevis (APB) Strength & Coin Pick-Up Screen (Early/Probable CTS Path)",
-        "purpose": "Ensures no hidden median motor deficit before confirming probable/early CTS"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Holds firm and pinches coin cleanly",
-          "nextNodeId": "W3930"
-        },
-        {
-          "value": "2",
-          "label": "Thumb weaker or fine tasks difficult",
-          "nextNodeId": "W3940"
-        }
-      ]
-    },
     "W3500": {
       "id": "W3500",
       "type": "self_test",
@@ -579,90 +295,6 @@
         }
       ]
     },
-    "W3910": {
-      "id": "W3910",
-      "type": "diagnosis",
-      "title": "Mild-to-Moderate Carpal Tunnel Syndrome",
-      "patientTitle": "Likely Mild-to-Moderate Carpal Tunnel Syndrome",
-      "primaryDiagnosis": "Your symptom pattern and active wrist checks match mild-to-moderate carpal tunnel syndrome (irritation of the median nerve at the wrist), with preserved thumb strength and fine pinch.",
-      "clinicalName": "Mild-to-Moderate Carpal Tunnel Syndrome (Median Neuropathy at the Wrist)",
-      "differentials": [
-        "Early or intermittent carpal tunnel syndrome",
-        "Wrist flexor tendon swelling irritating the median nerve"
-      ],
-      "clinicalDifferentials": [
-        "Idiopathic or occupational carpal tunnel syndrome",
-        "Secondary carpal tunnel syndrome (metabolic or gestational)"
-      ],
-      "confidenceScore": 90,
-      "handoff": {
-        "nextLayer": "wrist_4",
-        "nextNodeId": "W4100"
-      }
-    },
-    "W3930": {
-      "id": "W3930",
-      "type": "diagnosis",
-      "title": "Probable / Early Carpal Tunnel Syndrome",
-      "patientTitle": "Likely Early or Mild Carpal Tunnel Irritation",
-      "primaryDiagnosis": "Two of your carpal tunnel checks were positive while thumb strength and pinch remain solid—fitting early or mild median nerve irritation that responds best when addressed early with neutral wrist support and ergonomic tweaks.",
-      "clinicalName": "Probable / Early Carpal Tunnel Syndrome",
-      "differentials": [
-        "Early carpal tunnel syndrome",
-        "Positional wrist overuse irritation"
-      ],
-      "clinicalDifferentials": [
-        "Early-stage median neuropathy at the wrist",
-        "Transient postural median nerve irritation"
-      ],
-      "confidenceScore": 75,
-      "handoff": {
-        "nextLayer": "wrist_4",
-        "nextNodeId": "W4100"
-      }
-    },
-    "W3940": {
-      "id": "W3940",
-      "type": "diagnosis",
-      "title": "Carpal Tunnel Pattern with Thumb Weakness or Fine-Pinch Loss",
-      "patientTitle": "Carpal Tunnel Symptoms With Thumb Weakness — Prompt Clinician Check Recommended",
-      "primaryDiagnosis": "Your checks match carpal tunnel syndrome AND revealed weakness lifting your thumb or trouble pinching small items cleanly. Motor weakness signals more significant median nerve compression that should be evaluated in person rather than managed with home splinting alone.",
-      "clinicalName": "Suspected Moderate-to-Severe Carpal Tunnel Syndrome with Motor Involvement - Specialist Evaluation Recommended",
-      "differentials": [
-        "Moderate-to-severe carpal tunnel syndrome",
-        "Coexisting neck nerve and wrist nerve compression"
-      ],
-      "clinicalDifferentials": [
-        "Moderate-to-severe median neuropathy at the wrist (APB motor involvement)",
-        "Double crush syndrome (C6-T1 radiculopathy + CTS)"
-      ],
-      "confidenceScore": 85,
-      "handoff": {
-        "nextLayer": "wrist_4",
-        "nextNodeId": "W4925"
-      }
-    },
-    "W3950": {
-      "id": "W3950",
-      "type": "diagnosis",
-      "title": "Palm / Finger Wrist Exam Indeterminate",
-      "patientTitle": "No Classic Carpal Tunnel Pattern Found",
-      "primaryDiagnosis": "Your checks did not reproduce the classic carpal tunnel nerve pattern. Next, we will check your daily hand function and how long this has lasted to choose between gentle wrist pacing or an in-person look.",
-      "clinicalName": "Indeterminate Volar Wrist / Hand Presentation",
-      "differentials": [
-        "Mild wrist flexor muscle fatigue",
-        "Subtle nerve or wrist joint irritation"
-      ],
-      "clinicalDifferentials": [
-        "Mild flexor carpi radialis tendinopathy or wrist strain",
-        "Subtle atypical CTS or cervical referred symptoms"
-      ],
-      "confidenceScore": 50,
-      "handoff": {
-        "nextLayer": "wrist_4",
-        "nextNodeId": "W4300"
-      }
-    },
     "W3960": {
       "id": "W3960",
       "type": "diagnosis",
@@ -689,7 +321,7 @@
       "type": "diagnosis",
       "title": "De Quervain's Tenosynovitis",
       "patientTitle": "Likely Thumb-Side Wrist Tendon Irritation (De Quervain's)",
-      "primaryDiagnosis": "Several positive thumb-side wrist checks suggest De Quervain's tenosynovitis. A clinician can assess persistent or worsening symptoms.",
+      "primaryDiagnosis": "Your answers fit irritation of the tendons on the thumb side of the wrist. These home checks cannot confirm De Quervain's tenosynovitis. A clinician can assess persistent or worsening symptoms.",
       "clinicalName": "De Quervain's Tenosynovitis (First Dorsal Compartment Stenosing Tenosynovitis)",
       "differentials": [
         "De Quervain's tenosynovitis",
@@ -710,7 +342,7 @@
       "type": "diagnosis",
       "title": "Probable / Early De Quervain's Tenosynovitis",
       "patientTitle": "Likely Early or Mild Thumb-Side Wrist Tendon Irritation",
-      "primaryDiagnosis": "Two of your thumb-side wrist checks were positive while neutral thumb strength remained solid—pointing to early or mild De Quervain's tendon irritation that responds well to thumb-spica support and calm isometric loading.",
+      "primaryDiagnosis": "Two of your thumb-side wrist checks were positive while neutral thumb strength remained solid—fitting early or mild thumb-side tendon irritation. These home checks cannot confirm De Quervain's tenosynovitis; a clinician can assess persistent or worsening symptoms.",
       "clinicalName": "Probable / Early De Quervain's Tenosynovitis",
       "differentials": [
         "Early De Quervain's tenosynovitis",
@@ -729,7 +361,7 @@
     "W3990": {
       "id": "W3990",
       "type": "diagnosis",
-      "title": "Thumb-Side Wrist Pain with Thumb Give-Way or Superficial Radial Nerve Irritation",
+      "title": "Thumb-Side Wrist Pain With Thumb Give-Way or Superficial Radial Nerve Irritation",
       "patientTitle": "Thumb Weakness or Back-of-Thumb Nerve Zapping — In-Person Check Recommended",
       "primaryDiagnosis": "Having your thumb give way under light neutral pressure or feeling electric zapping/numbness across the back of your thumb goes beyond uncomplicated home care for De Quervain's and warrants an in-person physiotherapy or hand specialist check.",
       "clinicalName": "Radial Wrist Pain with Thumb Motor Give-Way or Suspected Superficial Radial Neuropathy (Wartenberg's) - In-Person Evaluation Recommended",
@@ -746,6 +378,383 @@
         "nextLayer": "wrist_4",
         "nextNodeId": "W4930"
       }
+    },
+    "W3800": {
+      "id": "W3800",
+      "type": "question",
+      "title": "Rheumatoid Arthritis Movement Tolerance",
+      "questionText": "Can you gently open and close your fingers within your usual comfortable range?",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes",
+          "nextNodeId": "W3850"
+        },
+        {
+          "value": "2",
+          "label": "No or unsure",
+          "nextNodeId": "W3890"
+        }
+      ]
+    },
+    "W3850": {
+      "id": "W3850",
+      "type": "diagnosis",
+      "title": "Rheumatoid Arthritis Care Guidance",
+      "patientTitle": "Gentle Movement Confirmed — Rheumatoid Arthritis Care Ready",
+      "primaryDiagnosis": "You reported that gentle finger movement is comfortable within your usual range.",
+      "clinicalName": "Stable Rheumatoid Arthritis (Wrist/Hand) - Movement Tolerance Confirmed",
+      "differentials": [
+        "Stable rheumatoid arthritis of the hand/wrist"
+      ],
+      "clinicalDifferentials": [
+        "Clinically stable rheumatoid arthritis cleared for gentle home mobility"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4850"
+      }
+    },
+    "W3801": {
+      "id": "W3801",
+      "type": "question",
+      "title": "Osteoarthritis Movement Tolerance",
+      "questionText": "Can you gently move the affected joint without worsening pain?",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes",
+          "nextNodeId": "W3851"
+        },
+        {
+          "value": "2",
+          "label": "No or unsure",
+          "nextNodeId": "W3890"
+        }
+      ]
+    },
+    "W3851": {
+      "id": "W3851",
+      "type": "diagnosis",
+      "title": "Osteoarthritis Care Guidance",
+      "patientTitle": "Gentle Movement Confirmed — Osteoarthritis Care Ready",
+      "primaryDiagnosis": "You reported that gentle joint movement is comfortable without worsening pain.",
+      "clinicalName": "Stable Wrist/Hand Osteoarthritis - Movement Tolerance Confirmed",
+      "differentials": [
+        "Stable wrist or hand osteoarthritis"
+      ],
+      "clinicalDifferentials": [
+        "Clinically stable hand/wrist osteoarthritis cleared for conservative mobility"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4851"
+      }
+    },
+    "W3802": {
+      "id": "W3802",
+      "type": "question",
+      "title": "Wrist or Hand Tendinopathy Movement Tolerance",
+      "questionText": "Can you move within the range advised for your tendon without increasing symptoms?",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes",
+          "nextNodeId": "W3852"
+        },
+        {
+          "value": "2",
+          "label": "No or unsure",
+          "nextNodeId": "W3890"
+        }
+      ]
+    },
+    "W3852": {
+      "id": "W3852",
+      "type": "diagnosis",
+      "title": "Wrist or Hand Tendinopathy Care Guidance",
+      "patientTitle": "Movement Tolerance Confirmed — Tendinopathy Loading Plan Ready",
+      "primaryDiagnosis": "You reported comfortable movement within your advised range without tendon snapping or sharp flares.",
+      "clinicalName": "Stable Wrist/Hand Tendinopathy - Cleared for Graded Tendon Loading",
+      "differentials": [
+        "Stable wrist or hand tendinopathy"
+      ],
+      "clinicalDifferentials": [
+        "Non-DQT wrist/hand tendinopathy cleared for progressive isometric-to-resistance loading"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4852"
+      }
+    },
+    "W3805": {
+      "id": "W3805",
+      "type": "self_test",
+      "title": "Active Pinky-Side Tendon (ECU Synergy) Check",
+      "questionText": "Does gently pulling your thumb outward against resistance reproduce familiar pinky-side wrist ache without any tendon snapping?",
+      "patientText": "1. Rest your elbow on a table, forearm palm-up, wrist straight, and fingers relaxed.\n2. Use your other hand to lightly resist as you pull your thumb outward away from your index finger.\n3. Notice familiar pinky-side wrist ache, and confirm there is no painful tendon snapping or slipping.",
+      "safetyCue": "Use light resistance only—stop immediately if you feel snapping, clicking, or sharp pain.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_ecu_synergy_test",
+        "alt": "Person resting elbow on table with forearm supinated resisting radial thumb abduction to activate the ECU tendon"
+      },
+      "clinicalMeta": {
+        "testName": "ECU Synergy Test (Ruland & Hogan; Hemmati et al., 2024; Byrd et al., 2021)",
+        "purpose": "Activates ECU isometrically to localize ulnar-sided tendon pain while screening out dynamic tendon subluxation"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Familiar pinky-side ache, no tendon snapping",
+          "nextNodeId": "W3855"
+        },
+        {
+          "value": "2",
+          "label": "Painful snapping, clicking, or sharp worsening pain",
+          "nextNodeId": "W3890"
+        },
+        {
+          "value": "3",
+          "label": "No pain here, and gentle wrist motion feels comfortable",
+          "nextNodeId": "W3852"
+        }
+      ]
+    },
+    "W3855": {
+      "id": "W3855",
+      "type": "diagnosis",
+      "title": "Stable ECU Tendinopathy Confirmed",
+      "patientTitle": "Stable Pinky-Side Wrist Tendon (ECU) Pattern",
+      "primaryDiagnosis": "Your check fits stable pinky-side wrist tendinopathy (ECU) without painful tendon snapping. Next, we will share a phased tendon-loading plan.",
+      "clinicalName": "Stable Extensor Carpi Ulnaris (ECU) Tendinopathy (No Dynamic Subluxation)",
+      "differentials": [
+        "Extensor carpi ulnaris (ECU) tendinopathy without instability"
+      ],
+      "clinicalDifferentials": [
+        "Chronic or reactive ECU tenosynovitis/tendinopathy without subsheath subluxation"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4855"
+      }
+    },
+    "W3803": {
+      "id": "W3803",
+      "type": "question",
+      "title": "Simple Wrist or Hand Sprain Movement Tolerance",
+      "questionText": "Can you comfortably move joints left free by your prescribed support without sharp pain or instability?",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes",
+          "nextNodeId": "W3853"
+        },
+        {
+          "value": "2",
+          "label": "No or unsure",
+          "nextNodeId": "W3890"
+        }
+      ]
+    },
+    "W3853": {
+      "id": "W3853",
+      "type": "diagnosis",
+      "title": "Simple Wrist or Hand Sprain Care Guidance",
+      "patientTitle": "Movement Tolerance Confirmed — Sprain Recovery Plan Ready",
+      "primaryDiagnosis": "You reported comfortable movement in free joints with stable sprain recovery.",
+      "clinicalName": "Stable Simple Wrist/Hand Ligament Sprain - Movement Tolerance Confirmed",
+      "differentials": [
+        "Recovering simple wrist or hand ligament sprain"
+      ],
+      "clinicalDifferentials": [
+        "Uncomplicated wrist/hand sprain cleared for protected mobility"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4853"
+      }
+    },
+    "W3804": {
+      "id": "W3804",
+      "type": "question",
+      "title": "Changes in Hand Function (Carpal Tunnel)",
+      "questionText": "Compared with your usual symptoms, has it become harder to use your thumb, pinch, or hold everyday objects?",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes, or I am unsure",
+          "nextNodeId": "W3894"
+        },
+        {
+          "value": "2",
+          "label": "No, my hand function is stable",
+          "nextNodeId": "W3814"
+        }
+      ]
+    },
+    "W3814": {
+      "id": "W3814",
+      "type": "self_test",
+      "title": "Gentle Hand Elevation & Bent-Wrist Check (Carpal Tunnel)",
+      "questionText": "Does holding your hands overhead or gently resting the backs of your hands together bring on your usual finger tingling within 60 seconds?",
+      "patientText": "1. Raise both hands comfortably above your head for up to 60 seconds.\n2. If nothing happens, lower them and gently rest the backs of your hands together with elbows out and wrists loosely bent downward for up to 60 seconds.\n3. Stop right away as soon as familiar tingling starts.",
+      "safetyCue": "Do not push your wrists forcefully—stop as soon as familiar tingling begins.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_cts_elevation_phalen",
+        "alt": "Person performing gentle hand elevation overhead and relaxed Phalen wrist flexion check"
+      },
+      "clinicalMeta": {
+        "testName": "Hand Elevation Test & Phalen's Maneuver (Ozdag et al., 2023; Hara & Yoshii, 2025)",
+        "purpose": "Non-invasive solo provocative screening adjunct (Phalen median Sn 0.70/Sp 0.80; Hand Elevation high dOR)"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes — brings on usual thumb/index/middle/ring tingling",
+          "nextNodeId": "W3854"
+        },
+        {
+          "value": "2",
+          "label": "No tingling within 60 seconds",
+          "nextNodeId": "W3854"
+        }
+      ]
+    },
+    "W3854": {
+      "id": "W3854",
+      "type": "diagnosis",
+      "title": "Stable Intermittent Carpal Tunnel Symptoms",
+      "patientTitle": "Stable Intermittent Carpal Tunnel Symptoms",
+      "primaryDiagnosis": "Your hand function remains stable and your symptoms fit the carpal tunnel syndrome your clinician assessed. Next, we will check daily hand function (QuickDASH) to tailor conservative care.",
+      "clinicalName": "Stable Intermittent Carpal Tunnel Syndrome (Clinician-Diagnosed)",
+      "differentials": [
+        "Mild-to-moderate carpal tunnel syndrome"
+      ],
+      "clinicalDifferentials": [
+        "Clinically diagnosed stable intermittent carpal tunnel syndrome"
+      ],
+      "confidenceScore": 85,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4804"
+      }
+    },
+    "W3824": {
+      "id": "W3824",
+      "type": "self_test",
+      "title": "Gentle Hand Elevation & Bent-Wrist Check (Suspected Carpal Tunnel)",
+      "questionText": "Does holding your hands overhead or gently resting the backs of your hands together bring on tingling in your thumb, index, middle, or thumb-side ring finger within 60 seconds?",
+      "patientText": "1. Raise both hands comfortably above your head for up to 60 seconds.\n2. If nothing happens, lower them and gently rest the backs of your hands together with wrists loosely bent downward for up to 60 seconds.\n3. Stop as soon as familiar tingling starts.",
+      "safetyCue": "Do not force wrist flexion—stop immediately if tingling or sharp pain appears.",
+      "media": {
+        "type": "placeholder",
+        "asset": "wrist_cts_elevation_phalen",
+        "alt": "Person performing gentle hand elevation overhead and relaxed Phalen wrist flexion check"
+      },
+      "clinicalMeta": {
+        "testName": "Hand Elevation Test & Phalen's Maneuver (Undiagnosed CTS Screen)",
+        "purpose": "Combines median-distribution symptom history with provocative testing before clinical confirmation"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes — brings on tingling in those fingers",
+          "nextNodeId": "W3864"
+        },
+        {
+          "value": "2",
+          "label": "No tingling within 60 seconds",
+          "nextNodeId": "W3866"
+        }
+      ]
+    },
+    "W3864": {
+      "id": "W3864",
+      "type": "diagnosis",
+      "title": "Suspected Carpal Tunnel Syndrome (Positive Screen)",
+      "patientTitle": "Symptoms & Check Fit Possible Carpal Tunnel Syndrome",
+      "primaryDiagnosis": "Your finger-tingling pattern and gentle provocative check fit possible carpal tunnel syndrome. Home checks alone cannot confirm CTS—next, we will share safe interim night-splinting guidance while you book a clinical evaluation.",
+      "clinicalName": "Suspected Carpal Tunnel Syndrome (Positive History + Provocative Screen) - Clinical Confirmation Advised",
+      "differentials": [
+        "Possible mild-to-moderate carpal tunnel syndrome",
+        "Early cervical nerve-root irritation"
+      ],
+      "clinicalDifferentials": [
+        "Suspected carpal tunnel syndrome (positive median distribution + Hand Elevation/Phalen screen)"
+      ],
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4856"
+      }
+    },
+    "W3866": {
+      "id": "W3866",
+      "type": "diagnosis",
+      "title": "Intermittent Hand Tingling (Negative Provocative Check)",
+      "patientTitle": "Intermittent Finger Tingling — Clinical Check Recommended",
+      "primaryDiagnosis": "Your gentle provocative check did not trigger tingling, which can still happen in early carpal tunnel syndrome or point to another cause. An in-person clinician can confirm the cause safely.",
+      "clinicalName": "Intermittent Median-Distribution Paresthesia (Negative Provocative Screen) - Clinical Evaluation Recommended",
+      "differentials": [
+        "Early carpal tunnel syndrome",
+        "Cervical radiculopathy or peripheral neuropathy"
+      ],
+      "clinicalDifferentials": [
+        "Early/intermittent carpal tunnel syndrome vs. cervical radiculopathy or metabolic neuropathy"
+      ],
+      "confidenceScore": 60,
+      "handoff": {
+        "nextLayer": "wrist_4",
+        "nextNodeId": "W4857"
+      }
+    },
+    "W3890": {
+      "id": "W3890",
+      "type": "diagnosis",
+      "title": "Clinical Review Before Exercises",
+      "patientTitle": "In-Person Clinical Review Needed Before Home Exercises",
+      "primaryDiagnosis": "Because gentle movement provoked pain, snapping, or uncertainty, an individual in-person assessment is safest before starting exercises.",
+      "clinicalName": "Movement Intolerance or Suspected Mechanical Instability - Clinical Review Required",
+      "differentials": [
+        "Active tendon or joint flare",
+        "Tendon subluxation (e.g., ECU) or ligamentous instability"
+      ],
+      "clinicalDifferentials": [
+        "ECU tendon subluxation, TFCC/carpal instability, or active inflammatory joint flare"
+      ],
+      "nextSteps": [
+        "Pause exercises that provoke symptoms and contact your treating clinician or hand therapist.",
+        "Keep the wrist comfortable and avoid heavy gripping, twisting, or snapping movements while waiting."
+      ],
+      "confidenceScore": 85
+    },
+    "W3894": {
+      "id": "W3894",
+      "type": "diagnosis",
+      "title": "Prompt Hand Assessment (Worsening Carpal Tunnel Function)",
+      "patientTitle": "Prompt Clinician Check Needed for Declining Hand Function",
+      "primaryDiagnosis": "New difficulty pinching, using your thumb, or holding everyday objects signals possible progression of median nerve compression and needs prompt clinical review.",
+      "clinicalName": "Carpal Tunnel Syndrome with Functional Decline - Prompt Clinical Assessment Required",
+      "differentials": [
+        "Progressing carpal tunnel syndrome (emerging motor involvement)",
+        "Concomitant neck or peripheral nerve issue"
+      ],
+      "clinicalDifferentials": [
+        "Worsening carpal tunnel syndrome (thenar motor deficit) or double crush syndrome"
+      ],
+      "nextSteps": [
+        "Contact your clinician promptly about this change in hand function (nerve conduction studies or ultrasound may be advised).",
+        "Keep your wrist straight at night with a comfortable neutral wrist splint while waiting.",
+        "Seek urgent medical care for sudden loss of hand or thumb strength."
+      ],
+      "confidenceScore": 90
     }
   }
 }

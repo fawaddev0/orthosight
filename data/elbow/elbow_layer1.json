@@ -1,7 +1,7 @@
 {
   "id": "elbow_1",
   "region": "elbow",
-  "conditionScope": "Lateral Elbow Tendinopathy (Tennis Elbow) & Medial Elbow Tendinopathy (Golfer's Elbow)",
+  "conditionScope": "Lateral Elbow Tendinopathy (Tennis Elbow) & Medial Elbow Tendinopathy (Golfer's Elbow), cubital tunnel syndrome, olecranon bursitis, and distal triceps tendinopathy",
   "version": "2.0.0",
   "rootNodeId": "E100",
   "nodes": {
@@ -37,7 +37,7 @@
       "redFlags": [
         {
           "id": "E111",
-          "text": "Your elbow is hot, red, and noticeably swollen, or you have a fever or chills.",
+          "text": "Your elbow is swollen with new warmth, redness or drainage, or you have fever or chills.",
           "nextNodeId": "E999"
         },
         {
@@ -218,24 +218,20 @@
     },
     "E310": {
       "id": "E310",
-      "type": "diagnosis",
-      "title": "Forearm or Elbow Nerve Irritation",
-      "patientTitle": "Your Symptoms Point to an Irritated Forearm or Elbow Nerve",
-      "primaryDiagnosis": "Finger tingling, hand clumsiness, or deep forearm aching well below the elbow bone suggests nerve irritation (such as cubital tunnel or radial tunnel compression) rather than a simple tendon strain alone. An in-person physiotherapist or doctor should evaluate this first.",
-      "clinicalName": "Suspected Ulnar Neuropathy (Cubital Tunnel) or Radial Tunnel Syndrome - In-Person Evaluation Recommended",
-      "differentials": [
-        "Inner-elbow ('funny bone') nerve irritation",
-        "Outer forearm (radial tunnel) nerve irritation"
-      ],
-      "clinicalDifferentials": [
-        "Cubital tunnel syndrome (ulnar nerve entrapment)",
-        "Posterior interosseous nerve (PIN) entrapment / radial tunnel syndrome",
-        "Epicondylitis with coexisting peripheral neuropathy"
-      ],
-      "confidenceScore": 80,
-      "nextSteps": [
-        "Arrange an in-person assessment with a physiotherapist or healthcare professional.",
-        "Avoid movements that worsen symptoms while awaiting assessment."
+      "type": "question",
+      "title": "Finger symptom location",
+      "questionText": "Do you get tingling or numbness in your little finger or the side of your ring finger nearest it?",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes",
+          "nextNodeId": "E313"
+        },
+        {
+          "value": "2",
+          "label": "No or unsure",
+          "nextNodeId": "E311"
+        }
       ]
     },
     "E320": {
@@ -326,24 +322,30 @@
     },
     "E500": {
       "id": "E500",
-      "type": "diagnosis",
-      "title": "Front or Back Elbow Region",
-      "patientTitle": "Outside Our Outer & Inner Elbow Module",
-      "primaryDiagnosis": "This guided assessment covers standard outer elbow (tennis elbow) and inner elbow (golfer's elbow) tendon strains. Because pain at the front crease or back tip involves different tendons and bursae, please check in with a physiotherapist for a hands-on look.",
-      "clinicalName": "Anterior or Posterior Elbow Pain - In-Person Physiotherapy Evaluation Recommended",
-      "differentials": [
-        "Front biceps tendon irritation",
-        "Back triceps tendon or elbow tip bursa irritation"
-      ],
-      "clinicalDifferentials": [
-        "Distal biceps tendinopathy",
-        "Distal triceps tendinopathy",
-        "Olecranon bursitis"
-      ],
-      "confidenceScore": 70,
-      "nextSteps": [
-        "Arrange an in-person assessment with a physiotherapist or healthcare professional.",
-        "Avoid movements that worsen symptoms while awaiting assessment."
+      "type": "question",
+      "title": "Safety check for front or back elbow symptoms",
+      "questionText": "Which of these applies? If either warning sign is present, select it before continuing.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Swollen elbow with new warmth, redness, drainage, fever, or chills",
+          "nextNodeId": "E999"
+        },
+        {
+          "value": "2",
+          "label": "After a fall, blow, or sudden heavy effort, the back of my elbow became swollen or bruised, or straightening it became painful or weak",
+          "nextNodeId": "E999"
+        },
+        {
+          "value": "3",
+          "label": "Neither applies",
+          "nextNodeId": "E504"
+        },
+        {
+          "value": "4",
+          "label": "Unsure whether a warning sign applies",
+          "nextNodeId": "E999"
+        }
       ]
     },
     "E999": {
@@ -412,7 +414,7 @@
       "type": "question",
       "title": "Elbow Pain Location",
       "questionText": "Where does your elbow hurt most?",
-      "patientText": "• Notice pain while gripping, lifting, or twisting.\n• Outside: bony bump on the thumb side.\n• Inside: bony bump on the pinky side.\n• Pain may spread down the corresponding forearm.",
+      "patientText": "Think about where your familiar pain starts. Outer tendon pain is usually near the thumb-side elbow bump during gripping or lifting with the palm down. Inner tendon pain is usually near the pinky-side bump during gripping, bending the wrist or turning the palm down.",
       "options": [
         {
           "value": "1",
@@ -455,6 +457,118 @@
         "Avoid self-guided elbow loading until assessed."
       ],
       "confidenceScore": 100
+    },
+    "E311": {
+      "id": "E311",
+      "type": "diagnosis",
+      "title": "Forearm or Elbow Nerve Irritation",
+      "patientTitle": "Your Symptoms Point to an Irritated Forearm or Elbow Nerve",
+      "primaryDiagnosis": "Finger tingling, hand clumsiness, or deep forearm aching well below the elbow bone suggests nerve irritation (such as cubital tunnel or radial tunnel compression) rather than a simple tendon strain alone. An in-person physiotherapist or doctor should evaluate this first.",
+      "clinicalName": "Suspected Ulnar Neuropathy (Cubital Tunnel) or Radial Tunnel Syndrome - In-Person Evaluation Recommended",
+      "differentials": [
+        "Inner-elbow ('funny bone') nerve irritation",
+        "Outer forearm (radial tunnel) nerve irritation"
+      ],
+      "clinicalDifferentials": [
+        "Cubital tunnel syndrome (ulnar nerve entrapment)",
+        "Posterior interosseous nerve (PIN) entrapment / radial tunnel syndrome",
+        "Epicondylitis with coexisting peripheral neuropathy"
+      ],
+      "confidenceScore": 80,
+      "nextSteps": [
+        "Arrange an in-person assessment with a physiotherapist or healthcare professional.",
+        "Avoid movements that worsen symptoms while awaiting assessment."
+      ]
+    },
+    "E501": {
+      "id": "E501",
+      "type": "diagnosis",
+      "title": "Front or Back Elbow Region",
+      "patientTitle": "Outside Our Outer & Inner Elbow Module",
+      "primaryDiagnosis": "This guided assessment covers standard outer elbow (tennis elbow) and inner elbow (golfer's elbow) tendon strains. Because pain at the front crease or back tip involves different tendons and bursae, please check in with a physiotherapist for a hands-on look.",
+      "clinicalName": "Anterior or Posterior Elbow Pain - In-Person Physiotherapy Evaluation Recommended",
+      "differentials": [
+        "Front biceps tendon irritation",
+        "Back triceps tendon or elbow tip bursa irritation"
+      ],
+      "clinicalDifferentials": [
+        "Distal biceps tendinopathy",
+        "Distal triceps tendinopathy",
+        "Olecranon bursitis"
+      ],
+      "confidenceScore": 70,
+      "nextSteps": [
+        "Arrange an in-person assessment with a physiotherapist or healthcare professional.",
+        "Avoid movements that worsen symptoms while awaiting assessment."
+      ]
+    },
+    "E312": {
+      "id": "E312",
+      "type": "info",
+      "title": "Cubital tunnel syndrome",
+      "patientTitle": "Possible cubital tunnel syndrome",
+      "patientText": "This pattern fits irritation of the ulnar nerve at the elbow. Avoid leaning on the inner elbow and prolonged bending. A clinician can distinguish elbow compression from wrist or neck problems. Seek prompt assessment if numbness becomes constant, grip weakens, or fine hand tasks become difficult. Visible loss of muscle bulk in the hand also needs prompt assessment."
+    },
+    "E502": {
+      "id": "E502",
+      "type": "info",
+      "title": "Olecranon bursitis",
+      "patientTitle": "Possible olecranon bursitis",
+      "patientText": "A pocket of swelling over the elbow tip fits olecranon bursitis. Avoid leaning on the tip and protect it from repeated knocks. Arrange assessment if swelling persists or returns. A clinician can check the cause of swelling. Seek same-day care for new warmth, redness, drainage, fever, or rapidly worsening swelling. Infection can occur without fever."
+    },
+    "E503": {
+      "id": "E503",
+      "type": "info",
+      "title": "Distal triceps tendinopathy",
+      "patientTitle": "Possible distal triceps tendinopathy",
+      "patientText": "Gradual pain near the triceps attachment during pushing fits distal triceps tendinopathy. Ease back on painful pushing and arrange assessment before progressing resistance. After a sudden injury, seek same-day assessment for swelling, bruising, or painful or weak straightening, even if you can still straighten the elbow partway. If a tear is suspected, a clinician may use ultrasound to assess the tendon."
+    },
+    "E313": {
+      "id": "E313",
+      "type": "question",
+      "title": "Elbow position and hand symptoms",
+      "questionText": "Does bending your elbow for a while or leaning on its inner side bring on or worsen those finger symptoms?",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes",
+          "nextNodeId": "E312"
+        },
+        {
+          "value": "2",
+          "label": "No or unsure",
+          "nextNodeId": "E311"
+        }
+      ],
+      "patientText": "Think about holding a phone, sleeping with your elbow bent, or resting your inner elbow on a desk. Use symptoms you have already noticed."
+    },
+    "E504": {
+      "id": "E504",
+      "type": "question",
+      "title": "Location and onset",
+      "questionText": "Which description fits best? Think about movements you already do.",
+      "options": [
+        {
+          "value": "4",
+          "label": "Painful snapping over the inner or back of the elbow during bending or straightening",
+          "nextNodeId": "E320"
+        },
+        {
+          "value": "1",
+          "label": "A pocket of swelling directly over the bony elbow tip, sometimes with little pain",
+          "nextNodeId": "E502"
+        },
+        {
+          "value": "2",
+          "label": "Gradual pain just above the back of the elbow tip, brought on by pushing or straightening against a load",
+          "nextNodeId": "E503"
+        },
+        {
+          "value": "3",
+          "label": "Front elbow symptoms, both patterns, or neither clearly fits",
+          "nextNodeId": "E501"
+        }
+      ]
     }
   }
 }

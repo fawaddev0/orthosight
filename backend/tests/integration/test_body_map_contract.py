@@ -11,7 +11,7 @@ from decision_tree import DecisionTree
 from decision_tree.exceptions import InvalidChoiceError
 from decision_tree.models import BodyMapNode, PatientProfileNode
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 CONTRACT = json.loads((ROOT / 'contracts/body-map/intake-cases.json').read_text())
 
 

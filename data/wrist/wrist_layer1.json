@@ -1,8 +1,8 @@
 {
   "id": "wrist_1",
   "region": "wrist",
-  "conditionScope": "Carpal Tunnel Syndrome (CTS) & De Quervain's Tenosynovitis (DQT)",
-  "version": "1.0.0",
+  "conditionScope": "Carpal tunnel syndrome, De Quervain's tenosynovitis, rheumatoid arthritis, wrist or hand tendinopathy, simple wrist or hand ligament sprain, and osteoarthritis",
+  "version": "2.2.0",
   "rootNodeId": "W100",
   "nodes": {
     "W100": {
@@ -13,7 +13,7 @@
       "redFlags": [
         {
           "id": "W101",
-          "text": "Recent hard fall on an outstretched hand or direct wrist impact, especially with deformity, rapid swelling, or sharp tenderness in the hollow below the thumb base.",
+          "text": "Recent hard fall on an outstretched hand or direct wrist impact, especially with deformity, rapid swelling, or sharp tenderness in the hollow below the thumb base or on the palm-side base of the thumb.",
           "nextNodeId": "W999"
         },
         {
@@ -24,6 +24,11 @@
         {
           "id": "W103",
           "text": "Your hand or fingers turn pale, cold, or bluish, or your wrist/hand suddenly became completely limp or weak.",
+          "nextNodeId": "W999"
+        },
+        {
+          "id": "W104",
+          "text": "A finger has become uniformly swollen and painful, especially if it rests bent, hurts sharply when straightened, or started after a cut, puncture, or bite.",
           "nextNodeId": "W999"
         }
       ],
@@ -37,7 +42,7 @@
       "redFlags": [
         {
           "id": "W111",
-          "text": "Pain, swelling, or morning stiffness lasting over 30 minutes across multiple finger or wrist joints on both hands.",
+          "text": "Undiagnosed new or persistent swelling in finger or wrist joints, prolonged morning stiffness (>30 minutes) across both hands without an arthritis diagnosis, or a new worsening flare in known arthritis.",
           "nextNodeId": "W998"
         },
         {
@@ -61,16 +66,40 @@
     "W120": {
       "id": "W120",
       "type": "context_eval",
-      "title": "Automated Age & Wrist Scope Check",
-      "questionText": "Checks intake age group and selected wrist sub-region so minors and pinky-side/center-back wrist pain exit immediately after safety screening.",
+      "title": "Age Check",
+      "questionText": "Check intake age before continuing to wrist questions.",
       "rules": [
         {
           "condition": "ageGroup == 'under_18'",
           "nextNodeId": "W998"
         },
         {
-          "condition": "painSubRegion == 'pinky_side_wrist' || painSubRegion == 'back_center_wrist'",
-          "nextNodeId": "W500"
+          "condition": "default",
+          "nextNodeId": "W195"
+        }
+      ],
+      "options": [
+        {
+          "value": "1",
+          "label": "Under 18",
+          "nextNodeId": "W998"
+        },
+        {
+          "value": "2",
+          "label": "Adult",
+          "nextNodeId": "W195"
+        }
+      ]
+    },
+    "W195": {
+      "id": "W195",
+      "type": "context_eval",
+      "title": "Body-Map Cervical Referral Check",
+      "questionText": "Routes patients who selected neck-to-arm referral on the wrist body map to a focused cervical/double-crush check before standard screening.",
+      "rules": [
+        {
+          "condition": "painSubRegion == 'wrist_neck_referral'",
+          "nextNodeId": "W201"
         },
         {
           "condition": "default",
@@ -80,17 +109,12 @@
       "options": [
         {
           "value": "1",
-          "label": "Under 18 years old",
-          "nextNodeId": "W998"
+          "label": "Body map indicated neck-to-arm symptom spread",
+          "nextNodeId": "W201"
         },
         {
           "value": "2",
-          "label": "Pinky-side or center-back wrist pain",
-          "nextNodeId": "W500"
-        },
-        {
-          "value": "3",
-          "label": "Adult with palm/finger tingling, thumb-side wrist pain, or radiating arm symptoms",
+          "label": "Localized wrist or hand symptom map",
           "nextNodeId": "W200"
         }
       ]
@@ -99,18 +123,38 @@
       "id": "W200",
       "type": "question",
       "title": "Neck and Hand Check",
-      "questionText": "Do either of these happen?",
-      "patientText": "• Tilting back toward sore side shoots wrist/finger pain/tingling.\n• Sore hand on head eases wrist/finger symptoms.",
+      "questionText": "Do any of these happen?",
+      "patientText": "• Neck or upper-back pain travels into your arm, wrist, or fingers.\n• Tilting your head back toward the sore side shoots wrist/finger pain or tingling.\n• Resting your sore hand on top of your head eases wrist/finger symptoms.",
       "safetyCue": "Move your neck slowly and stop right away if you feel sharp shooting pain.",
       "options": [
         {
           "value": "1",
-          "label": "Yes, one or both",
+          "label": "Yes, one or more",
           "nextNodeId": "W300"
         },
         {
           "value": "2",
-          "label": "No, neither",
+          "label": "No, none of these",
+          "nextNodeId": "W210"
+        }
+      ]
+    },
+    "W201": {
+      "id": "W201",
+      "type": "question",
+      "title": "Neck-to-Hand Symptom Confirmation",
+      "questionText": "You tapped neck-to-arm spread. Do neck movements change your wrist or finger symptoms, or do you have neck/upper-back pain alongside them?",
+      "patientText": "• Gently look up and tilt toward the sore side, or rest your sore hand on top of your head.\n• Neck-linked pain or tingling can happen alone or alongside wrist nerve compression (double crush).",
+      "safetyCue": "Move your neck slowly and stop right away if you feel sharp shooting pain.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Yes — neck pain or neck movement affects my symptoms",
+          "nextNodeId": "W300"
+        },
+        {
+          "value": "2",
+          "label": "No — symptoms stay local to the wrist/hand",
           "nextNodeId": "W210"
         }
       ]
@@ -120,12 +164,12 @@
       "type": "question",
       "title": "Hand Nerve Check",
       "questionText": "Do any of these apply?",
-      "patientText": "• Thumb muscle pad appears flatter or shrunken.\n• Numbness is constant throughout the day.\n• You frequently drop small objects.\n• Numbness affects the fleshy palm pad itself.\n• Or numbness limited to ring/little fingers.\n• Compare the thumb pad with your other hand.",
+      "patientText": "Do you have tingling or numbness in your fingers, loss of thumb strength, muscle wasting at the thumb base, or repeated dropping of objects?",
       "options": [
         {
           "value": "1",
           "label": "Yes, one or more",
-          "nextNodeId": "W310"
+          "nextNodeId": "W212"
         },
         {
           "value": "2",
@@ -134,16 +178,39 @@
         }
       ]
     },
+    "W212": {
+      "id": "W212",
+      "type": "question",
+      "title": "Hand Sensation and Strength Pattern",
+      "questionText": "Which description fits best? Choose the first if you have any of its symptoms.",
+      "options": [
+        {
+          "value": "1",
+          "label": "Constant or worsening numbness, thumb weakness, shrinking thumb muscles, or repeatedly dropping objects",
+          "nextNodeId": "W310"
+        },
+        {
+          "value": "2",
+          "label": "Tingling or numbness comes and goes in the thumb, index, middle, or thumb-side of the ring finger (often worse at night or with hand use)",
+          "nextNodeId": "W454"
+        },
+        {
+          "value": "3",
+          "label": "Mainly the little finger, another pattern, or unsure",
+          "nextNodeId": "W315"
+        }
+      ]
+    },
     "W220": {
       "id": "W220",
       "type": "question",
       "title": "Thumb Movement Check",
       "questionText": "Does your thumb snap, catch, or lock?",
-      "patientText": "• Slowly bend and straighten your thumb several times.\n• Catching or locking needs an in-person hand check.\n• Avoid home tendon exercises until it is checked.\n• Wrist pain can occur without thumb locking.",
+      "patientText": "• Slowly bend and straighten your thumb several times.\n• Catching or locking needs an in-person hand check.\n• Avoid home tendon exercises until it is checked.",
       "options": [
         {
           "value": "1",
-          "label": "Yes",
+          "label": "Yes — thumb snaps, catches, or locks",
           "nextNodeId": "W320"
         },
         {
@@ -155,62 +222,39 @@
     },
     "W230": {
       "id": "W230",
-      "type": "context_eval",
-      "title": "Route by Selected Wrist Symptom Region",
-      "questionText": "Uses painSubRegion from Layer 0 (0130) without re-asking; falls back to W235 only when neck-referral hotspot cleared W200 or sub-region is unset.",
-      "rules": [
-        {
-          "condition": "painSubRegion == 'palm_wrist_fingers'",
-          "nextNodeId": "W400"
-        },
-        {
-          "condition": "painSubRegion == 'thumb_side_wrist'",
-          "nextNodeId": "W240"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "W235"
-        }
-      ],
-      "options": [
-        {
-          "value": "1",
-          "label": "Palm-side wrist or thumb/index/middle finger tingling selected on body map",
-          "nextNodeId": "W400"
-        },
-        {
-          "value": "2",
-          "label": "Thumb-side bony edge of wrist selected on body map",
-          "nextNodeId": "W240"
-        },
-        {
-          "value": "3",
-          "label": "Radiating or unspecified wrist region—confirm main symptom pattern",
-          "nextNodeId": "W235"
-        }
-      ]
-    },
-    "W235": {
-      "id": "W235",
       "type": "question",
-      "title": "Wrist Symptom Pattern",
-      "questionText": "Which pattern bothers you most?",
-      "patientText": "• Consider daily hand use and sleep.\n• Thumb-through-ring-finger tingling, pins-and-needles, or numbness.\n• Or palm-side wrist aching.\n• Or thumb-side bony-edge pain lifting/pinching/twisting.\n• That thumb-side pain occurs without finger tingling.\n• Or pain is mainly pinky-side or center-back wrist.",
+      "title": "Wrist Condition History",
+      "questionText": "Which description best matches the problem you are checking today?",
       "options": [
         {
           "value": "1",
-          "label": "Finger symptoms or palm-side ache",
-          "nextNodeId": "W400"
+          "label": "A clinician diagnosed rheumatoid arthritis affecting my wrist or hand.",
+          "nextNodeId": "W450"
         },
         {
           "value": "2",
-          "label": "Thumb-side wrist pain",
-          "nextNodeId": "W240"
+          "label": "A clinician diagnosed osteoarthritis in my wrist or hand.",
+          "nextNodeId": "W451"
         },
         {
           "value": "3",
-          "label": "Pinky-side or center-back wrist pain",
-          "nextNodeId": "W500"
+          "label": "A clinician identified a wrist or hand tendinopathy other than De Quervain's.",
+          "nextNodeId": "W452"
+        },
+        {
+          "value": "4",
+          "label": "A clinician assessed this injury as a simple sprain and excluded fracture and instability.",
+          "nextNodeId": "W453"
+        },
+        {
+          "value": "5",
+          "label": "Pain at the thumb-side edge of the wrist when moving the thumb",
+          "nextNodeId": "W240"
+        },
+        {
+          "value": "6",
+          "label": "Other symptoms, uncertain diagnosis, or new unassessed injury",
+          "nextNodeId": "W998"
         }
       ]
     },
@@ -219,7 +263,7 @@
       "type": "question",
       "title": "Thumb-Side Wrist Check",
       "questionText": "Do any of these apply?",
-      "patientText": "• Deep grinding/bony enlargement at thumb-base joint.\n• Pain or creaking 4–6 cm up the forearm.\n• Numbness on the thumb back or web-space.\n• Thumb-side tendon pain sits at the wrist bone.\n• The other patterns may indicate a different condition.",
+      "patientText": "Is there deep grinding or bony enlargement at the thumb base, painful creaking farther up the forearm, or numbness on the back of the thumb?",
       "options": [
         {
           "value": "1",
@@ -228,7 +272,7 @@
         },
         {
           "value": "2",
-          "label": "No — pain stays at wrist edge",
+          "label": "No — pain stays at the thumb-side wrist edge",
           "nextNodeId": "W410"
         }
       ]
@@ -236,17 +280,17 @@
     "W300": {
       "id": "W300",
       "type": "diagnosis",
-      "title": "Neck origin favored",
-      "patientTitle": "Your Wrist or Hand Symptoms Likely Start in Your Neck",
-      "primaryDiagnosis": "Pain or tingling triggered by neck movement or eased by resting your hand on your head points toward an irritated nerve root in the neck (or coexisting neck and wrist compression) rather than an isolated wrist problem.",
+      "title": "Neck Origin Favored",
+      "patientTitle": "Your Wrist or Hand Symptoms Likely Involve Your Neck",
+      "primaryDiagnosis": "Pain or tingling linked to neck/upper-back symptoms, triggered by neck movement, or eased by resting your hand on your head points toward an irritated nerve root in the neck (or coexisting neck and wrist nerve compression) rather than an isolated wrist problem.",
       "clinicalName": "Suspected Cervical Radiculopathy (C6-C8) or Double Crush Syndrome - In-Person Evaluation Recommended",
       "differentials": [
-        "Pinched nerve in the neck",
-        "Combined neck nerve and carpal tunnel irritation"
+        "Pinched nerve in the neck (cervical radiculopathy)",
+        "Combined neck and wrist nerve irritation (double crush)"
       ],
       "clinicalDifferentials": [
         "Cervical radiculopathy (C6-C8 nerve root compression)",
-        "Double crush syndrome (concomitant cervical radiculopathy and CTS)"
+        "Double crush syndrome (coexisting cervical radiculopathy and carpal tunnel syndrome)"
       ],
       "nextSteps": [
         "Book an in-person assessment with a physiotherapist or doctor for a neck and upper-limb nerve exam.",
@@ -258,23 +302,44 @@
     "W310": {
       "id": "W310",
       "type": "diagnosis",
-      "title": "Advanced Nerve Compression or Non-Carpal-Tunnel Neuropathy",
-      "patientTitle": "Prompt Clinician Check Needed for Your Nerve Symptoms",
-      "primaryDiagnosis": "Constant all-day numbness, visible shrinking of the thumb muscle pad, frequent dropping of objects, or numbness affecting the palm pad or pinky side goes beyond mild home-managed carpal tunnel syndrome and needs prompt medical evaluation to prevent lasting nerve injury.",
-      "clinicalName": "Suspected Severe Carpal Tunnel Syndrome, Proximal Median Neuropathy, or Ulnar Neuropathy - Specialist Evaluation Recommended",
+      "title": "Severe or Progressive Hand Nerve Symptoms",
+      "patientTitle": "Prompt Clinician Check Needed for Constant Numbness or Hand Weakness",
+      "primaryDiagnosis": "Constant or worsening finger numbness, thumb weakness, shrinking thumb muscles, or repeatedly dropping objects suggests moderate-to-severe nerve compression (such as advanced carpal tunnel syndrome) and needs prompt in-person evaluation to protect long-term nerve recovery.",
+      "clinicalName": "Suspected Moderate-to-Severe Carpal Tunnel Syndrome or Progressive Hand Neuropathy - Prompt Evaluation Required",
       "differentials": [
-        "Advanced carpal tunnel nerve compression",
-        "Ulnar nerve irritation (pinky side) or forearm median nerve irritation"
+        "Moderate-to-severe carpal tunnel syndrome (median nerve compression)",
+        "Higher forearm median nerve irritation or neck nerve-root compression"
       ],
       "clinicalDifferentials": [
-        "Severe carpal tunnel syndrome (thenar atrophy / constant sensory loss)",
-        "Proximal median mononeuropathy (palmar cutaneous branch involvement) or vasculitic neuropathy",
-        "Cubital tunnel syndrome or Guyon's canal ulnar neuropathy"
+        "Moderate-to-severe carpal tunnel syndrome (thenar motor or axonal involvement)",
+        "Proximal median neuropathy, cervical radiculopathy (C6-C8), or double crush syndrome"
       ],
       "nextSteps": [
-        "Book a prompt appointment with a primary care doctor, neurologist, or hand specialist (nerve conduction studies may be recommended to grade nerve health).",
-        "Avoid sleeping with your wrist tightly bent or leaning heavily on your elbow or wrist crease while waiting.",
+        "Book a prompt appointment with a doctor, hand specialist, or neurologist (nerve conduction studies or ultrasound are often used to grade nerve compression).",
+        "While waiting, keep your wrist straight at night using a comfortable neutral wrist splint and avoid sustained wrist bending.",
         "Do not delay evaluation if thumb strength or finger sensation worsens."
+      ],
+      "confidenceScore": 90
+    },
+    "W315": {
+      "id": "W315",
+      "type": "diagnosis",
+      "title": "Ulnar or Atypical Hand Nerve Symptoms",
+      "patientTitle": "In-Person Nerve Check Needed for Little-Finger or Atypical Tingling",
+      "primaryDiagnosis": "Tingling or numbness mainly in the little finger or an atypical hand distribution points away from classic carpal tunnel syndrome and needs an in-person nerve examination to pinpoint the site of irritation.",
+      "clinicalName": "Suspected Ulnar Neuropathy or Atypical Peripheral Neuropathy - In-Person Evaluation Recommended",
+      "differentials": [
+        "Ulnar nerve irritation at the elbow or pinky-side wrist",
+        "Forearm nerve irritation or neck nerve-root involvement"
+      ],
+      "clinicalDifferentials": [
+        "Cubital tunnel syndrome or Guyon's canal ulnar neuropathy",
+        "Proximal median neuropathy (palmar cutaneous branch) or C8-T1 cervical radiculopathy"
+      ],
+      "nextSteps": [
+        "Book an appointment with a primary care doctor, physiotherapist, or hand specialist for a focused nerve exam.",
+        "Avoid leaning heavily on your elbow or pinky-side wrist crease and avoid sleeping with elbows tightly bent while waiting.",
+        "Seek prompt review if grip weakness, finger clumsiness, or numbness worsens."
       ],
       "confidenceScore": 85
     },
@@ -296,7 +361,7 @@
       "nextSteps": [
         "Book an in-person evaluation with a hand therapist, physiotherapist, or hand specialist.",
         "Avoid repeatedly snapping or forcing the thumb through the catch, as this increases tendon sheath swelling.",
-        "Use a gentle splint or rest from tight pinching for comfort until seen."
+        "Use gentle rest from tight pinching for comfort until seen."
       ],
       "confidenceScore": 85
     },
@@ -308,7 +373,7 @@
       "primaryDiagnosis": "Deep joint grinding at the base of the thumb, painful creaking 4 to 6 cm up the forearm, or numbness across the back of the thumb points to thumb-base arthritis, forearm tendon crossing irritation, or superficial radial nerve compression rather than isolated De Quervain's.",
       "clinicalName": "Suspected Thumb CMC Osteoarthritis, Intersection Syndrome, or Wartenberg's Syndrome - In-Person Evaluation Recommended",
       "differentials": [
-        "Base-of-thumb joint wear and tear (arthritis)",
+        "Base-of-thumb joint wear and tear (osteoarthritis)",
         "Forearm tendon crossing irritation (intersection syndrome)",
         "Superficial radial nerve irritation on the back of the thumb"
       ],
@@ -324,31 +389,10 @@
       ],
       "confidenceScore": 80
     },
-    "W400": {
-      "id": "W400",
-      "type": "diagnosis",
-      "title": "Carpal tunnel / median nerve origin favored",
-      "patientTitle": "Your Symptoms Point Toward the Palm-Side Wrist Nerve Passage",
-      "primaryDiagnosis": "No urgent red flags, neck triggers, or advanced muscle wasting came up, and your symptoms center on the palm side of the wrist or median fingers. Next, we will factor in your health and work profile and run quick solo checks.",
-      "clinicalName": "Suspected Mild-to-Moderate Carpal Tunnel Syndrome Pathway",
-      "differentials": [
-        "Mild-to-moderate carpal tunnel syndrome",
-        "Transient positional wrist nerve irritation"
-      ],
-      "clinicalDifferentials": [
-        "Idiopathic or occupational carpal tunnel syndrome (median neuropathy at the wrist)",
-        "Early secondary carpal tunnel syndrome"
-      ],
-      "confidenceScore": 85,
-      "handoff": {
-        "nextLayer": "wrist_2",
-        "nextNodeId": "W2000"
-      }
-    },
     "W410": {
       "id": "W410",
       "type": "diagnosis",
-      "title": "Thumb-side wrist tendon origin favored",
+      "title": "Thumb-Side Wrist Tendon Origin Favored",
       "patientTitle": "Your Pain Points to the Thumb-Side Wrist Tendons",
       "primaryDiagnosis": "No urgent warning signs, joint grinding, thumb locking, or nerve symptoms came up, and your pain sits right over the thumb-side wrist tendons. Next, we will factor in your background and guide you through quick solo checks.",
       "clinicalName": "Suspected De Quervain's Tenosynovitis (First Dorsal Compartment) Pathway",
@@ -366,48 +410,123 @@
         "nextNodeId": "W2100"
       }
     },
-    "W500": {
-      "id": "W500",
+    "W450": {
+      "id": "W450",
       "type": "diagnosis",
-      "title": "Pinky-Side or Center-Back Wrist Region",
-      "patientTitle": "Outside Our Carpal Tunnel & Thumb-Side Wrist Module",
-      "primaryDiagnosis": "This guided wrist module specializes in carpal tunnel syndrome (palm-side/finger tingling) and De Quervain's tenosynovitis (thumb-side wrist tendon pain). Pain on the pinky side or center-back of the wrist involves different cartilage discs, ligaments, and tendons that need a hands-on exam.",
-      "clinicalName": "Ulnar-Sided or Central Dorsal Wrist Pain - In-Person Physiotherapy / Hand Evaluation Recommended",
+      "title": "Rheumatoid Arthritis History",
+      "patientTitle": "Checking Stability of Your Rheumatoid Arthritis",
+      "primaryDiagnosis": "You reported a clinician diagnosis of rheumatoid arthritis affecting your wrist or hand. Next, we will check whether your joints are stable enough for gentle home exercises.",
+      "clinicalName": "Previously Diagnosed Rheumatoid Arthritis (Wrist/Hand) - Stability Screen",
       "differentials": [
-        "Pinky-side wrist cartilage (TFCC) or tendon (ECU) irritation",
-        "Center-back wrist ligament strain or hidden ganglion cyst"
+        "Rheumatoid arthritis affecting wrist or hand joints"
       ],
       "clinicalDifferentials": [
-        "Triangular fibrocartilage complex (TFCC) injury or ECU tendinopathy",
-        "Scapholunate ligament sprain or occult dorsal wrist ganglion",
-        "Midcarpal or radiocarpal arthritis"
+        "Established rheumatoid arthritis (wrist/hand involvement)"
       ],
-      "nextSteps": [
-        "Book an in-person evaluation with a physiotherapist or hand specialist.",
-        "Avoid heavy weight-bearing through an extended wrist (such as push-ups) and forceful twisting until evaluated.",
-        "Seek prompt medical care if you notice sudden swelling, clicking/locking, or inability to move the wrist."
+      "confidenceScore": 80,
+      "handoff": {
+        "nextLayer": "wrist_2",
+        "nextNodeId": "W2200"
+      }
+    },
+    "W451": {
+      "id": "W451",
+      "type": "diagnosis",
+      "title": "Osteoarthritis History",
+      "patientTitle": "Checking Stability of Your Hand or Wrist Osteoarthritis",
+      "primaryDiagnosis": "You reported a clinician diagnosis of osteoarthritis in your wrist or hand. Next, we will check whether your current symptoms match your usual pattern.",
+      "clinicalName": "Previously Diagnosed Osteoarthritis (Wrist/Hand) - Stability Screen",
+      "differentials": [
+        "Wrist or hand osteoarthritis"
       ],
-      "confidenceScore": 70
+      "clinicalDifferentials": [
+        "Thumb CMC, interphalangeal, or radiocarpal osteoarthritis"
+      ],
+      "confidenceScore": 80,
+      "handoff": {
+        "nextLayer": "wrist_2",
+        "nextNodeId": "W2201"
+      }
+    },
+    "W452": {
+      "id": "W452",
+      "type": "diagnosis",
+      "title": "Wrist or Hand Tendinopathy History",
+      "patientTitle": "Checking Your Diagnosed Wrist or Hand Tendinopathy",
+      "primaryDiagnosis": "You reported a clinician-identified wrist or hand tendinopathy. Next, we will screen for tendon snapping or instability and tailor movement checks to the sore side of your wrist.",
+      "clinicalName": "Previously Diagnosed Wrist or Hand Tendinopathy (Non-DQT) - Stability Screen",
+      "differentials": [
+        "Wrist or hand tendinopathy (such as ECU or wrist extensor/flexor tendon)"
+      ],
+      "clinicalDifferentials": [
+        "Extensor carpi ulnaris (ECU) tendinopathy or non-DQT wrist/hand tendinopathy"
+      ],
+      "confidenceScore": 80,
+      "handoff": {
+        "nextLayer": "wrist_2",
+        "nextNodeId": "W2202"
+      }
+    },
+    "W453": {
+      "id": "W453",
+      "type": "diagnosis",
+      "title": "Simple Wrist or Hand Sprain History",
+      "patientTitle": "Checking Recovery of Your Assessed Wrist or Hand Sprain",
+      "primaryDiagnosis": "You reported a clinician-assessed simple wrist or hand ligament sprain with fracture and instability excluded. Next, we will check that recovery remains stable.",
+      "clinicalName": "Previously Assessed Simple Wrist or Hand Ligament Sprain - Stability Screen",
+      "differentials": [
+        "Simple wrist or hand ligament sprain"
+      ],
+      "clinicalDifferentials": [
+        "Uncomplicated wrist/hand ligament sprain (fracture and instability excluded)"
+      ],
+      "confidenceScore": 80,
+      "handoff": {
+        "nextLayer": "wrist_2",
+        "nextNodeId": "W2203"
+      }
+    },
+    "W454": {
+      "id": "W454",
+      "type": "diagnosis",
+      "title": "Possible Carpal Tunnel Syndrome",
+      "patientTitle": "Possible Carpal Tunnel Syndrome (Intermittent Symptoms)",
+      "primaryDiagnosis": "Intermittent tingling or numbness in the thumb, index, middle, and thumb-side of the ring finger—especially at night or with hand use—commonly reflects median nerve compression at the wrist. Next, we will check prior diagnosis, risk factors, and safe home checks.",
+      "clinicalName": "Suspected Carpal Tunnel Syndrome (Intermittent Median Nerve Paresthesia)",
+      "differentials": [
+        "Carpal tunnel syndrome (median nerve compression at the wrist)",
+        "Early nerve irritation from another cause (such as neck or forearm)"
+      ],
+      "clinicalDifferentials": [
+        "Mild-to-moderate carpal tunnel syndrome (median mononeuropathy at the wrist)",
+        "Early C6-C7 cervical radiculopathy or peripheral neuropathy"
+      ],
+      "confidenceScore": 75,
+      "handoff": {
+        "nextLayer": "wrist_2",
+        "nextNodeId": "W2204"
+      }
     },
     "W998": {
       "id": "W998",
       "type": "diagnosis",
       "title": "Prompt Medical Evaluation Recommended (Non-Emergency)",
       "patientTitle": "Please Check In With a Doctor Before Starting Home Wrist Exercises",
-      "primaryDiagnosis": "You noted a factor that is usually not an emergency-room issue—such as being under 18, multi-joint morning stiffness/swelling, a wrist lump, balance/foot-numbness symptoms, or systemic health flags—but requires a doctor's in-person evaluation first.",
-      "clinicalName": "Non-Urgent Medical / Specialist Referral Required (Pediatric, Inflammatory, Mass, Myelopathy/Polyneuropathy, or Systemic Screen)",
+      "primaryDiagnosis": "You noted a factor that is usually not an emergency-room issue—such as being under 18, undiagnosed or flaring inflammatory joint swelling/stiffness, a wrist lump, balance/foot-numbness symptoms, systemic health flags, or an unassessed wrist problem—that requires an in-person doctor's evaluation first.",
+      "clinicalName": "Non-Urgent Medical / Specialist Referral Required (Pediatric, Inflammatory, Mass, Myelopathy/Polyneuropathy, Systemic, or Unassessed Screen)",
       "differentials": [
         "Systemic inflammatory joint disease (such as rheumatoid arthritis)",
         "Peripheral polyneuropathy or spinal cord irritation",
-        "Wrist ganglion/mass or youth growth-plate condition"
+        "Wrist ganglion/mass, unassessed structural injury, or youth growth-plate condition"
       ],
       "clinicalDifferentials": [
-        "Rheumatoid arthritis or crystal arthropathy (gout)",
+        "Undiagnosed or flaring rheumatoid arthritis or crystal arthropathy (gout)",
         "Diabetic peripheral polyneuropathy or cervical spondylotic myelopathy",
-        "Ganglion cyst, soft-tissue mass, or pediatric wrist pathology"
+        "Ganglion cyst, soft-tissue mass, occult carpal pathology, or pediatric wrist pathology"
       ],
       "nextSteps": [
         "Book a prompt appointment with your primary care doctor (request a faster review if you selected walking unsteadiness, unexplained weight loss, cancer history, or a growing lump).",
+        "If finger or wrist joints have persistent new or undiagnosed swelling, ask for a prompt assessment for inflammatory arthritis. Your clinician may arrange urgent rheumatology review.",
         "Pause loaded wrist exercises until your doctor confirms what is safe.",
         "Go to urgent care sooner if the wrist becomes hot, red, rapidly swollen, or you develop a fever."
       ],
@@ -418,21 +537,21 @@
       "type": "diagnosis",
       "title": "Urgent / Same-Day Medical Care Required",
       "patientTitle": "Seek Same-Day Medical Care Before Trying Wrist Exercises",
-      "primaryDiagnosis": "You selected an acute warning sign—such as a recent fall with possible wrist/scaphoid fracture, a hot red swollen joint with possible infection, pale/cold circulation changes, or sudden complete hand weakness—that needs same-day in-person medical evaluation.",
-      "clinicalName": "Acute Wrist Red Flag Positive - Urgent / Same-Day Medical Evaluation Required",
+      "primaryDiagnosis": "You selected an acute warning sign—such as a recent fall with possible wrist/scaphoid fracture, a hot red swollen joint, a uniformly swollen painful bent finger (especially after a cut, puncture, or bite), pale/cold circulation changes, or sudden complete hand weakness—that needs same-day in-person medical evaluation.",
+      "clinicalName": "Acute Wrist or Hand Red Flag Positive - Urgent / Same-Day Medical Evaluation Required",
       "differentials": [
         "Possible wrist bone or scaphoid fracture",
-        "Possible joint or tendon-sheath infection",
+        "Possible joint or finger tendon-sheath infection",
         "Possible acute circulation or nerve emergency"
       ],
       "clinicalDifferentials": [
-        "Distal radius or scaphoid fracture / acute post-traumatic CTS",
-        "Septic wrist arthritis or pyogenic flexor tenosynovitis",
+        "Distal radius or scaphoid fracture",
+        "Septic wrist arthritis or pyogenic flexor tenosynovitis (Kanavel's signs)",
         "Acute vascular compromise, compartment syndrome, or acute motor palsy"
       ],
       "nextSteps": [
-        "Seek same-day medical care at an urgent care clinic or emergency department (go immediately for cold/pale/bluish fingers, fever with a hot swollen wrist, or visible deformity).",
-        "Keep your wrist supported and still—do NOT stretch, grip heavily, or force wrist movement.",
+        "Seek same-day medical care at an urgent care clinic or emergency department (go immediately for cold/pale/bluish fingers, fever with a hot swollen wrist, a swollen bent finger after a cut/bite, or visible deformity).",
+        "Keep your wrist and hand supported and still—do NOT stretch, grip heavily, or force finger or wrist movement.",
         "Remove rings, watches, or tight bracelets from the affected hand right away in case swelling increases."
       ],
       "confidenceScore": 100
