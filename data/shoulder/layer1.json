@@ -1,6 +1,7 @@
 {
   "id": "1",
-  "version": "3.2.0",
+  "conditionScope": "Frozen Shoulder (Adhesive Capsulitis), Anterior Shoulder Instability, Posterior Shoulder Instability, AC Joint Osteoarthritis & Glenohumeral Osteoarthritis",
+  "version": "3.3.0",
   "rootNodeId": "100",
   "nodes": {
     "100": {
@@ -193,7 +194,7 @@
       "type": "diagnosis",
       "title": "Neck origin favored",
       "patientTitle": "Your Pain Likely Starts in Your Neck",
-      "primaryDiagnosis": "Your symptoms point toward an irritated nerve in the neck rather than a typical shoulder tendon or joint issue. Because neck-related nerve pain needs a different approach, please see a physiotherapist or doctor before doing shoulder exercises.",
+      "primaryDiagnosis": "Your symptoms point toward an irritated nerve in the neck rather than a typical shoulder joint issue. Because neck-related nerve pain needs a different approach, please see a physiotherapist or doctor before doing shoulder exercises.",
       "clinicalName": "Suspected Cervical Radiculopathy",
       "differentials": [
         "Pinched nerve in the neck",
@@ -215,18 +216,20 @@
       "type": "diagnosis",
       "title": "Shoulder origin favored",
       "patientTitle": "Your Pain Points to the Shoulder Itself",
-      "primaryDiagnosis": "Your answers point toward a common shoulder joint, tendon, or stability issue, and no urgent warning signs came up. Next, we will factor in your history and guide you through a few simple shoulder checks.",
+      "primaryDiagnosis": "Your answers point toward a common shoulder joint stiffness, wear, or stability issue, and no urgent warning signs came up. Next, we will factor in your history and guide you through a few simple shoulder checks.",
       "clinicalName": "Intrinsic Shoulder Pathology Favored",
       "differentials": [
-        "Rotator cuff or biceps tendon strain",
-        "Frozen shoulder or joint wear",
-        "AC joint irritation or shoulder looseness"
+        "Frozen shoulder",
+        "Anterior or posterior shoulder looseness",
+        "AC joint wear and tear",
+        "Shoulder joint wear and tear"
       ],
       "clinicalDifferentials": [
-        "Rotator cuff disorder",
-        "Adhesive capsulitis",
-        "AC joint or glenohumeral OA",
-        "SLAP lesion or glenohumeral instability"
+        "Adhesive capsulitis (frozen shoulder)",
+        "Anterior glenohumeral instability",
+        "Posterior glenohumeral instability",
+        "Acromioclavicular (AC) joint osteoarthritis",
+        "Glenohumeral osteoarthritis (GHOA)"
       ],
       "confidenceScore": 85,
       "handoff": {

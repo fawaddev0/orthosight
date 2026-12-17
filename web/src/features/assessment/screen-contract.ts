@@ -23,5 +23,8 @@ export type ScreenProps = {
   back: () => void;
   loadPlan: () => void;
   playCrossoverVideo?: () => void;
+  saveExercises?: () => void;
+  savingExercises?: boolean;
+  exerciseSaveError?: string | null;
   button: Button;
 };

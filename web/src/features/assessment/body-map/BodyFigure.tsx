@@ -94,6 +94,8 @@ export function BodyFigure({
       aria-label={`${sex} body, ${view} view`}
     >
       <image
+        key={`${sex}-${view}`}
+        className="body-figure-image"
         href={figure.image}
         x={0}
         y={0}
@@ -130,9 +132,9 @@ export function BodyFigure({
               cx={x}
               cy={y}
               r={15}
-              fill={active ? "#568873" : "#ffffff"}
+              fill={active ? "var(--primary)" : "#ffffff"}
               fillOpacity={active ? 0.9 : 0.5}
-              stroke="#203e2e"
+              stroke="var(--primary-active)"
               strokeWidth={4}
               pointerEvents="none"
               aria-hidden="true"

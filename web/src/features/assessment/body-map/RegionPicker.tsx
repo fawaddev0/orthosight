@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Node } from "../../../api/contracts";
 import { BodyFigure } from "./BodyFigure";
 type Props = {
@@ -9,13 +9,14 @@ type Props = {
     }
   >;
   disabled: boolean;
+  actions?: (action: ReactNode) => ReactNode;
   onSelect: (
     value: string,
     sex: "male" | "female",
     side: "left" | "right",
   ) => void;
 };
-export function RegionPicker({ node, disabled, onSelect }: Props) {
+export function RegionPicker({ node, disabled, onSelect, actions = (action) => action }: Props) {
   const [sex, setSex] = useState<"male" | "female">("male");
   const [selected, setSelected] = useState<{
     region: string;
@@ -60,15 +61,15 @@ export function RegionPicker({ node, disabled, onSelect }: Props) {
           ? `${selected.side === "left" ? "Left" : "Right"} ${label} selected.`
           : "Tap a circle where it hurts."}
       </p>
-      <button
+      {actions(<button
         className="assessment-button primary picker-continue"
         disabled={disabled || !selected}
         onClick={() => {
           if (selected) onSelect(selected.region, sex, selected.side);
         }}
       >
-        Continue
-      </button>
+        <span>Continue</span><svg className="continue-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>)}
     </div>
   );
 }

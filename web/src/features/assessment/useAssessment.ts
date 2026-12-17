@@ -10,7 +10,7 @@ import {
 } from "../../storage/repository";
 import type { Draft, Snapshot, Step } from "../../storage/repository";
 import { contextForPath, recordsFor } from "./records";
-export function useAssessment() {
+export function useAssessment(userId?: string) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [saved, setSaved] = useState<Snapshot | null>(null);
   const [hydrating, setHydrating] = useState(true);
@@ -28,7 +28,7 @@ export function useAssessment() {
   const persist = useCallback((next: Snapshot) => {
     current.current = next;
     setSnapshot(next);
-    void saveSnapshot(next)
+    void (userId ? saveSnapshot(next, userId) : saveSnapshot(next))
       .then(() => setSaveError(null))
       .catch((error: unknown) => {
         console.error("Could not save assessment:", error);
@@ -36,7 +36,7 @@ export function useAssessment() {
           "Could not save your assessment on this device. Keep the app open and try again.",
         );
       });
-  }, []);
+  }, [userId]);
   const start = useCallback(async () => {
     const id = ++revision.current;
     needsVerification.current = false;
@@ -48,7 +48,7 @@ export function useAssessment() {
     current.current = null;
     setSnapshot(null);
     try {
-      await deleteSnapshot();
+      await deleteSnapshot(userId);
       const result = await decision({});
       if (id === revision.current)
         persist({
@@ -77,12 +77,12 @@ export function useAssessment() {
         setHydrating(false);
       }
     }
-  }, [persist]);
+  }, [persist, userId]);
   useEffect(() => {
     let active = true;
     const revisionRef = revision;
     const loadRevision = revision.current;
-    void loadSnapshot()
+    void loadSnapshot(userId)
       .then((value) => {
         if (!active || revision.current !== loadRevision) return;
         if (value) {
@@ -104,7 +104,7 @@ export function useAssessment() {
       active = false;
       revisionRef.current++;
     };
-  }, [start]);
+  }, [start, userId]);
   const recoverStorage = async () => {
     if (pending.current) return;
     const id = ++revision.current;
@@ -112,7 +112,7 @@ export function useAssessment() {
     setBusy(true);
     setError(null);
     try {
-      await discardUnavailableSnapshot();
+      await discardUnavailableSnapshot(userId);
       if (id !== revision.current) return;
       setStorageError(false);
       pending.current = false;
@@ -295,6 +295,7 @@ export function useAssessment() {
     if (retryRequest) void advance(retryRequest);
   };
   const retrySave = () => {
+    setSaveError(null);
     if (current.current) persist(current.current);
   };
   const loadPlan = async () => {

@@ -53,7 +53,7 @@ export function PatientProfileStep({
                     ? old.includes(option.value)
                     : old === option.value;
                   return (
-                    <div key={option.value}>
+                    <div className="motion-option" key={option.value}>
                       {button(
                         option.label,
                         () => {

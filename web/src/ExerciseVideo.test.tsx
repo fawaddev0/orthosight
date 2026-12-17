@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
-import App from './App'
+import { Assessment } from './App'
 
 vi.mock('./features/assessment/useAssessment', () => ({
   useAssessment: () => ({
@@ -16,7 +16,7 @@ afterEach(() => vi.unstubAllGlobals())
 test('play fetches the video and replaces the assessment with the player', async () => {
   const fetchMock = vi.fn(async () => ({ok: true, json: async () => ({url:'https://example.com/video.mp4'})}))
   vi.stubGlobal('fetch', fetchMock)
-  const {container} = render(<App />)
+  const {container} = render(<Assessment userId="test-user" onSaved={() => {}} />)
   fireEvent.click(screen.getByRole('button', {name:'Play Crossover Arm Stretch'}))
   await waitFor(() => expect(container.querySelector('video')).toHaveAttribute('src', 'https://example.com/video.mp4'))
   expect(screen.getByRole('button', {name:'Back'})).toBeInTheDocument()
@@ -26,7 +26,7 @@ test('play fetches the video and replaces the assessment with the player', async
 })
 test('ready SLAP video opens the workout and keeps assessment intact on return', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => ({ok: true, json: async () => ({url:'https://example.com/video.mp4'})})))
-  render(<App />)
+  render(<Assessment userId="test-user" onSaved={() => {}} />)
   fireEvent.click(screen.getByRole('button', {name:'Play Crossover Arm Stretch'}))
   await waitFor(() => expect(screen.getByRole('button', {name:'Continue'})).toBeEnabled())
   fireEvent.click(screen.getByRole('button', {name:'Continue'}))
@@ -39,7 +39,7 @@ test('loading video cannot continue and a late response after Back is ignored', 
   const fetchMock = vi.fn((_input: RequestInfo | URL, _init?: RequestInit) => new Promise<{ok: boolean; json: () => Promise<{url: string}>}>(resolve => { resolveFetch = resolve }))
   vi.stubGlobal('fetch', fetchMock)
   const push = vi.spyOn(window.history, 'pushState')
-  const {container} = render(<App />)
+  const {container} = render(<Assessment userId="test-user" onSaved={() => {}} />)
   fireEvent.click(screen.getByRole('button', {name:'Play Crossover Arm Stretch'}))
   expect(screen.getByRole('button', {name:'Continue'})).toBeDisabled()
   const assessment = { ...push.mock.calls[0]![0], presentation: 'assessment' }

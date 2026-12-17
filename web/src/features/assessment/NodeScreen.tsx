@@ -55,11 +55,14 @@ export function NodeScreen({
   back,
   loadPlan,
   playCrossoverVideo,
+  saveExercises,
+  savingExercises,
+  exerciseSaveError,
   button,
 }: ScreenProps) {
   const { profile, flags } = draft;
   const actions = (action: ReactNode) => (
-    <div className="actions">
+    <div className={`actions${(node.type === "diagnosis" && !node.handoff) || node.type === "info" ? "" : " assessment-action-bar"}`}>
       {hasHistory && (
         <div className="action-back">{button("Back", back, false, false, "button", false, true)}</div>
       )}
@@ -73,6 +76,7 @@ export function NodeScreen({
         node.id === "0100" ? (
           <RegionPicker
             node={node}
+            actions={actions}
             disabled={busy}
             onSelect={(value, sex, side) => {
               setDraft({
@@ -91,7 +95,7 @@ export function NodeScreen({
           />
         ) : (
           node.hotspots.map((option) => (
-            <div key={option.value}>
+            <div className="motion-option" key={option.value}>
               {button(option.label, () =>
                 submit({
                   value: option.value,
@@ -124,7 +128,7 @@ export function NodeScreen({
       content = (
         <>
           {node.redFlags.map((flag) => (
-            <div key={flag.id}>
+            <div className="motion-option" key={flag.id}>
               {button(
                 flag.text,
                 () =>
@@ -172,7 +176,7 @@ export function NodeScreen({
             />
           )}
           {node.options.map((option) => (
-            <div key={option.value}>
+            <div className="motion-option" key={option.value}>
               {button(option.label, () =>
                 submit({
                   value: option.value,
@@ -191,7 +195,7 @@ export function NodeScreen({
             <p className="label question-label">{node.questionText}</p>
           )}
           {node.options?.map((option) => (
-            <div key={option.value}>
+            <div className="motion-option" key={option.value}>
               {button(option.label, () =>
                 submit({
                   value: option.value,
@@ -242,6 +246,9 @@ export function NodeScreen({
           back={back}
           loadPlan={loadPlan}
           playCrossoverVideo={playCrossoverVideo}
+          saveExercises={saveExercises}
+          savingExercises={savingExercises}
+          exerciseSaveError={exerciseSaveError}
           button={button}
           actions={actions}
         />
@@ -263,7 +270,7 @@ export function NodeScreen({
         {title(node)}
       </h1>
       {content}
-      {hasHistory &&
+      {hasHistory && node.id !== "0100" &&
         [
           "body_map",
           "question",
@@ -271,7 +278,7 @@ export function NodeScreen({
           "router",
           "context_eval",
         ].includes(node.type) && (
-          <div className="actions">
+          <div className="actions assessment-action-bar">
             {button("Back", back, false, false, "button", false, true)}
           </div>
         )}

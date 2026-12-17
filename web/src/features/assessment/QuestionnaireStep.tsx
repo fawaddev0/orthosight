@@ -58,7 +58,7 @@ export function QuestionnaireStep({
           : "Think about your symptoms and activities over the past week."}
       </p>
       {items.map((item) => (
-        <fieldset className="section question-section" key={item.id}>
+        <fieldset className="section question-section motion-option" key={item.id}>
           <legend className="label">
             {item.id}. {item.text}
           </legend>

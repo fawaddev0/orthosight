@@ -1,6 +1,7 @@
 {
   "id": "3",
-  "version": "2.2.0",
+  "conditionScope": "Frozen Shoulder (Adhesive Capsulitis), Anterior Shoulder Instability, Posterior Shoulder Instability, AC Joint Osteoarthritis & Glenohumeral Osteoarthritis",
+  "version": "2.3.0",
   "rootNodeId": "3000",
   "nodes": {
     "3000": {
@@ -17,13 +18,13 @@
       },
       "clinicalMeta": {
         "testName": "Active Shoulder Flexion ROM",
-        "purpose": "Screens active elevation deficit and pseudoparalysis"
+        "purpose": "Screens active elevation deficit"
       },
       "options": [
         {
           "value": "1",
           "label": "All the way, mild or no pain",
-          "nextNodeId": "3300"
+          "nextNodeId": "3500"
         },
         {
           "value": "2",
@@ -57,7 +58,7 @@
         {
           "value": "2",
           "label": "Noticeably higher with help",
-          "nextNodeId": "3300"
+          "nextNodeId": "3500"
         }
       ]
     },
@@ -86,7 +87,7 @@
         {
           "value": "2",
           "label": "Nearly as far as the other side",
-          "nextNodeId": "3300"
+          "nextNodeId": "3500"
         }
       ]
     },
@@ -109,204 +110,6 @@
         }
       ]
     },
-    "3300": {
-      "id": "3300",
-      "type": "self_test",
-      "title": "Water-Bottle Hold Check",
-      "questionText": "Can you hold the bottle up?",
-      "patientText": "1. Hold a full 500 ml bottle forward at chest height, thumb up.\n2. Try to hold it steady for five seconds.",
-      "safetyCue": "Use a light bottle and put it down immediately for sharp pain.",
-      "media": {
-        "type": "animation",
-        "asset": "assets/tests/shoulder_water_bottle_hold.gif",
-        "alt": "Person holding a water bottle straight out at chest height with thumb up"
-      },
-      "clinicalMeta": {
-        "testName": "Modified Full-Can Strength Screen",
-        "purpose": "Screens supraspinatus weakness"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Arm drops or suddenly feels weak",
-          "nextNodeId": "3310"
-        },
-        {
-          "value": "2",
-          "label": "Holds up, even if it aches",
-          "nextNodeId": "3400"
-        }
-      ]
-    },
-    "3310": {
-      "id": "3310",
-      "type": "self_test",
-      "title": "Slow-Lower Control Check",
-      "questionText": "Can you lower your sore arm smoothly?",
-      "patientText": "1. Use your good hand to lift your sore arm sideways.\n2. At shoulder height, let go and lower your sore arm slowly.",
-      "safetyCue": "Keep your good hand nearby in case your sore arm drops quickly.",
-      "media": {
-        "type": "animation",
-        "asset": "assets/tests/shoulder_drop_arm.gif",
-        "alt": "Person lowering arm slowly from shoulder height to their side"
-      },
-      "clinicalMeta": {
-        "testName": "Self-Administered Drop-Arm Sign",
-        "purpose": "High-specificity screen for full-thickness rotator cuff tear"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Drops or cannot lower with control",
-          "nextNodeId": "3920"
-        },
-        {
-          "value": "2",
-          "label": "Lowers slowly, even if painful",
-          "nextNodeId": "3400"
-        }
-      ]
-    },
-    "3400": {
-      "id": "3400",
-      "type": "self_test",
-      "title": "Snow-Angel Lift Check",
-      "questionText": "Where does it hurt during the lift?",
-      "patientText": "1. Stand tall with your palm facing forward.\n2. Slowly raise your sore arm out to the side and overhead.",
-      "safetyCue": "Stop if pain becomes sharp.",
-      "media": {
-        "type": "animation",
-        "asset": "assets/tests/shoulder_painful_arc.gif",
-        "alt": "Person raising arm out to the side from waist to overhead"
-      },
-      "clinicalMeta": {
-        "testName": "Painful Arc Test (60-120 degrees abduction vs high arc)",
-        "purpose": "Separates mid-arc rotator cuff irritation from high-arc AC joint pain"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Outer shoulder pinches halfway, then eases",
-          "nextNodeId": "3410"
-        },
-        {
-          "value": "2",
-          "label": "Top of shoulder hurts near the top",
-          "nextNodeId": "3500"
-        },
-        {
-          "value": "3",
-          "label": "No halfway pinch",
-          "nextNodeId": "3420"
-        }
-      ]
-    },
-    "3410": {
-      "id": "3410",
-      "type": "self_test",
-      "title": "Hand-on-Shoulder Lift Check",
-      "questionText": "Does this pinch your outer shoulder?",
-      "patientText": "1. Place your sore hand flat on your opposite shoulder.\n2. Keep it there; gently lift your elbow toward your chin.",
-      "safetyCue": "Lift slowly and stop as soon as you feel a pinch.",
-      "media": {
-        "type": "animation",
-        "asset": "assets/tests/shoulder_self_hawkins.gif",
-        "alt": "Person resting hand on opposite shoulder and lifting elbow gently"
-      },
-      "clinicalMeta": {
-        "testName": "Self-Administered Hawkins-Kennedy Provocation",
-        "purpose": "Confirms rotator cuff tendinopathy cluster with Painful Arc"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — outer shoulder pinch or pain",
-          "nextNodeId": "3930"
-        },
-        {
-          "value": "2",
-          "label": "No pinch",
-          "nextNodeId": "3940"
-        }
-      ]
-    },
-    "3420": {
-      "id": "3420",
-      "type": "self_test",
-      "title": "Hand-on-Shoulder Lift Check",
-      "questionText": "Does this pinch your outer shoulder?",
-      "patientText": "1. Place your sore hand flat on your opposite shoulder.\n2. Keep it there; gently lift your elbow toward your chin.",
-      "safetyCue": "Lift slowly and stop as soon as you feel a pinch.",
-      "media": {
-        "type": "animation",
-        "asset": "assets/tests/shoulder_self_hawkins.gif",
-        "alt": "Person resting hand on opposite shoulder and lifting elbow gently"
-      },
-      "clinicalMeta": {
-        "testName": "Self-Administered Hawkins-Kennedy Provocation",
-        "purpose": "Screens tendon pinching when painful arc is absent"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — outer shoulder pinch",
-          "nextNodeId": "3940"
-        },
-        {
-          "value": "2",
-          "label": "No pinch",
-          "nextNodeId": "3430"
-        }
-      ]
-    },
-    "3430": {
-      "id": "3430",
-      "type": "self_test",
-      "title": "Palm-Up Carry Check",
-      "questionText": "Does this cause front shoulder pain?",
-      "patientText": "1. Hold a full 500 ml bottle forward, elbow straight and palm up.\n2. Slowly lift it to shoulder height.",
-      "safetyCue": "Put the bottle down right away if you feel sharp pain at the front of your shoulder.",
-      "media": {
-        "type": "animation",
-        "asset": "assets/tests/shoulder_biceps_palm_up.gif",
-        "alt": "Person lifting a water bottle straight forward with palm facing up"
-      },
-      "clinicalMeta": {
-        "testName": "Modified Speed's Test",
-        "purpose": "Screens long head of biceps tendon strain and biceps-labrum complex"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — front shoulder ache",
-          "nextNodeId": "3435"
-        },
-        {
-          "value": "2",
-          "label": "No front shoulder pain",
-          "nextNodeId": "3500"
-        }
-      ]
-    },
-    "3435": {
-      "id": "3435",
-      "type": "question",
-      "title": "Front or Deep Pain",
-      "questionText": "Which description fits best?",
-      "patientText": "• Consider lifting and overhead sports.\n• Front crease ache or tenderness without deep catching.\n• Or deep popping, clicking, or dead-arm overhead.",
-      "options": [
-        {
-          "value": "1",
-          "label": "Front tenderness",
-          "nextNodeId": "3935"
-        },
-        {
-          "value": "2",
-          "label": "Deep joint symptoms",
-          "nextNodeId": "3510"
-        }
-      ]
-    },
     "3500": {
       "id": "3500",
       "type": "self_test",
@@ -321,79 +124,17 @@
       },
       "clinicalMeta": {
         "testName": "Cross-Body Adduction + Focal AC Palpation Cluster",
-        "purpose": "Screens acromioclavicular (AC) joint osteoarthritis and low-grade sprain"
+        "purpose": "Screens acromioclavicular (AC) joint osteoarthritis"
       },
       "options": [
         {
           "value": "1",
           "label": "Yes — pain on the bony bump",
-          "nextNodeId": "3505"
+          "nextNodeId": "3960"
         },
         {
           "value": "2",
           "label": "No pain on the shoulder-top bone",
-          "nextNodeId": "3510"
-        }
-      ]
-    },
-    "3505": {
-      "id": "3505",
-      "type": "context_eval",
-      "title": "Top-of-Shoulder Injury vs. Gradual Wear",
-      "questionText": "Did this top-of-shoulder pain start right after a fall/bump, or build up gradually over time?",
-      "rules": [
-        {
-          "condition": "onsetType == 'sudden'",
-          "nextNodeId": "3962"
-        },
-        {
-          "condition": "onsetType == 'gradual'",
-          "nextNodeId": "3960"
-        }
-      ],
-      "options": [
-        {
-          "value": "1",
-          "label": "Started after a fall onto my shoulder or direct bump (tender, without a major step-off bump).",
-          "nextNodeId": "3962"
-        },
-        {
-          "value": "2",
-          "label": "Built up gradually over weeks or months—often with heavy pushing, lifting, or past shoulder wear.",
-          "nextNodeId": "3960"
-        }
-      ]
-    },
-    "3510": {
-      "id": "3510",
-      "type": "self_test",
-      "title": "Thumb-Down vs. Palm-Up Reach Check",
-      "questionText": "Where do you feel pain or clicking?",
-      "patientText": "1. Hold your arm at chest height, slightly across your chest.\n2. Point your thumb down. Use two fingers from your other hand to press gently down on your wrist while you try to hold your arm up.\n3. Turn your palm up and repeat the gentle downward press.",
-      "safetyCue": "Press lightly with just two fingers—stop right away if it feels sharp.",
-      "media": {
-        "type": "animation",
-        "asset": "assets/tests/shoulder_obrien_self.gif",
-        "alt": "Person holding arm angled across chest comparing thumb down versus palm up"
-      },
-      "clinicalMeta": {
-        "testName": "Self-Adapted O'Brien Active Compression Test",
-        "purpose": "Differentiates deep superior labral (SLAP) irritation from AC joint pain"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "Deep pain/clicking eases palm-up",
-          "nextNodeId": "3970"
-        },
-        {
-          "value": "2",
-          "label": "Top bony bump hurts with thumb down",
-          "nextNodeId": "3505"
-        },
-        {
-          "value": "3",
-          "label": "No deep clicking or thumb-down pain",
           "nextNodeId": "3520"
         }
       ]
@@ -403,7 +144,7 @@
       "type": "self_test",
       "title": "Shoulder Stability Check",
       "questionText": "Which shoulder feeling fits best?",
-      "patientText": "1. Consider reaching overhead/back, pushing, or reaching across your body.\n2. Notice back-shoulder ache, clunking, unsteadiness, or forward slipping.\n3. Notice downward pull carrying a bag AND looseness overhead/behind you.",
+      "patientText": "1. Consider reaching overhead/back, pushing, or reaching across your body.\n2. Notice forward slipping overhead/back, or back-shoulder ache, clunking, or unsteadiness.",
       "safetyCue": "Do not force your shoulder into any position where it feels like it might pop out.",
       "media": {
         "type": "animation",
@@ -411,8 +152,8 @@
         "alt": "Person doing a gentle wall push-up and holding a light bag at their side"
       },
       "clinicalMeta": {
-        "testName": "Functional Anterior Apprehension, Posterior Provocation & Self-Sulcus Screen",
-        "purpose": "Screens for anterior, posterior, and multidirectional shoulder instability"
+        "testName": "Functional Anterior Apprehension & Posterior Provocation Screen",
+        "purpose": "Screens for anterior and posterior shoulder instability"
       },
       "options": [
         {
@@ -427,11 +168,6 @@
         },
         {
           "value": "3",
-          "label": "Loose in more than one direction",
-          "nextNodeId": "3980"
-        },
-        {
-          "value": "4",
           "label": "None of these",
           "nextNodeId": "3530"
         }
@@ -440,23 +176,18 @@
     "3530": {
       "id": "3530",
       "type": "question",
-      "title": "Ache or Tension",
-      "questionText": "Which description fits best?",
-      "patientText": "• Deep joint ache lasting over three months.\n• It may include grinding, crunching, or morning stiffness.\n• Or dull tightness/knots across shoulders or blades.\n• Muscle symptoms worsen after desk work, driving, screens.",
+      "title": "Deep Joint Ache Check",
+      "questionText": "Do you have a deep joint ache with stiffness or grinding?",
+      "patientText": "• Deep joint ache lasting over three months.\n• It may include grinding, crunching, or morning stiffness.",
       "options": [
         {
           "value": "1",
-          "label": "Deep joint ache",
+          "label": "Yes — deep joint ache, grinding, or morning stiffness",
           "nextNodeId": "3990"
         },
         {
           "value": "2",
-          "label": "Muscle tension",
-          "nextNodeId": "3955"
-        },
-        {
-          "value": "3",
-          "label": "Neither",
+          "label": "No — neither pattern fits",
           "nextNodeId": "3950"
         }
       ]
@@ -469,13 +200,10 @@
       "primaryDiagnosis": "Your shoulder feels equally stiff whether you lift it yourself or get help—especially when turning your forearm outward—without hard bone-on-bone grinding. That is the classic pattern of frozen shoulder.",
       "clinicalName": "Adhesive Capsulitis (Frozen Shoulder)",
       "differentials": [
-        "Early shoulder joint wear and tear",
-        "Rotator cuff tendon irritation"
+        "Shoulder joint wear and tear (osteoarthritis)"
       ],
       "clinicalDifferentials": [
-        "Glenohumeral osteoarthritis",
-        "Rotator cuff disorder",
-        "Calcific tendinitis"
+        "Glenohumeral osteoarthritis (GHOA)"
       ],
       "confidenceScore": 80,
       "handoff": {
@@ -483,110 +211,21 @@
         "nextNodeId": "4100"
       }
     },
-    "3920": {
-      "id": "3920",
-      "type": "diagnosis",
-      "title": "Full-Thickness Rotator Cuff Tear",
-      "patientTitle": "Possible Major Rotator Cuff Tear",
-      "primaryDiagnosis": "Having your arm drop suddenly when trying to hold or slowly lower it suggests a more significant tear in one of your main shoulder tendons. Because this goes beyond a mild strain, an in-person exam and scan are strongly recommended.",
-      "clinicalName": "Suspected Full-Thickness Rotator Cuff Tear",
-      "differentials": [
-        "Partial rotator cuff tear",
-        "Severe shoulder tendon inflammation"
-      ],
-      "clinicalDifferentials": [
-        "Partial-thickness rotator cuff tear",
-        "Severe rotator cuff tendinopathy",
-        "Biceps tendon pathology"
-      ],
-      "confidenceScore": 90,
-      "handoff": {
-        "nextLayer": "4",
-        "nextNodeId": "4400"
-      }
-    },
-    "3930": {
-      "id": "3930",
-      "type": "diagnosis",
-      "title": "Partial Rotator Cuff Tear or Tendinopathy",
-      "patientTitle": "Likely Rotator Cuff Tendon Strain",
-      "primaryDiagnosis": "Pinching halfway through a sideways lift and during the hand-on-shoulder check—without sudden arm drop—points strongly to an overworked or strained rotator cuff tendon.",
-      "clinicalName": "Rotator Cuff Tendinopathy / Partial-Thickness Tear",
-      "differentials": [
-        "Shoulder tendon pinching",
-        "Front-of-shoulder tendon strain"
-      ],
-      "clinicalDifferentials": [
-        "Subacromial impingement syndrome",
-        "Partial-thickness rotator cuff tear",
-        "Long head biceps tendinopathy"
-      ],
-      "confidenceScore": 85,
-      "handoff": {
-        "nextLayer": "4",
-        "nextNodeId": "4200"
-      }
-    },
-    "3935": {
-      "id": "3935",
-      "type": "diagnosis",
-      "title": "Biceps Tendon Strain",
-      "patientTitle": "Likely Front-of-Shoulder (Biceps) Tendon Strain",
-      "primaryDiagnosis": "A clear ache right at the front of your shoulder when lifting a light weight palm-up—without deep catching—points to an irritated or strained biceps tendon where it meets the shoulder.",
-      "clinicalName": "Long Head of Biceps Tendinopathy",
-      "differentials": [
-        "Rotator cuff tendon strain",
-        "Deep shoulder cushion (SLAP) irritation"
-      ],
-      "clinicalDifferentials": [
-        "Anterior rotator cuff tendinopathy",
-        "SLAP lesion",
-        "Subcoracoid impingement"
-      ],
-      "confidenceScore": 80,
-      "handoff": {
-        "nextLayer": "4",
-        "nextNodeId": "4200"
-      }
-    },
-    "3940": {
-      "id": "3940",
-      "type": "diagnosis",
-      "title": "Subacromial Impingement",
-      "patientTitle": "Likely Shoulder Tendon Pinching",
-      "primaryDiagnosis": "A pinch during overhead or across-chest arm lifting suggests your shoulder tendon is getting mildly squeezed as you raise your arm. Most mild cases respond very well to targeted home strengthening.",
-      "clinicalName": "Subacromial Impingement / Early Rotator Cuff Tendinopathy",
-      "differentials": [
-        "Rotator cuff tendon strain",
-        "Early shoulder stiffness"
-      ],
-      "clinicalDifferentials": [
-        "Rotator cuff tendinopathy",
-        "Subacromial bursitis",
-        "Early adhesive capsulitis"
-      ],
-      "confidenceScore": 70,
-      "handoff": {
-        "nextLayer": "4",
-        "nextNodeId": "4200"
-      }
-    },
     "3950": {
       "id": "3950",
       "type": "diagnosis",
       "title": "Physical Exam Indeterminate",
       "patientTitle": "No Single Classic Pattern Found",
-      "primaryDiagnosis": "Your shoulder passed the main stiffness, tendon, joint, and stability checks without one standout pattern. Gentle mobility work is fine if pain is mild, or book a quick check with a physiotherapist for a hands-on look.",
+      "primaryDiagnosis": "Your shoulder did not match a clear pattern for frozen shoulder, anterior or posterior instability, AC joint osteoarthritis, or glenohumeral osteoarthritis. Gentle mobility work is fine if pain is mild, or book a check with a physiotherapist for a hands-on look.",
       "clinicalName": "Indeterminate Shoulder Presentation",
       "differentials": [
-        "Mild muscle or tendon strain",
-        "Early shoulder stiffness",
-        "Upper back or neck tightness"
+        "Early frozen shoulder or joint wear",
+        "Other shoulder issue outside this module"
       ],
       "clinicalDifferentials": [
-        "Mild rotator cuff strain",
         "Early adhesive capsulitis",
-        "Cervical referred pain"
+        "Early AC or glenohumeral osteoarthritis",
+        "Out-of-scope shoulder condition requiring in-person evaluation"
       ],
       "confidenceScore": 50,
       "handoff": {
@@ -594,112 +233,25 @@
         "nextNodeId": "4300"
       }
     },
-    "3955": {
-      "id": "3955",
-      "type": "diagnosis",
-      "title": "Likely Posture & Upper-Shoulder Muscle Tension",
-      "patientTitle": "Likely Posture & Upper-Shoulder Muscle Tension",
-      "primaryDiagnosis": "A tight ache or knots across the upper shoulders and shoulder blades after prolonged activities may reflect muscle tension or strain.",
-      "clinicalName": "Postural / Myofascial Upper Trapezius & Periscapular Strain",
-      "differentials": [
-        "Neck-related pain",
-        "Shoulder tendon strain"
-      ],
-      "clinicalDifferentials": [
-        "Cervical referred pain",
-        "Rotator cuff tendinopathy"
-      ],
-      "confidenceScore": 70,
-      "handoff": {
-        "nextLayer": "4",
-        "nextNodeId": "4350"
-      }
-    },
     "3960": {
       "id": "3960",
       "type": "diagnosis",
       "title": "AC Joint Wear and Tear (Osteoarthritis)",
-      "patientTitle": "Likely Top-of-Shoulder (AC Joint) Irritation or Wear",
-      "primaryDiagnosis": "Gradual pain right on the bony bump on top of your shoulder—made worse by hugging your arm across your chest or pushing—points to wear and irritation in the small joint connecting your collarbone to your shoulder.",
+      "patientTitle": "Likely Top-of-Shoulder (AC Joint) Osteoarthritis",
+      "primaryDiagnosis": "Gradual pain right on the bony bump on top of your shoulder—made worse by hugging your arm across your chest or pushing—points to wear and irritation in the small joint connecting your collarbone to your shoulder. If this began right after a sudden impact or fall, arrange an in-person check to rule out an acute injury.",
       "clinicalName": "Acromioclavicular (AC) Joint Osteoarthritis",
       "differentials": [
-        "Mild AC joint sprain",
-        "Shoulder tendon pinching"
+        "Shoulder joint wear and tear (osteoarthritis)",
+        "Recent top-of-shoulder injury requiring in-person check"
       ],
       "clinicalDifferentials": [
-        "Distal clavicle osteolysis",
-        "Low-grade AC joint sprain",
-        "Subacromial impingement"
+        "Glenohumeral osteoarthritis (GHOA)",
+        "Out-of-scope AC joint injury (if sudden onset)"
       ],
       "confidenceScore": 80,
       "handoff": {
         "nextLayer": "4",
         "nextNodeId": "4500"
-      }
-    },
-    "3962": {
-      "id": "3962",
-      "type": "diagnosis",
-      "title": "Mild AC Joint Sprain (Low-Grade Separation)",
-      "patientTitle": "Likely Mild Top-of-Shoulder (AC Joint) Sprain",
-      "primaryDiagnosis": "Tenderness right on the top bony bump after a fall or bump—without a major visible step-off—points to a mild (Grade I–II) sprain of the ligaments holding your collarbone to your shoulder.",
-      "clinicalName": "Low-Grade Acromioclavicular (AC) Joint Separation (Type I-II)",
-      "differentials": [
-        "AC joint irritation or wear",
-        "Rotator cuff bruise or strain"
-      ],
-      "clinicalDifferentials": [
-        "AC joint osteoarthritis",
-        "Occult distal clavicle fracture (if focal bone pain worsens)"
-      ],
-      "confidenceScore": 80,
-      "handoff": {
-        "nextLayer": "4",
-        "nextNodeId": "4500"
-      }
-    },
-    "3970": {
-      "id": "3970",
-      "type": "diagnosis",
-      "title": "SLAP / Deep Shoulder Cushion Irritation",
-      "patientTitle": "Likely Deep Shoulder Cushion (SLAP / Labral) Irritation",
-      "primaryDiagnosis": "Deep clicking, aching, or a tired 'dead arm' feeling inside the shoulder—worse with thumb down and easier with palm up—points to irritation where your biceps tendon anchors to the socket cushion. Most mild-to-moderate cases start with targeted physiotherapy rather than surgery.",
-      "clinicalName": "Suspected Superior Labrum Anterior-to-Posterior (SLAP) Lesion",
-      "differentials": [
-        "Front-of-shoulder biceps tendon strain",
-        "Rotator cuff tendon strain"
-      ],
-      "clinicalDifferentials": [
-        "Long head biceps tendinopathy",
-        "Internal impingement",
-        "Subtle shoulder micro-instability"
-      ],
-      "confidenceScore": 70,
-      "handoff": {
-        "nextLayer": "4",
-        "nextNodeId": "4600"
-      }
-    },
-    "3980": {
-      "id": "3980",
-      "type": "diagnosis",
-      "title": "Multidirectional Shoulder Instability (MDI)",
-      "patientTitle": "Likely General Shoulder Looseness (Multidirectional Instability)",
-      "primaryDiagnosis": "Feeling looseness in more than one direction—such as a pulling ache carrying bags plus unsteadiness overhead—suggests the ligaments around your shoulder socket are naturally extra stretchy. Guided stability strengthening is the #1 first-line treatment.",
-      "clinicalName": "Multidirectional Glenohumeral Instability (MDI)",
-      "differentials": [
-        "Posterior shoulder looseness",
-        "Secondary rotator cuff overwork"
-      ],
-      "clinicalDifferentials": [
-        "Posterior glenohumeral instability",
-        "Generalized joint hypermobility",
-        "Secondary subacromial impingement"
-      ],
-      "confidenceScore": 80,
-      "handoff": {
-        "nextLayer": "4",
-        "nextNodeId": "4700"
       }
     },
     "3982": {
@@ -710,13 +262,10 @@
       "primaryDiagnosis": "Back-of-shoulder aching, clunking, or unsteadiness during pushing tasks (like push-ups, bench press, or heavy doors) points to reduced stability at the back of the shoulder joint. Most non-dislocating cases respond well to targeted control and strengthening exercises.",
       "clinicalName": "Posterior Glenohumeral Instability (PSI)",
       "differentials": [
-        "General shoulder looseness (MDI)",
-        "Back-of-shoulder labral or cuff strain"
+        "Anterior shoulder looseness"
       ],
       "clinicalDifferentials": [
-        "Posterior labral tear (Kim lesion)",
-        "Multidirectional instability",
-        "Posterior rotator cuff tendinopathy"
+        "Anterior glenohumeral instability"
       ],
       "confidenceScore": 80,
       "handoff": {
@@ -727,17 +276,15 @@
     "3984": {
       "id": "3984",
       "type": "diagnosis",
-      "title": "Likely Front-of-Shoulder Looseness (Anterior Instability)",
+      "title": "Anterior Shoulder Instability",
       "patientTitle": "Likely Front-of-Shoulder Looseness (Anterior Instability)",
       "primaryDiagnosis": "A feeling that the shoulder may slip forward when reaching overhead and back may indicate reduced stability at the front of the shoulder.",
       "clinicalName": "Anterior Glenohumeral Instability",
       "differentials": [
-        "General shoulder looseness",
-        "Shoulder labral injury"
+        "Posterior shoulder looseness"
       ],
       "clinicalDifferentials": [
-        "Multidirectional instability",
-        "Anterior labral injury"
+        "Posterior glenohumeral instability"
       ],
       "confidenceScore": 80,
       "handoff": {
@@ -754,12 +301,11 @@
       "clinicalName": "Suspected Glenohumeral Joint Osteoarthritis (GHOA)",
       "differentials": [
         "Frozen shoulder",
-        "Long-standing rotator cuff wear"
+        "AC joint wear and tear"
       ],
       "clinicalDifferentials": [
-        "Adhesive capsulitis",
-        "Rotator cuff tear arthropathy",
-        "AC joint osteoarthritis"
+        "Adhesive capsulitis (frozen shoulder)",
+        "Acromioclavicular (AC) joint osteoarthritis"
       ],
       "confidenceScore": 80,
       "handoff": {

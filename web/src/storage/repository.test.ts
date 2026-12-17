@@ -7,7 +7,7 @@ afterEach(() => {
   vi.resetModules();
 });
 function storage() {
-  let stored: string | undefined;
+  const stored = new Map<string, string>();
   const writes: string[] = [];
   let fail = false;
   const close = vi.fn();
@@ -26,25 +26,26 @@ function storage() {
         onsuccess: null as null | (() => void),
         result: undefined as string | undefined,
       };
+      let readKey = "current";
       const store = {
-        put: (value: string) => {
+        put: (value: string, key = "current") => {
           if (!fail) {
-            stored = value;
+            stored.set(key, value);
             writes.push(value);
           }
         },
-        delete: () => {
-          stored = undefined;
+        delete: (key = "current") => {
+          stored.delete(key);
           writes.push("delete");
         },
         clear: () => {
-          stored = undefined;
+          stored.clear();
           writes.push("clear");
         },
-        get: () => read,
+        get: (key = "current") => { readKey = key; return read; },
       };
       queueMicrotask(() => {
-        read.result = stored;
+        read.result = stored.get(readKey);
         read.onsuccess?.();
         if (fail) tx.onerror?.();
         else tx.oncomplete?.();
@@ -159,4 +160,20 @@ test("closes late connection after blocked open and permits retry", async () => 
   blockedRequest?.onsuccess?.();
   expect(fake.close).toHaveBeenCalledOnce();
   await expect(repository.loadSnapshot()).resolves.toBeNull();
+});
+
+test("scopes draft reads and discards to the signed-in account", async () => {
+  storage();
+  const repository = await import("./repository");
+  const first = snapshot();
+  const second = { ...first, draft: { ...first.draft, profile: { sex: "female" } } };
+  await repository.saveSnapshot(first);
+  await repository.saveSnapshot(second, "user-a");
+  expect(await repository.loadSnapshot("user-b")).toBeNull();
+  await repository.saveSnapshot(first, "user-b");
+  expect(await repository.loadSnapshot("user-a")).toEqual(second);
+  await repository.discardUnavailableSnapshot("user-a");
+  expect(await repository.loadSnapshot("user-a")).toBeNull();
+  expect(await repository.loadSnapshot("user-b")).toEqual(first);
+  expect(await repository.loadSnapshot()).toEqual(first);
 });

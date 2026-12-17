@@ -1,6 +1,6 @@
 {
   "id": "0",
-  "version": "1.3.0",
+  "version": "1.5.0",
   "rootNodeId": "0100",
   "nodes": {
     "0100": {
@@ -80,14 +80,14 @@
           "value": "outer_arm",
           "label": "Outer shoulder or side of upper arm",
           "svgRegionId": "shoulder_outer",
-          "clinicalHint": "rotator_cuff_or_frozen",
+          "clinicalHint": "frozen_shoulder",
           "nextNodeId": "0200"
         },
         {
           "value": "front_shoulder",
           "label": "Front of the shoulder",
           "svgRegionId": "shoulder_front",
-          "clinicalHint": "biceps_or_anterior_cuff",
+          "clinicalHint": "anterior_instability",
           "nextNodeId": "0200"
         },
         {
@@ -101,14 +101,14 @@
           "value": "back_shoulder",
           "label": "Back of the shoulder",
           "svgRegionId": "shoulder_back",
-          "clinicalHint": "posterior_instability_or_cuff",
+          "clinicalHint": "posterior_instability",
           "nextNodeId": "0200"
         },
         {
           "value": "deep_all_around",
           "label": "Deep inside or stiff all around",
           "svgRegionId": "shoulder_deep",
-          "clinicalHint": "frozen_oa_or_slap",
+          "clinicalHint": "frozen_or_gh_oa",
           "nextNodeId": "0200"
         },
         {
@@ -167,6 +167,57 @@
           "label": "Starts in my neck or shoots tingling into my fingers",
           "svgRegionId": "elbow_nerve_referral",
           "clinicalHint": "cervical_or_nerve_entrapment",
+          "nextNodeId": "0200"
+        }
+      ]
+    },
+    "0130": {
+      "id": "0130",
+      "type": "body_map",
+      "title": "Pinpoint Your Wrist Pain",
+      "patientText": "Tap the spot on your wrist or hand that bothers you the most.",
+      "media": {
+        "views": [
+          "front",
+          "back"
+        ],
+        "asset": "assets/wrist_zoom_map.svg"
+      },
+      "saveTo": "painSubRegion",
+      "hotspots": [
+        {
+          "value": "palm_wrist_fingers",
+          "label": "Palm side of wrist or tingling in thumb, index, or middle fingers",
+          "svgRegionId": "wrist_palm_median",
+          "clinicalHint": "carpal_tunnel",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "thumb_side_wrist",
+          "label": "Thumb-side bony edge of the wrist",
+          "svgRegionId": "wrist_radial_thumb",
+          "clinicalHint": "de_quervains",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "pinky_side_wrist",
+          "label": "Pinky-side edge of the wrist",
+          "svgRegionId": "wrist_ulnar",
+          "clinicalHint": "ecu_tendinopathy_or_ulnar_wrist",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "back_center_wrist",
+          "label": "Center back of the wrist",
+          "svgRegionId": "wrist_dorsal_center",
+          "clinicalHint": "wrist_tendinopathy_or_dorsal_wrist",
+          "nextNodeId": "0200"
+        },
+        {
+          "value": "wrist_neck_referral",
+          "label": "Starts in my neck or shoots tingling down my whole arm",
+          "svgRegionId": "wrist_neck_arm",
+          "clinicalHint": "cervical_or_nerve_referral",
           "nextNodeId": "0200"
         }
       ]
@@ -411,12 +462,12 @@
       "primaryDiagnosis": "Thanks for sharing your details. Before trying any simple movements, we will run a quick safety check to make sure self-guided exercises are right for you.",
       "clinicalName": "Shoulder Intake Complete",
       "differentials": [],
+      "clinicalDifferentials": [],
       "confidenceScore": 100,
       "handoff": {
         "nextLayer": "1",
         "nextNodeId": "100"
-      },
-      "clinicalDifferentials": []
+      }
     },
     "0810": {
       "id": "0810",
@@ -426,70 +477,12 @@
       "primaryDiagnosis": "Thanks for sharing your details. Before trying any simple movements, we will run a quick safety check to make sure self-guided exercises are right for you.",
       "clinicalName": "Elbow Intake Complete",
       "differentials": [],
+      "clinicalDifferentials": [],
       "confidenceScore": 100,
       "handoff": {
         "nextLayer": "elbow_1",
         "nextNodeId": "E100"
-      },
-      "clinicalDifferentials": []
-    },
-    "0900": {
-      "id": "0900",
-      "type": "info",
-      "title": "Area Not Yet Supported",
-      "patientTitle": "We Currently Support Shoulder, Elbow & Wrist Pain",
-      "patientText": "Right now this app is designed for everyday shoulder, elbow, and wrist problems. More joints and muscle areas are coming soon—please check in with a local physiotherapist for this area."
-    },
-    "0130": {
-      "id": "0130",
-      "type": "body_map",
-      "title": "Pinpoint Your Wrist Pain",
-      "patientText": "Tap the spot on your wrist or hand that bothers you the most.",
-      "media": {
-        "views": [
-          "front",
-          "back"
-        ],
-        "asset": "assets/wrist_zoom_map.svg"
-      },
-      "saveTo": "painSubRegion",
-      "hotspots": [
-        {
-          "value": "palm_wrist_fingers",
-          "label": "Palm side of wrist or tingling in thumb, index, or middle fingers",
-          "svgRegionId": "wrist_palm_median",
-          "clinicalHint": "carpal_tunnel",
-          "nextNodeId": "0200"
-        },
-        {
-          "value": "thumb_side_wrist",
-          "label": "Thumb-side bony edge of the wrist",
-          "svgRegionId": "wrist_radial_thumb",
-          "clinicalHint": "de_quervains",
-          "nextNodeId": "0200"
-        },
-        {
-          "value": "pinky_side_wrist",
-          "label": "Pinky-side edge of the wrist",
-          "svgRegionId": "wrist_ulnar",
-          "clinicalHint": "ulnar_wrist_out_of_scope",
-          "nextNodeId": "0200"
-        },
-        {
-          "value": "back_center_wrist",
-          "label": "Center back of the wrist",
-          "svgRegionId": "wrist_dorsal_center",
-          "clinicalHint": "dorsal_wrist_out_of_scope",
-          "nextNodeId": "0200"
-        },
-        {
-          "value": "wrist_neck_referral",
-          "label": "Starts in my neck or shoots tingling down my whole arm",
-          "svgRegionId": "wrist_neck_arm",
-          "clinicalHint": "cervical_or_nerve_referral",
-          "nextNodeId": "0200"
-        }
-      ]
+      }
     },
     "0820": {
       "id": "0820",
@@ -505,6 +498,13 @@
         "nextLayer": "wrist_1",
         "nextNodeId": "W100"
       }
+    },
+    "0900": {
+      "id": "0900",
+      "type": "info",
+      "title": "Area Not Yet Supported",
+      "patientTitle": "We Currently Support Shoulder, Elbow & Wrist Pain",
+      "patientText": "Right now this app is designed for everyday shoulder, elbow, and wrist problems. More joints and muscle areas are coming soon—please check in with a local physiotherapist for this area."
     }
   }
 }

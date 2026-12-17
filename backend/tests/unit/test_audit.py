@@ -81,7 +81,7 @@ def test_full_graph_contracts() -> None:
     import json
     from pathlib import Path
 
-    root = Path(__file__).resolve().parents[2] / "data"
+    root = Path(__file__).resolve().parents[3] / "data"
     paths = [
         root / "layer0.json",
         *root.glob("shoulder/*.json"),
@@ -176,7 +176,7 @@ def test_context_rules_use_live_intake_values_and_boolean_flags() -> None:
     import re
     from pathlib import Path
 
-    root = Path(__file__).resolve().parents[2] / "data"
+    root = Path(__file__).resolve().parents[3] / "data"
     paths = [
         root / "layer0.json",
         *root.glob("shoulder/*.json"),
@@ -229,7 +229,7 @@ def test_context_rules_can_match_before_later_rules() -> None:
     import re
     from pathlib import Path
 
-    root = Path(__file__).resolve().parents[2] / "data"
+    root = Path(__file__).resolve().parents[3] / "data"
     paths = [
         root / "layer0.json",
         *root.glob("shoulder/*.json"),

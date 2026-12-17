@@ -189,11 +189,11 @@ export function parseSnapshot(value: unknown): Snapshot {
   if (value.plan !== null) parsePlan(value.plan);
   return value as unknown as Snapshot;
 }
-export async function loadSnapshot(): Promise<Snapshot | null> {
+export async function loadSnapshot(userId = "current"): Promise<Snapshot | null> {
   await queue.catch(() => {});
   let value: unknown;
   await transaction("readonly", (store) => {
-    const request = store.get("current");
+    const request = store.get(userId);
     request.onsuccess = () => {
       value = request.result as unknown;
     };
@@ -207,27 +207,28 @@ function enqueue(work: () => Promise<void>): Promise<void> {
   queue = next;
   return next;
 }
-export function saveSnapshot(snapshot: Snapshot): Promise<void> {
+export function saveSnapshot(snapshot: Snapshot, userId = "current"): Promise<void> {
   const serialized = JSON.stringify(snapshot);
   return enqueue(() =>
     transaction("readwrite", (store) => {
-      store.put(serialized, "current");
+      store.put(serialized, userId);
     }),
   );
 }
-export function deleteSnapshot(): Promise<void> {
+export function deleteSnapshot(userId = "current"): Promise<void> {
   return enqueue(() =>
     transaction("readwrite", (store) => {
-      store.delete("current");
+      store.delete(userId);
     }),
   );
 }
 // Clearing the single store is enough to discard invalid snapshots. Unlike deleting
 // the database, this cannot leave a blocked deletion that later erases fresh progress.
-export function discardUnavailableSnapshot(): Promise<void> {
+export function discardUnavailableSnapshot(userId = "current"): Promise<void> {
   return enqueue(() =>
     transaction("readwrite", (store) => {
-      store.clear();
+      if (userId === "current") store.clear();
+      else store.delete(userId);
     }),
   );
 }

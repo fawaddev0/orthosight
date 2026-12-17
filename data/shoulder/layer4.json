@@ -1,6 +1,7 @@
 {
   "id": "4",
-  "version": "2.2.0",
+  "conditionScope": "Frozen Shoulder (Adhesive Capsulitis), Anterior Shoulder Instability, Posterior Shoulder Instability, AC Joint Osteoarthritis & Glenohumeral Osteoarthritis",
+  "version": "2.3.0",
   "rootNodeId": "4100",
   "nodes": {
     "4100": {
@@ -55,58 +56,6 @@
         }
       ]
     },
-    "4200": {
-      "id": "4200",
-      "type": "questionnaire_eval",
-      "title": "Daily Function Check (Tendon Strain / Pinching)",
-      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
-      "questionnaire_id": "QuickDASH",
-      "options": [
-        {
-          "value": "1",
-          "label": "Mild difficulty with everyday tasks.",
-          "nextNodeId": "4210"
-        },
-        {
-          "value": "2",
-          "label": "Moderate difficulty with lifting or reaching.",
-          "nextNodeId": "4210"
-        },
-        {
-          "value": "3",
-          "label": "Severe difficulty with routine daily tasks.",
-          "nextNodeId": "4920"
-        }
-      ],
-      "rules": [
-        {
-          "condition": "score > 50",
-          "nextNodeId": "4920"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "4210"
-        }
-      ]
-    },
-    "4210": {
-      "id": "4210",
-      "type": "question",
-      "title": "Response to Home Exercise",
-      "questionText": "How has your shoulder responded to rest and home exercises so far?",
-      "options": [
-        {
-          "value": "1",
-          "label": "Under 12 weeks or improving",
-          "nextNodeId": "4820"
-        },
-        {
-          "value": "2",
-          "label": "Strong pain or weakness after 12 weeks",
-          "nextNodeId": "4920"
-        }
-      ]
-    },
     "4300": {
       "id": "4300",
       "type": "questionnaire_eval",
@@ -141,77 +90,37 @@
         }
       ]
     },
-    "4350": {
-      "id": "4350",
-      "type": "questionnaire_eval",
-      "title": "Daily Function Check (Postural Muscle Tension)",
-      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
-      "questionnaire_id": "QuickDASH",
-      "options": [
-        {
-          "value": "1",
-          "label": "Mild or moderate difficulty with everyday tasks.",
-          "nextNodeId": "4835"
-        },
-        {
-          "value": "2",
-          "label": "Severe difficulty with routine daily tasks.",
-          "nextNodeId": "4920"
-        }
-      ],
+    "4310": {
+      "id": "4310",
+      "type": "context_eval",
+      "title": "Check Shoulder Symptom Duration",
       "rules": [
         {
-          "condition": "score > 50",
+          "condition": "duration == 'over_12w'",
           "nextNodeId": "4920"
         },
         {
           "condition": "default",
-          "nextNodeId": "4835"
+          "nextNodeId": "4830"
         }
-      ]
-    },
-    "4400": {
-      "id": "4400",
-      "type": "questionnaire_eval",
-      "title": "Daily Function Check (Possible Major Tear)",
-      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
-      "questionnaire_id": "QuickDASH",
+      ],
       "options": [
         {
           "value": "1",
-          "label": "Mild difficulty with everyday tasks.",
-          "nextNodeId": "4910"
+          "label": "More than 12 weeks",
+          "nextNodeId": "4920"
         },
         {
           "value": "2",
-          "label": "Moderate difficulty with everyday tasks.",
-          "nextNodeId": "4910"
-        },
-        {
-          "value": "3",
-          "label": "Severe difficulty with routine daily tasks.",
-          "nextNodeId": "4910"
-        }
-      ],
-      "rules": [
-        {
-          "condition": "score > 50",
-          "nextNodeId": "4910"
-        },
-        {
-          "condition": "score >= 20",
-          "nextNodeId": "4910"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "4910"
+          "label": "12 weeks or less",
+          "nextNodeId": "4830"
         }
       ]
     },
     "4500": {
       "id": "4500",
       "type": "questionnaire_eval",
-      "title": "Daily Function Check (AC Joint Strain / Wear)",
+      "title": "Daily Function Check (AC Joint Osteoarthritis)",
       "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
       "questionnaire_id": "QuickDASH",
       "options": [
@@ -245,7 +154,7 @@
     "4510": {
       "id": "4510",
       "type": "question",
-      "title": "Past Rest & Activity Changes (AC Joint)",
+      "title": "Past Rest & Activity Changes (AC Joint Osteoarthritis)",
       "questionText": "Have you already rested painful pushing/overhead exercises for 12 weeks without relief?",
       "options": [
         {
@@ -259,59 +168,6 @@
           "nextNodeId": "4920"
         }
       ]
-    },
-    "4600": {
-      "id": "4600",
-      "type": "questionnaire_eval",
-      "title": "Daily Function Check (SLAP / Deep Cushion Irritation)",
-      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
-      "questionnaire_id": "QuickDASH",
-      "options": [
-        {
-          "value": "1",
-          "label": "Mild difficulty with everyday tasks.",
-          "nextNodeId": "4610"
-        },
-        {
-          "value": "2",
-          "label": "Moderate difficulty with overhead moves or lifting.",
-          "nextNodeId": "4610"
-        },
-        {
-          "value": "3",
-          "label": "Severe difficulty with routine daily tasks.",
-          "nextNodeId": "4920"
-        }
-      ],
-      "rules": [
-        {
-          "condition": "score > 50",
-          "nextNodeId": "4920"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "4610"
-        }
-      ]
-    },
-    "4610": {
-      "id": "4610",
-      "type": "question",
-      "title": "Shoulder Locking and Rehab",
-      "questionText": "Do either of these apply?",
-      "options": [
-        {
-          "value": "1",
-          "label": "No — under 12 weeks of rehab",
-          "nextNodeId": "4860"
-        },
-        {
-          "value": "2",
-          "label": "Yes, one or both",
-          "nextNodeId": "4920"
-        }
-      ],
-      "patientText": "• Painful shoulder locking.\n• No improvement after 12 weeks of targeted physiotherapy."
     },
     "4700": {
       "id": "4700",
@@ -433,35 +289,12 @@
       ],
       "differentials": [
         "Persistent stiffness needing hands-on physio",
-        "Mild rotator cuff tendon irritation"
+        "Shoulder joint wear and tear (osteoarthritis)"
       ],
       "confidenceScore": 75,
       "clinicalDifferentials": [
-        "Persistent stiffness needing hands-on physio",
-        "Mild rotator cuff tendon irritation"
-      ]
-    },
-    "4820": {
-      "id": "4820",
-      "type": "diagnosis",
-      "title": "Home Exercise Plan: Tendon Strain / Pinching",
-      "patientTitle": "Your Plan: Gradual Strengthening for Shoulder Tendon Strain",
-      "primaryDiagnosis": "Mild-to-moderate rotator cuff or biceps tendon strains respond best to gradual strengthening and easing off heavy overhead lifting for a few weeks.",
-      "clinicalName": "Conservative Home Program - Rotator Cuff / Biceps Tendinopathy",
-      "nextSteps": [
-        "Ease back on painful overhead lifting or heavy pulling for 2 to 3 weeks.",
-        "Begin light resistance-band strengthening for your rotator cuff and shoulder blade muscles.",
-        "Keep exercise discomfort mild (no more than 3 out of 10) and make sure it settles within 24 hours.",
-        "See a physiotherapist if pain or weakness persists after 8 to 12 weeks."
-      ],
-      "differentials": [
-        "Partial tendon tear",
-        "Mild joint inflammation"
-      ],
-      "confidenceScore": 80,
-      "clinicalDifferentials": [
-        "Partial tendon tear",
-        "Mild joint inflammation"
+        "Persistent adhesive capsulitis needing in-person physiotherapy",
+        "Glenohumeral osteoarthritis (GHOA)"
       ]
     },
     "4830": {
@@ -477,46 +310,22 @@
         "Book an in-person physiotherapy visit if pain worsens or does not improve within 6 to 12 weeks."
       ],
       "differentials": [
-        "Mild tendon strain",
-        "Early shoulder stiffness"
+        "Early frozen shoulder",
+        "Early AC or glenohumeral joint wear"
       ],
       "confidenceScore": 65,
       "clinicalDifferentials": [
-        "Mild tendon strain",
-        "Early shoulder stiffness"
-      ]
-    },
-    "4835": {
-      "id": "4835",
-      "type": "diagnosis",
-      "title": "Your Plan: Relieving Desk & Posture Shoulder Tension",
-      "patientTitle": "Your Plan: Relieving Desk & Posture Shoulder Tension",
-      "primaryDiagnosis": "Gentle movement and regular breaks may help relieve upper-shoulder and shoulder-blade muscle tension.",
-      "clinicalName": "Conservative Home Program - Postural Muscle Tension",
-      "nextSteps": [
-        "Take regular posture and movement breaks during desk work, driving, or screen use.",
-        "Place your screen at eye level and adjust your workspace for comfort.",
-        "Try gentle shoulder-blade squeezes and upper-shoulder stretches without forcing movement.",
-        "Apply a warm pack for comfort, protecting your skin from excessive heat.",
-        "Seek an in-person assessment if symptoms worsen or do not improve."
-      ],
-      "differentials": [
-        "Neck-related pain",
-        "Shoulder tendon strain"
-      ],
-      "confidenceScore": 70,
-      "clinicalDifferentials": [
-        "Neck-related pain",
-        "Shoulder tendon strain"
+        "Early adhesive capsulitis",
+        "Early AC or glenohumeral osteoarthritis"
       ]
     },
     "4840": {
       "id": "4840",
       "type": "diagnosis",
-      "title": "Home Exercise Plan: AC Joint Strain / Wear",
+      "title": "Home Exercise Plan: AC Joint Osteoarthritis",
       "patientTitle": "Your Plan: Calming & Supporting Your Top-of-Shoulder (AC) Joint",
-      "primaryDiagnosis": "Mild AC joint sprains and everyday AC joint wear usually settle nicely once you pause heavy cross-body and pushing stress and strengthen the muscles supporting your shoulder blade.",
-      "clinicalName": "Conservative Home Program - AC Joint Osteoarthritis / Type I-II Sprain",
+      "primaryDiagnosis": "Everyday AC joint wear and osteoarthritis usually settle nicely once you pause heavy cross-body and pushing stress and strengthen the muscles supporting your shoulder blade.",
+      "clinicalName": "Conservative Home Program - AC Joint Osteoarthritis",
       "nextSteps": [
         "Pause bench pressing, dips, deep push-ups, and heavy cross-body lifting for 3 to 4 weeks.",
         "Use a cool pack on top of the shoulder for 10 to 15 minutes after flare-ups.",
@@ -524,13 +333,13 @@
         "See a physiotherapist or doctor if tenderness does not ease after 8 to 12 weeks."
       ],
       "differentials": [
-        "Rotator cuff tendon pinching",
-        "Persistent AC joint inflammation"
+        "Persistent AC joint inflammation",
+        "Shoulder joint wear and tear (osteoarthritis)"
       ],
       "confidenceScore": 80,
       "clinicalDifferentials": [
-        "Rotator cuff tendon pinching",
-        "Persistent AC joint inflammation"
+        "Persistent AC joint osteoarthritis",
+        "Glenohumeral osteoarthritis (GHOA)"
       ]
     },
     "4850": {
@@ -548,44 +357,21 @@
       ],
       "differentials": [
         "Frozen shoulder",
-        "Chronic rotator cuff wear"
+        "AC joint wear and tear"
       ],
       "confidenceScore": 75,
       "clinicalDifferentials": [
-        "Frozen shoulder",
-        "Chronic rotator cuff wear"
-      ]
-    },
-    "4860": {
-      "id": "4860",
-      "type": "diagnosis",
-      "title": "Home Exercise Plan: Deep Cushion (SLAP / Labral) Irritation",
-      "patientTitle": "Your Plan: Control & Flexibility for Deep Shoulder (SLAP) Irritation",
-      "primaryDiagnosis": "Research shows that most mild-to-moderate SLAP irritations improve with a focused 8-to-12-week physiotherapy program targeting shoulder-blade control, cuff strength, and back-of-shoulder flexibility.",
-      "clinicalName": "Conservative Home Program - Non-Operative SLAP Management",
-      "nextSteps": [
-        "Take a short break from forceful overhead throwing, heavy pull-ups, or painful overhead lifts.",
-        "Focus on seated rows, serratus punches, and gentle rotator cuff band exercises.",
-        "Add gentle back-of-shoulder stretching (such as a light cross-body stretch) only if painless.",
-        "See a sports physiotherapist if deep catching persists or symptoms fail to improve after 12 weeks."
-      ],
-      "differentials": [
-        "Front biceps tendon strain",
-        "Subtle shoulder looseness"
-      ],
-      "confidenceScore": 75,
-      "clinicalDifferentials": [
-        "Front biceps tendon strain",
-        "Subtle shoulder looseness"
+        "Adhesive capsulitis (frozen shoulder)",
+        "Acromioclavicular (AC) joint osteoarthritis"
       ]
     },
     "4870": {
       "id": "4870",
       "type": "diagnosis",
-      "title": "Home Exercise Plan: Anterior, Posterior & Multidirectional Shoulder Stability",
+      "title": "Home Exercise Plan: Anterior & Posterior Shoulder Stability",
       "patientTitle": "Your Plan: Building Shoulder Stability & Control",
-      "primaryDiagnosis": "Targeted stability training can strengthen the muscles that help keep the shoulder centered for anterior, posterior, and multidirectional instability.",
-      "clinicalName": "Conservative Home Program - Anterior / Posterior / Multidirectional Shoulder Instability",
+      "primaryDiagnosis": "Targeted stability training can strengthen the muscles that help keep the shoulder centered for anterior and posterior shoulder instability.",
+      "clinicalName": "Conservative Home Program - Anterior / Posterior Shoulder Instability",
       "nextSteps": [
         "Avoid passive stretching or hanging from bars—your joint needs control, not extra stretch.",
         "Avoid forced overhead-and-back positions, such as a high-five position, if they make the shoulder feel unstable.",
@@ -594,35 +380,11 @@
         "Book an in-person physiotherapist if the shoulder slips frequently or has not stabilized after 12 weeks."
       ],
       "differentials": [
-        "Back-of-shoulder labral irritation",
-        "Secondary rotator cuff fatigue"
+        "Persistent anterior or posterior instability needing hands-on physio"
       ],
       "confidenceScore": 80,
       "clinicalDifferentials": [
-        "Back-of-shoulder labral irritation",
-        "Secondary rotator cuff fatigue"
-      ]
-    },
-    "4910": {
-      "id": "4910",
-      "type": "diagnosis",
-      "title": "Evaluation Notice: Significant Tendon Tear",
-      "patientTitle": "Recommended Next Step: Doctor or Physio Exam for Possible Tear",
-      "primaryDiagnosis": "Your movement checks suggest a possible major rotator cuff tear. While very gentle range movement can keep the joint from stiffening, an in-person exam—and likely an ultrasound or MRI—is the best next step before heavy strengthening.",
-      "clinicalName": "Specialist Referral - Suspected Full-Thickness Rotator Cuff Tear",
-      "nextSteps": [
-        "Schedule an appointment with a doctor or physiotherapist.",
-        "Avoid heavy lifting or forceful pushing with the sore arm until evaluated.",
-        "Keep the shoulder gently moving only within a comfortable, pain-free range."
-      ],
-      "differentials": [
-        "Partial rotator cuff tear",
-        "Severe tendon inflammation"
-      ],
-      "confidenceScore": 90,
-      "clinicalDifferentials": [
-        "Partial rotator cuff tear",
-        "Severe tendon inflammation"
+        "Refractory anterior or posterior glenohumeral instability"
       ]
     },
     "4920": {
@@ -638,42 +400,16 @@
         "Avoid exercises that trigger sharp pain, locking, or slipping while waiting."
       ],
       "differentials": [
-        "Advanced frozen shoulder or joint osteoarthritis",
-        "Structural rotator cuff, labral, or ligament injury",
-        "Persistent AC joint pathology"
+        "Advanced frozen shoulder or glenohumeral osteoarthritis",
+        "Persistent anterior or posterior shoulder instability",
+        "Persistent AC joint osteoarthritis"
       ],
       "confidenceScore": 85,
       "clinicalDifferentials": [
-        "Advanced frozen shoulder or joint osteoarthritis",
-        "Structural rotator cuff, labral, or ligament injury",
-        "Persistent AC joint pathology"
-      ]
-    },
-    "4310": {
-      "id": "4310",
-      "type": "context_eval",
-      "title": "Check Shoulder Symptom Duration",
-      "rules": [
-        {
-          "condition": "duration == 'over_12w'",
-          "nextNodeId": "4920"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "4830"
-        }
-      ],
-      "options": [
-        {
-          "value": "1",
-          "label": "More than 12 weeks",
-          "nextNodeId": "4920"
-        },
-        {
-          "value": "2",
-          "label": "12 weeks or less",
-          "nextNodeId": "4830"
-        }
+        "Advanced adhesive capsulitis (frozen shoulder)",
+        "Advanced glenohumeral osteoarthritis (GHOA)",
+        "Persistent anterior or posterior glenohumeral instability",
+        "Refractory acromioclavicular (AC) joint osteoarthritis"
       ]
     }
   }

@@ -19,7 +19,7 @@
       },
       "clinicalMeta": {
         "testName": "The Selfie Test (Factor et al., 2023)",
-        "purpose": "Validated patient-performed active screen for lateral epicondylitis (93.3% sensitivity)"
+        "purpose": "Check whether this movement reproduces familiar pain at the outer elbow. Interpret alongside pain location and other findings."
       },
       "options": [
         {
@@ -48,7 +48,7 @@
       },
       "clinicalMeta": {
         "testName": "Self-Adapted Cozen's Test & Lateral Epicondyle Palpation",
-        "purpose": "Core BESS CPG clinical diagnostic cluster (84-97% sensitivity)"
+        "purpose": "Check whether this movement reproduces familiar pain at the outer elbow. Interpret alongside pain location and other findings."
       },
       "options": [
         {
@@ -82,7 +82,7 @@
       },
       "clinicalMeta": {
         "testName": "Self-Administered Maudsley's Test",
-        "purpose": "Confirms ECRB / extensor digitorum communis tendinopathy (70-88% sensitivity)"
+        "purpose": "Check whether this movement reproduces familiar pain at the outer elbow. Interpret alongside pain location and other findings."
       },
       "options": [
         {
@@ -111,7 +111,7 @@
       },
       "clinicalMeta": {
         "testName": "Self-Administered Mill's Test",
-        "purpose": "High-specificity (100% in Saroja et al.) rule-in test when Maudsley's is negative"
+        "purpose": "Check whether this movement reproduces familiar pain at the outer elbow. Interpret alongside pain location and other findings."
       },
       "options": [
         {
@@ -160,7 +160,7 @@
       "type": "self_test",
       "title": "Inner Bump Press & Palm-Up Water-Bottle Curl",
       "questionText": "What happens during these two checks?",
-      "patientText": "1. Press gently 1 cm below and slightly forward of the inner bump.\n2. Rest your forearm on a table, wrist off the edge, palm up.\n3. Hold a 500 ml bottle; curl your wrist and turn inward.",
+      "patientText": "1. Press gently about half to one centimetre below and slightly in front of the inner elbow bump. Record tenderness there.\n2. Rest your forearm on a table, wrist off the edge, palm up.\n3. Hold a 500 ml bottle; curl your wrist and turn inward.",
       "safetyCue": "Use a light 500 ml bottle only and stop right away if pain feels sharp or zaps into your fingers.",
       "media": {
         "type": "placeholder",
@@ -286,7 +286,7 @@
       "type": "diagnosis",
       "title": "Lateral Elbow Tendinopathy (Tennis Elbow)",
       "patientTitle": "Likely Outer Elbow Tendon Strain (Tennis Elbow)",
-      "primaryDiagnosis": "The pattern of responses suggests elbow tendon pain. Self-checks cannot confirm a diagnosis; discuss persistent or worsening symptoms with a clinician.",
+      "primaryDiagnosis": "Pain around the outer elbow bump during gripping or lifting the wrist against resistance fits lateral elbow tendinopathy. If the pain centres farther down the forearm or the pattern changes, arrange assessment for other causes.",
       "clinicalName": "Lateral Elbow Tendinopathy (LET / Lateral Epicondylitis)",
       "differentials": [
         "Early or mild outer elbow tendon overload",
@@ -307,7 +307,7 @@
       "type": "diagnosis",
       "title": "Probable Early / Mild Lateral Elbow Tendinopathy",
       "patientTitle": "Likely Early or Mild Outer Elbow Tendon Strain",
-      "primaryDiagnosis": "The pattern of responses suggests elbow tendon pain. Self-checks cannot confirm a diagnosis; discuss persistent or worsening symptoms with a clinician.",
+      "primaryDiagnosis": "Pain around the outer elbow bump during gripping or lifting the wrist against resistance fits lateral elbow tendinopathy. If the pain centres farther down the forearm or the pattern changes, arrange assessment for other causes.",
       "clinicalName": "Probable Early / Mild Lateral Elbow Tendinopathy (LET)",
       "differentials": [
         "Mild forearm extensor muscle strain",
@@ -394,7 +394,7 @@
       "type": "diagnosis",
       "title": "Medial Elbow Tendinopathy (Golfer's Elbow)",
       "patientTitle": "Likely Inner Elbow Tendon Strain (Golfer's Elbow)",
-      "primaryDiagnosis": "The pattern of responses suggests elbow tendon pain. Self-checks cannot confirm a diagnosis; discuss persistent or worsening symptoms with a clinician.",
+      "primaryDiagnosis": "Pain around the inner elbow bump when bending the wrist or turning the palm down against resistance fits medial elbow tendinopathy. Ring- or little-finger tingling or hand weakness warrants assessment for an accompanying nerve problem.",
       "clinicalName": "Medial Elbow Tendinopathy (Medial Epicondylitis)",
       "differentials": [
         "Early or mild inner elbow tendon overload",
@@ -415,7 +415,7 @@
       "type": "diagnosis",
       "title": "Probable Early / Mild Medial Elbow Tendinopathy",
       "patientTitle": "Likely Early or Mild Inner Elbow Tendon Strain",
-      "primaryDiagnosis": "The pattern of responses suggests elbow tendon pain. Self-checks cannot confirm a diagnosis; discuss persistent or worsening symptoms with a clinician.",
+      "primaryDiagnosis": "Pain around the inner elbow bump when bending the wrist or turning the palm down against resistance fits medial elbow tendinopathy. Ring- or little-finger tingling or hand weakness warrants assessment for an accompanying nerve problem.",
       "clinicalName": "Probable Early / Mild Medial Elbow Tendinopathy (Medial Epicondylitis)",
       "differentials": [
         "Mild inner forearm muscle strain",
@@ -467,7 +467,7 @@
       },
       "clinicalMeta": {
         "testName": "The Selfie Test (Factor et al., 2023)",
-        "purpose": "Validated patient-performed active screen for lateral epicondylitis (93.3% sensitivity)"
+        "purpose": "Check whether this movement reproduces familiar pain at the outer elbow. Interpret alongside pain location and other findings."
       },
       "options": [
         {
@@ -496,7 +496,7 @@
       },
       "clinicalMeta": {
         "testName": "Self-Adapted Cozen's Test & Lateral Epicondyle Palpation",
-        "purpose": "Core BESS CPG clinical diagnostic cluster (84-97% sensitivity)"
+        "purpose": "Check whether this movement reproduces familiar pain at the outer elbow. Interpret alongside pain location and other findings."
       },
       "options": [
         {
@@ -550,7 +550,7 @@
       "type": "self_test",
       "title": "Gentle Inner Bump and Self-Resisted Wrist Check",
       "questionText": "What happens during these two checks?",
-      "patientText": "1. Press gently below the inner elbow bump.\n2. Support your forearm with your palm facing up. Place your other hand against your palm and gently resist as you try to curl your wrist upward.\n3. Or gently resist with your other hand as you try to turn your palm down.",
+      "patientText": "1. Press gently about half to one centimetre below and slightly in front of the inner elbow bump. Record tenderness there.\n2. Support your forearm with your palm facing up. Place your other hand against your palm and gently resist as you try to curl your wrist upward.\n3. Or gently resist with your other hand as you try to turn your palm down.",
       "safetyCue": "Use light comfortable effort; stop for sharp pain, tingling, numbness, or weakness.",
       "media": {
         "type": "placeholder",
@@ -672,7 +672,7 @@
       },
       "clinicalMeta": {
         "testName": "Self-Administered Maudsley's Test",
-        "purpose": "Confirms ECRB / extensor digitorum communis tendinopathy (70-88% sensitivity)"
+        "purpose": "Check whether this movement reproduces familiar pain at the outer elbow. Interpret alongside pain location and other findings."
       },
       "options": [
         {
@@ -701,7 +701,7 @@
       },
       "clinicalMeta": {
         "testName": "Self-Administered Maudsley's Test",
-        "purpose": "Confirms ECRB / extensor digitorum communis tendinopathy (70-88% sensitivity)"
+        "purpose": "Check whether this movement reproduces familiar pain at the outer elbow. Interpret alongside pain location and other findings."
       },
       "options": [
         {
@@ -730,7 +730,7 @@
       },
       "clinicalMeta": {
         "testName": "Self-Administered Mill's Test",
-        "purpose": "High-specificity (100% in Saroja et al.) rule-in test when Maudsley's is negative"
+        "purpose": "Check whether this movement reproduces familiar pain at the outer elbow. Interpret alongside pain location and other findings."
       },
       "options": [
         {
