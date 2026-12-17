@@ -25,6 +25,12 @@ export function Toast({ variant, message, onDismiss, action }: { variant: ToastV
       if (currentMessage === currentMessageRef.current) onDismiss?.()
     }, 250)
   }
+  const dismissRef = useRef(dismiss)
+  useEffect(() => { dismissRef.current = dismiss })
+  useEffect(() => {
+    const autoDismiss = setTimeout(() => dismissRef.current(), 5000)
+    return () => clearTimeout(autoDismiss)
+  }, [message])
   if (dismissedMessage === message) return null
   return <div className={`toast toast--${variant}${exiting ? ' toast--exiting' : ''}`} role={variant === 'error' || variant === 'warning' ? 'alert' : 'status'}>
     <span>{message}</span>

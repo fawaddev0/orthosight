@@ -384,3 +384,28 @@ test("save failure retains live draft and retry saving persists the latest state
     }),
   );
 });
+
+test("skips handoffs and restores screening selections when navigating back", async () => {
+  const screening: DecisionResponse["node"] = {
+    id: "100", type: "screening", title: "Screening", patientText: "Choose any",
+    redFlags: [{ id: "101", text: "Symptom", nextNodeId: "999" }], defaultNextNodeId: "110",
+  };
+  const handoff: DecisionResponse["node"] = {
+    id: "1800", type: "diagnosis", title: "Next layer", primaryDiagnosis: "Continue",
+    differentials: [], confidenceScore: 100, handoff: { nextLayer: "2", nextNodeId: "2000" },
+  };
+  const next: DecisionResponse["node"] = {
+    id: "2000", type: "question", title: "History", questionText: "How long?",
+    options: [{ value: "weeks", label: "Weeks", nextNodeId: "2100" }],
+  };
+  vi.mocked(decision).mockResolvedValueOnce({ ...first, node: screening })
+    .mockResolvedValueOnce({ ...first, node: screening, nextNode: handoff })
+    .mockResolvedValueOnce({ ...first, node: handoff, nextNode: next });
+  const { result } = renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.step?.node.id).toBe("100"));
+  await act(async () => { await result.current.advance({ selectedRedFlags: ["101"] }); });
+  expect(result.current.step?.node.id).toBe("2000");
+  act(() => result.current.back());
+  expect(result.current.step?.node.id).toBe("100");
+  expect(result.current.draft.flags).toEqual(["101"]);
+});

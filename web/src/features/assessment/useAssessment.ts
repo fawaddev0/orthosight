@@ -178,14 +178,14 @@ export function useAssessment(userId?: string) {
       await verifySavedPath(state);
       if (id !== revision.current) return;
       needsVerification.current = false;
-      const result = await decision({
+      let result = await decision({
         ...payload,
         nodeId: state.step.node.id,
         patientContext: state.step.context,
       });
       if (!result.nextNode) throw new Error("Missing next step");
       const records = recordsFor(state.step.node, payload);
-      const step: Step = {
+      let step: Step = {
         node: result.nextNode,
         context: result.patientContext,
         answers: [...state.step.answers, ...records.answers],
@@ -194,6 +194,14 @@ export function useAssessment(userId?: string) {
           ...records.questionnaires,
         ],
       };
+      const handoffs: Step[] = [];
+      while (step.node.type === "diagnosis" && step.node.handoff) {
+        if (handoffs.some((item) => item.node.id === step.node.id)) throw new Error("Repeated handoff");
+        handoffs.push({ ...step, request: {} });
+        result = await decision({ nodeId: step.node.id, patientContext: step.context });
+        if (!result.nextNode) throw new Error("Missing next step");
+        step = { ...step, node: result.nextNode, context: result.patientContext };
+      }
       if (id === revision.current) {
         const nextDraft = emptyDraft();
         if (
@@ -228,6 +236,7 @@ export function useAssessment(userId?: string) {
                   }
                 : {}),
             },
+            ...handoffs,
           ],
           draft: nextDraft,
           plan: null,
@@ -250,14 +259,23 @@ export function useAssessment(userId?: string) {
   };
   const back = () => {
     const state = current.current;
-    const previous = state?.history.at(-1);
-    if (!state || !previous) return;
+    if (!state) return;
+    let index = state.history.length - 1;
+    while (index >= 0) {
+      const node = state.history[index]?.node;
+      if (!node || node.type !== "diagnosis" || !node.handoff) break;
+      index--;
+    }
+    const previous = state.history[index];
+    if (!previous) return;
     revision.current++;
     setRetryRequest(null);
     pending.current = false;
     setBusy(false);
     setError(null);
     const draft = emptyDraft();
+    draft.flags = previous.request?.selectedRedFlags ?? [];
+    draft.ratings = previous.request?.fabqAnswers ?? previous.request?.quickdashAnswers ?? {};
     if (previous.node.type === "patient_profile" && previous.request?.profile) {
       draft.profile = previous.request.profile;
       if (previous.bodyMapProfile) draft.bodyMapProfile = true;
@@ -278,7 +296,7 @@ export function useAssessment(userId?: string) {
     persist({
       ...state,
       step: previous,
-      history: state.history.slice(0, -1),
+      history: state.history.slice(0, index),
       draft,
       plan: null,
     });
