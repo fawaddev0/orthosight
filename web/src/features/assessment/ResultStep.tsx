@@ -6,6 +6,7 @@ export function canGeneratePlan(node: Extract<Node, { type: "diagnosis" }>): boo
   return !node.handoff && /^(?:E)?4\d{3}(?:_[a-z_]+)?$/.test(node.id) && /^conservative/i.test(node.clinicalName ?? "");
 }
 export function diagnosisTitle(node: Extract<Node, { type: "diagnosis" }>): string {
+  if (node.id === "4870_posterior") return "Posterior Shoulder Instability";
   return canGeneratePlan(node) ? node.clinicalName!.replace(/^conservative.*? - /i, "").replace(/ \(.*\)$/, "") : node.patientTitle || node.title;
 }
 export function ResultStep({
