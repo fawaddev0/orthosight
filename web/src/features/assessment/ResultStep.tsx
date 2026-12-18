@@ -6,6 +6,7 @@ export function canGeneratePlan(node: Extract<Node, { type: "diagnosis" }>): boo
   return !node.handoff && /^(?:E)?4\d{3}(?:_[a-z_]+)?$/.test(node.id) && /^conservative/i.test(node.clinicalName ?? "");
 }
 export function diagnosisTitle(node: Extract<Node, { type: "diagnosis" }>): string {
+  if (node.id === "4870_posterior") return "Posterior Shoulder Instability";
   return canGeneratePlan(node) ? node.clinicalName!.replace(/^conservative.*? - /i, "").replace(/ \(.*\)$/, "") : node.patientTitle || node.title;
 }
 export function ResultStep({
@@ -45,7 +46,13 @@ export function ResultStep({
                     : "There is not enough evidence to recommend exercises at this time."}
                 </p>
               ) : (
-                <><ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />{plan.precautions.map((item) => <p key={item}>{item}</p>)}{plan.instructions.map((item) => <p key={item}>{item}</p>)}</>
+                <ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />
+              )}
+              {(plan.precautions.length > 0 || plan.instructions.length > 0) && (
+                <section className="precautions-box" aria-labelledby="precautions-heading">
+                  <h3 id="precautions-heading">Precautions</h3>
+                  <ul>{[...plan.precautions, ...plan.instructions].map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul>
+                </section>
               )}
             </>
           )}
