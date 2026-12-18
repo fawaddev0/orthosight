@@ -16,6 +16,10 @@ export function BodyMap({node, disabled, onSelect}: {node: Extract<Node,{type:'b
   </Svg></View>;
 }
 const movementImages = new Map<string, ImageSourcePropType>([
+  ['Overhead Lift Check (Alone vs. Helped)', require('../../../assets/shoulder/assisted-overhead-check.jpg')],
+  ['Outward Turn Check (Stick at Your Side)', require('../../../assets/shoulder/outward-turn-check.jpg')],
+  ['Cross-Body Hug & Top-Bump Press', require('../../../assets/shoulder/cross-body-top-bump-check.jpg')],
+  ['Quick Outward Turn Check', require('../../../assets/shoulder/outward-turn-check.jpg')],
   ['Person lifting a water bottle straight forward with palm facing up', require('../../../assets/shoulder/palm-up-bottle-lift.jpeg')],
   ['Person holding a stick with elbows tucked, pushing forearm outward', require('../../../assets/shoulder/stick-assisted-outward-rotation.jpeg')],
   ['Person walking fingers up a wall to gently lift sore arm', require('../../../assets/shoulder/wall-finger-walk.jpeg')],
@@ -57,4 +61,4 @@ export function Movement({alt}: {alt:string}) {
     <Image testID="movement-image" source={image} style={styles.movementImage} resizeMode="contain" accessible={false} />
   </View>;
 }
-const styles = StyleSheet.create({card:{backgroundColor:colors.surface,borderWidth:StyleSheet.hairlineWidth,borderColor:colors.divider,borderRadius:radii.card,padding:spacing.base},movement:{alignItems:'center',backgroundColor:colors.surface,borderRadius:radii.card,overflow:'hidden'},movementImage:{width:'100%',maxWidth:560,height:220}});
+const styles = StyleSheet.create({card:{backgroundColor:colors.surface,borderWidth:StyleSheet.hairlineWidth,borderColor:colors.divider,borderRadius:radii.card,padding:spacing.base},movement:{alignItems:'center',backgroundColor:colors.surface,borderRadius:radii.card,overflow:'hidden'},movementImage:{width:'100%',maxWidth:560,height:340}});

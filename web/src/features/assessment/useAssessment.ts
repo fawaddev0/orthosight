@@ -211,10 +211,9 @@ export function useAssessment(userId?: string) {
           const { sex, affectedSide } = state.draft.profile;
           if (
             state.draft.bodyMapProfile &&
-            typeof sex === "string" &&
             typeof affectedSide === "string"
           ) {
-            nextDraft.profile = result.nextNode.id === "0200_shoulder" ? { affectedSide } : { sex, affectedSide };
+            nextDraft.profile = result.nextNode.id !== "0200_shoulder" && typeof sex === "string" ? { sex, affectedSide } : { affectedSide };
             nextDraft.bodyMapProfile = true;
           }
         }
@@ -280,13 +279,9 @@ export function useAssessment(userId?: string) {
       const { sex, affectedSide } = state.draft.profile;
       if (
         state.draft.bodyMapProfile &&
-        typeof sex === "string" &&
         typeof affectedSide === "string"
       ) {
-        draft.profile = {
-          sex,
-          affectedSide,
-        };
+        draft.profile = typeof sex === "string" ? { sex, affectedSide } : { affectedSide };
         draft.bodyMapProfile = true;
       }
     }

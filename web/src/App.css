@@ -189,7 +189,7 @@
 .movement img {
   width: 100%;
   max-width: 560px;
-  height: 220px;
+  height: 340px;
   object-fit: contain;
 }
 .region-picker {
@@ -649,6 +649,7 @@
 .assessment-heading .title { flex: 1; min-width: 0; }
 .movement-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 .movement-content { display: flex; flex-direction: column; gap: 14px; }
+.movement-instructions { white-space: pre-line; }
 @media (max-width: 600px) { .movement-layout { grid-template-columns: 1fr; } .movement-layout .movement { grid-row: 1; } }
 
 @media (min-width: 601px) {

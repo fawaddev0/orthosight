@@ -106,6 +106,24 @@ test('carries figure sex and side through both body-map steps without sending th
   expect(decision).toHaveBeenLastCalledWith(expect.objectContaining({patientContext:{primaryRegion:'shoulder'}}));
 });
 
+test('preserves shoulder side when returning to the shoulder detail and advancing again', async () => {
+  const rootResponse = cases.cases[1]!.response as DecisionResponse;
+  if (!rootResponse.nextNode) throw new Error('Missing detail fixture');
+  const profile = {id:'0200_shoulder', type:'patient_profile' as const, title:'Your Shoulder Symptoms', nextNodeId:'0300', fields:[]};
+  const detailResponse: DecisionResponse = {...rootResponse, node:rootResponse.nextNode, nextNode:profile};
+  const {result} = await renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.step?.node.id).toBe('0100'));
+  await act(() => result.current.setDraft({profile:{sex:'female', affectedSide:'left'}, flags:[], ratings:{}, bodyMapProfile:true}));
+  jest.mocked(decision).mockResolvedValueOnce(rootResponse).mockResolvedValue(detailResponse);
+  await act(async () => {await result.current.advance({value:'shoulder'});});
+  await act(async () => {await result.current.advance({value:'front_shoulder'});});
+  expect(result.current.draft.profile.affectedSide).toBe('left');
+  await act(() => result.current.back());
+  await act(async () => {await result.current.advance({value:'front_shoulder'});});
+  expect(result.current.draft.profile.affectedSide).toBe('left');
+  expect(result.current.draft.bodyMapProfile).toBe(true);
+});
+
 test.each(['3000', '3500', '3700'])('advances directly to shoulder track %s', async (target) => {
   const entry = {id:'400', type:'diagnosis' as const, title:'Continue', primaryDiagnosis:'Continue', differentials:[], confidenceScore:100, handoff:{nextLayer:'2', nextNodeId:'2000'}};
   const track = {id:target, type: target === '3700' ? 'question' as const : 'self_test' as const, title:'Shoulder check', questionText:'How does this feel?', options:[]};

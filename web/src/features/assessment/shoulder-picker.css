@@ -1,0 +1,10 @@
+.shoulder-picker { width: 100%; }
+.shoulder-picker > p { margin: 0 0 16px; }
+.shoulder-picker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.shoulder-picker-card { overflow: hidden; padding: 0; text-align: left; background: white; border: 1px solid #d8d8d8; border-radius: 12px; cursor: pointer; color: inherit; font: inherit; }
+.shoulder-picker-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.shoulder-picker-card span { display: block; padding: 12px; font-weight: 600; }
+.shoulder-picker-card:hover { border-color: #0075de; }
+.shoulder-picker-card:focus-visible { outline: 3px solid #0075de; outline-offset: 2px; }
+.shoulder-picker-card:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 600px) { .shoulder-picker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

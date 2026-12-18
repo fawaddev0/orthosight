@@ -284,6 +284,23 @@ test("carries figure sex and side through both body-map steps without sending th
   );
 });
 
+test("preserves shoulder side after returning to the detail screen", async () => {
+  const rootResponse = cases.cases[1]!.response as DecisionResponse;
+  if (!rootResponse.nextNode) throw new Error("Missing detail fixture");
+  const profile = { id: "0200_shoulder", type: "patient_profile" as const, title: "Shoulder", nextNodeId: "0300", fields: [] };
+  const detailResponse: DecisionResponse = { ...rootResponse, node: rootResponse.nextNode, nextNode: profile };
+  const { result } = renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.step?.node.id).toBe("0100"));
+  act(() => result.current.setDraft({ profile: { sex: "female", affectedSide: "left" }, flags: [], ratings: {}, bodyMapProfile: true }));
+  vi.mocked(decision).mockResolvedValueOnce(rootResponse).mockResolvedValue(detailResponse);
+  await act(async () => { await result.current.advance({ value: "shoulder" }); });
+  await act(async () => { await result.current.advance({ value: "front_shoulder" }); });
+  act(() => result.current.back());
+  await act(async () => { await result.current.advance({ value: "front_shoulder" }); });
+  expect(result.current.draft.profile.affectedSide).toBe("left");
+  expect(result.current.draft.bodyMapProfile).toBe(true);
+});
+
 test("guards duplicate submissions and retries the original payload once after failure", async () => {
   const { result } = renderHook(() => useAssessment());
   await waitFor(() => expect(result.current.step).not.toBeNull());

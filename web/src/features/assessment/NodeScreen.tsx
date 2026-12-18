@@ -7,6 +7,8 @@ import { QuestionnaireStep } from "./QuestionnaireStep";
 import { ResultStep, diagnosisTitle } from "./ResultStep";
 import { RegionPicker } from "./body-map/RegionPicker";
 import { Movement } from "./Movement";
+import { formatMovementInstructions } from "./movement-instructions";
+import { ShoulderPicker } from "./ShoulderPicker";
 function title(node: Node): string {
   if (node.type === "question" || node.type === "self_test") return node.questionText;
   if ((node.type === "router" || node.type === "context_eval") && node.questionText) return node.questionText;
@@ -79,6 +81,8 @@ export function NodeScreen({
               });
             }}
           />
+        ) : node.id === "0110" ? (
+          <ShoulderPicker node={node} disabled={busy} onSelect={(value) => submit({ value })} />
         ) : (
           node.hotspots.map((option) => (
             <div className="motion-option" key={option.value}>
@@ -151,7 +155,7 @@ export function NodeScreen({
     case "self_test":
       content = (
         <>
-          {node.patientText && <p className="body question-subtext">{node.patientText}</p>}
+          {node.patientText && <p className={`body question-subtext${node.type === "self_test" ? " movement-instructions" : ""}`}>{node.type === "self_test" ? formatMovementInstructions(node.patientText) : node.patientText}</p>}
           {node.options.map((option) => (
             <div className="motion-option" key={option.value}>
               {button(option.label, () =>

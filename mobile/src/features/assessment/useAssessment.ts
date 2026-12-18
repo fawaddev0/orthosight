@@ -91,7 +91,7 @@ export function useAssessment() {
         const nextDraft = emptyDraft();
         if (state.step.node.type === 'body_map' && (result.nextNode.type === 'body_map' || (result.nextNode.id === '0200' || result.nextNode.id === '0200_shoulder'))) {
           const { sex, affectedSide } = state.draft.profile;
-          if (state.draft.bodyMapProfile && typeof sex === 'string' && typeof affectedSide === 'string') { nextDraft.profile = result.nextNode.id === '0200_shoulder' ? { affectedSide } : { sex, affectedSide }; nextDraft.bodyMapProfile = true; }
+          if (state.draft.bodyMapProfile && typeof affectedSide === 'string') { nextDraft.profile = typeof sex === 'string' && result.nextNode.id !== '0200_shoulder' ? { sex, affectedSide } : { affectedSide }; nextDraft.bodyMapProfile = true; }
         }
         setRetryRequest(null); persist({...state, step, history:[...state.history, {...state.step, request:payload, ...(state.draft.bodyMapProfile ? {bodyMapProfile:true} : {})}], draft:nextDraft, plan:null});
       }
@@ -106,7 +106,7 @@ export function useAssessment() {
     if (previous.node.type === 'patient_profile' && previous.request?.profile) { draft.profile = previous.request.profile; if (previous.bodyMapProfile) draft.bodyMapProfile = true; }
     else if (previous.node.type === 'body_map') {
       const { sex, affectedSide } = state.draft.profile;
-      if (state.draft.bodyMapProfile && typeof sex === 'string' && typeof affectedSide === 'string') { draft.profile = {sex, affectedSide}; draft.bodyMapProfile = true; }
+      if (state.draft.bodyMapProfile && typeof affectedSide === 'string') { draft.profile = typeof sex === 'string' ? {sex, affectedSide} : {affectedSide}; draft.bodyMapProfile = true; }
     }
     persist({...state, step:previous, history:state.history.slice(0, -1), draft, plan:null});
   };

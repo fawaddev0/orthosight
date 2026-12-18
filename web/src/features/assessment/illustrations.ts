@@ -1,4 +1,8 @@
 export const movementImages = new Map<string, string>([
+  ["Overhead Lift Check (Alone vs. Helped)", "/assets/shoulder/assisted-overhead-check.jpg"],
+  ["Outward Turn Check (Stick at Your Side)", "/assets/shoulder/outward-turn-check.jpg"],
+  ["Cross-Body Hug & Top-Bump Press", "/assets/shoulder/cross-body-top-bump-check.jpg"],
+  ["Quick Outward Turn Check", "/assets/shoulder/outward-turn-check.jpg"],
   [
     "Person lifting a water bottle straight forward with palm facing up",
     "/assets/shoulder/palm-up-bottle-lift.jpeg",
