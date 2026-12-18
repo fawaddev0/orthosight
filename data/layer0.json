@@ -81,42 +81,42 @@
           "label": "Outer shoulder or side of upper arm",
           "svgRegionId": "shoulder_outer",
           "clinicalHint": "frozen_shoulder",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_shoulder"
         },
         {
           "value": "front_shoulder",
           "label": "Front of the shoulder",
           "svgRegionId": "shoulder_front",
           "clinicalHint": "anterior_instability",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_shoulder"
         },
         {
           "value": "top_shoulder",
           "label": "Right on top of the shoulder bone",
           "svgRegionId": "shoulder_top",
           "clinicalHint": "ac_joint",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_shoulder"
         },
         {
           "value": "back_shoulder",
           "label": "Back of the shoulder",
           "svgRegionId": "shoulder_back",
           "clinicalHint": "posterior_instability",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_shoulder"
         },
         {
           "value": "deep_all_around",
           "label": "Deep inside or stiff all around",
           "svgRegionId": "shoulder_deep",
           "clinicalHint": "frozen_or_gh_oa",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_shoulder"
         },
         {
           "value": "neck_to_arm",
           "label": "Starts in my neck and travels down my arm",
           "svgRegionId": "shoulder_neck_arm",
           "clinicalHint": "cervical_referral",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_shoulder"
         }
       ]
     },
@@ -221,6 +221,183 @@
           "nextNodeId": "0200"
         }
       ]
+    },
+    "0200_shoulder": {
+      "id": "0200_shoulder",
+      "type": "patient_profile",
+      "title": "Your Shoulder Symptoms",
+      "patientText": "Tell us what your shoulder feels like, how it started, and your age group.",
+      "fields": [
+        {
+          "key": "mainFeeling",
+          "label": "What does your shoulder mainly feel like?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "stiff",
+              "label": "Stiff and hard to lift or turn"
+            },
+            {
+              "value": "loose_or_slipping",
+              "label": "Feels loose, slipping, clunking, or gives way"
+            },
+            {
+              "value": "top_bone_ache",
+              "label": "Sharp or tender ache right on the top bony bump"
+            },
+            {
+              "value": "deep_ache",
+              "label": "Deep ache, fatigue, or general shoulder pain"
+            }
+          ]
+        },
+        {
+          "key": "onsetType",
+          "label": "How did your shoulder pain start?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "gradual",
+              "label": "Started slowly over time with no clear injury"
+            },
+            {
+              "value": "repetitive",
+              "label": "Built up from repetitive pushing, lifting, or sports"
+            },
+            {
+              "value": "sudden_trauma",
+              "label": "Started after a fall, accident, direct hit, or joint popping out"
+            }
+          ]
+        },
+        {
+          "key": "ageGroup",
+          "label": "What is your age group?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_40",
+              "label": "Under 40"
+            },
+            {
+              "value": "40_to_65",
+              "label": "40 to 65"
+            },
+            {
+              "value": "over_65",
+              "label": "Over 65"
+            }
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "How long have you had this shoulder pain?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_4w",
+              "label": "Less than 4 weeks"
+            },
+            {
+              "value": "1_to_3m",
+              "label": "1 to 3 months"
+            },
+            {
+              "value": "3_to_9m",
+              "label": "More than 3 months, up to 9 months"
+            },
+            {
+              "value": "over_9m",
+              "label": "More than 9 months"
+            }
+          ]
+        },
+        {
+          "key": "affectedSide",
+          "label": "Which shoulder hurts?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "right",
+              "label": "Right"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "both",
+              "label": "Both shoulders"
+            }
+          ]
+        },
+        {
+          "key": "nightPain",
+          "label": "Does pain wake you up at night or stop you from sleeping on that side?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "key": "healthHistory",
+          "label": "Do any of these apply to you? Select all that apply.",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "diabetes",
+              "label": "Diabetes or prediabetes"
+            },
+            {
+              "value": "thyroid",
+              "label": "Thyroid condition"
+            },
+            {
+              "value": "high_cholesterol",
+              "label": "High cholesterol or lipid disorder"
+            },
+            {
+              "value": "prior_frozen_other_arm",
+              "label": "Frozen shoulder in my other arm before"
+            },
+            {
+              "value": "prior_dislocation",
+              "label": "Past shoulder dislocation (even if it popped back in on its own)"
+            },
+            {
+              "value": "prior_surgery",
+              "label": "Past surgery on this shoulder"
+            },
+            {
+              "value": "hypermobility",
+              "label": "Very flexible or double-jointed joints"
+            },
+            {
+              "value": "heavy_pushing_or_overhead",
+              "label": "Regular heavy pushing (bench press, push-ups) or overhead sports/work"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "0300"
     },
     "0200": {
       "id": "0200",
@@ -504,7 +681,7 @@
       "type": "info",
       "title": "Area Not Yet Supported",
       "patientTitle": "We Currently Support Shoulder, Elbow & Wrist Pain",
-      "patientText": "Right now this app is designed for everyday shoulder, elbow, and wrist problems. More joints and muscle areas are coming soon—please check in with a local physiotherapist for this area."
+      "patientText": "Right now this app is designed for everyday shoulder, elbow, and wrist problems. More joints and muscle areas are coming soon. please check in with a local physiotherapist for this area."
     }
   }
 }

@@ -21,7 +21,7 @@ def test_exercise_plan_phase_and_precaution_contract(monkeypatch: object) -> Non
         return PhasedPlan(exercises=["Stretch"], precautions=["Avoid weights."], instructions=[])
 
     monkeypatch.setattr(main, "generate_phased_plan", generate)
-    diagnosis = DecisionTree().get_node("4810")
+    diagnosis = DecisionTree().get_node("4810_mod_low")
     assert isinstance(diagnosis, DiagnosisNode)
     payload = {"diagnosis": diagnosis.model_dump(by_alias=True), "patient_history": "Synthetic context",
                "questionnaire": [{"question_id": "q", "question": "Phase?", "answer": "Unknown"}]}
@@ -61,7 +61,7 @@ def test_http_legacy_and_phase_requests(monkeypatch: object) -> None:
 
     monkeypatch.setattr(main, "generate_phased_plan", generate)
     monkeypatch.setattr(fastapi.routing, "run_in_threadpool", inline)
-    diagnosis = DecisionTree().get_node("4810")
+    diagnosis = DecisionTree().get_node("4810_mod_low")
     assert isinstance(diagnosis, DiagnosisNode)
     payload = {"diagnosis": diagnosis.model_dump(by_alias=True), "patient_history": "Synthetic context",
                "questionnaire": [{"question_id": "q", "question": "Phase?", "answer": "Unknown"}]}
@@ -80,7 +80,7 @@ def test_http_legacy_and_phase_requests(monkeypatch: object) -> None:
 
 
 def test_exercise_plan_accepts_other_shoulder_diagnosis(monkeypatch: pytest.MonkeyPatch) -> None:
-    diagnosis = DecisionTree().get_node('4810')
+    diagnosis = DecisionTree().get_node('4810_mod_low')
     assert isinstance(diagnosis, DiagnosisNode)
     diagnosis = diagnosis.model_copy(update={'id': 'new-condition', 'clinical_name': 'SLAP lesion'})
     request = AnswerRequest(diagnosis=diagnosis, patient_history='History', questionnaire=[

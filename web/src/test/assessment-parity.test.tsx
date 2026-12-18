@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import cases from "./fixtures/all-nodes.json";
 import { parseDecisionResponse } from "../api/validation";
+import { canGeneratePlan } from "../features/assessment/ResultStep";
 import { NodeScreen } from "../features/assessment/NodeScreen";
 import { AssessmentButton } from "../features/assessment/AssessmentButton";
 import type { Button } from "../features/assessment/screen-contract";
@@ -61,7 +62,7 @@ test.each(
     if (image) expect(screen.getByRole("img")).toHaveAttribute("src", image);
     else expect(screen.queryByRole("img")).not.toBeInTheDocument();
   }
-  if (node.type === "diagnosis")
+  if (node.type === "diagnosis" && !canGeneratePlan(node))
     expect(screen.getByText(node.primaryDiagnosis)).toBeInTheDocument();
   if (node.type === "screening")
     for (const flag of node.redFlags)

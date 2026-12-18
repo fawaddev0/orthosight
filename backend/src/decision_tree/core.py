@@ -27,6 +27,9 @@ from .models import (
 )
 from .scoring import calculate_fabq_scores, calculate_quickdash_score
 
+SILENT_SHOULDER_HANDOFFS = frozenset({
+    "0800", "400", "2800", "2801", "2802", "3910", "3990", "3960", "3961", "3982", "3984",
+})
 
 class DecisionTree:
     """Load and validate all layers without retaining patient state."""
@@ -127,6 +130,10 @@ class DecisionTree:
                         raise InvalidChoiceError(node_id, field.key)
                 elif not isinstance(value, list) or not all(item in valid for item in value):
                     raise InvalidChoiceError(node_id, field.key)
+            if (node.id in {"4100", "4500", "4700", "4750"}
+                and profile.get("irritabilityLevel") != "severe_unable"
+                and (profile.get("pacingTrack") is None or profile.get("escalation") is None)):
+                raise InvalidChoiceError(node_id, "missing confidence or progress answer")
             history = profile.get("healthHistory")
             if isinstance(history, list) and "none" in history and len(history) > 1:
                 raise InvalidChoiceError(node_id, "healthHistory")
@@ -423,7 +430,11 @@ def evaluate_step(
             raise InvalidChoiceError(node.id, "incorrect questionnaire answers")
     next_node = tree.get_next_node(current_node_id, answer, scores, profile, selected_red_flags, session_state)
     seen: set[str] = set()
-    while isinstance(next_node, RouterNode):
+    while isinstance(next_node, RouterNode) or (
+        isinstance(next_node, DiagnosisNode)
+        and next_node.id in SILENT_SHOULDER_HANDOFFS
+        and next_node.handoff is not None
+    ):
         if next_node.id in seen:
             raise InvalidTreeError("Context routing cycle")
         seen.add(next_node.id)

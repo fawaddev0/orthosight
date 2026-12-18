@@ -4,30 +4,17 @@ import type { ScreenProps } from "./screen-contract";
 export type { Button } from "./screen-contract";
 import { PatientProfileStep } from "./PatientProfileStep";
 import { QuestionnaireStep } from "./QuestionnaireStep";
-import { ResultStep } from "./ResultStep";
+import { ResultStep, diagnosisTitle } from "./ResultStep";
 import { RegionPicker } from "./body-map/RegionPicker";
 import { Movement } from "./Movement";
-function phase(node: Node): string {
-  return node.type === "info"
-    ? "Coming soon"
-    : node.id.startsWith("0")
-      ? "Getting started"
-      : Number(node.id) < 1000
-        ? "Safety check"
-        : Number(node.id) < 3000
-          ? "Your history"
-          : Number(node.id) < 4000
-            ? "Movement check"
-            : "Your next steps";
-}
+import { formatMovementInstructions } from "./movement-instructions";
+import { ShoulderPicker } from "./ShoulderPicker";
 function title(node: Node): string {
-  return node.type === "questionnaire_eval"
-    ? isFabq(node)
-      ? "How do you feel about movement?"
-      : "How is your shoulder affecting daily life?"
-    : "patientTitle" in node && node.patientTitle
-      ? node.patientTitle
-      : node.title;
+  if (node.type === "question" || node.type === "self_test") return node.questionText;
+  if ((node.type === "router" || node.type === "context_eval") && node.questionText) return node.questionText;
+  if (node.type === "questionnaire_eval") return isFabq(node) ? "How do you feel about movement?" : "How is your shoulder affecting daily life?";
+  if (node.type === "diagnosis" && !node.handoff) return diagnosisTitle(node);
+  return ("patientTitle" in node && node.patientTitle ? node.patientTitle : node.title).replace(/^(?:Elbow |Wrist )?Safety Check \d+ of \d+:\s*/i, "");
 }
 function isFabq(
   node: Extract<
@@ -44,6 +31,7 @@ function isFabq(
 }
 export function NodeScreen({
   node,
+  previousAnswer,
   draft,
   plan,
   busy,
@@ -59,7 +47,7 @@ export function NodeScreen({
   savingExercises,
   exerciseSaveError,
   button,
-}: ScreenProps) {
+}: ScreenProps & { previousAnswer?: string | null }) {
   const { profile, flags } = draft;
   const actions = (action: ReactNode) => (
     <div className={`actions${(node.type === "diagnosis" && !node.handoff) || node.type === "info" ? "" : " assessment-action-bar"}`}>
@@ -93,6 +81,8 @@ export function NodeScreen({
               });
             }}
           />
+        ) : node.id === "0110" ? (
+          <ShoulderPicker node={node} disabled={busy} onSelect={(value) => submit({ value })} />
         ) : (
           node.hotspots.map((option) => (
             <div className="motion-option" key={option.value}>
@@ -127,6 +117,7 @@ export function NodeScreen({
     case "screening":
       content = (
         <>
+          {node.patientText && <p className="body question-subtext">{node.patientText}</p>}
           {node.redFlags.map((flag) => (
             <div className="motion-option" key={flag.id}>
               {button(
@@ -144,9 +135,6 @@ export function NodeScreen({
               )}
             </div>
           ))}
-          {!["E100", "E110", "E120"].includes(node.id) && node.patientText && (
-            <p className="body">{node.patientText}</p>
-          )}
           {actions(
             button(
               flags.length ? "Continue" : "None of these",
@@ -167,20 +155,13 @@ export function NodeScreen({
     case "self_test":
       content = (
         <>
-          <p className="label question-label">{node.questionText}</p>
-          {node.patientText && <p className="body">{node.patientText}</p>}
-          {node.safetyCue && <p className="body">{node.safetyCue}</p>}
-          {node.type === "self_test" && (
-            <Movement
-              alt={node.media?.alt ?? "Follow the movement instructions above."}
-            />
-          )}
+          {node.patientText && <p className={`body question-subtext${node.type === "self_test" ? " movement-instructions" : ""}`}>{node.type === "self_test" ? formatMovementInstructions(node.patientText) : node.patientText}</p>}
           {node.options.map((option) => (
             <div className="motion-option" key={option.value}>
               {button(option.label, () =>
                 submit({
                   value: option.value,
-                }),
+                }), previousAnswer === option.value, false, "button", false, false, true,
               )}
             </div>
           ))}
@@ -191,15 +172,12 @@ export function NodeScreen({
     case "context_eval":
       content = (
         <>
-          {node.questionText && (
-            <p className="label question-label">{node.questionText}</p>
-          )}
           {node.options?.map((option) => (
             <div className="motion-option" key={option.value}>
               {button(option.label, () =>
                 submit({
                   value: option.value,
-                }),
+                }), previousAnswer === option.value, false, "button", false, false, true,
               )}
             </div>
           ))}
@@ -264,12 +242,16 @@ export function NodeScreen({
       break;
   }
   return (
-    <section className="section" aria-labelledby="step-title">
-      <p className="eyebrow">{phase(node)}</p>
-      <h1 id="step-title" className="title" tabIndex={-1}>
+    <section className={`section${node.type === "self_test" ? " movement-section" : ""}${node.type === "diagnosis" && !node.handoff ? " diagnosis-section" : ""}`} aria-labelledby="step-title">
+      <div className="assessment-heading"><h1 id="step-title" className="title" tabIndex={-1}>
         {title(node)}
-      </h1>
-      {content}
+      </h1></div>
+      {node.type === "self_test" ? <><div className="movement-content">{content}</div><Movement alt={node.media?.alt ?? "Follow the movement instructions above."} /></> : content}
+      {node.type === "diagnosis" && !node.handoff && hasHistory && (
+        <div className="actions assessment-action-bar">
+          {button("Back", back, false, false, "button", false, true)}
+        </div>
+      )}
       {hasHistory && node.id !== "0100" &&
         [
           "body_map",

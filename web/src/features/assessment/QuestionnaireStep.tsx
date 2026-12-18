@@ -58,42 +58,18 @@ export function QuestionnaireStep({
           : "Think about your symptoms and activities over the past week."}
       </p>
       {items.map((item) => (
-        <fieldset className="section question-section motion-option" key={item.id}>
+        <fieldset className={`section question-section motion-option${fabq ? " fabq-question" : ""}`} key={item.id}>
           <legend className="label">
             {item.id}. {item.text}
           </legend>
-          <RadioGroup className="ratings" label={item.text}>
-            {(fabq ? ["0", "1", "2", "3", "4", "5", "6"] : labels(item.id)).map(
-              (label, index) => {
-                const value = fabq ? index : index + 1;
-                const selected = ratings[item.id] === value;
-                const accessible = fabq
-                  ? `${item.text}: ${value}${value === 0 ? ", completely disagree" : value === 3 ? ", unsure" : value === 6 ? ", completely agree" : ""}`
-                  : `${value} — ${label}`;
-                return (
-                  <button
-                    type="button"
-                    className={`rating${fabq ? "" : " quick-rating"}${selected ? (fabq ? " rating-selected" : " quick-selected") : ""}`}
-                    key={value}
-                    role="radio"
-                    aria-label={accessible}
-                    aria-checked={selected}
-                    disabled={busy}
-                    onClick={() =>
-                      setDraft({
-                        ...draft,
-                        ratings: {
-                          ...ratings,
-                          [item.id]: value,
-                        },
-                      })
-                    }
-                  >
-                    {fabq ? label : `${value} — ${label}`}
-                  </button>
-                );
-              },
-            )}
+          <RadioGroup className="rating-buttons" label={item.text}>
+            {(fabq ? ["0", "1", "2", "3", "4", "5", "6"] : labels(item.id)).map((label, index) => {
+              const value = fabq ? index : index + 1;
+              const description = fabq ? (value === 0 ? "Completely disagree" : value === 3 ? "Unsure" : value === 6 ? "Completely agree" : "") : label;
+              return <div className="rating-choice" key={value}><button type="button" role="radio" aria-checked={ratings[item.id] === value} aria-label={`${value}${description ? ` — ${description}` : ""}`} className={`rating-button${ratings[item.id] === value ? " selected" : ""}`} disabled={busy} onClick={() => setDraft({ ...draft, ratings: { ...ratings, [item.id]: value } })}>
+                {value}
+              </button>{description && <span className="rating-description">{description}</span>}</div>;
+            })}
           </RadioGroup>
         </fieldset>
       ))}

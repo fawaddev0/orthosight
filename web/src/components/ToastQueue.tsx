@@ -5,7 +5,7 @@ type Variant = 'success' | 'error' | 'info' | 'warning'
 type Action = { label: string; onClick: () => void; disabled?: boolean }
 type Entry = { id: number; message: string; variant: Variant; action?: Action }
 
-/** Retain each new notification until it is dismissed, including repeated failures after a retry. */
+/** Queue each new notification, including repeated failures after a retry. */
 export function ToastQueue({ message, variant, action, onDismiss }: { message: string | null; variant: Variant; action?: Action; onDismiss?: () => void }) {
   const [entries, setEntries] = useState<Entry[]>([])
   const previous = useRef<string | null>(null)

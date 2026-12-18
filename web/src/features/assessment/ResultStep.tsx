@@ -2,6 +2,12 @@ import type { ReactNode } from "react";
 import type { Node } from "../../api/contracts";
 import type { ScreenProps } from "./screen-contract";
 import { ExerciseList } from "./ExerciseList";
+export function canGeneratePlan(node: Extract<Node, { type: "diagnosis" }>): boolean {
+  return !node.handoff && /^(?:E)?4\d{3}(?:_[a-z_]+)?$/.test(node.id) && /^conservative/i.test(node.clinicalName ?? "");
+}
+export function diagnosisTitle(node: Extract<Node, { type: "diagnosis" }>): string {
+  return canGeneratePlan(node) ? node.clinicalName!.replace(/^conservative.*? - /i, "").replace(/ \(.*\)$/, "") : node.patientTitle || node.title;
+}
 export function ResultStep({
   node,
   plan,
@@ -11,7 +17,6 @@ export function ResultStep({
   saveExercises,
   savingExercises,
   submit,
-  restart,
   button,
   actions,
 }: Omit<ScreenProps, "node"> & {
@@ -20,23 +25,14 @@ export function ResultStep({
 }) {
   return (
     <>
-      <p className="body">{node.primaryDiagnosis}</p>
-      {!["4820", "4860"].includes(node.id) && node.nextSteps?.map((item) => (
+      {canGeneratePlan(node) ? <p className="body">Your diagnosis is complete. Click the button below to generate a weekly plan.</p> : <p className="body">{node.primaryDiagnosis}</p>}
+      {!canGeneratePlan(node) && node.nextSteps?.map((item) => (
         <p key={item} className="body">
           ✓ {item}
         </p>
       ))}
-      {!node.handoff && (
+      {canGeneratePlan(node) && (
         <div className="section">
-          {!plan && !error &&
-            button(
-              "Find exercise recommendations",
-              loadPlan,
-              false,
-              false,
-              "button",
-              true,
-            )}
           {plan && (
             <>
               <h2 className="exercise-recommendations-heading">
@@ -55,18 +51,14 @@ export function ResultStep({
           )}
         </div>
       )}
-      {!node.handoff && !!plan?.exercises.length && saveExercises && button("Save exercises", saveExercises, false, savingExercises, "button", true)}
-      {actions(
-        node.handoff
-          ? button(
-              "Continue",
-              () => submit({}),
-              false,
-              false,
-              "button",
-              true,
-            )
-          : button("Start Over", restart),
+      {node.handoff ? actions(button("Continue", () => submit({}), false, false, "button", true)) : (
+        <div className="diagnosis-action">
+          {canGeneratePlan(node) && !plan
+            ? button(error ? "Retry recommendations" : "Generate rehabilitation plan", loadPlan, false, false, "button", true)
+            : plan?.exercises.length && saveExercises
+              ? button("Save exercises", saveExercises, false, savingExercises, "button", true)
+              : null}
+        </div>
       )}
     </>
   );

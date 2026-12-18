@@ -9,6 +9,7 @@ export type Button = (
   role?: "button" | "radio" | "checkbox",
   primary?: boolean,
   back?: boolean,
+  option?: boolean,
 ) => ReactNode;
 export type ScreenProps = {
   node: Node;

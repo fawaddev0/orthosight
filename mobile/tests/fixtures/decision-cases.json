@@ -195,6 +195,446 @@
           "primaryRegion": "shoulder"
         }
       }
+    },
+    {
+      "request": {
+        "nodeId": "0200_shoulder"
+      },
+      "response": {
+        "node": {
+          "id": "0200_shoulder",
+          "type": "patient_profile",
+          "title": "Your Shoulder Symptoms",
+          "patientText": "Tell us what your shoulder feels like, how it started, and your age group.",
+          "fields": [
+            {
+              "key": "mainFeeling",
+              "label": "What does your shoulder mainly feel like?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "stiff",
+                  "label": "Stiff and hard to lift or turn"
+                },
+                {
+                  "value": "loose_or_slipping",
+                  "label": "Feels loose, slipping, clunking, or gives way"
+                },
+                {
+                  "value": "top_bone_ache",
+                  "label": "Sharp or tender ache right on the top bony bump"
+                },
+                {
+                  "value": "deep_ache",
+                  "label": "Deep ache, fatigue, or general shoulder pain"
+                }
+              ]
+            },
+            {
+              "key": "onsetType",
+              "label": "How did your shoulder pain start?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "gradual",
+                  "label": "Started slowly over time with no clear injury"
+                },
+                {
+                  "value": "repetitive",
+                  "label": "Built up from repetitive pushing, lifting, or sports"
+                },
+                {
+                  "value": "sudden_trauma",
+                  "label": "Started after a fall, accident, direct hit, or joint popping out"
+                }
+              ]
+            },
+            {
+              "key": "ageGroup",
+              "label": "What is your age group?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "under_40",
+                  "label": "Under 40"
+                },
+                {
+                  "value": "40_to_65",
+                  "label": "40 to 65"
+                },
+                {
+                  "value": "over_65",
+                  "label": "Over 65"
+                }
+              ]
+            },
+            {
+              "key": "duration",
+              "label": "How long have you had this shoulder pain?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "under_4w",
+                  "label": "Less than 4 weeks"
+                },
+                {
+                  "value": "1_to_3m",
+                  "label": "1 to 3 months"
+                },
+                {
+                  "value": "3_to_9m",
+                  "label": "More than 3 months, up to 9 months"
+                },
+                {
+                  "value": "over_9m",
+                  "label": "More than 9 months"
+                }
+              ]
+            },
+            {
+              "key": "affectedSide",
+              "label": "Which shoulder hurts?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "both",
+                  "label": "Both shoulders"
+                }
+              ]
+            },
+            {
+              "key": "nightPain",
+              "label": "Does pain wake you up at night or stop you from sleeping on that side?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "key": "healthHistory",
+              "label": "Do any of these apply to you? Select all that apply.",
+              "helperText": null,
+              "inputType": "multi_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "diabetes",
+                  "label": "Diabetes or prediabetes"
+                },
+                {
+                  "value": "thyroid",
+                  "label": "Thyroid condition"
+                },
+                {
+                  "value": "high_cholesterol",
+                  "label": "High cholesterol or lipid disorder"
+                },
+                {
+                  "value": "prior_frozen_other_arm",
+                  "label": "Frozen shoulder in my other arm before"
+                },
+                {
+                  "value": "prior_dislocation",
+                  "label": "Past shoulder dislocation (even if it popped back in on its own)"
+                },
+                {
+                  "value": "prior_surgery",
+                  "label": "Past surgery on this shoulder"
+                },
+                {
+                  "value": "hypermobility",
+                  "label": "Very flexible or double-jointed joints"
+                },
+                {
+                  "value": "heavy_pushing_or_overhead",
+                  "label": "Regular heavy pushing (bench press, push-ups) or overhead sports/work"
+                },
+                {
+                  "value": "none",
+                  "label": "None of these"
+                }
+              ]
+            }
+          ],
+          "nextNodeId": "0300"
+        },
+        "nextNode": null,
+        "route": null,
+        "diagnosis": null,
+        "complete": false,
+        "patientContext": {}
+      }
+    },
+    {
+      "request": {
+        "nodeId": "100"
+      },
+      "response": {
+        "node": {
+          "id": "100",
+          "type": "screening",
+          "title": "Quick Safety Check",
+          "patientText": "Before trying any movements, select all groups that apply to you. Leave blank if none apply.",
+          "redFlags": [
+            {
+              "id": "rf_infection",
+              "text": "Fever, chills, unexplained weight loss, or a hot, red, swollen, or draining shoulder.",
+              "nextNodeId": "999"
+            },
+            {
+              "id": "rf_vascular_cardiac",
+              "text": "Chest tightness, shortness of breath, jaw pain, nausea, expanding armpit swelling, or a cold, pale, or bluish arm.",
+              "nextNodeId": "999"
+            },
+            {
+              "id": "rf_trauma_locked",
+              "text": "A recent fall, accident, seizure, or electric shock with a new visible bump/deformity, a shoulder stuck unable to turn outward, or sudden inability to lift your arm above shoulder height.",
+              "nextNodeId": "999"
+            },
+            {
+              "id": "rf_neuro_emergency",
+              "text": "Trouble with walking/balance, bladder or bowel changes, or spreading numbness/weakness through your whole arm or hand.",
+              "nextNodeId": "999"
+            },
+            {
+              "id": "rf_systemic_postop",
+              "text": "Severe nonstop pain that never eases even lying flat, sudden new stiffness in both shoulders and hips (age 50+), or major loss of movement after past shoulder surgery.",
+              "nextNodeId": "310"
+            }
+          ],
+          "defaultNextNodeId": "150"
+        },
+        "nextNode": null,
+        "route": null,
+        "diagnosis": null,
+        "complete": false,
+        "patientContext": {}
+      }
+    },
+    {
+      "request": {
+        "nodeId": "310"
+      },
+      "response": {
+        "node": {
+          "id": "310",
+          "type": "diagnosis",
+          "title": "Priority Doctor Review",
+          "primaryDiagnosis": "Your pain, new stiffness, or loss of movement after surgery needs a doctor to check it before you try shoulder exercises. Contact your doctor promptly and ask for a priority appointment.",
+          "differentials": [
+            "A health condition affecting more than one joint",
+            "A shoulder problem after surgery",
+            "Ongoing pain needing a doctor to check it"
+          ],
+          "confidenceScore": 100,
+          "icdCode": null,
+          "patientTitle": "Please Arrange a Priority Doctor Appointment",
+          "clinicalName": "Systemic or Postoperative Shoulder Symptoms Requiring Priority Review",
+          "clinicalDifferentials": [
+            "Polymyalgia rheumatica (PMR)",
+            "Postoperative shoulder complication",
+            "Systemic pathology"
+          ],
+          "nextSteps": [
+            "Contact your doctor promptly for a priority in-person review.",
+            "Wait for medical advice before starting shoulder stretches or strengthening."
+          ],
+          "contextUpdates": null,
+          "handoff": null
+        },
+        "nextNode": null,
+        "route": null,
+        "diagnosis": {
+          "id": "310",
+          "type": "diagnosis",
+          "title": "Priority Doctor Review",
+          "primaryDiagnosis": "Your pain, new stiffness, or loss of movement after surgery needs a doctor to check it before you try shoulder exercises. Contact your doctor promptly and ask for a priority appointment.",
+          "differentials": [
+            "A health condition affecting more than one joint",
+            "A shoulder problem after surgery",
+            "Ongoing pain needing a doctor to check it"
+          ],
+          "confidenceScore": 100,
+          "icdCode": null,
+          "patientTitle": "Please Arrange a Priority Doctor Appointment",
+          "clinicalName": "Systemic or Postoperative Shoulder Symptoms Requiring Priority Review",
+          "clinicalDifferentials": [
+            "Polymyalgia rheumatica (PMR)",
+            "Postoperative shoulder complication",
+            "Systemic pathology"
+          ],
+          "nextSteps": [
+            "Contact your doctor promptly for a priority in-person review.",
+            "Wait for medical advice before starting shoulder stretches or strengthening."
+          ],
+          "contextUpdates": null,
+          "handoff": null
+        },
+        "complete": true,
+        "patientContext": {}
+      }
+    },
+    {
+      "request": {
+        "nodeId": "3150"
+      },
+      "response": {
+        "node": {
+          "id": "3150",
+          "type": "patient_profile",
+          "title": "Hand Behind Back and Joint Feel",
+          "patientText": "Reach your sore hand behind your back as if tucking in a shirt or fastening a bra, and compare with your other side.",
+          "fields": [
+            {
+              "key": "handBehindBack",
+              "label": "How high can you reach?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "limited",
+                  "label": "Stops much lower or feels stiff and painful"
+                },
+                {
+                  "value": "similar",
+                  "label": "Reaches nearly the same height"
+                }
+              ]
+            },
+            {
+              "key": "jointFeel",
+              "label": "When your shoulder hits its tight spot or moves, what does it feel like?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "grinding",
+                  "label": "Hard grinding, crunching, or a bony block"
+                },
+                {
+                  "value": "smooth",
+                  "label": "Smooth, tight stiffness or a deep ache"
+                }
+              ]
+            }
+          ],
+          "nextNodeId": "3200"
+        },
+        "nextNode": null,
+        "route": null,
+        "diagnosis": null,
+        "complete": false,
+        "patientContext": {}
+      }
+    },
+    {
+      "request": {
+        "nodeId": "4100"
+      },
+      "response": {
+        "node": {
+          "id": "4100",
+          "type": "patient_profile",
+          "title": "Pain, Movement Confidence and Progress",
+          "patientText": null,
+          "fields": [
+            {
+              "key": "irritabilityLevel",
+              "label": "Which description fits your pain and daily activities best?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": true,
+              "options": [
+                {
+                  "value": "low",
+                  "label": "Mild pain (0 to 3 out of 10), mostly at the end of a stretch. I can manage daily tasks."
+                },
+                {
+                  "value": "moderate",
+                  "label": "Moderate pain (4 to 6 out of 10), wakes me sometimes, and makes dressing or reaching awkward."
+                },
+                {
+                  "value": "high",
+                  "label": "Strong pain (7 to 10 out of 10), disturbs sleep most nights, and hurts even before my arm hits its stiff limit."
+                },
+                {
+                  "value": "severe_unable",
+                  "label": "Severe pain or I cannot manage basic daily tasks like getting dressed at all."
+                }
+              ]
+            },
+            {
+              "key": "pacingTrack",
+              "label": "How nervous do you feel about gently moving your shoulder?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": false,
+              "options": [
+                {
+                  "value": "calm_first",
+                  "label": "Very nervous or worried about making it worse"
+                },
+                {
+                  "value": "standard",
+                  "label": "Comfortable trying gentle movements"
+                }
+              ]
+            },
+            {
+              "key": "escalation",
+              "label": "Have you already tried steady home exercises or physiotherapy for 3 to 6 months with little or no improvement?",
+              "helperText": null,
+              "inputType": "single_select",
+              "required": false,
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            }
+          ],
+          "nextNodeId": "4006"
+        },
+        "nextNode": null,
+        "route": null,
+        "diagnosis": null,
+        "complete": false,
+        "patientContext": {}
+      }
     }
   ]
 }

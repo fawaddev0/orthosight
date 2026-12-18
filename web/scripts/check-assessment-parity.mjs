@@ -91,7 +91,7 @@ const nativeMappings = Array.from(
   (match) => [match[1], `/assets/${match[2]}`],
 );
 assert(
-  nativeMappings.length === 32,
+  nativeMappings.length === 36,
   "Unexpected native illustration manifest; review parser and mappings.",
 );
 assert(

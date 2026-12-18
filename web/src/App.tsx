@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 import { useAssessment } from "./features/assessment/useAssessment";
+import { assessmentProgress } from "./features/assessment/progress";
 import { AssessmentButton } from "./features/assessment/AssessmentButton";
 import { NodeScreen } from "./features/assessment/NodeScreen";
 import type { Button } from "./features/assessment/NodeScreen";
@@ -94,6 +95,7 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
   }
   const loading = assessment.busy || assessment.hydrating;
   const node = assessment.step?.node;
+  const progress = node ? assessmentProgress(node, assessment.history, assessment.draft.ratings) : null;
   const [video, setVideo] = useState<{status: "loading" | "ready" | "error"; url?: string} | null>(null);
   const videoRequest = useRef<AbortController | null>(null);
   const [pending, setPending] = useState<{
@@ -104,7 +106,7 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
     "restart" | "discard" | null
   >(null);
   const navigation = useAssessmentNavigation(
-    assessment.history.length,
+    assessment.history.filter((step) => step.node.type !== "diagnosis" || !step.node.handoff).length,
     assessment.busy,
     assessment.back,
   );
@@ -139,6 +141,7 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
     role = "button",
     primary = false,
     isBack = false,
+    option = false,
   ) => (
     <AssessmentButton
       selected={selected}
@@ -146,6 +149,7 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
       role={role}
       primary={primary}
       back={isBack}
+      option={option}
       busy={
         (assessment.busy || (savingExercises && label === "Save exercises")) &&
         pending?.label === label &&
@@ -209,8 +213,10 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
   return (
     <main className="assessment">
       <div className="assessment-content" ref={motionRoot}>
-        {node && node.type !== "diagnosis" && node.type !== "info" && (
-          <div className="navigation">{button("Start Over", restart)}</div>
+        {node && node.type !== "info" && (
+          <div className="assessment-progress-row"><div className="assessment-progress" role="progressbar" aria-label="Assessment progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={node.type === "diagnosis" && !node.handoff ? 100 : progress ? Math.round((progress.layer + progress.fraction) * 20) : 0} aria-valuetext={node.type === "diagnosis" && !node.handoff ? "Assessment complete" : `${progress ? Math.round((progress.layer + progress.fraction) * 20) : 0}% estimated progress`}>
+            <span className="progress-fill" style={{ width: `${node.type === "diagnosis" && !node.handoff ? 100 : progress ? (progress.layer + progress.fraction) * 20 : 0}%` }} />
+          </div><div className="progress-restart">{button("Start Over", restart)}</div></div>
         )}
         <div className="toast-stack">
           <ToastQueue variant="error" message={assessment.error} action={assessment.canRetry ? { label: "Retry", onClick: assessment.retry, disabled: loading } : node?.type === "diagnosis" && !assessment.plan ? { label: "Retry", onClick: () => void assessment.loadPlan(), disabled: loading } : undefined} />
@@ -247,6 +253,7 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
         {node && (
           <NodeScreen
             node={node}
+            previousAnswer={assessment.step?.request?.value}
             saveExercises={() => { void saveExercises(); }}
             savingExercises={savingExercises}
             exerciseSaveError={exerciseSaveError}

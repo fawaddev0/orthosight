@@ -177,7 +177,7 @@ test("profile without picker retains both sides and blocks incomplete required f
     }),
   );
 });
-test("screening uses None of these, excludes elbow patient text and puts Back last", () => {
+test("screening shows instructions above options and offers None of these", () => {
   const node: Node = {
     id: "E100",
     type: "screening",
@@ -193,7 +193,7 @@ test("screening uses None of these, excludes elbow patient text and puts Back la
     defaultNextNodeId: "E110",
   };
   const { submit } = setup(node);
-  expect(screen.queryByText("Hidden text")).not.toBeInTheDocument();
+  expect(screen.getByText("Hidden text").compareDocumentPosition(screen.getByRole("checkbox", { name: "Severe injury" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   fireEvent.click(
     screen.getByRole("button", {
       name: "None of these",
@@ -226,7 +226,7 @@ test("self-test orders instruction, safety, correct image then options, without 
   });
   const section = screen.getByRole("region");
   expect(section.textContent).toContain(
-    "Try gentlyStep one\nStep twoStop for painNo symptoms",
+    "Try gentlyStep one\nStep twoNo symptoms",
   );
   expect(screen.getByRole("img")).toHaveAttribute(
     "src",
@@ -275,37 +275,23 @@ test("explicit questionnaire ID overrides numeric fallback and requires every an
   });
 });
 test("FABQ arm wording, endpoints and fallback only when ID absent", () => {
-  setup({
+  const { setDraft } = setup({
     id: "2400",
     type: "questionnaire_eval",
     title: "Score",
   });
   expect(screen.getAllByRole("group")).toHaveLength(16);
   expect(screen.getAllByRole("radio")).toHaveLength(112);
-  expect(
-    screen.getAllByRole("radio", {
-      name: /completely disagree/,
-    }),
-  ).toHaveLength(16);
+  expect(screen.getAllByRole("radio", { name: "0 — Completely disagree" })).toHaveLength(16);
+  expect(screen.getAllByRole("radio", { name: "3 — Unsure" })).toHaveLength(16);
+  expect(screen.getAllByRole("radio", { name: "6 — Completely agree" })).toHaveLength(16);
+  fireEvent.click(screen.getAllByRole("radio", { name: "3 — Unsure" })[0]!);
+  expect(setDraft).toHaveBeenCalledWith(expect.objectContaining({ ratings: { 1: 3 } }));
 });
-test.each(["4810", "4820", "4830", "4840", "4850", "4860", "4870", "4910", "E4810", "W4810"])(
-  "terminal result %s offers recommendation action",
-  (id) => {
-    setup({
-      id,
-      type: "diagnosis",
-      title: "Result",
-      primaryDiagnosis: "Likely condition",
-      differentials: [],
-      confidenceScore: 1,
-      nextSteps: ["Speak with your clinician"],
-    });
-    expect(
-      screen.getByRole("button", {
-        name: "Find exercise recommendations",
-      }),
-    ).toBeInTheDocument();
-    expect(screen.queryByText("Clinical details")).not.toBeInTheDocument();
+test.each([["4810", true], ["E4810", true], ["4910", false], ["W4810", false]] as const)(
+  "result %s shows a rehabilitation action only when eligible", (id, eligible) => {
+    setup({ id, type: "diagnosis", title: "Result", primaryDiagnosis: "Likely condition", clinicalName: eligible ? "Conservative Home Program - Condition" : "Specialist Referral", differentials: [], confidenceScore: 1 });
+    expect(screen.queryByRole("button", { name: "Generate rehabilitation plan" }) !== null).toBe(eligible);
   },
 );
 test("handoff offers Continue Assessment and no recommendation; router without options stays explicit", () => {
@@ -323,13 +309,13 @@ test("handoff offers Continue Assessment and no recommendation; router without o
   });
   fireEvent.click(
     screen.getByRole("button", {
-      name: "Continue Assessment",
+      name: "Continue",
     }),
   );
   expect(submit).toHaveBeenCalledWith({});
   expect(
     screen.queryByRole("button", {
-      name: "Find exercise recommendations",
+      name: "Generate rehabilitation plan",
     }),
   ).not.toBeInTheDocument();
   rerender(
@@ -353,6 +339,7 @@ test("recommendations preserve insufficient-evidence wording and dose formatting
     type: "diagnosis",
     title: "Result",
     primaryDiagnosis: "Condition",
+    clinicalName: "Conservative Home Program - Condition",
     differentials: [],
     confidenceScore: 1,
   };

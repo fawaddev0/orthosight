@@ -2,13 +2,23 @@ import { render } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { Movement } from '../../src/features/assessment/Illustrations';
 
+test.each([
+  'Overhead Lift Check (Alone vs. Helped)',
+  'Outward Turn Check (Stick at Your Side)',
+  'Cross-Body Hug & Top-Bump Press',
+  'Quick Outward Turn Check',
+])('renders current shoulder movement %s', async (description) => {
+  const screen = await render(<Movement alt={description} />);
+  expect(screen.getByRole('image', {name: description})).toBeTruthy();
+});
+
 test('self-test image has a bounded height and preserves its proportions', async () => {
   const screen = await render(<Movement alt="Person raising one arm straight up overhead" />);
   const image = screen.getByTestId('movement-image');
   const style = StyleSheet.flatten(image.props.style);
   expect(style.width).toBe('100%');
   expect(style.height).toBeGreaterThan(0);
-  expect(style.height).toBeLessThanOrEqual(240);
+  expect(style.height).toBeLessThanOrEqual(340);
   expect(image.props.resizeMode).toBe('contain');
 });
 

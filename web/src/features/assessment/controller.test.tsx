@@ -284,6 +284,23 @@ test("carries figure sex and side through both body-map steps without sending th
   );
 });
 
+test("preserves shoulder side after returning to the detail screen", async () => {
+  const rootResponse = cases.cases[1]!.response as DecisionResponse;
+  if (!rootResponse.nextNode) throw new Error("Missing detail fixture");
+  const profile = { id: "0200_shoulder", type: "patient_profile" as const, title: "Shoulder", nextNodeId: "0300", fields: [] };
+  const detailResponse: DecisionResponse = { ...rootResponse, node: rootResponse.nextNode, nextNode: profile };
+  const { result } = renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.step?.node.id).toBe("0100"));
+  act(() => result.current.setDraft({ profile: { sex: "female", affectedSide: "left" }, flags: [], ratings: {}, bodyMapProfile: true }));
+  vi.mocked(decision).mockResolvedValueOnce(rootResponse).mockResolvedValue(detailResponse);
+  await act(async () => { await result.current.advance({ value: "shoulder" }); });
+  await act(async () => { await result.current.advance({ value: "front_shoulder" }); });
+  act(() => result.current.back());
+  await act(async () => { await result.current.advance({ value: "front_shoulder" }); });
+  expect(result.current.draft.profile.affectedSide).toBe("left");
+  expect(result.current.draft.bodyMapProfile).toBe(true);
+});
+
 test("guards duplicate submissions and retries the original payload once after failure", async () => {
   const { result } = renderHook(() => useAssessment());
   await waitFor(() => expect(result.current.step).not.toBeNull());
@@ -383,4 +400,29 @@ test("save failure retains live draft and retry saving persists the latest state
       draft: expect.objectContaining({ profile: { sex: "female" } }),
     }),
   );
+});
+
+test("skips handoffs and restores screening selections when navigating back", async () => {
+  const screening: DecisionResponse["node"] = {
+    id: "100", type: "screening", title: "Screening", patientText: "Choose any",
+    redFlags: [{ id: "101", text: "Symptom", nextNodeId: "999" }], defaultNextNodeId: "110",
+  };
+  const handoff: DecisionResponse["node"] = {
+    id: "1800", type: "diagnosis", title: "Next layer", primaryDiagnosis: "Continue",
+    differentials: [], confidenceScore: 100, handoff: { nextLayer: "2", nextNodeId: "2000" },
+  };
+  const next: DecisionResponse["node"] = {
+    id: "2000", type: "question", title: "History", questionText: "How long?",
+    options: [{ value: "weeks", label: "Weeks", nextNodeId: "2100" }],
+  };
+  vi.mocked(decision).mockResolvedValueOnce({ ...first, node: screening })
+    .mockResolvedValueOnce({ ...first, node: screening, nextNode: handoff })
+    .mockResolvedValueOnce({ ...first, node: handoff, nextNode: next });
+  const { result } = renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.step?.node.id).toBe("100"));
+  await act(async () => { await result.current.advance({ selectedRedFlags: ["101"] }); });
+  expect(result.current.step?.node.id).toBe("2000");
+  act(() => result.current.back());
+  expect(result.current.step?.node.id).toBe("100");
+  expect(result.current.draft.flags).toEqual(["101"]);
 });

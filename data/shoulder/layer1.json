@@ -7,222 +7,145 @@
     "100": {
       "id": "100",
       "type": "screening",
-      "title": "Safety Check 1 of 4: Recent Accidents & Joint Shifts",
-      "patientText": "Before any movement tests, check if any of these happened to you recently. Leave blank if none apply.",
+      "title": "Quick Safety Check",
+      "patientText": "Before trying any movements, select all groups that apply to you. Leave blank if none apply.",
       "redFlags": [
         {
-          "id": "101",
-          "text": "A hard fall, car accident, or direct heavy hit to your shoulder or neck.",
+          "id": "rf_infection",
+          "text": "Fever, chills, unexplained weight loss, or a hot, red, swollen, or draining shoulder.",
           "nextNodeId": "999"
         },
         {
-          "id": "102",
-          "text": "A new visible step-off bump, dip, or the collarbone or shoulder looks out of place.",
+          "id": "rf_vascular_cardiac",
+          "text": "Chest tightness, shortness of breath, jaw pain, nausea, expanding armpit swelling, or a cold, pale, or bluish arm.",
           "nextNodeId": "999"
         },
         {
-          "id": "103",
-          "text": "Sharp pain or grinding when gently pressing directly on your collarbone or spine.",
+          "id": "rf_trauma_locked",
+          "text": "A recent fall, accident, seizure, or electric shock with a new visible bump/deformity, a shoulder stuck unable to turn outward, or sudden inability to lift your arm above shoulder height.",
           "nextNodeId": "999"
         },
         {
-          "id": "104",
-          "text": "A sudden pop or tear during an injury, followed by not being able to lift your arm at all.",
+          "id": "rf_neuro_emergency",
+          "text": "Trouble with walking/balance, bladder or bowel changes, or spreading numbness/weakness through your whole arm or hand.",
           "nextNodeId": "999"
         },
         {
-          "id": "105",
-          "text": "Pain, numbness, or weakness shooting from your neck into your arm right after an accident.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "106",
-          "text": "Shoulder suddenly locked, unable to turn outward after a fall, electric shock, or seizure.",
-          "nextNodeId": "999"
+          "id": "rf_systemic_postop",
+          "text": "Severe nonstop pain that never eases even lying flat, sudden new stiffness in both shoulders and hips (age 50+), or major loss of movement after past shoulder surgery.",
+          "nextNodeId": "310"
         }
       ],
-      "defaultNextNodeId": "110"
+      "defaultNextNodeId": "150"
     },
-    "110": {
-      "id": "110",
-      "type": "screening",
-      "title": "Safety Check 2 of 4: Nerves, Balance & Strength",
-      "patientText": "Select any symptom you are experiencing right now. Leave blank if none apply.",
-      "redFlags": [
+    "150": {
+      "id": "150",
+      "type": "context_eval",
+      "title": "Check Where Your Pain Starts",
+      "questionText": "Does your pain start in your neck and travel into your arm?",
+      "rules": [
         {
-          "id": "111",
-          "text": "Unsteady walking, frequent tripping, or unusual heaviness in both legs.",
-          "nextNodeId": "999"
+          "condition": "painSubRegion == 'neck_to_arm'",
+          "nextNodeId": "200"
         },
         {
-          "id": "112",
-          "text": "Sudden trouble controlling your bladder or bowels.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "113",
-          "text": "Dropping objects often, clumsy fingers (struggling with buttons or keys), or sudden trouble twisting jar lids.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "114",
-          "text": "Numbness, pins-and-needles, or weakness spreading through your whole hand, an entire arm, or both arms.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "115",
-          "text": "Arm or leg strength getting steadily worse over days or weeks.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "116",
-          "text": "Uncontrolled muscle spasms or rhythmic shaking in your foot or ankle at rest.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "117",
-          "text": "Hand weakness paired with a droopy eyelid or smaller pupil on the same side of your face.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "118",
-          "text": "A numb patch on the outside of your upper shoulder right after a fall or shoulder slip.",
-          "nextNodeId": "999"
+          "condition": "default",
+          "nextNodeId": "400"
         }
       ],
-      "defaultNextNodeId": "120"
-    },
-    "120": {
-      "id": "120",
-      "type": "screening",
-      "title": "Safety Check 3 of 4: General Health",
-      "patientText": "Check if any of these apply along with your shoulder pain. Leave blank if none apply.",
-      "redFlags": [
+      "options": [
         {
-          "id": "121",
-          "text": "Fever, chills, or drenching night sweats.",
-          "nextNodeId": "999"
+          "value": "1",
+          "label": "Starts in my neck and travels down my arm",
+          "nextNodeId": "200"
         },
         {
-          "id": "122",
-          "text": "Unexplained weight loss without dieting.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "123",
-          "text": "A history of cancer, or medicines/illness that weaken your immune system.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "124",
-          "text": "Severe, nonstop pain that never eases—even when lying completely flat or taking pain relievers.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "125",
-          "text": "Age 50 or older, with new morning-worst aching and stiffness in both shoulders, sometimes hips.",
-          "nextNodeId": "999"
+          "value": "2",
+          "label": "Stays around my shoulder or upper arm",
+          "nextNodeId": "400"
         }
-      ],
-      "defaultNextNodeId": "130"
-    },
-    "130": {
-      "id": "130",
-      "type": "screening",
-      "title": "Safety Check 4 of 4: Heart & Circulation",
-      "patientText": "Check if you notice any of these symptoms. Leave blank if none apply.",
-      "redFlags": [
-        {
-          "id": "131",
-          "text": "Chest pressure, tightness, shortness of breath, jaw pain, or nausea alongside your shoulder pain.",
-          "nextNodeId": "999"
-        },
-        {
-          "id": "132",
-          "text": "Your hand or arm turns pale, cold, swollen, or bluish—especially when lifting overhead or reaching behind you.",
-          "nextNodeId": "999"
-        }
-      ],
-      "defaultNextNodeId": "200"
+      ]
     },
     "200": {
       "id": "200",
       "type": "question",
-      "title": "Neck and Arm Check",
-      "questionText": "Does this send symptoms down your arm?",
-      "patientText": "• Gently tilt back toward your sore side.\n• Notice sharp pain, numbness, or tingling down-arm.",
-      "safetyCue": "Move slowly and stop right away if you feel sharp shooting pain.",
+      "title": "One Neck and Arm Check",
+      "questionText": "Look up slightly and tilt your head toward your sore shoulder, then try resting your sore hand on top of your head. Which fits best?",
+      "patientText": "Try these movements gently. Do not force your neck or arm.",
+      "safetyCue": "Stop right away if you feel sharp pain, tingling, or weakness. Choose the answer that fits what you noticed.",
       "options": [
         {
           "value": "1",
-          "label": "Yes",
+          "label": "Tilting my neck sends sharp/burning pain or tingling past my elbow, or resting my hand overhead relieves the pain",
           "nextNodeId": "300"
         },
         {
           "value": "2",
-          "label": "No",
-          "nextNodeId": "210"
-        }
-      ]
-    },
-    "210": {
-      "id": "210",
-      "type": "question",
-      "title": "Where Pain Travels",
-      "questionText": "Which description fits best?",
-      "patientText": "• Consider where the pain usually sits.\n• Rest your sore hand overhead for seconds.\n• Pain may stay around shoulder or upper arm.\n• Or past elbow with tingling or numbness.\n• Or noticeably ease with your hand overhead.\n• Neck and shoulder may ache equally.",
-      "options": [
-        {
-          "value": "1",
-          "label": "Stays above the elbow",
-          "nextNodeId": "400"
-        },
-        {
-          "value": "2",
-          "label": "Travels farther or eases overhead",
+          "label": "My neck and shoulder ache equally",
           "nextNodeId": "300"
         },
         {
           "value": "3",
-          "label": "Neck and shoulder ache equally",
-          "nextNodeId": "500"
+          "label": "Neither, the pain stays around my shoulder or upper arm",
+          "nextNodeId": "400"
         }
       ]
     },
     "300": {
       "id": "300",
       "type": "diagnosis",
-      "title": "Neck origin favored",
-      "patientTitle": "Your Pain Likely Starts in Your Neck",
-      "primaryDiagnosis": "Your symptoms point toward an irritated nerve in the neck rather than a typical shoulder joint issue. Because neck-related nerve pain needs a different approach, please see a physiotherapist or doctor before doing shoulder exercises.",
-      "clinicalName": "Suspected Cervical Radiculopathy",
+      "title": "Routine In-Person Assessment",
+      "patientTitle": "Your Neck May Be Part of Your Pain",
+      "primaryDiagnosis": "Your answers suggest your neck may be causing or adding to your shoulder pain. Book a routine appointment with a doctor or physiotherapist before starting shoulder exercises.",
+      "clinicalName": "Possible Cervical or Mixed Cervical and Shoulder Pain",
       "differentials": [
-        "Pinched nerve in the neck",
-        "Nerve irritation between neck and shoulder"
+        "Pain coming from the neck",
+        "Pain involving both the neck and shoulder"
       ],
       "clinicalDifferentials": [
-        "Cervical nerve root compression",
-        "Thoracic outlet syndrome",
-        "Peripheral nerve entrapment"
+        "Cervical radiculopathy",
+        "Coexisting cervical and shoulder pathology"
       ],
       "confidenceScore": 85,
       "nextSteps": [
-        "Arrange an in-person assessment with a healthcare professional.",
-        "Avoid movements that worsen symptoms until assessed."
+        "Book an in-person appointment with a doctor or physiotherapist.",
+        "Avoid movements that make your symptoms worse until you have been assessed."
+      ]
+    },
+    "310": {
+      "id": "310",
+      "type": "diagnosis",
+      "title": "Priority Doctor Review",
+      "patientTitle": "Please Arrange a Priority Doctor Appointment",
+      "primaryDiagnosis": "Your pain, new stiffness, or loss of movement after surgery needs a doctor to check it before you try shoulder exercises. Contact your doctor promptly and ask for a priority appointment.",
+      "clinicalName": "Systemic or Postoperative Shoulder Symptoms Requiring Priority Review",
+      "differentials": [
+        "A health condition affecting more than one joint",
+        "A shoulder problem after surgery",
+        "Ongoing pain needing a doctor to check it"
+      ],
+      "clinicalDifferentials": [
+        "Polymyalgia rheumatica (PMR)",
+        "Postoperative shoulder complication",
+        "Systemic pathology"
+      ],
+      "confidenceScore": 100,
+      "nextSteps": [
+        "Contact your doctor promptly for a priority in-person review.",
+        "Wait for medical advice before starting shoulder stretches or strengthening."
       ]
     },
     "400": {
       "id": "400",
       "type": "diagnosis",
-      "title": "Shoulder origin favored",
-      "patientTitle": "Your Pain Points to the Shoulder Itself",
-      "primaryDiagnosis": "Your answers point toward a common shoulder joint stiffness, wear, or stability issue, and no urgent warning signs came up. Next, we will factor in your history and guide you through a few simple shoulder checks.",
+      "title": "Continue Your Shoulder Assessment",
+      "patientTitle": "Continue Your Shoulder Assessment",
+      "primaryDiagnosis": "Next, we will use your answers to guide the rest of your shoulder assessment.",
       "clinicalName": "Intrinsic Shoulder Pathology Favored",
       "differentials": [
-        "Frozen shoulder",
-        "Anterior or posterior shoulder looseness",
-        "AC joint wear and tear",
-        "Shoulder joint wear and tear"
+        "Shoulder stiffness",
+        "A shoulder that feels loose",
+        "Wear in the shoulder joint"
       ],
       "clinicalDifferentials": [
         "Adhesive capsulitis (frozen shoulder)",
@@ -237,38 +160,17 @@
         "nextNodeId": "2000"
       }
     },
-    "500": {
-      "id": "500",
-      "type": "diagnosis",
-      "title": "Origin indeterminate",
-      "patientTitle": "Mixed Neck & Shoulder Pain",
-      "primaryDiagnosis": "Because both your neck and shoulder are equally involved, an in-person physiotherapist check is the safest way to pinpoint the exact source before starting a home shoulder routine.",
-      "clinicalName": "Indeterminate Neck vs. Shoulder Origin",
-      "differentials": [
-        "Combined neck and shoulder muscle tightness",
-        "Referred pain from the upper back or neck"
-      ],
-      "clinicalDifferentials": [
-        "Coexisting cervical and shoulder pathology",
-        "Myofascial pain syndrome"
-      ],
-      "confidenceScore": 50,
-      "nextSteps": [
-        "Arrange an in-person assessment with a healthcare professional.",
-        "Avoid movements that worsen symptoms until assessed."
-      ]
-    },
     "999": {
       "id": "999",
       "type": "diagnosis",
-      "title": "Urgent Medical Care Required",
-      "patientTitle": "Please See a Doctor Before Trying Exercises",
-      "primaryDiagnosis": "You checked a warning sign that should be evaluated in person by a doctor or urgent care clinic. Do not attempt home stretching or strengthening until a medical professional clears you.",
+      "title": "Urgent Same-Day Medical Care",
+      "patientTitle": "Please Get Medical Care Today",
+      "primaryDiagnosis": "You selected a warning sign that needs medical care today. Do not try shoulder exercises until a doctor says it is safe.",
       "clinicalName": "Red Flag Positive - Medical Referral Required",
       "differentials": [
-        "Possible bone injury, dislocation, or high-grade joint separation",
-        "Possible nerve or circulation issue",
-        "General medical cause needing a doctor's exam"
+        "A shoulder or bone injury",
+        "A problem with feeling, strength, or blood flow in your arm",
+        "Another health problem that needs medical care"
       ],
       "clinicalDifferentials": [
         "Spinal cord compression",
@@ -279,8 +181,9 @@
       ],
       "confidenceScore": 100,
       "nextSteps": [
-        "Seek urgent same-day medical assessment.",
-        "Seek emergency care for severe symptoms or rapidly worsening weakness."
+        "Seek urgent same-day medical care.",
+        "Seek emergency care now for chest tightness, trouble breathing, a cold or blue arm, or rapidly worsening weakness.",
+        "Do not start shoulder stretches or strengthening until you have medical advice."
       ]
     }
   }

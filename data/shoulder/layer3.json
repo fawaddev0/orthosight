@@ -7,43 +7,14 @@
     "3000": {
       "id": "3000",
       "type": "self_test",
-      "title": "High-Shelf Reach Check",
-      "questionText": "How high can you raise your sore arm?",
-      "patientText": "1. Stand comfortably; raise your sore arm straight forward and overhead.\n2. Do not use your other hand to help.",
-      "safetyCue": "Move slowly and stop right away if you feel sharp pain.",
-      "media": {
-        "type": "animation",
-        "asset": "assets/tests/shoulder_active_flexion.gif",
-        "alt": "Person raising one arm straight up overhead"
-      },
-      "clinicalMeta": {
-        "testName": "Active Shoulder Flexion ROM",
-        "purpose": "Screens active elevation deficit"
-      },
-      "options": [
-        {
-          "value": "1",
-          "label": "All the way, mild or no pain",
-          "nextNodeId": "3500"
-        },
-        {
-          "value": "2",
-          "label": "Shoulder height or lower; stiff, weak, or painful",
-          "nextNodeId": "3100"
-        }
-      ]
-    },
-    "3100": {
-      "id": "3100",
-      "type": "self_test",
-      "title": "Wall-Walk / Good-Arm Assist Check",
-      "questionText": "How high can your arm reach with help?",
-      "patientText": "1. Lie back and lift your sore wrist with your good hand.\n2. Or walk your fingers up a wall, relaxing your shoulder.",
-      "safetyCue": "Let your good arm or the wall work; never force through sharp pain.",
+      "title": "Overhead Lift Check (Alone vs. Helped)",
+      "questionText": "How far can you lift your arm?",
+      "patientText": "1. Raise your sore arm forward and overhead on its own. 2. Now help lift it with your good hand (or walk your fingers up a wall) while relaxing your sore shoulder.",
+      "safetyCue": "Move gently and stop if you feel sharp pain or your shoulder feels unsafe.",
       "media": {
         "type": "animation",
         "asset": "assets/tests/shoulder_assisted_flexion.gif",
-        "alt": "Person walking fingers up a wall to gently lift sore arm"
+        "alt": "Overhead Lift Check (Alone vs. Helped)"
       },
       "clinicalMeta": {
         "testName": "Self-Assisted Passive Flexion (Active-Passive Discordance)",
@@ -52,27 +23,47 @@
       "options": [
         {
           "value": "1",
-          "label": "Firm block at the same height",
-          "nextNodeId": "3200"
+          "label": "Both ways stop early and feel stiff or blocked",
+          "nextNodeId": "3100"
         },
         {
           "value": "2",
-          "label": "Noticeably higher with help",
-          "nextNodeId": "3500"
+          "label": "My good arm lifts it much higher easily",
+          "nextNodeId": "3950"
+        },
+        {
+          "value": "3",
+          "label": "I can lift it all the way on my own",
+          "nextNodeId": "3010"
         }
       ]
     },
-    "3200": {
-      "id": "3200",
+    "3010": {
+      "id": "3010",
+      "type": "context_eval",
+      "title": "Check Pain Location",
+      "rules": [
+        {
+          "condition": "painSubRegion == 'front_shoulder' || painSubRegion == 'back_shoulder'",
+          "nextNodeId": "3700"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "3950"
+        }
+      ]
+    },
+    "3100": {
+      "id": "3100",
       "type": "self_test",
-      "title": "Door-Open Turn Check",
-      "questionText": "How far does your sore forearm turn outward?",
-      "patientText": "1. Tuck both elbows against your ribs, hands in front.\n2. Hold a broomstick or umbrella with both hands.\n3. Gently push your sore forearm outward with your good hand.",
-      "safetyCue": "Keep your sore elbow against your side and push gently.",
+      "title": "Outward Turn Check (Stick at Your Side)",
+      "questionText": "How far does your sore arm turn outward?",
+      "patientText": "1. Keep both elbows tucked against your sides and hold a broomstick or umbrella. 2. Gently push your sore forearm outward with your good hand. Compare with your other arm.",
+      "safetyCue": "Move gently and stop if you feel sharp pain or your shoulder feels unsafe.",
       "media": {
         "type": "animation",
         "asset": "assets/tests/shoulder_passive_external_rotation.gif",
-        "alt": "Person holding a stick with elbows tucked, pushing forearm outward"
+        "alt": "Outward Turn Check (Stick at Your Side)"
       },
       "clinicalMeta": {
         "testName": "Self-Assisted Passive External Rotation",
@@ -81,46 +72,125 @@
       "options": [
         {
           "value": "1",
-          "label": "Stops sooner; stiff or blocked",
-          "nextNodeId": "3210"
+          "label": "Stops noticeably sooner than my other arm",
+          "nextNodeId": "3150"
         },
         {
           "value": "2",
-          "label": "Nearly as far as the other side",
-          "nextNodeId": "3500"
+          "label": "Turns almost as far as my other arm",
+          "nextNodeId": "3110"
+        }
+      ]
+    },
+    "3110": {
+      "id": "3110",
+      "type": "context_eval",
+      "title": "Check Shoulder History",
+      "rules": [
+        {
+          "condition": "'prior_dislocation' in healthHistory || 'prior_surgery' in healthHistory",
+          "nextNodeId": "3150"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "3950"
+        }
+      ]
+    },
+    "3150": {
+      "id": "3150",
+      "type": "patient_profile",
+      "title": "Hand Behind Back and Joint Feel",
+      "patientText": "Reach your sore hand behind your back as if tucking in a shirt or fastening a bra, and compare with your other side.",
+      "fields": [
+        {
+          "key": "handBehindBack",
+          "label": "How high can you reach?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "limited",
+              "label": "Stops much lower or feels stiff and painful"
+            },
+            {
+              "value": "similar",
+              "label": "Reaches nearly the same height"
+            }
+          ]
+        },
+        {
+          "key": "jointFeel",
+          "label": "When your shoulder hits its tight spot or moves, what does it feel like?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "grinding",
+              "label": "Hard grinding, crunching, or a bony block"
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth, tight stiffness or a deep ache"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "3200"
+    },
+    "3200": {
+      "id": "3200",
+      "type": "context_eval",
+      "title": "Check Joint Feel",
+      "rules": [
+        {
+          "condition": "jointFeel == 'grinding'",
+          "nextNodeId": "3990"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "3210"
         }
       ]
     },
     "3210": {
       "id": "3210",
-      "type": "question",
-      "title": "Shoulder Stiffness Check",
-      "questionText": "Which description fits best?",
-      "patientText": "• Gently rotate or lift your shoulder.\n• Smooth tightness, stiffness, and aching without hard grinding.\n• Or hard grinding, crunching, or deep bone-like blocking.\n• The latter often lasts over three months.",
-      "options": [
+      "type": "context_eval",
+      "title": "Check Shoulder Risk Factors",
+      "rules": [
         {
-          "value": "1",
-          "label": "Smooth stiffness",
+          "condition": "'diabetes' in healthHistory || 'thyroid' in healthHistory",
           "nextNodeId": "3910"
         },
         {
-          "value": "2",
-          "label": "Hard grinding or blocking",
+          "condition": "'prior_dislocation' in healthHistory || 'prior_surgery' in healthHistory",
           "nextNodeId": "3990"
+        },
+        {
+          "condition": "'high_cholesterol' in healthHistory",
+          "nextNodeId": "3910"
+        },
+        {
+          "condition": "ageGroup == 'over_65' && duration == '3_to_9m' || ageGroup == 'over_65' && duration == 'over_9m'",
+          "nextNodeId": "3990"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "3910"
         }
       ]
     },
     "3500": {
       "id": "3500",
       "type": "self_test",
-      "title": "Cross-Body Hug & Top-Bump Check",
+      "title": "Cross-Body Hug & Top-Bump Press",
       "questionText": "Does this hurt on top of your shoulder?",
-      "patientText": "1. Raise your sore arm to chest height and gently pull it toward your opposite shoulder.\n2. Gently press the bony bump on top of your shoulder with one fingertip.\n3. Consider whether pushing or bench pressing also hurts the bump.",
-      "safetyCue": "Pull gently and stop if you feel sharp pain on top of the shoulder bone.",
+      "patientText": "Gently pull your arm across your chest. Press one fingertip on the bony bump on top of your shoulder.",
+      "safetyCue": "Move gently and stop if you feel sharp pain or your shoulder feels unsafe.",
       "media": {
         "type": "animation",
         "asset": "assets/tests/shoulder_cross_body.gif",
-        "alt": "Person pulling one arm horizontally across their chest"
+        "alt": "Cross-Body Hug & Top-Bump Press"
       },
       "clinicalMeta": {
         "testName": "Cross-Body Adduction + Focal AC Palpation Cluster",
@@ -129,65 +199,108 @@
       "options": [
         {
           "value": "1",
-          "label": "Yes — pain on the bony bump",
-          "nextNodeId": "3960"
+          "label": "Yes, it hurts right on the bony bump on top",
+          "nextNodeId": "3510"
         },
         {
           "value": "2",
-          "label": "No pain on the shoulder-top bone",
+          "label": "No, the top bony bump does not hurt",
+          "nextNodeId": "3950"
+        }
+      ]
+    },
+    "3510": {
+      "id": "3510",
+      "type": "self_test",
+      "title": "Quick Outward Turn Check",
+      "questionText": "How does your shoulder turn outward?",
+      "patientText": "Keep your elbow tucked at your side. Hold a broomstick or umbrella and gently move your sore forearm outward with your good hand.",
+      "safetyCue": "Move gently and stop if you feel sharp pain or your shoulder feels unsafe.",
+      "media": {
+        "type": "animation",
+        "asset": "assets/tests/shoulder_passive_external_rotation.gif",
+        "alt": "Quick Outward Turn Check"
+      },
+      "clinicalMeta": {
+        "testName": "Self-Assisted Passive External Rotation",
+        "purpose": "Primary marker for adhesive capsulitis and glenohumeral OA"
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "Turns outward smoothly without blocking",
           "nextNodeId": "3520"
+        },
+        {
+          "value": "2",
+          "label": "Feels stiff and blocked turning outward",
+          "nextNodeId": "3150"
         }
       ]
     },
     "3520": {
       "id": "3520",
-      "type": "self_test",
-      "title": "Shoulder Stability Check",
-      "questionText": "Which shoulder feeling fits best?",
-      "patientText": "1. Consider reaching overhead/back, pushing, or reaching across your body.\n2. Notice forward slipping overhead/back, or back-shoulder ache, clunking, or unsteadiness.",
-      "safetyCue": "Do not force your shoulder into any position where it feels like it might pop out.",
-      "media": {
-        "type": "animation",
-        "asset": "assets/tests/shoulder_stability_check.gif",
-        "alt": "Person doing a gentle wall push-up and holding a light bag at their side"
-      },
-      "clinicalMeta": {
-        "testName": "Functional Anterior Apprehension & Posterior Provocation Screen",
-        "purpose": "Screens for anterior and posterior shoulder instability"
-      },
+      "type": "context_eval",
+      "title": "Check Shoulder Onset and Activity",
+      "rules": [
+        {
+          "condition": "onsetType == 'sudden_trauma'",
+          "nextNodeId": "3955"
+        },
+        {
+          "condition": "ageGroup == 'under_40' && 'heavy_pushing_or_overhead' in healthHistory",
+          "nextNodeId": "3961"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "3960"
+        }
+      ]
+    },
+    "3700": {
+      "id": "3700",
+      "type": "question",
+      "title": "Unsteady or Provoking Position Check",
+      "questionText": "Which movement makes your shoulder ache, clunk, fatigue quickly, or feel like it might slip?",
+      "patientText": "Think about movements you have already done. Do not force your shoulder into an uncomfortable position.",
       "options": [
         {
           "value": "1",
-          "label": "Slips forward reaching overhead and back",
+          "label": "Reaching overhead and back (like throwing, reaching into a backseat, or a high-five)",
           "nextNodeId": "3984"
         },
         {
           "value": "2",
-          "label": "Back aches, clunks, or feels unsteady",
+          "label": "Pushing forward (push-ups, bench press, heavy doors) or reaching across my chest (seatbelt, pulling off a shirt)",
           "nextNodeId": "3982"
         },
         {
           "value": "3",
-          "label": "None of these",
-          "nextNodeId": "3530"
-        }
-      ]
-    },
-    "3530": {
-      "id": "3530",
-      "type": "question",
-      "title": "Deep Joint Ache Check",
-      "questionText": "Do you have a deep joint ache with stiffness or grinding?",
-      "patientText": "• Deep joint ache lasting over three months.\n• It may include grinding, crunching, or morning stiffness.",
-      "options": [
-        {
-          "value": "1",
-          "label": "Yes — deep joint ache, grinding, or morning stiffness",
-          "nextNodeId": "3990"
+          "label": "Both directions, or my shoulder feels loose in several positions",
+          "nextNodeId": "3710"
         },
         {
-          "value": "2",
-          "label": "No — neither pattern fits",
+          "value": "4",
+          "label": "None of these, it mostly feels stiff",
+          "nextNodeId": "3950"
+        }
+      ],
+      "clinicalMeta": {
+        "testName": "Functional Anterior Apprehension & Posterior Provocation Screen",
+        "purpose": "Screens for anterior and posterior shoulder instability"
+      }
+    },
+    "3710": {
+      "id": "3710",
+      "type": "context_eval",
+      "title": "Check Shoulder Stability History",
+      "rules": [
+        {
+          "condition": "onsetType == 'sudden_trauma' || 'prior_dislocation' in healthHistory",
+          "nextNodeId": "3950"
+        },
+        {
+          "condition": "default",
           "nextNodeId": "3950"
         }
       ]
@@ -197,7 +310,7 @@
       "type": "diagnosis",
       "title": "Frozen Shoulder (Adhesive Capsulitis)",
       "patientTitle": "Likely Frozen Shoulder (Stiff Shoulder Joint)",
-      "primaryDiagnosis": "Your shoulder feels equally stiff whether you lift it yourself or get help—especially when turning your forearm outward—without hard bone-on-bone grinding. That is the classic pattern of frozen shoulder.",
+      "primaryDiagnosis": "Your shoulder feels stiff when you lift it alone and with help. This pattern can be consistent with frozen shoulder. A doctor or physiotherapist can assess it.",
       "clinicalName": "Adhesive Capsulitis (Frozen Shoulder)",
       "differentials": [
         "Shoulder joint wear and tear (osteoarthritis)"
@@ -209,14 +322,17 @@
       "handoff": {
         "nextLayer": "4",
         "nextNodeId": "4100"
+      },
+      "contextUpdates": {
+        "shoulderCondition": "frozen"
       }
     },
     "3950": {
       "id": "3950",
       "type": "diagnosis",
       "title": "Physical Exam Indeterminate",
-      "patientTitle": "No Single Classic Pattern Found",
-      "primaryDiagnosis": "Your shoulder did not match a clear pattern for frozen shoulder, anterior or posterior instability, AC joint osteoarthritis, or glenohumeral osteoarthritis. Gentle mobility work is fine if pain is mild, or book a check with a physiotherapist for a hands-on look.",
+      "patientTitle": "Please Arrange a Physiotherapy Check",
+      "primaryDiagnosis": "Your answers do not show a clear shoulder pattern. Arrange an in-person check with a physiotherapist or doctor before starting exercises.",
       "clinicalName": "Indeterminate Shoulder Presentation",
       "differentials": [
         "Early frozen shoulder or joint wear",
@@ -228,17 +344,17 @@
         "Out-of-scope shoulder condition requiring in-person evaluation"
       ],
       "confidenceScore": 50,
-      "handoff": {
-        "nextLayer": "4",
-        "nextNodeId": "4300"
-      }
+      "nextSteps": [
+        "Arrange an in-person assessment with a physiotherapist or doctor.",
+        "Avoid movements that worsen your symptoms until assessed."
+      ]
     },
     "3960": {
       "id": "3960",
       "type": "diagnosis",
       "title": "AC Joint Wear and Tear (Osteoarthritis)",
       "patientTitle": "Likely Top-of-Shoulder (AC Joint) Osteoarthritis",
-      "primaryDiagnosis": "Gradual pain right on the bony bump on top of your shoulder—made worse by hugging your arm across your chest or pushing—points to wear and irritation in the small joint connecting your collarbone to your shoulder. If this began right after a sudden impact or fall, arrange an in-person check to rule out an acute injury.",
+      "primaryDiagnosis": "Gradual pain right on the bony bump on top of your shoulder, made worse by hugging your arm across your chest or pushing, points to wear and irritation in the small joint connecting your collarbone to your shoulder. If this began right after a sudden impact or fall, arrange an in-person check to rule out an acute injury.",
       "clinicalName": "Acromioclavicular (AC) Joint Osteoarthritis",
       "differentials": [
         "Shoulder joint wear and tear (osteoarthritis)",
@@ -252,6 +368,9 @@
       "handoff": {
         "nextLayer": "4",
         "nextNodeId": "4500"
+      },
+      "contextUpdates": {
+        "shoulderCondition": "ac"
       }
     },
     "3982": {
@@ -270,7 +389,10 @@
       "confidenceScore": 80,
       "handoff": {
         "nextLayer": "4",
-        "nextNodeId": "4700"
+        "nextNodeId": "4710"
+      },
+      "contextUpdates": {
+        "shoulderCondition": "posterior"
       }
     },
     "3984": {
@@ -289,7 +411,10 @@
       "confidenceScore": 80,
       "handoff": {
         "nextLayer": "4",
-        "nextNodeId": "4700"
+        "nextNodeId": "4710"
+      },
+      "contextUpdates": {
+        "shoulderCondition": "anterior"
       }
     },
     "3990": {
@@ -297,7 +422,7 @@
       "type": "diagnosis",
       "title": "Shoulder Joint Wear and Tear (Glenohumeral Osteoarthritis)",
       "patientTitle": "Likely Shoulder Joint Wear and Tear (Osteoarthritis)",
-      "primaryDiagnosis": "Long-standing deep shoulder aching and stiffness paired with noticeable hard crunching or grinding points toward wear in the smooth joint surface. Gentle movement helps keep it comfortable, and a doctor can confirm it with a simple X-ray.",
+      "primaryDiagnosis": "Deep shoulder pain and stiffness can have several causes. A doctor or physiotherapist can assess whether wear in the shoulder joint is contributing.",
       "clinicalName": "Suspected Glenohumeral Joint Osteoarthritis (GHOA)",
       "differentials": [
         "Frozen shoulder",
@@ -311,6 +436,53 @@
       "handoff": {
         "nextLayer": "4",
         "nextNodeId": "4750"
+      },
+      "contextUpdates": {
+        "shoulderCondition": "ghoa"
+      }
+    },
+    "3955": {
+      "id": "3955",
+      "type": "diagnosis",
+      "title": "Possible Top-of-Shoulder Injury",
+      "patientTitle": "Please Arrange an In-Person Check",
+      "primaryDiagnosis": "Pain on the shoulder bump after an injury needs a doctor or physiotherapist to check it. Arrange an in-person appointment promptly.",
+      "clinicalName": "Possible Acute Acromioclavicular Sprain or Separation",
+      "differentials": [
+        "A recent injury to the top of the shoulder"
+      ],
+      "clinicalDifferentials": [
+        "Acromioclavicular joint sprain or separation"
+      ],
+      "confidenceScore": 70,
+      "nextSteps": [
+        "Arrange an in-person assessment with a doctor or physiotherapist.",
+        "Seek urgent care if your symptoms worsen or you develop a visible deformity."
+      ]
+    },
+    "3961": {
+      "id": "3961",
+      "type": "diagnosis",
+      "title": "AC Joint Wear and Tear (Osteoarthritis)",
+      "patientTitle": "Top-of-Shoulder Pain After Repeated Pushing",
+      "primaryDiagnosis": "Pain on the bony bump may be linked to repeated heavy pushing or overhead activity. A doctor or physiotherapist can assess the cause.",
+      "clinicalName": "Acromioclavicular (AC) Joint Osteoarthritis",
+      "differentials": [
+        "Shoulder joint wear and tear (osteoarthritis)",
+        "Recent top-of-shoulder injury requiring in-person check"
+      ],
+      "clinicalDifferentials": [
+        "Glenohumeral osteoarthritis (GHOA)",
+        "Out-of-scope AC joint injury (if sudden onset)"
+      ],
+      "confidenceScore": 80,
+      "handoff": {
+        "nextLayer": "4",
+        "nextNodeId": "4500"
+      },
+      "contextUpdates": {
+        "possibleDCO": true,
+        "shoulderCondition": "ac"
       }
     }
   }

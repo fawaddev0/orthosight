@@ -40,7 +40,9 @@ def test_intake_contract() -> None:
         assert detail is not None and detail.id == case['nodes'][1]
         profile = tree.get_next_node(detail.id, case['subregion'], patient_context=context)
         assert isinstance(profile, PatientProfileNode) and profile.id == case['nodes'][2]
-        side_field = next(f for f in profile.fields if f.key == 'affectedSide')
+        side_profile = profile
+        assert isinstance(side_profile, PatientProfileNode)
+        side_field = next(f for f in side_profile.fields if f.key == 'affectedSide')
         assert side_field.required
         assert {o.value for o in side_field.options} == set(CONTRACT['profileSides'])
         first = client.post('/api/decision-tree', json={'nodeId': case['nodes'][0], 'value': case['region'], 'patientContext': {'existing': True}})
@@ -52,8 +54,12 @@ def test_intake_contract() -> None:
         assert second.json()['patientContext'] == context
         for side in CONTRACT['profileSides']:
             profile_context = context.copy()
-            next_node = tree.get_next_node(profile.id, profile={'ageGroup': '30_to_39', 'sex': 'prefer_not_to_say', 'affectedSide': side}, patient_context=profile_context)
-            assert next_node is not None and next_node.id == '0210'
+            if case['region'] == 'shoulder':
+                next_node = tree.get_next_node(profile.id, profile={'mainFeeling': 'stiff', 'onsetType': 'gradual', 'ageGroup': '40_to_65', 'duration': '1_to_3m', 'affectedSide': side, 'nightPain': 'no', 'healthHistory': ['none']}, patient_context=profile_context)
+                assert next_node is not None and next_node.id == '0300'
+            else:
+                next_node = tree.get_next_node(profile.id, profile={'ageGroup': '30_to_39', 'sex': 'prefer_not_to_say', 'affectedSide': side}, patient_context=profile_context)
+                assert next_node is not None and next_node.id == '0210'
             assert profile_context['affectedSide'] == side
     for pair in CONTRACT['invalidPairs']:
         context = {}
