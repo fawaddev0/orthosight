@@ -46,7 +46,13 @@ export function ResultStep({
                     : "There is not enough evidence to recommend exercises at this time."}
                 </p>
               ) : (
-                <><ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />{plan.precautions.map((item) => <p key={item}>{item}</p>)}{plan.instructions.map((item) => <p key={item}>{item}</p>)}</>
+                <ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />
+              )}
+              {(plan.precautions.length > 0 || plan.instructions.length > 0) && (
+                <section className="precautions-box" aria-labelledby="precautions-heading">
+                  <h3 id="precautions-heading">Precautions</h3>
+                  <ul>{[...plan.precautions, ...plan.instructions].map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul>
+                </section>
               )}
             </>
           )}
