@@ -565,7 +565,7 @@
 /* Align assessment actions with the content column. */
 .app-nav { padding: 8px; }
 @media (max-width: 767px) { .app-nav { padding: 8px; } }
-.assessment-action-bar { width: min(100%, 720px); left: 50%; right: auto; transform: translateX(-50%); background: none; }
+.assessment-action-bar { width: min(100%, 960px); left: 50%; right: auto; padding-left: calc(22px + env(safe-area-inset-left)); padding-right: calc(22px + env(safe-area-inset-right)); transform: translateX(-50%); background: none; }
 .assessment-action-bar::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: linear-gradient(to bottom, transparent, white 24px); pointer-events: none; }
 
 .figure-toggle { justify-content: center; gap: 16px; margin: 16px 0; }
@@ -640,10 +640,9 @@
 .assessment { display: flex; flex: 1; min-height: 0; }
 .assessment-content { justify-content: center; }
 
-.assessment-progress-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(max-content, 1fr); align-items: center; gap: 16px; margin: 16px 0; }
-.assessment-progress { display: flex; gap: 8px; width: 100%; }
+.assessment-progress-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(max-content, 1fr); align-items: center; gap: 16px; margin: 16px 0; }
+.assessment-progress { width: 100%; height: 6px; border-radius: 8px; background: #ececec; overflow: hidden; }
 .progress-restart .assessment-button { width: auto; min-height: 40px; padding: 8px 12px; margin-left: auto; }
-.progress-segment { flex: 1; height: 6px; border-radius: 8px; background: #ececec; overflow: hidden; }
 .progress-fill { display: block; height: 100%; border-radius: 8px; background: var(--primary); transition: width 400ms ease; }
 @media (prefers-reduced-motion: reduce) { .progress-fill { transition: none; } }
 .assessment-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 0; }

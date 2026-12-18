@@ -11,11 +11,11 @@ from pydantic import ValidationError
 
 from api import main
 from decision_tree.models import DiagnosisNode
-from rag.response_generator import AnswerRequest
 from rag.phased_plan import PhasedPlan
+from rag.response_generator import AnswerRequest
 
 
-@pytest.mark.parametrize("node_id", ["4810", "4820", "4840", "4870", "E4810", "W4810"])
+@pytest.mark.parametrize("node_id", ["4810_mod_low", "4820", "4840", "4870_anterior", "E4810", "W4810"])
 @pytest.mark.parametrize("clinical_differentials", [None, ["Alternative diagnosis"]])
 def test_diagnosis_http_roundtrip_into_exercise_plan(
     monkeypatch: pytest.MonkeyPatch,
@@ -60,7 +60,7 @@ def test_diagnosis_http_roundtrip_into_exercise_plan(
 
 @pytest.mark.parametrize("field", ["differentials", "nextSteps", "clinicalDifferentials"])
 def test_diagnosis_arrays_still_reject_non_string_items(field: str) -> None:
-    diagnosis = main.decision_tree.get_node("4810").model_dump(mode="json", by_alias=True)
+    diagnosis = main.decision_tree.get_node("4810_mod_low").model_dump(mode="json", by_alias=True)
     diagnosis[field] = [123]
     with pytest.raises(ValidationError, match="valid string"):
         DiagnosisNode.model_validate(diagnosis)

@@ -6,411 +6,453 @@
   "nodes": {
     "4100": {
       "id": "4100",
-      "type": "questionnaire_eval",
-      "title": "Daily Function Check (Frozen Shoulder)",
-      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
-      "questionnaire_id": "QuickDASH",
-      "options": [
+      "type": "patient_profile",
+      "title": "Pain, Movement Confidence and Progress",
+      "fields": [
         {
-          "value": "1",
-          "label": "Mild difficulty with everyday tasks.",
-          "nextNodeId": "4110"
+          "key": "irritabilityLevel",
+          "label": "Which description fits your pain and daily activities best?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "low",
+              "label": "Mild pain (0 to 3 out of 10), mostly at the end of a stretch. I can manage daily tasks."
+            },
+            {
+              "value": "moderate",
+              "label": "Moderate pain (4 to 6 out of 10), wakes me sometimes, and makes dressing or reaching awkward."
+            },
+            {
+              "value": "high",
+              "label": "Strong pain (7 to 10 out of 10), disturbs sleep most nights, and hurts even before my arm hits its stiff limit."
+            },
+            {
+              "value": "severe_unable",
+              "label": "Severe pain or I cannot manage basic daily tasks like getting dressed at all."
+            }
+          ]
         },
         {
-          "value": "2",
-          "label": "Moderate difficulty with chores or reaching.",
-          "nextNodeId": "4110"
+          "key": "pacingTrack",
+          "label": "How nervous do you feel about gently moving your shoulder?",
+          "inputType": "single_select",
+          "required": false,
+          "options": [
+            {
+              "value": "calm_first",
+              "label": "Very nervous or worried about making it worse"
+            },
+            {
+              "value": "standard",
+              "label": "Comfortable trying gentle movements"
+            }
+          ]
         },
         {
-          "value": "3",
-          "label": "Severe difficulty with routine daily tasks or dressing.",
-          "nextNodeId": "4920"
+          "key": "escalation",
+          "label": "Have you already tried steady shoulder exercises for 3 months or more without relief?",
+          "inputType": "single_select",
+          "required": false,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
         }
       ],
-      "rules": [
-        {
-          "condition": "score > 50",
-          "nextNodeId": "4920"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "4110"
-        }
-      ]
-    },
-    "4110": {
-      "id": "4110",
-      "type": "question",
-      "title": "Past Home Stretching",
-      "questionText": "How long have you been trying gentle stretching for this stiffness?",
-      "options": [
-        {
-          "value": "1",
-          "label": "Under 6 months or not started",
-          "nextNodeId": "4810"
-        },
-        {
-          "value": "2",
-          "label": "6 months or more, little improvement",
-          "nextNodeId": "4920"
-        }
-      ]
-    },
-    "4300": {
-      "id": "4300",
-      "type": "questionnaire_eval",
-      "title": "Daily Function Check (General Shoulder)",
-      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
-      "questionnaire_id": "QuickDASH",
-      "options": [
-        {
-          "value": "1",
-          "label": "Mild difficulty with everyday tasks.",
-          "nextNodeId": "4310"
-        },
-        {
-          "value": "2",
-          "label": "Moderate difficulty with everyday tasks.",
-          "nextNodeId": "4310"
-        },
-        {
-          "value": "3",
-          "label": "Severe difficulty with routine daily tasks.",
-          "nextNodeId": "4920"
-        }
-      ],
-      "rules": [
-        {
-          "condition": "score > 50",
-          "nextNodeId": "4920"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "4310"
-        }
-      ]
-    },
-    "4310": {
-      "id": "4310",
-      "type": "context_eval",
-      "title": "Check Shoulder Symptom Duration",
-      "rules": [
-        {
-          "condition": "duration == 'over_12w'",
-          "nextNodeId": "4920"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "4830"
-        }
-      ],
-      "options": [
-        {
-          "value": "1",
-          "label": "More than 12 weeks",
-          "nextNodeId": "4920"
-        },
-        {
-          "value": "2",
-          "label": "12 weeks or less",
-          "nextNodeId": "4830"
-        }
-      ]
+      "nextNodeId": "4006"
     },
     "4500": {
       "id": "4500",
-      "type": "questionnaire_eval",
-      "title": "Daily Function Check (AC Joint Osteoarthritis)",
-      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
-      "questionnaire_id": "QuickDASH",
-      "options": [
+      "type": "patient_profile",
+      "title": "Pain, Movement Confidence and Progress",
+      "fields": [
         {
-          "value": "1",
-          "label": "Mild difficulty with everyday tasks.",
-          "nextNodeId": "4510"
+          "key": "irritabilityLevel",
+          "label": "Which description fits your pain and daily activities best?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "low",
+              "label": "Mild pain (0 to 3 out of 10), mostly at the end of a stretch. I can manage daily tasks."
+            },
+            {
+              "value": "moderate",
+              "label": "Moderate pain (4 to 6 out of 10), wakes me sometimes, and makes dressing or reaching awkward."
+            },
+            {
+              "value": "high",
+              "label": "Strong pain (7 to 10 out of 10), disturbs sleep most nights, and hurts even before my arm hits its stiff limit."
+            },
+            {
+              "value": "severe_unable",
+              "label": "Severe pain or I cannot manage basic daily tasks like getting dressed at all."
+            }
+          ]
         },
         {
-          "value": "2",
-          "label": "Moderate difficulty with lifting or reaching across chest.",
-          "nextNodeId": "4510"
+          "key": "pacingTrack",
+          "label": "How nervous do you feel about gently moving your shoulder?",
+          "inputType": "single_select",
+          "required": false,
+          "options": [
+            {
+              "value": "calm_first",
+              "label": "Very nervous or worried about making it worse"
+            },
+            {
+              "value": "standard",
+              "label": "Comfortable trying gentle movements"
+            }
+          ]
         },
         {
-          "value": "3",
-          "label": "Severe difficulty with routine daily tasks.",
-          "nextNodeId": "4920"
+          "key": "escalation",
+          "label": "Have you already tried steady shoulder exercises for 3 months or more without relief?",
+          "inputType": "single_select",
+          "required": false,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
         }
       ],
-      "rules": [
-        {
-          "condition": "score > 50",
-          "nextNodeId": "4920"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "4510"
-        }
-      ]
-    },
-    "4510": {
-      "id": "4510",
-      "type": "question",
-      "title": "Past Rest & Activity Changes (AC Joint Osteoarthritis)",
-      "questionText": "Have you already rested painful pushing/overhead exercises for 12 weeks without relief?",
-      "options": [
-        {
-          "value": "1",
-          "label": "Recent or under 12 weeks of rehab",
-          "nextNodeId": "4840"
-        },
-        {
-          "value": "2",
-          "label": "Strong pain despite 12 weeks of rehab",
-          "nextNodeId": "4920"
-        }
-      ]
+      "nextNodeId": "4006"
     },
     "4700": {
       "id": "4700",
-      "type": "questionnaire_eval",
-      "title": "Daily Function Check (Shoulder Instability)",
-      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
-      "questionnaire_id": "QuickDASH",
-      "options": [
+      "type": "patient_profile",
+      "title": "Pain, Movement Confidence and Progress",
+      "fields": [
         {
-          "value": "1",
-          "label": "Mild difficulty with everyday tasks.",
-          "nextNodeId": "4710"
+          "key": "irritabilityLevel",
+          "label": "Which description fits your pain and daily activities best?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "low",
+              "label": "Mild pain (0 to 3 out of 10), mostly at the end of a stretch. I can manage daily tasks."
+            },
+            {
+              "value": "moderate",
+              "label": "Moderate pain (4 to 6 out of 10), wakes me sometimes, and makes dressing or reaching awkward."
+            },
+            {
+              "value": "high",
+              "label": "Strong pain (7 to 10 out of 10), disturbs sleep most nights, and hurts even before my arm hits its stiff limit."
+            },
+            {
+              "value": "severe_unable",
+              "label": "Severe pain or I cannot manage basic daily tasks like getting dressed at all."
+            }
+          ]
         },
         {
-          "value": "2",
-          "label": "Moderate difficulty with pushing or carrying.",
-          "nextNodeId": "4710"
+          "key": "pacingTrack",
+          "label": "How nervous do you feel about gently moving your shoulder?",
+          "inputType": "single_select",
+          "required": false,
+          "options": [
+            {
+              "value": "calm_first",
+              "label": "Very nervous or worried about making it worse"
+            },
+            {
+              "value": "standard",
+              "label": "Comfortable trying gentle movements"
+            }
+          ]
         },
         {
-          "value": "3",
-          "label": "Severe difficulty with routine daily tasks.",
-          "nextNodeId": "4920"
+          "key": "escalation",
+          "label": "Have you already tried steady shoulder exercises for 3 months or more without relief?",
+          "inputType": "single_select",
+          "required": false,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
         }
       ],
-      "rules": [
+      "nextNodeId": "4006"
+    },
+    "4750": {
+      "id": "4750",
+      "type": "patient_profile",
+      "title": "Pain, Movement Confidence and Progress",
+      "fields": [
         {
-          "condition": "score > 50",
-          "nextNodeId": "4920"
+          "key": "irritabilityLevel",
+          "label": "Which description fits your pain and daily activities best?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "low",
+              "label": "Mild pain (0 to 3 out of 10), mostly at the end of a stretch. I can manage daily tasks."
+            },
+            {
+              "value": "moderate",
+              "label": "Moderate pain (4 to 6 out of 10), wakes me sometimes, and makes dressing or reaching awkward."
+            },
+            {
+              "value": "high",
+              "label": "Strong pain (7 to 10 out of 10), disturbs sleep most nights, and hurts even before my arm hits its stiff limit."
+            },
+            {
+              "value": "severe_unable",
+              "label": "Severe pain or I cannot manage basic daily tasks like getting dressed at all."
+            }
+          ]
         },
         {
-          "condition": "default",
-          "nextNodeId": "4710"
+          "key": "pacingTrack",
+          "label": "How nervous do you feel about gently moving your shoulder?",
+          "inputType": "single_select",
+          "required": false,
+          "options": [
+            {
+              "value": "calm_first",
+              "label": "Very nervous or worried about making it worse"
+            },
+            {
+              "value": "standard",
+              "label": "Comfortable trying gentle movements"
+            }
+          ]
+        },
+        {
+          "key": "escalation",
+          "label": "Have you already tried steady shoulder exercises for 3 months or more without relief?",
+          "inputType": "single_select",
+          "required": false,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
         }
-      ]
+      ],
+      "nextNodeId": "4006"
     },
     "4710": {
       "id": "4710",
       "type": "question",
-      "title": "Dislocation and Rehab Check",
-      "questionText": "Do either of these apply?",
+      "title": "Shoulder History",
+      "questionText": "Has your shoulder ever popped out of place?",
+      "patientText": "Count any time it came out of socket, even if it slipped back in right away.",
       "options": [
-        {
-          "value": "1",
-          "label": "No — ready for strengthening",
-          "nextNodeId": "4870"
-        },
-        {
-          "value": "2",
-          "label": "Yes, one or both",
-          "nextNodeId": "4920"
-        }
-      ],
-      "patientText": "• Repeated full shoulder dislocations.\n• Still unstable after 12+ weeks of stability exercises."
-    },
-    "4750": {
-      "id": "4750",
-      "type": "questionnaire_eval",
-      "title": "Daily Function Check (Shoulder Joint Wear / OA)",
-      "questionText": "Automated evaluation of overall daily arm and shoulder function (QuickDASH).",
-      "questionnaire_id": "QuickDASH",
-      "options": [
-        {
-          "value": "1",
-          "label": "Mild difficulty with everyday tasks.",
-          "nextNodeId": "4760"
-        },
-        {
-          "value": "2",
-          "label": "Moderate difficulty with reaching or chores.",
-          "nextNodeId": "4760"
-        },
-        {
-          "value": "3",
-          "label": "Severe difficulty with routine daily tasks.",
-          "nextNodeId": "4920"
-        }
-      ],
-      "rules": [
-        {
-          "condition": "score > 50",
-          "nextNodeId": "4920"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "4760"
-        }
+        { "value": "never", "label": "No, it only feels loose, aches, or clunks", "nextNodeId": "4700" },
+        { "value": "once_checked", "label": "Yes, once in the past, and a doctor already checked it", "nextNodeId": "4700" },
+        { "value": "once_unchecked", "label": "Yes, once recently or after a hard injury, and it has not been checked", "nextNodeId": "4920" },
+        { "value": "multiple", "label": "Yes, more than once", "nextNodeId": "4920" }
       ]
     },
-    "4760": {
-      "id": "4760",
-      "type": "question",
-      "title": "Daily Comfort & Imaging Check (Shoulder OA)",
-      "questionText": "Is your pain manageable enough to try gentle daily motion exercises?",
-      "options": [
+    "4006": {
+      "id": "4006",
+      "type": "context_eval",
+      "title": "Select Your Next Step",
+      "rules": [
         {
-          "value": "1",
-          "label": "Yes — pain is manageable",
+          "condition": "irritabilityLevel == 'severe_unable'",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "escalation == 'yes'",
+          "nextNodeId": "4920"
+        },
+        {
+          "condition": "shoulderCondition == 'frozen' && irritabilityLevel == 'high'",
+          "nextNodeId": "4810_high"
+        },
+        {
+          "condition": "shoulderCondition == 'frozen'",
+          "nextNodeId": "4810_mod_low"
+        },
+        {
+          "condition": "shoulderCondition == 'ghoa'",
           "nextNodeId": "4850"
         },
         {
-          "value": "2",
-          "label": "No — grinding or night pain worsens",
+          "condition": "shoulderCondition == 'ac'",
+          "nextNodeId": "4840"
+        },
+        {
+          "condition": "shoulderCondition == 'anterior'",
+          "nextNodeId": "4870_anterior"
+        },
+        {
+          "condition": "shoulderCondition == 'posterior'",
+          "nextNodeId": "4870_posterior"
+        },
+        {
+          "condition": "default",
           "nextNodeId": "4920"
         }
       ]
     },
-    "4810": {
-      "id": "4810",
+    "4810_high": {
+      "id": "4810_high",
       "type": "diagnosis",
-      "title": "Home Exercise Plan: Frozen Shoulder",
-      "patientTitle": "Your Plan: Gentle Mobility for Frozen Shoulder",
-      "primaryDiagnosis": "Daily gentle stretching is the safest starting point for mild-to-moderate frozen shoulder. Focus on relaxing the joint rather than forcing it.",
+      "title": "Frozen Shoulder: Painful Stage",
+      "patientTitle": "Frozen Shoulder: Painful Stage",
+      "primaryDiagnosis": "Start with gentle, comfortable movement while your shoulder is painful.",
+      "clinicalName": "Conservative Home Program - Adhesive Capsulitis (High Irritability)",
+      "nextSteps": [
+        "Try a warm shower, gentle arm swings, and assisted movement within comfort. Do not force a stretch.",
+        "If pain heavily disrupts your sleep, discuss early pain relief options, including a targeted injection, with your doctor.",
+        "If you have diabetes, discuss steroids and blood sugar monitoring with your doctor. Recovery may take longer."
+      ],
+      "differentials": [
+        "Shoulder pain needing an in-person check"
+      ],
+      "clinicalDifferentials": [
+        "Adhesive capsulitis"
+      ],
+      "confidenceScore": 75
+    },
+    "4810_mod_low": {
+      "id": "4810_mod_low",
+      "type": "diagnosis",
+      "title": "Frozen Shoulder: Stiff Stage",
+      "patientTitle": "Frozen Shoulder: Stiff Stage",
+      "primaryDiagnosis": "Build movement gradually without forcing your shoulder.",
       "clinicalName": "Conservative Home Program - Adhesive Capsulitis",
       "nextSteps": [
-        "Start with daily pendulum swings, wall finger-walks, and gentle broomstick turns.",
-        "Stretch only to a mild pull—avoid forcing into sharp pain.",
-        "Warmth (like a warm shower) before stretching can help loosen stiffness.",
-        "Check in with a physiotherapist if stiffness has not improved after 6 to 12 weeks."
+        "Try daily wall finger walks, gentle outward turns with a broomstick, and a towel stretch behind your back. Stretch only to a mild pull.",
+        "See a physiotherapist if movement does not improve in 6 to 12 weeks."
       ],
       "differentials": [
-        "Persistent stiffness needing hands-on physio",
-        "Shoulder joint wear and tear (osteoarthritis)"
+        "Shoulder pain needing an in-person check"
       ],
-      "confidenceScore": 75,
       "clinicalDifferentials": [
-        "Persistent adhesive capsulitis needing in-person physiotherapy",
-        "Glenohumeral osteoarthritis (GHOA)"
-      ]
-    },
-    "4830": {
-      "id": "4830",
-      "type": "diagnosis",
-      "title": "Home Exercise Plan: General Recovery",
-      "patientTitle": "Your Plan: Gentle Shoulder Recovery",
-      "primaryDiagnosis": "Your daily limitation is mild to moderate with no red flags. Start with light mobility, posture breaks, and easy band exercises while monitoring how your shoulder responds.",
-      "clinicalName": "Conservative Home Program - General Shoulder Recovery",
-      "nextSteps": [
-        "Do gentle daily range-of-motion drills and shoulder blade squeezes.",
-        "Avoid sudden heavy overhead lifting until movements feel smooth.",
-        "Book an in-person physiotherapy visit if pain worsens or does not improve within 6 to 12 weeks."
+        "Adhesive capsulitis"
       ],
-      "differentials": [
-        "Early frozen shoulder",
-        "Early AC or glenohumeral joint wear"
-      ],
-      "confidenceScore": 65,
-      "clinicalDifferentials": [
-        "Early adhesive capsulitis",
-        "Early AC or glenohumeral osteoarthritis"
-      ]
-    },
-    "4840": {
-      "id": "4840",
-      "type": "diagnosis",
-      "title": "Home Exercise Plan: AC Joint Osteoarthritis",
-      "patientTitle": "Your Plan: Calming & Supporting Your Top-of-Shoulder (AC) Joint",
-      "primaryDiagnosis": "Everyday AC joint wear and osteoarthritis usually settle nicely once you pause heavy cross-body and pushing stress and strengthen the muscles supporting your shoulder blade.",
-      "clinicalName": "Conservative Home Program - AC Joint Osteoarthritis",
-      "nextSteps": [
-        "Pause bench pressing, dips, deep push-ups, and heavy cross-body lifting for 3 to 4 weeks.",
-        "Use a cool pack on top of the shoulder for 10 to 15 minutes after flare-ups.",
-        "Build up gentle rowing, shoulder-blade squeezes, and light rotator cuff band work.",
-        "See a physiotherapist or doctor if tenderness does not ease after 8 to 12 weeks."
-      ],
-      "differentials": [
-        "Persistent AC joint inflammation",
-        "Shoulder joint wear and tear (osteoarthritis)"
-      ],
-      "confidenceScore": 80,
-      "clinicalDifferentials": [
-        "Persistent AC joint osteoarthritis",
-        "Glenohumeral osteoarthritis (GHOA)"
-      ]
+      "confidenceScore": 75
     },
     "4850": {
       "id": "4850",
       "type": "diagnosis",
-      "title": "Home Exercise Plan: Shoulder Joint Wear (Osteoarthritis)",
-      "patientTitle": "Your Plan: Joint-Friendly Movement for Shoulder Wear & Tear",
-      "primaryDiagnosis": "Gentle, low-impact movement helps nourish stiff shoulder cartilage and maintain everyday reach. Because an X-ray is the standard way to confirm shoulder osteoarthritis, consider mentioning this at your next routine doctor visit.",
+      "title": "Shoulder Joint Wear",
+      "patientTitle": "Shoulder Joint Wear",
+      "primaryDiagnosis": "Gentle movement and gradual strengthening may help you use your shoulder.",
       "clinicalName": "Conservative Home Program - Glenohumeral Osteoarthritis",
       "nextSteps": [
-        "Do smooth, low-load range exercises daily (pendulums, table slides, assisted broomstick lifts).",
-        "Add gentle isometric (press-without-moving) and light band strengthening to support the joint.",
-        "Avoid heavy overhead pressing or jerky lifting that triggers grinding pain.",
-        "Check in with a doctor for an X-ray confirmation or if night pain increases."
+        "Try smooth, light daily movements such as stick lifts while lying down, gentle outward turns, and rows. Gradually build light strength.",
+        "Mild soreness that settles within 30 minutes can guide a gentle start. Reduce activity if pain increases or persists.",
+        "A doctor can discuss whether an X-ray is needed to confirm joint wear."
       ],
       "differentials": [
-        "Frozen shoulder",
-        "AC joint wear and tear"
+        "Shoulder pain needing an in-person check"
       ],
-      "confidenceScore": 75,
       "clinicalDifferentials": [
-        "Adhesive capsulitis (frozen shoulder)",
-        "Acromioclavicular (AC) joint osteoarthritis"
-      ]
+        "Glenohumeral osteoarthritis"
+      ],
+      "confidenceScore": 75
     },
-    "4870": {
-      "id": "4870",
+    "4840": {
+      "id": "4840",
       "type": "diagnosis",
-      "title": "Home Exercise Plan: Anterior & Posterior Shoulder Stability",
-      "patientTitle": "Your Plan: Building Shoulder Stability & Control",
-      "primaryDiagnosis": "Targeted stability training can strengthen the muscles that help keep the shoulder centered for anterior and posterior shoulder instability.",
-      "clinicalName": "Conservative Home Program - Anterior / Posterior Shoulder Instability",
+      "title": "Top-of-Shoulder Joint Wear",
+      "patientTitle": "Top-of-Shoulder Joint Wear",
+      "primaryDiagnosis": "Reduce painful loads while you build shoulder support.",
+      "clinicalName": "Conservative Home Program - AC Joint Osteoarthritis",
       "nextSteps": [
-        "Avoid passive stretching or hanging from bars—your joint needs control, not extra stretch.",
-        "Avoid forced overhead-and-back positions, such as a high-five position, if they make the shoulder feel unstable.",
-        "Pause heavy bench press, deep push-ups, or carrying very heavy bags with a relaxed arm.",
-        "Practice daily shoulder-blade control drills (scapular clocks, wall slides) and slow rotator cuff band strengthening in mid-range positions.",
-        "Book an in-person physiotherapist if the shoulder slips frequently or has not stabilized after 12 weeks."
+        "Pause heavy bench presses, dips, deep push-ups, and lifting across your body for 3 to 4 weeks.",
+        "Use a cool pack for flare-ups and gradually strengthen the muscles around your shoulder blade.",
+        "If heavy pressing or overhead activity contributes to your pain, rest those loads and arrange a routine physiotherapy or doctor check. An X-ray may help check for collarbone overuse."
       ],
       "differentials": [
-        "Persistent anterior or posterior instability needing hands-on physio"
+        "Shoulder pain needing an in-person check"
       ],
-      "confidenceScore": 80,
       "clinicalDifferentials": [
-        "Refractory anterior or posterior glenohumeral instability"
-      ]
+        "Acromioclavicular joint osteoarthritis",
+        "Distal clavicle osteolysis"
+      ],
+      "confidenceScore": 75
+    },
+    "4870_anterior": {
+      "id": "4870_anterior",
+      "type": "diagnosis",
+      "title": "Front-of-Shoulder Looseness",
+      "patientTitle": "Front-of-Shoulder Looseness",
+      "primaryDiagnosis": "Build gentle shoulder control without forcing loose positions.",
+      "clinicalName": "Conservative Home Program - Anterior Glenohumeral Instability",
+      "nextSteps": [
+        "Practice shoulder-blade control and gentle shoulder muscle strengthening with your arm in a comfortable middle position.",
+        "Avoid having someone else stretch your shoulder, hanging from bars, and forcing your arm overhead and back."
+      ],
+      "differentials": [
+        "Shoulder pain needing an in-person check"
+      ],
+      "clinicalDifferentials": [
+        "Anterior glenohumeral instability"
+      ],
+      "confidenceScore": 75
+    },
+    "4870_posterior": {
+      "id": "4870_posterior",
+      "type": "diagnosis",
+      "title": "Back-of-Shoulder Looseness",
+      "patientTitle": "Back-of-Shoulder Looseness",
+      "primaryDiagnosis": "Build gentle shoulder control without pushing through pain or slipping.",
+      "clinicalName": "Conservative Home Program - Posterior Glenohumeral Instability",
+      "nextSteps": [
+        "Practice shoulder-blade control and gentle shoulder muscle strengthening.",
+        "While your shoulder is painful, avoid heavy bench presses, deep push-ups, and forceful loads across your body."
+      ],
+      "differentials": [
+        "Shoulder pain needing an in-person check"
+      ],
+      "clinicalDifferentials": [
+        "Posterior glenohumeral instability"
+      ],
+      "confidenceScore": 75
     },
     "4920": {
       "id": "4920",
       "type": "diagnosis",
-      "title": "Clinical Recommendation: Specialist Evaluation",
-      "patientTitle": "Recommended Next Step: In-Person Physiotherapy Evaluation",
-      "primaryDiagnosis": "Because your symptoms are significantly affecting daily life, involve locking or repeated dislocations, or have not improved with home care, an in-person physiotherapist or doctor should guide your treatment.",
+      "title": "Recommended Next Step: In-Person Physiotherapy or Doctor Evaluation",
+      "patientTitle": "Recommended Next Step: In-Person Physiotherapy or Doctor Evaluation",
+      "primaryDiagnosis": "Your answers suggest that an in-person check is the best next step. A physiotherapist or doctor can help you choose care that fits your needs.",
       "clinicalName": "In-Person Clinical Evaluation Recommended",
       "nextSteps": [
-        "Book an in-person assessment with a physiotherapist or healthcare provider.",
-        "Share your symptom history and daily activity score from this app at your visit.",
-        "Avoid exercises that trigger sharp pain, locking, or slipping while waiting."
+        "Arrange an appointment with a physiotherapist or doctor.",
+        "Share how your pain affects daily tasks and any previous shoulder slips or treatment.",
+        "Avoid movements that cause sharp pain or make your shoulder feel unsafe while you wait."
       ],
       "differentials": [
-        "Advanced frozen shoulder or glenohumeral osteoarthritis",
-        "Persistent anterior or posterior shoulder instability",
-        "Persistent AC joint osteoarthritis"
+        "Shoulder pain needing an in-person check"
       ],
-      "confidenceScore": 85,
       "clinicalDifferentials": [
-        "Advanced adhesive capsulitis (frozen shoulder)",
-        "Advanced glenohumeral osteoarthritis (GHOA)",
-        "Persistent anterior or posterior glenohumeral instability",
-        "Refractory acromioclavicular (AC) joint osteoarthritis"
-      ]
+        "Shoulder pain or instability requiring in-person assessment"
+      ],
+      "confidenceScore": 75
     }
   }
 }

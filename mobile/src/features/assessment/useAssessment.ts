@@ -89,9 +89,9 @@ export function useAssessment() {
       const step: Step = {node:result.nextNode, context:result.patientContext, answers:[...state.step.answers, ...records.answers], questionnaires:[...state.step.questionnaires, ...records.questionnaires]};
       if (id === revision.current) {
         const nextDraft = emptyDraft();
-        if (state.step.node.type === 'body_map' && (result.nextNode.type === 'body_map' || result.nextNode.id === '0200')) {
+        if (state.step.node.type === 'body_map' && (result.nextNode.type === 'body_map' || (result.nextNode.id === '0200' || result.nextNode.id === '0200_shoulder'))) {
           const { sex, affectedSide } = state.draft.profile;
-          if (state.draft.bodyMapProfile && typeof sex === 'string' && typeof affectedSide === 'string') { nextDraft.profile = { sex, affectedSide }; nextDraft.bodyMapProfile = true; }
+          if (state.draft.bodyMapProfile && typeof sex === 'string' && typeof affectedSide === 'string') { nextDraft.profile = result.nextNode.id === '0200_shoulder' ? { affectedSide } : { sex, affectedSide }; nextDraft.bodyMapProfile = true; }
         }
         setRetryRequest(null); persist({...state, step, history:[...state.history, {...state.step, request:payload, ...(state.draft.bodyMapProfile ? {bodyMapProfile:true} : {})}], draft:nextDraft, plan:null});
       }
@@ -115,7 +115,7 @@ export function useAssessment() {
   const retrySave = () => { if (current.current) persist(current.current); };
   const loadPlan = async () => {
     const state = current.current;
-    if (!state || state.step.node.type !== 'diagnosis' || !['4810','4820','4860','4910'].includes(state.step.node.id) || pending.current) return;
+    if (!state || state.step.node.type !== 'diagnosis' || !['4810','4820','4860','4910','4810_high','4810_mod_low','4840','4850','4870_anterior','4870_posterior'].includes(state.step.node.id) || pending.current) return;
     const id = ++revision.current; pending.current = true; setBusy(true); setError(null);
     try {
       await verifySavedPath(state);

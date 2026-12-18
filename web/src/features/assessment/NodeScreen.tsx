@@ -243,6 +243,11 @@ export function NodeScreen({
         {title(node)}
       </h1></div>
       {node.type === "self_test" ? <><div className="movement-content">{content}</div><Movement alt={node.media?.alt ?? "Follow the movement instructions above."} /></> : content}
+      {node.type === "diagnosis" && !node.handoff && hasHistory && (
+        <div className="actions assessment-action-bar">
+          {button("Back", back, false, false, "button", false, true)}
+        </div>
+      )}
       {hasHistory && node.id !== "0100" &&
         [
           "body_map",

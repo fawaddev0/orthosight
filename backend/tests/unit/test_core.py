@@ -105,18 +105,18 @@ def test_rejects_invalid_handoff(tmp_path: Path) -> None:
 def test_questionnaire_eval_node_routing() -> None:
     tree = DecisionTree()
 
-    assert isinstance(tree.get_node("2410"), QuestionnaireEvalNode)
-    assert tree.get_next_node("2410", eval_scores={"fabq_pa": 16, "fabq_w": 10}).id == "2960"
-    assert tree.get_next_node("2410", eval_scores={"fabq_pa": 5, "fabq_w": 10}).id == "2950"
+    assert isinstance(tree.get_node("E2410"), QuestionnaireEvalNode)
+    assert tree.get_next_node("E2410", eval_scores={"fabq_pa": 16, "fabq_w": 10}).id == "E2920"
+    assert tree.get_next_node("E2410", eval_scores={"fabq_pa": 5, "fabq_w": 10}).id == "E2910"
 
 
 def test_questionnaire_eval_raises_on_missing_or_invalid_scores() -> None:
     tree = DecisionTree()
 
     with pytest.raises(InvalidChoiceError):
-        tree.get_next_node("2410", eval_scores={})
+        tree.get_next_node("E2410", eval_scores={})
     with pytest.raises(InvalidChoiceError):
-        tree.get_next_node("2410", answer="invalid")
+        tree.get_next_node("E2410", answer="invalid")
 
 
 def test_intake_starts_with_body_map_and_saves_context() -> None:
@@ -147,10 +147,8 @@ def _shoulder_intake(tree: DecisionTree, onset: str = "gradual", history: str = 
     from decision_tree.core import evaluate_step
 
     assert evaluate_step(tree, "0100", answer="shoulder").id == "0110"
-    assert evaluate_step(tree, "0110", answer="outer_arm").id == "0200"
-    assert evaluate_step(tree, "0200", profile={"ageGroup": "40_to_60", "sex": "female", "affectedSide": "right"}).id == "0210"
-    assert evaluate_step(tree, "0210", profile={"onsetType": onset, "duration": "over_12w", "nightPain": "yes", "healthHistory": [history]}).id == "0800"
-    assert evaluate_step(tree, "0800").id == "100"
+    assert evaluate_step(tree, "0110", answer="outer_arm").id == "0200_shoulder"
+    assert evaluate_step(tree, "0200_shoulder", profile={"mainFeeling":"stiff", "onsetType":onset, "ageGroup":"40_to_65", "duration":"3_to_9m", "affectedSide":"right", "nightPain":"yes", "healthHistory":[history]}).id == "100"
 
 
 def test_red_flag_stops_after_intake() -> None:
@@ -158,74 +156,38 @@ def test_red_flag_stops_after_intake() -> None:
 
     tree = DecisionTree()
     _shoulder_intake(tree)
-    for node, target in [("100", "110"), ("110", "120"), ("120", "130")]:
-        assert evaluate_step(tree, node, selected_red_flags=[]).id == target
-    assert evaluate_step(tree, "130", selected_red_flags=["131"]).id == "999"
+    assert evaluate_step(tree, "100", selected_red_flags=["rf_vascular_cardiac"]).id == "999"
     assert evaluate_step(tree, "999") is None
 
 
-@pytest.mark.parametrize(
-    ("onset", "movement", "diagnosis", "questionnaire", "outcome"),
-    [
-        ("gradual", [("3000", "2"), ("3100", "1"), ("3200", "1"), ("3210", "1")], "3910", "4100", "4810"),
-        ("sudden", [("3000", "1"), ("3300", "1"), ("3310", "1")], "3920", "4400", "4910"),
-        ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "3"), ("3420", "2"), ("3430", "1"), ("3435", "1")], "3935", "4200", "4820"),
-        ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "2"), ("3500", "1")], "3960", "4500", "4840"),
-        ("gradual", [("3000", "2"), ("3100", "1"), ("3200", "1"), ("3210", "2")], "3990", "4750", "4850"),
-        ("gradual", [("3000", "1"), ("3300", "2"), ("3400", "3"), ("3420", "2"), ("3430", "2"), ("3500", "2"), ("3510", "1")], "3970", "4600", "4860"),
-    ],
-)
-def test_complete_shoulder_paths(onset: str, movement: list[tuple[str, str]], diagnosis: str, questionnaire: str, outcome: str) -> None:
+@pytest.mark.parametrize(("joint_feel", "entry", "outcome"), [("smooth", "4100", "4810_mod_low"), ("grinding", "4750", "4850")])
+def test_complete_shoulder_paths(joint_feel: str, entry: str, outcome: str) -> None:
     from decision_tree.core import evaluate_step
-
     tree = DecisionTree()
-    _shoulder_intake(tree, onset)
-    for node, target in [("100", "110"), ("110", "120"), ("120", "130"), ("130", "200")]:
-        assert evaluate_step(tree, node, selected_red_flags=[]).id == target
-    assert evaluate_step(tree, "200", answer="2").id == "210"
-    assert evaluate_step(tree, "210", answer="1").id == "400"
-    history_node = evaluate_step(tree, "400")
-    assert history_node.id == ("2430" if onset == "sudden" else "2410")
-    profile_node = evaluate_step(tree, history_node.id, fabq_answers={})
-    assert evaluate_step(tree, profile_node.id).id == "3000"
-    for index, (node, answer) in enumerate(movement):
-        expected = movement[index + 1][0] if index + 1 < len(movement) else diagnosis
-        assert evaluate_step(tree, node, answer=answer).id == expected
-    assert evaluate_step(tree, diagnosis).id == questionnaire
-    result = evaluate_step(tree, questionnaire, quickdash_answers={i: 1 for i in range(1, 12)})
-    if result.id in {"4110", "4210", "4510", "4610", "4760"}:
-        result = evaluate_step(tree, result.id, answer="1")
-    assert result.id == outcome
-    assert tree.patient_context["onsetType"] == onset
+    _shoulder_intake(tree)
+    assert evaluate_step(tree, "100", selected_red_flags=[]).id == "3000"
+    assert evaluate_step(tree, "3000", answer="1").id == "3100"
+    assert evaluate_step(tree, "3100", answer="1").id == "3150"
+    assert evaluate_step(tree, "3150", profile={"handBehindBack":"limited", "jointFeel":joint_feel}).id == entry
+    assert evaluate_step(tree, entry, profile={"irritabilityLevel":"low", "pacingTrack":"standard", "escalation":"no"}).id == outcome
 
 
 def test_posterior_instability_with_hypermobility() -> None:
     from decision_tree.core import evaluate_step
-
     tree = DecisionTree()
     _shoulder_intake(tree, history="hypermobility")
-    for node, target in [("100", "110"), ("110", "120"), ("120", "130"), ("130", "200")]:
-        assert evaluate_step(tree, node, selected_red_flags=[]).id == target
-    assert evaluate_step(tree, "200", answer="2").id == "210"
-    assert evaluate_step(tree, "210", answer="1").id == "400"
-    assert tree.patient_context["healthHistory"] == ["hypermobility"]
-    assert tree.get_next_node("2000").id == "2440"
-    assert evaluate_step(tree, "400").id == "2440"
-    assert evaluate_step(tree, "2440", fabq_answers={}).id == "2970"
-    assert evaluate_step(tree, "2970").id == "3000"
-    for node, answer, target in [("3000", "1", "3300"), ("3300", "2", "3400"), ("3400", "3", "3420"), ("3420", "2", "3430"), ("3430", "2", "3500"), ("3500", "2", "3510"), ("3510", "3", "3520"), ("3520", "2", "3982")]:
-        assert evaluate_step(tree, node, answer=answer).id == target
-    assert evaluate_step(tree, "3982").id == "4700"
-    assert evaluate_step(tree, "4700", quickdash_answers={i: 1 for i in range(1, 12)}).id == "4710"
-    assert evaluate_step(tree, "4710", answer="1").id == "4870"
+    tree.patient_context["painSubRegion"] = "back_shoulder"
+    assert evaluate_step(tree, "100", selected_red_flags=[]).id == "3700"
+    assert evaluate_step(tree, "3700", answer="2").id == "4710"
+    assert evaluate_step(tree, "4700", profile={"irritabilityLevel":"low", "pacingTrack":"standard", "escalation":"no"}).id == "4870_posterior"
 
 
-def test_pmr_safety_flag_routes_to_urgent_care() -> None:
+def test_systemic_safety_flag_routes_to_priority_doctor_review() -> None:
     from decision_tree.core import evaluate_step
 
     tree = DecisionTree()
-    assert evaluate_step(tree, "120", selected_red_flags=["125"]).id == "999"
-    diagnosis = tree.get_node("999")
+    assert evaluate_step(tree, "100", selected_red_flags=["rf_systemic_postop"]).id == "310"
+    diagnosis = tree.get_node("310")
     assert isinstance(diagnosis, DiagnosisNode)
     assert diagnosis.clinical_differentials is not None
     assert "Polymyalgia rheumatica (PMR)" in diagnosis.clinical_differentials
@@ -233,31 +195,26 @@ def test_pmr_safety_flag_routes_to_urgent_care() -> None:
 
 def test_anterior_instability_routes_to_stability_plan_or_evaluation() -> None:
     from decision_tree.core import evaluate_step
-
     tree = DecisionTree()
-    assert evaluate_step(tree, "3520", answer="1").id == "3984"
-    assert evaluate_step(tree, "3984").id == "4700"
-    assert evaluate_step(tree, "4700", quickdash_answers={i: 1 for i in range(1, 12)}).id == "4710"
-    assert evaluate_step(tree, "4710", answer="1").id == "4870"
-    assert evaluate_step(tree, "4710", answer="2").id == "4920"
+    assert evaluate_step(tree, "3700", answer="1").id == "4710"
+    profile = {"irritabilityLevel":"low", "pacingTrack":"standard", "escalation":"no"}
+    assert evaluate_step(tree, "4700", profile=profile).id == "4870_anterior"
+    assert evaluate_step(tree, "4700", profile=profile | {"escalation":"yes"}).id == "4920"
 
 
-def test_postural_muscle_tension_routes_to_dedicated_plan() -> None:
+def test_unclear_stability_refers_for_in_person_assessment() -> None:
     from decision_tree.core import evaluate_step
 
     tree = DecisionTree()
-    assert evaluate_step(tree, "3520", answer="4").id == "3530"
-    assert evaluate_step(tree, "3530", answer="2").id == "3955"
-    assert evaluate_step(tree, "3530", answer="3").id == "3950"
-    assert evaluate_step(tree, "3955").id == "4350"
-    assert evaluate_step(tree, "4350", quickdash_answers={i: 1 for i in range(1, 12)}).id == "4835"
-    assert evaluate_step(tree, "4350", quickdash_answers={i: 5 for i in range(1, 12)}).id == "4920"
+    context = {"onsetType": "gradual", "healthHistory": ["hypermobility"]}
+    result = evaluate_step(tree, "3700", answer="3", session_state=context)
+    assert result is not None and result.id == "3950"
+    assert evaluate_step(tree, "3950", session_state=context) is None
 
 
 def test_standalone_context_fallback_and_profile_validation() -> None:
     tree = DecisionTree()
     assert tree.get_next_node("2000") is None
-    assert tree.get_next_node("2000", answer="2").id == "2410"
     with pytest.raises(InvalidChoiceError):
         tree.get_next_node("0200", profile={"ageGroup": "40_to_60"})
     assert tree.patient_context == {}
@@ -269,3 +226,90 @@ def test_canonical_regions_load_and_health_history_none_is_exclusive() -> None:
     assert tree.get_next_node("0810").id == "E100"
     with pytest.raises(InvalidChoiceError):
         tree.get_next_node("0210", profile={"onsetType": "gradual", "duration": "under_6w", "nightPain": "no", "healthHistory": ["none", "diabetes"]})
+
+
+
+
+def test_shoulder_intake_collects_each_fact_once() -> None:
+    from decision_tree.core import evaluate_step
+    from decision_tree.models import PatientProfileNode
+
+    tree = DecisionTree()
+    assert evaluate_step(tree, '0100', answer='shoulder').id == '0110'
+    for hotspot in tree.get_node('0110').hotspots:
+        assert evaluate_step(tree, '0110', answer=hotspot.value).id == '0200_shoulder'
+    first = tree.get_node('0200_shoulder')
+    assert isinstance(first, PatientProfileNode)
+    fields = first.fields
+    assert [field.key for field in fields] == [
+        'mainFeeling', 'onsetType', 'ageGroup', 'duration', 'affectedSide', 'nightPain', 'healthHistory',
+    ]
+    defaults: dict[str, str | list[str]] = {
+        'mainFeeling': 'stiff', 'onsetType': 'gradual', 'ageGroup': '40_to_65',
+        'duration': '1_to_3m', 'affectedSide': 'right', 'nightPain': 'no', 'healthHistory': ['none'],
+    }
+    for field in fields:
+        assert field.required
+        assert field.input_type == ('multi_select' if field.key == 'healthHistory' else 'single_select')
+        for option in field.options:
+            answers = defaults | {field.key: [option.value] if field.input_type == 'multi_select' else option.value}
+            context: dict[str, str | list[str] | bool] = {'primaryRegion': 'shoulder'}
+            assert evaluate_step(tree, first.id, profile=answers, session_state=context).id == '100'
+            assert all(context[key] == value for key, value in answers.items())
+    with pytest.raises(InvalidChoiceError):
+        tree.get_next_node(first.id, profile=defaults | {'healthHistory': ['none', 'prior_surgery']})
+
+
+def test_shoulder_safety_groups_prioritize_urgent_care() -> None:
+    from itertools import combinations
+
+    from decision_tree.core import evaluate_step
+    from decision_tree.models import ScreeningNode
+
+    tree = DecisionTree()
+    screen = tree.get_node('100')
+    assert isinstance(screen, ScreeningNode)
+    urgent = ['rf_infection', 'rf_vascular_cardiac', 'rf_trauma_locked', 'rf_neuro_emergency']
+    flags = [*urgent, 'rf_systemic_postop']
+    assert screen.title == 'Quick Safety Check'
+    assert [flag.id for flag in screen.red_flags] == flags
+    for count in range(len(flags) + 1):
+        for selected in combinations(flags, count):
+            for ordered in (list(selected), list(reversed(selected))):
+                expected = '999' if set(urgent).intersection(selected) else '310' if selected else '3000'
+                result = evaluate_step(tree, '100', selected_red_flags=ordered, session_state={'painSubRegion': 'outer_arm', 'mainFeeling': 'stiff', 'ageGroup': '40_to_65', 'healthHistory': ['none']})
+                assert result.id == expected
+                if selected:
+                    assert evaluate_step(tree, result.id) is None
+                    assert result.handoff is None
+
+
+@pytest.mark.parametrize('subregion', ['outer_arm', 'front_shoulder', 'top_shoulder', 'back_shoulder', 'deep_all_around', 'neck_to_arm'])
+def test_shoulder_neck_check_only_for_neck_body_map(subregion: str) -> None:
+    from decision_tree.core import evaluate_step
+
+    tree = DecisionTree()
+    context: dict[str, str | list[str] | bool] = {'painSubRegion': subregion, 'mainFeeling': 'stiff', 'ageGroup': '40_to_65', 'onsetType': 'gradual', 'healthHistory': ['none']}
+    result = evaluate_step(tree, '100', selected_red_flags=[], session_state=context)
+    if subregion == 'neck_to_arm':
+        assert result.id == '200'
+        for answer in ['1', '2']:
+            assert evaluate_step(tree, '200', answer=answer, session_state=context).id == '300'
+        result = evaluate_step(tree, '200', answer='3', session_state=context)
+    assert result.id == ('3500' if subregion == 'top_shoulder' else '3000')
+
+
+@pytest.mark.parametrize(('pain', 'feeling', 'age', 'history', 'target'), [
+    ('top_shoulder', 'loose_or_slipping', 'under_40', ['prior_dislocation'], '3500'),
+    ('outer_arm', 'top_bone_ache', '40_to_65', ['none'], '3500'),
+    ('outer_arm', 'loose_or_slipping', 'over_65', ['none'], '3700'),
+    ('front_shoulder', 'deep_ache', 'under_40', ['none'], '3700'),
+    ('back_shoulder', 'stiff', 'over_65', ['prior_dislocation'], '3700'),
+    ('front_shoulder', 'stiff', 'over_65', ['hypermobility'], '3700'),
+    ('deep_all_around', 'stiff', '40_to_65', ['diabetes'], '3000'),
+])
+def test_silent_shoulder_track_routing(pain: str, feeling: str, age: str, history: list[str], target: str) -> None:
+    from decision_tree.core import evaluate_step
+    tree = DecisionTree()
+    context: dict[str, str | list[str] | bool] = {'painSubRegion': pain, 'mainFeeling': feeling, 'ageGroup': age, 'onsetType': 'gradual', 'healthHistory': history}
+    assert evaluate_step(tree, '400', session_state=context).id == target

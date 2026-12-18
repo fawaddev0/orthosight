@@ -214,12 +214,8 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
     <main className="assessment">
       <div className="assessment-content" ref={motionRoot}>
         {node && node.type !== "info" && (
-          <div className="assessment-progress-row"><div className="assessment-progress" role="progressbar" aria-label="Assessment progress by layer" aria-valuemin={0} aria-valuemax={5} aria-valuenow={node.type === "diagnosis" && !node.handoff ? 5 : progress ? Number((progress.layer + progress.fraction).toFixed(2)) : 0} aria-valuetext={node.type === "diagnosis" && !node.handoff ? "Assessment complete" : `Layer ${progress?.layer ?? 0} of 4, estimated progress`}>
-            {Array.from({ length: 5 }, (_, index) => (
-              <span className="progress-segment" key={index}>
-                <span className="progress-fill" style={{ width: `${(node.type === "diagnosis" && !node.handoff) || (progress && index < progress.layer) ? 100 : progress && index === progress.layer ? progress.fraction * 100 : 0}%` }} />
-              </span>
-            ))}
+          <div className="assessment-progress-row"><div className="assessment-progress" role="progressbar" aria-label="Assessment progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={node.type === "diagnosis" && !node.handoff ? 100 : progress ? Math.round((progress.layer + progress.fraction) * 20) : 0} aria-valuetext={node.type === "diagnosis" && !node.handoff ? "Assessment complete" : `${progress ? Math.round((progress.layer + progress.fraction) * 20) : 0}% estimated progress`}>
+            <span className="progress-fill" style={{ width: `${node.type === "diagnosis" && !node.handoff ? 100 : progress ? (progress.layer + progress.fraction) * 20 : 0}%` }} />
           </div><div className="progress-restart">{button("Start Over", restart)}</div></div>
         )}
         <div className="toast-stack">

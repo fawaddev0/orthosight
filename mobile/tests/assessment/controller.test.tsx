@@ -105,3 +105,14 @@ test('carries figure sex and side through both body-map steps without sending th
   expect(result.current.draft.profile).toEqual({sex:'female', affectedSide:'left'});
   expect(decision).toHaveBeenLastCalledWith(expect.objectContaining({patientContext:{primaryRegion:'shoulder'}}));
 });
+
+test.each(['3000', '3500', '3700'])('advances directly to shoulder track %s', async (target) => {
+  const entry = {id:'400', type:'diagnosis' as const, title:'Continue', primaryDiagnosis:'Continue', differentials:[], confidenceScore:100, handoff:{nextLayer:'2', nextNodeId:'2000'}};
+  const track = {id:target, type: target === '3700' ? 'question' as const : 'self_test' as const, title:'Shoulder check', questionText:'How does this feel?', options:[]};
+  const initial = {...first, node:entry, nextNode:track};
+  jest.mocked(decision).mockResolvedValueOnce(initial).mockResolvedValueOnce(initial);
+  const {result} = await renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.step?.node.id).toBe('400'));
+  await act(async () => {await result.current.advance({});});
+  expect(result.current.step?.node.id).toBe(target);
+});

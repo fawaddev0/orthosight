@@ -24,3 +24,18 @@ test('accepts boolean risk flags in patient context', () => {
   const root = cases.cases[0]!.response;
   expect(parseDecisionResponse({...root, patientContext:{highFABQ:true, acuteOverload:false}}).patientContext.highFABQ).toBe(true);
 });
+
+test.each(['0200_shoulder'])('accepts shoulder intake node %s', (id) => {
+  const fixture = cases.cases.find(item => item.response.node.id === id);
+  expect(fixture).toBeDefined();
+  const node = parseDecisionResponse(fixture!.response).node;
+  expect(node.type).toBe('patient_profile');
+  if (node.type !== 'patient_profile') throw new Error('Expected shoulder profile');
+  expect(node.fields.every(field => field.required)).toBe(true);
+  expect(node.fields.some(field => field.key === 'dominantHand' || field.key === 'sex')).toBe(false);
+});
+
+test.each(['4810_high', '4810_mod_low', '4840', '4850', '4870_anterior', '4870_posterior'])('offers exercise plans for shoulder outcome %s', async (id) => {
+  const { canGeneratePlan } = await import('../features/assessment/ResultStep');
+  expect(canGeneratePlan({ id, type: 'diagnosis', title: 'Plan', primaryDiagnosis: 'Plan', differentials: [], confidenceScore: 75, clinicalName: 'Conservative Home Program - Shoulder' })).toBe(true);
+});

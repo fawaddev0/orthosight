@@ -7,399 +7,56 @@
     "2000": {
       "id": "2000",
       "type": "context_eval",
-      "title": "Evaluate History & Risk Profile",
-      "questionText": "Automated classification using onset type and health history collected during intake.",
+      "title": "Select Shoulder Assessment Track",
       "rules": [
         {
-          "condition": "onsetType == 'sudden'",
-          "nextNodeId": "2430"
+          "condition": "painSubRegion == 'top_shoulder' || mainFeeling == 'top_bone_ache'",
+          "nextNodeId": "2800"
         },
         {
-          "condition": "'diabetes' in healthHistory || 'thyroid' in healthHistory",
-          "nextNodeId": "2410"
-        },
-        {
-          "condition": "'hypermobility' in healthHistory || 'prior_injury' in healthHistory",
-          "nextNodeId": "2440"
+          "condition": "mainFeeling == 'loose_or_slipping' || painSubRegion == 'front_shoulder' && 'prior_dislocation' in healthHistory || painSubRegion == 'front_shoulder' && 'hypermobility' in healthHistory || painSubRegion == 'front_shoulder' && ageGroup == 'under_40' || painSubRegion == 'back_shoulder' && 'prior_dislocation' in healthHistory || painSubRegion == 'back_shoulder' && 'hypermobility' in healthHistory || painSubRegion == 'back_shoulder' && ageGroup == 'under_40'",
+          "nextNodeId": "2801"
         },
         {
           "condition": "default",
-          "nextNodeId": "2420"
-        }
-      ],
-      "options": [
-        {
-          "value": "1",
-          "label": "Sudden injury onset",
-          "nextNodeId": "2430"
-        },
-        {
-          "value": "2",
-          "label": "Gradual onset with diabetes or thyroid condition",
-          "nextNodeId": "2410"
-        },
-        {
-          "value": "3",
-          "label": "Gradual onset with joint hypermobility or past dislocation/surgery",
-          "nextNodeId": "2440"
-        },
-        {
-          "value": "4",
-          "label": "Gradual onset without those risk factors",
-          "nextNodeId": "2420"
+          "nextNodeId": "2802"
         }
       ]
     },
-    "2410": {
-      "id": "2410",
-      "type": "questionnaire_eval",
-      "title": "Movement Confidence Check (Higher Stiffness Risk)",
-      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
-      "questionnaire_id": "FABQ",
-      "options": [
-        {
-          "value": "1",
-          "label": "High caution or worry about moving the shoulder.",
-          "nextNodeId": "2960"
-        },
-        {
-          "value": "2",
-          "label": "Comfortable trying gentle shoulder movement.",
-          "nextNodeId": "2950"
-        }
-      ],
-      "rules": [
-        {
-          "condition": "fabq_pa > 15",
-          "nextNodeId": "2960"
-        },
-        {
-          "condition": "fabq_w > 34",
-          "nextNodeId": "2960"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "2950"
-        }
-      ]
-    },
-    "2420": {
-      "id": "2420",
-      "type": "questionnaire_eval",
-      "title": "Movement Confidence Check (Gradual, Standard Risk)",
-      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
-      "questionnaire_id": "FABQ",
-      "options": [
-        {
-          "value": "1",
-          "label": "High caution or worry about moving the shoulder.",
-          "nextNodeId": "2940"
-        },
-        {
-          "value": "2",
-          "label": "Comfortable trying gentle shoulder movement.",
-          "nextNodeId": "2930"
-        }
-      ],
-      "rules": [
-        {
-          "condition": "fabq_pa > 15",
-          "nextNodeId": "2940"
-        },
-        {
-          "condition": "fabq_w > 34",
-          "nextNodeId": "2940"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "2930"
-        }
-      ]
-    },
-    "2430": {
-      "id": "2430",
-      "type": "questionnaire_eval",
-      "title": "Movement Confidence Check (Sudden Injury)",
-      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
-      "questionnaire_id": "FABQ",
-      "options": [
-        {
-          "value": "1",
-          "label": "High caution or worry about moving the shoulder.",
-          "nextNodeId": "2920"
-        },
-        {
-          "value": "2",
-          "label": "Comfortable trying gentle shoulder movement.",
-          "nextNodeId": "2910"
-        }
-      ],
-      "rules": [
-        {
-          "condition": "fabq_pa > 15",
-          "nextNodeId": "2920"
-        },
-        {
-          "condition": "fabq_w > 34",
-          "nextNodeId": "2920"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "2910"
-        }
-      ]
-    },
-    "2440": {
-      "id": "2440",
-      "type": "questionnaire_eval",
-      "title": "Movement Confidence Check (Higher Looseness / Past Injury Risk)",
-      "questionText": "Automated evaluation of physical activity and work fear-avoidance beliefs score.",
-      "questionnaire_id": "FABQ",
-      "options": [
-        {
-          "value": "1",
-          "label": "High caution or worry about moving the shoulder.",
-          "nextNodeId": "2980"
-        },
-        {
-          "value": "2",
-          "label": "Comfortable trying gentle shoulder movement.",
-          "nextNodeId": "2970"
-        }
-      ],
-      "rules": [
-        {
-          "condition": "fabq_pa > 15",
-          "nextNodeId": "2980"
-        },
-        {
-          "condition": "fabq_w > 34",
-          "nextNodeId": "2980"
-        },
-        {
-          "condition": "default",
-          "nextNodeId": "2970"
-        }
-      ]
-    },
-    "2910": {
-      "id": "2910",
+    "2800": {
+      "id": "2800",
       "type": "diagnosis",
-      "title": "Traumatic Onset, Low Fear-Avoidance",
-      "patientTitle": "Sudden Shoulder Injury Profile",
-      "primaryDiagnosis": "Your pain followed a sudden injury, which can be linked to anterior or posterior shoulder instability or post-injury joint wear. Next, we will check how well your shoulder moves and feels during gentle control checks.",
-      "clinicalName": "Traumatic Onset, Low Fear-Avoidance",
-      "differentials": [
-        "Anterior shoulder looseness",
-        "Posterior shoulder looseness",
-        "AC joint or shoulder joint wear and tear"
-      ],
-      "confidenceScore": 50,
+      "title": "Top of shoulder track",
+      "primaryDiagnosis": "Continue the shoulder assessment.",
+      "differentials": [],
+      "confidenceScore": 100,
       "handoff": {
         "nextLayer": "3",
-        "nextNodeId": "3000"
-      },
-      "clinicalDifferentials": [
-        "Anterior glenohumeral instability",
-        "Posterior glenohumeral instability",
-        "Acromioclavicular (AC) joint osteoarthritis",
-        "Glenohumeral osteoarthritis (GHOA)"
-      ],
-      "contextUpdates": {
-        "highFABQ": false,
-        "pacingTrack": "standard"
+        "nextNodeId": "3500"
       }
     },
-    "2920": {
-      "id": "2920",
+    "2801": {
+      "id": "2801",
       "type": "diagnosis",
-      "title": "Traumatic Onset, High Fear-Avoidance",
-      "patientTitle": "Sudden Shoulder Injury Profile (Take It Gently)",
-      "primaryDiagnosis": "Your pain followed a sudden injury, and feeling hesitant to move a sore arm is completely normal. We will keep the upcoming movement checks slow, gentle, and within your comfort zone.",
-      "clinicalName": "Traumatic Onset, High Fear-Avoidance",
-      "differentials": [
-        "Anterior shoulder looseness",
-        "Posterior shoulder looseness",
-        "AC joint or shoulder joint wear and tear"
-      ],
-      "confidenceScore": 50,
+      "title": "Shoulder stability track",
+      "primaryDiagnosis": "Continue the shoulder assessment.",
+      "differentials": [],
+      "confidenceScore": 100,
       "handoff": {
         "nextLayer": "3",
-        "nextNodeId": "3000"
-      },
-      "clinicalDifferentials": [
-        "Anterior glenohumeral instability",
-        "Posterior glenohumeral instability",
-        "Acromioclavicular (AC) joint osteoarthritis",
-        "Glenohumeral osteoarthritis (GHOA)"
-      ],
-      "contextUpdates": {
-        "highFABQ": true,
-        "pacingTrack": "calm_first"
+        "nextNodeId": "3700"
       }
     },
-    "2930": {
-      "id": "2930",
+    "2802": {
+      "id": "2802",
       "type": "diagnosis",
-      "title": "Gradual Onset, Standard Risk",
-      "patientTitle": "Gradual Shoulder Pain Profile",
-      "primaryDiagnosis": "Gradual shoulder pain often comes from frozen shoulder, AC joint wear, or shoulder joint osteoarthritis. Next, a few simple movements will help pinpoint the pattern.",
-      "clinicalName": "Gradual Onset, Low Fear-Avoidance",
-      "differentials": [
-        "Frozen shoulder",
-        "AC joint wear and tear",
-        "Shoulder joint wear and tear"
-      ],
-      "confidenceScore": 50,
+      "title": "Stiff or deep shoulder track",
+      "primaryDiagnosis": "Continue the shoulder assessment.",
+      "differentials": [],
+      "confidenceScore": 100,
       "handoff": {
         "nextLayer": "3",
         "nextNodeId": "3000"
-      },
-      "clinicalDifferentials": [
-        "Adhesive capsulitis (frozen shoulder)",
-        "Acromioclavicular (AC) joint osteoarthritis",
-        "Glenohumeral osteoarthritis (GHOA)"
-      ],
-      "contextUpdates": {
-        "highFABQ": false,
-        "pacingTrack": "standard"
-      }
-    },
-    "2940": {
-      "id": "2940",
-      "type": "diagnosis",
-      "title": "Gradual Onset, High Fear-Avoidance",
-      "patientTitle": "Gradual Shoulder Pain Profile (Take It Gently)",
-      "primaryDiagnosis": "Gradual shoulder pain often improves with gentle, paced movement. Because moving the arm feels worrying right now, we will guide you through easy, pain-free checks first.",
-      "clinicalName": "Gradual Onset, High Fear-Avoidance",
-      "differentials": [
-        "Frozen shoulder",
-        "AC joint wear and tear",
-        "Shoulder joint wear and tear"
-      ],
-      "confidenceScore": 50,
-      "handoff": {
-        "nextLayer": "3",
-        "nextNodeId": "3000"
-      },
-      "clinicalDifferentials": [
-        "Adhesive capsulitis (frozen shoulder)",
-        "Acromioclavicular (AC) joint osteoarthritis",
-        "Glenohumeral osteoarthritis (GHOA)"
-      ],
-      "contextUpdates": {
-        "highFABQ": true,
-        "pacingTrack": "calm_first"
-      }
-    },
-    "2950": {
-      "id": "2950",
-      "type": "diagnosis",
-      "title": "Gradual Onset, Higher Stiffness Risk",
-      "patientTitle": "Gradual Shoulder Pain (Higher Stiffness Likelihood)",
-      "primaryDiagnosis": "Having diabetes or a thyroid condition makes shoulder joint stiffness (frozen shoulder) much more common. Next, we will check whether your shoulder is truly stiff and narrow down the pattern.",
-      "clinicalName": "Gradual Onset, Metabolic Risk, Low Fear-Avoidance",
-      "differentials": [
-        "Frozen shoulder",
-        "Shoulder joint wear and tear",
-        "AC joint wear and tear"
-      ],
-      "confidenceScore": 65,
-      "handoff": {
-        "nextLayer": "3",
-        "nextNodeId": "3000"
-      },
-      "clinicalDifferentials": [
-        "Adhesive capsulitis (frozen shoulder)",
-        "Glenohumeral osteoarthritis (GHOA)",
-        "Acromioclavicular (AC) joint osteoarthritis"
-      ],
-      "contextUpdates": {
-        "highFABQ": false,
-        "pacingTrack": "standard"
-      }
-    },
-    "2960": {
-      "id": "2960",
-      "type": "diagnosis",
-      "title": "Gradual Onset, Higher Stiffness & High Fear-Avoidance Risk",
-      "patientTitle": "Gradual Shoulder Pain (Higher Stiffness Likelihood, Take It Gently)",
-      "primaryDiagnosis": "Having diabetes or a thyroid condition increases the chance of frozen shoulder, and feeling cautious about movement is very common. We will start with gentle, supported range checks.",
-      "clinicalName": "Gradual Onset, Metabolic Risk, High Fear-Avoidance",
-      "differentials": [
-        "Frozen shoulder",
-        "Shoulder joint wear and tear",
-        "AC joint wear and tear"
-      ],
-      "confidenceScore": 65,
-      "handoff": {
-        "nextLayer": "3",
-        "nextNodeId": "3000"
-      },
-      "clinicalDifferentials": [
-        "Adhesive capsulitis (frozen shoulder)",
-        "Glenohumeral osteoarthritis (GHOA)",
-        "Acromioclavicular (AC) joint osteoarthritis"
-      ],
-      "contextUpdates": {
-        "highFABQ": true,
-        "pacingTrack": "calm_first"
-      }
-    },
-    "2970": {
-      "id": "2970",
-      "type": "diagnosis",
-      "title": "Gradual Onset, Higher Instability / Past-Injury Risk",
-      "patientTitle": "Higher Joint Looseness or Past-Injury Profile",
-      "primaryDiagnosis": "Being naturally very flexible or having a past shoulder injury raises the chance of anterior or posterior shoulder instability or later joint wear. Next, simple movement checks will narrow this down.",
-      "clinicalName": "Hypermobility / Prior-Injury Risk, Low Fear-Avoidance",
-      "differentials": [
-        "Anterior shoulder looseness",
-        "Posterior shoulder looseness",
-        "AC joint or shoulder joint wear and tear"
-      ],
-      "confidenceScore": 65,
-      "handoff": {
-        "nextLayer": "3",
-        "nextNodeId": "3000"
-      },
-      "clinicalDifferentials": [
-        "Anterior glenohumeral instability",
-        "Posterior glenohumeral instability",
-        "Acromioclavicular (AC) joint osteoarthritis",
-        "Glenohumeral osteoarthritis (GHOA)"
-      ],
-      "contextUpdates": {
-        "highFABQ": false,
-        "pacingTrack": "standard"
-      }
-    },
-    "2980": {
-      "id": "2980",
-      "type": "diagnosis",
-      "title": "Gradual Onset, Higher Instability & High Fear-Avoidance Risk",
-      "patientTitle": "Higher Joint Looseness Profile (Take It Gently)",
-      "primaryDiagnosis": "Feeling cautious about moving a shoulder that feels loose or has been injured before is very normal. We will use slow, controlled self-checks without forcing your arm into awkward positions.",
-      "clinicalName": "Hypermobility / Prior-Injury Risk, High Fear-Avoidance",
-      "differentials": [
-        "Anterior shoulder looseness",
-        "Posterior shoulder looseness",
-        "AC joint or shoulder joint wear and tear"
-      ],
-      "confidenceScore": 65,
-      "handoff": {
-        "nextLayer": "3",
-        "nextNodeId": "3000"
-      },
-      "clinicalDifferentials": [
-        "Anterior glenohumeral instability",
-        "Posterior glenohumeral instability",
-        "Acromioclavicular (AC) joint osteoarthritis",
-        "Glenohumeral osteoarthritis (GHOA)"
-      ],
-      "contextUpdates": {
-        "highFABQ": true,
-        "pacingTrack": "calm_first"
       }
     }
   }

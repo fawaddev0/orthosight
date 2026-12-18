@@ -14,11 +14,15 @@ export function PatientProfileStep({
   actions: (action: ReactNode) => ReactNode;
 }) {
   const { profile } = draft;
+  const severityCheck = node.fields.some((field) => field.key === "irritabilityLevel");
+  const severe = profile.irritabilityLevel === "severe_unable";
   return (
     <>
+      {node.patientText && <p className="body">{node.patientText}</p>}
       {node.fields
         .filter(
           (field) =>
+            !(severityCheck && severe && (field.key === "pacingTrack" || field.key === "escalation")) &&
             !(
               draft.bodyMapProfile &&
               (field.key === "sex" || field.key === "affectedSide") &&
@@ -104,7 +108,7 @@ export function PatientProfileStep({
               profile,
             }),
           false,
-          node.fields.some(
+          (severityCheck && !severe && (!profile.pacingTrack || !profile.escalation)) || node.fields.some(
             (f) =>
               f.required &&
               (!profile[f.key] ||

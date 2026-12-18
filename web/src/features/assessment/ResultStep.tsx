@@ -3,7 +3,7 @@ import type { Node } from "../../api/contracts";
 import type { ScreenProps } from "./screen-contract";
 import { ExerciseList } from "./ExerciseList";
 export function canGeneratePlan(node: Extract<Node, { type: "diagnosis" }>): boolean {
-  return !node.handoff && /^(?:E)?4\d{3}$/.test(node.id) && /^conservative/i.test(node.clinicalName ?? "");
+  return !node.handoff && /^(?:E)?4\d{3}(?:_[a-z_]+)?$/.test(node.id) && /^conservative/i.test(node.clinicalName ?? "");
 }
 export function diagnosisTitle(node: Extract<Node, { type: "diagnosis" }>): string {
   return canGeneratePlan(node) ? node.clinicalName!.replace(/^conservative.*? - /i, "").replace(/ \(.*\)$/, "") : node.patientTitle || node.title;
@@ -53,8 +53,8 @@ export function ResultStep({
       )}
       {node.handoff ? actions(button("Continue", () => submit({}), false, false, "button", true)) : (
         <div className="diagnosis-action">
-          {canGeneratePlan(node) && !plan && !error
-            ? button("Generate rehabilitation plan", loadPlan, false, false, "button", true)
+          {canGeneratePlan(node) && !plan
+            ? button(error ? "Retry recommendations" : "Generate rehabilitation plan", loadPlan, false, false, "button", true)
             : plan?.exercises.length && saveExercises
               ? button("Save exercises", saveExercises, false, savingExercises, "button", true)
               : null}
