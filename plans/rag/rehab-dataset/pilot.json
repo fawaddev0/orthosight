@@ -1,0 +1,92 @@
+{
+  "status": "draft",
+  "patient_use": false,
+  "reviewed_by": null,
+  "evidence": {
+    "frozen_rom": {"source": "clinical", "pdf": [205, 206], "print": [159, 160], "section": "Chapter 25, Treatment, stretching intensity by irritability", "alternate": {"source": "shoulder-2", "pdf": [72, 73]}},
+    "gh_protection": {"source": "shoulder-1", "pdf": [6, 8], "print": [552, 554], "section": "Chapter 17, nonoperative GH hypomobility, protection phase through p. 554 left column"},
+    "gh_control": {"source": "shoulder-1", "pdf": [8, 8], "print": [554, 554], "section": "Controlled motion, self-assisted ROM and precaution, right column"},
+    "pendulum_technique": {"source": "shoulder-1", "pdf": [49, 49], "print": [595, 595], "section": "Pendulum exercises, Figure 17.22 and precautions"},
+    "wand_technique": {"source": "exercises-kisner-colby", "pdf": [16, 16], "print": [76, 76], "section": "Wand exercises, shoulder flexion and return"},
+    "elbow_protection": {"source": "elbow-2", "pdf": [19, 21], "print": [641, 643], "section": "Overuse syndromes, nonoperative protection, passive stretching, p. 643 left column"},
+    "wrist_protection": {"source": "wrist-2", "pdf": [29, 29], "print": [685, 685], "section": "Tendinopathy, protection phase, patient education and tendon mobility"},
+    "flexor_gliding": {"source": "wrist-2", "pdf": [46, 46], "print": [702, 702], "section": "Flexor tendon gliding, Figure 19.16 and hook-fist position"}
+  },
+  "exercises": {
+    "pendulum": {"name": "Shoulder pendulum", "aliases": ["Codman’s exercise"], "technique": "Trunk motion creates a small swing of the relaxed arm.", "evidence": ["pendulum_technique", "gh_protection"]},
+    "table_slide": {"name": "Hand slide on a table", "technique": "The table supports the hand during assisted shoulder motion.", "evidence": ["gh_control"]},
+    "wand_flexion": {"name": "Wand-assisted shoulder flexion and return", "technique": "The unaffected arm guides the wand forward and up without trunk compensation.", "evidence": ["wand_technique"]},
+    "extensor_stretch": {"name": "Passive wrist extensor stretch", "technique": "The forearm is pronated with the elbow extended. The wrist and fingers flex with gentle pressure on the back of the hand.", "evidence": ["elbow_protection"]},
+    "flexor_stretch": {"name": "Passive wrist flexor stretch", "technique": "The forearm is supinated with the elbow extended. The wrist and fingers extend with gentle pressure on the palm.", "evidence": ["elbow_protection"]},
+    "hook_fist": {"name": "Hook fist for flexor tendon gliding", "technique": "The finger joints bend while the large knuckles stay straight. The initial wrist position is neutral.", "evidence": ["flexor_gliding"]}
+  },
+  "candidate_links": [
+    {
+      "id": "frozen_pendulum", "condition": "adhesive_capsulitis", "phase": "protection", "exercise": "pendulum",
+      "care": "nonoperative", "dose": null, "precaution": "No added weight during protection. Motion should be small and painless.",
+      "evidence": ["gh_protection", "pendulum_technique", "frozen_rom"],
+      "review": "Confirm applicability of the broader joint hypomobility protocol and suitability for independent use."
+    },
+    {
+      "id": "frozen_slide", "condition": "adhesive_capsulitis", "phase": "controlled_motion", "exercise": "table_slide",
+      "care": "nonoperative", "dose": null, "precaution": "Reassess worsening pain or loss of motion after assisted motion.",
+      "evidence": ["gh_control", "frozen_rom"],
+      "review": "Confirm subacute status independently of the diagnosis and irritability track."
+    },
+    {
+      "id": "lateral_stretch", "condition": "lateral_elbow_tendinopathy", "phase": "protection", "exercise": "extensor_stretch",
+      "care": "nonoperative", "dose": {"hold_seconds": [20, 30], "qualifier": "at_least", "sets": null, "reps": null, "frequency": null},
+      "precaution": "Passive stretching is described for tight muscles and should be pain-free.",
+      "evidence": ["elbow_protection"],
+      "review": "The text covers both muscle groups. Confirm the target, tightness, hold interpretation and whether self-administration is appropriate."
+    },
+    {
+      "id": "medial_stretch", "condition": "medial_elbow_tendinopathy", "phase": "protection", "exercise": "flexor_stretch",
+      "care": "nonoperative", "dose": {"hold_seconds": [20, 30], "qualifier": "at_least", "sets": null, "reps": null, "frequency": null},
+      "precaution": "Passive stretching is described for tight muscles and should be pain-free.",
+      "evidence": ["elbow_protection"],
+      "review": "The text covers both muscle groups. Confirm the target, tightness, hold interpretation and whether self-administration is appropriate."
+    }
+  ],
+  "unresolved_links": [
+    {"exercise": "wand_flexion", "condition": "adhesive_capsulitis", "evidence": ["gh_control", "wand_technique"], "gap": "The protocol names wand exercises as a group. It does not establish this direction for this patient."},
+    {"exercise": "hook_fist", "condition": "wrist_hand_tendinopathy", "evidence": ["wrist_protection", "flexor_gliding"], "gap": "The protocol mentions gliding generally. W4852 does not identify the affected tendon or establish this finger exercise."}
+  ],
+  "history_rules": [
+    {
+      "id": "high_irritability", "scope": {"condition": "adhesive_capsulitis", "activity": "self_stretch_or_range_of_motion"},
+      "when": {"field": "irritabilityLevel", "equals": "high"}, "action": "modify",
+      "change": {"intensity": "low", "duration": "brief", "range": "limited_by_symptoms"},
+      "evidence": ["frozen_rom"], "review": "Qualitative tolerance guidance only. No fixed repetitions or phase transition."
+    },
+    {
+      "id": "edema", "scope": {"exercise": "pendulum"},
+      "when": {"field": "peripheral_edema", "equals": true}, "action": "exclude",
+      "evidence": ["pendulum_technique"]
+    },
+    {
+      "id": "back_pain", "scope": {"exercise": "pendulum"},
+      "when": {"field": "back_pain_when_bending", "equals": true}, "action": "modify",
+      "change": {"position": "prone"}, "evidence": ["pendulum_technique"],
+      "review": "Require assessment of the alternative position and setup before independent use."
+    },
+    {
+      "id": "balance", "scope": {"exercise": "pendulum"},
+      "when": {"field": "cannot_balance_while_leaning", "equals": true}, "action": "modify",
+      "change": {"options": ["stable_hand_support", "prone_on_table"]}, "evidence": ["pendulum_technique"],
+      "review": "Do not override a positive safety screen. Confirm safe setup and supervision."
+    },
+    {
+      "id": "slide_response", "scope": {"link": "frozen_slide"},
+      "when": {"any_of": [{"field": "pain_increased_after_slide", "equals": true}, {"field": "motion_decreased_after_slide", "equals": true}]},
+      "action": "reassess", "change": {"review_options": ["technique", "range", "intensity", "frequency", "duration"]},
+      "evidence": ["gh_control"]
+    },
+    {
+      "id": "repetitive_load", "scope": {"condition": "wrist_hand_tendinopathy", "phase": "protection"},
+      "when": {"field": "repetitive_task_provokes_symptoms", "equals": true}, "action": "modify",
+      "change": {"target": "provoking_task", "strategy": "modify_the_activity"}, "evidence": ["wrist_protection"],
+      "review": "Activity advice does not establish eligibility for a specific exercise."
+    }
+  ]
+}

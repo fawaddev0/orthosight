@@ -31,6 +31,8 @@ PROMPT = (
     "flexion/abduction/extension into separate exercises, each counting toward the five. "
     "Do not require sets, repetitions, dosage or precautions to select an exercise. "
     "Group all applicable phase 1 precautions into the top-level precautions list. "
+    "Write each precaution directly to the patient in plain, everyday language as a short, actionable sentence. "
+    "Explain necessary medical terms, preserve the source's safety meaning and conditions, and do not invent advice. "
     "Review mixed passages fully and use only content clearly applicable to nonoperative rehabilitation. "
     "Exclude exercises, precautions, restrictions and recommendations for postoperative or postsurgical care, "
     "including rehabilitation after surgical repair, reconstruction or arthroscopy. Do not transfer postoperative "
