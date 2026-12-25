@@ -1,0 +1,501 @@
+{
+  "status": "discovery_only",
+  "sources": [
+    {
+      "id": "clinical",
+      "file": "Clinical-Orthopaedic-Rehabilitation_-A-Team-Approach-4e-Elsevier-2017.pdf",
+      "sha256": "5a052b148e1759d5ee2c759f19e32e63c37c64829928c4e6d18c3f5427fb7be7",
+      "pdf_pages": 732
+    },
+    {
+      "id": "elbow-2",
+      "file": "elbow-2.pdf",
+      "sha256": "e6143d0b5a1fccf9c66be87665df71d1ffd5233e9fcf80498007532d222207bd",
+      "pdf_pages": 30
+    },
+    {
+      "id": "exercises-kisner-colby",
+      "file": "exercises-kisner-colby.pdf",
+      "sha256": "2eb2deb4954c8fef6c2e4b7de3514cb9fded431086e9bd841d801df032fd7f5e",
+      "pdf_pages": 178
+    },
+    {
+      "id": "shoulder-1",
+      "file": "shoulder-1.pdf",
+      "sha256": "51926df5c7399d521906f069d5331b416a98658f93301bb88bb4d7b863b08c28",
+      "pdf_pages": 70
+    },
+    {
+      "id": "shoulder-2",
+      "file": "shoulder-2.pdf",
+      "sha256": "25f9ccf5ccf2eae4b5f8bdc6541a1313b4b96905473759d397212bb4d55dcf49",
+      "pdf_pages": 142,
+      "alias_of": {
+        "source": "clinical",
+        "pdf_start": 134,
+        "pdf_end": 275,
+        "add_to_excerpt_page": 133
+      }
+    },
+    {
+      "id": "wrist-2",
+      "file": "wrist-2.pdf",
+      "sha256": "739327d324fc78332cf72917b0da392fffe6a6497d96cd7528bdc85a6d5db89f",
+      "pdf_pages": 52
+    }
+  ],
+  "layer4_versions": {
+    "wrist": "2.2.0",
+    "elbow": "2.0.0",
+    "shoulder": "2.3.0"
+  },
+  "conditions": [
+    {
+      "id": "adhesive_capsulitis",
+      "region": "shoulder",
+      "diagnosis_ids": [
+        "4810_high",
+        "4810_mod_low"
+      ],
+      "search_terms": [
+        "adhesive capsulitis",
+        "frozen shoulder"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          17,
+          133,
+          141,
+          143,
+          163,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          617,
+          716,
+          718,
+          720,
+          722,
+          725,
+          726
+        ],
+        "shoulder-1": [
+          6,
+          7,
+          8,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "id": "gh_osteoarthritis",
+      "region": "shoulder",
+      "diagnosis_ids": [
+        "4850"
+      ],
+      "search_terms": [
+        "glenohumeral osteoarthritis",
+        "glenohumeral joint osteoarthritis",
+        "glenohumeral arthritis",
+        "osteoarthritis of the glenohumeral joint"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          143,
+          230,
+          238,
+          720
+        ]
+      }
+    },
+    {
+      "id": "ac_osteoarthritis",
+      "region": "shoulder",
+      "diagnosis_ids": [
+        "4840"
+      ],
+      "search_terms": [
+        "ac joint arthritis",
+        "ac joint osteoarthritis",
+        "acromioclavicular joint arthritis",
+        "acromioclavicular osteoarthritis",
+        "osteoarthritis of the ac joint",
+        "acromioclavicular joint osteoarthritis"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          143,
+          264
+        ],
+        "shoulder-1": [
+          28
+        ]
+      }
+    },
+    {
+      "id": "anterior_instability",
+      "region": "shoulder",
+      "diagnosis_ids": [
+        "4870_anterior"
+      ],
+      "search_terms": [
+        "anterior instability",
+        "anterior shoulder instability",
+        "anterior glenohumeral instability"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          153,
+          176,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          194,
+          195,
+          201,
+          202,
+          203,
+          230,
+          271,
+          389,
+          717
+        ],
+        "shoulder-1": [
+          21,
+          37,
+          38,
+          42,
+          43,
+          45,
+          47,
+          55
+        ]
+      }
+    },
+    {
+      "id": "posterior_instability",
+      "region": "shoulder",
+      "diagnosis_ids": [
+        "4870_posterior"
+      ],
+      "search_terms": [
+        "posterior instability",
+        "posterior shoulder instability",
+        "posterior glenohumeral instability"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          116,
+          139,
+          142,
+          176,
+          177,
+          180,
+          195,
+          196,
+          197,
+          201,
+          230,
+          232,
+          724
+        ],
+        "shoulder-1": [
+          37,
+          38
+        ]
+      }
+    },
+    {
+      "id": "lateral_elbow_tendinopathy",
+      "region": "elbow",
+      "diagnosis_ids": [
+        "E4810",
+        "E4811"
+      ],
+      "search_terms": [
+        "tennis elbow",
+        "lateral epicondylitis",
+        "lateral epicondylosis",
+        "lateral epicondylalgia",
+        "lateral elbow tendinopathy"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          67,
+          70,
+          120,
+          123,
+          124,
+          127,
+          128,
+          130,
+          132,
+          365,
+          578,
+          711,
+          712,
+          714,
+          715,
+          722
+        ],
+        "elbow-2": [
+          6,
+          19,
+          20,
+          22,
+          23
+        ],
+        "exercises-kisner-colby": [
+          79,
+          105
+        ]
+      }
+    },
+    {
+      "id": "medial_elbow_tendinopathy",
+      "region": "elbow",
+      "diagnosis_ids": [
+        "E4820",
+        "E4821"
+      ],
+      "search_terms": [
+        "golfer s elbow",
+        "medial epicondylitis",
+        "medial epicondylosis",
+        "medial epicondylalgia",
+        "medial elbow tendinopathy"
+      ],
+      "candidate_pdf_pages": {
+        "elbow-2": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "id": "de_quervain",
+      "region": "wrist",
+      "diagnosis_ids": [
+        "W4820",
+        "W4825",
+        "W4828",
+        "W4829"
+      ],
+      "search_terms": [
+        "de quervain",
+        "dequervain"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          67,
+          129
+        ],
+        "exercises-kisner-colby": [
+          105
+        ],
+        "wrist-2": [
+          29
+        ]
+      }
+    },
+    {
+      "id": "rheumatoid_arthritis",
+      "region": "wrist",
+      "diagnosis_ids": [
+        "W4850"
+      ],
+      "search_terms": [
+        "rheumatoid arthritis"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          32,
+          83,
+          84,
+          143,
+          230,
+          238,
+          346,
+          383,
+          500,
+          511,
+          519,
+          727
+        ],
+        "elbow-2": [
+          5
+        ],
+        "exercises-kisner-colby": [
+          73
+        ],
+        "shoulder-1": [
+          6
+        ],
+        "wrist-2": [
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "id": "wrist_hand_osteoarthritis",
+      "region": "wrist",
+      "diagnosis_ids": [
+        "W4851"
+      ],
+      "search_terms": [
+        "osteoarthritis of the hands",
+        "cmc arthritis",
+        "wrist osteoarthritis",
+        "hand osteoarthritis",
+        "thumb osteoarthritis",
+        "basal joint arthritis",
+        "osteoarthritis of the hand",
+        "osteoarthritis of the wrist",
+        "carpometacarpal arthritis"
+      ],
+      "candidate_pdf_pages": {
+        "wrist-2": [
+          9,
+          23
+        ]
+      }
+    },
+    {
+      "id": "wrist_hand_tendinopathy",
+      "region": "wrist",
+      "diagnosis_ids": [
+        "W4852"
+      ],
+      "search_terms": [
+        "wrist tendinopathy",
+        "hand tendinopathy",
+        "wrist tendinitis",
+        "wrist tendinosis",
+        "wrist tenosynovitis"
+      ],
+      "candidate_pdf_pages": {
+        "wrist-2": [
+          29
+        ]
+      }
+    },
+    {
+      "id": "ecu_tendinopathy",
+      "region": "wrist",
+      "diagnosis_ids": [
+        "W4855"
+      ],
+      "search_terms": [
+        "extensor carpi ulnaris",
+        "ecu tendinopathy",
+        "ecu tendinitis"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          37,
+          75,
+          76,
+          77,
+          78,
+          120,
+          122
+        ],
+        "elbow-2": [
+          4
+        ],
+        "wrist-2": [
+          4,
+          8,
+          50,
+          51
+        ]
+      }
+    },
+    {
+      "id": "wrist_hand_sprain",
+      "region": "wrist",
+      "diagnosis_ids": [
+        "W4853"
+      ],
+      "search_terms": [
+        "wrist sprain",
+        "finger sprain",
+        "ligament sprain",
+        "sprain of the wrist",
+        "sprain of the finger"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          443
+        ]
+      }
+    },
+    {
+      "id": "carpal_tunnel_syndrome",
+      "region": "wrist",
+      "diagnosis_ids": [
+        "W4854",
+        "W4858"
+      ],
+      "search_terms": [
+        "carpal tunnel syndrome"
+      ],
+      "candidate_pdf_pages": {
+        "clinical": [
+          60,
+          61,
+          62,
+          63,
+          69,
+          70,
+          131,
+          283,
+          289,
+          578,
+          579,
+          629,
+          664,
+          666,
+          718,
+          723,
+          724
+        ],
+        "wrist-2": [
+          8,
+          26,
+          29,
+          35
+        ]
+      }
+    }
+  ],
+  "unmapped_diagnoses_do_not_select": {
+    "wrist": {
+      "W4830": "Conservative Home Program - Recent Unspecified Mild Wrist Pain",
+      "W4856": "Clinical Evaluation Recommended - Unconfirmed Suspected Carpal Tunnel Syndrome (Interim Splinting)",
+      "W4857": "Clinical Evaluation Recommended - Unconfirmed Intermittent Hand Paresthesia",
+      "W4920": "In-Person Clinical Evaluation Recommended - Persistent or High-Disability Wrist Pain",
+      "W4924": "Prompt Clinical / Hand Specialist Review - High-Disability Carpal Tunnel Syndrome (QuickDASH >= 45)",
+      "W4930": "In-Person Clinical Evaluation Recommended - Radial Wrist Pain with Thumb Motor Give-Way or Superficial Radial Neuropathy"
+    },
+    "elbow": {
+      "E4830": "Conservative Home Program - Unspecified Mild Elbow Pain",
+      "E4920": "In-Person Clinical Evaluation Recommended - Elbow"
+    },
+    "shoulder": {
+      "4920": "In-Person Clinical Evaluation Recommended"
+    }
+  }
+}
