@@ -9,11 +9,16 @@ import { RegionPicker } from "./body-map/RegionPicker";
 import { Movement } from "./Movement";
 import { formatMovementInstructions } from "./movement-instructions";
 import { ShoulderPicker } from "./ShoulderPicker";
-function title(node: Node): string {
+import { mixedPatientTextParts, shoulderUiText, type ShoulderLocale } from "./shoulder-copy";
+import { shoulderMovementAlt } from "./shoulder-locale";
+function textLocale(text: string): "en" | "ur" {
+  return /[\u0600-\u06ff]/u.test(text) ? "ur" : "en";
+}
+function title(node: Node, locale: ShoulderLocale): string {
   if (node.type === "question" || node.type === "self_test") return node.questionText;
   if ((node.type === "router" || node.type === "context_eval") && node.questionText) return node.questionText;
   if (node.type === "questionnaire_eval") return isFabq(node) ? "How do you feel about movement?" : "How is your shoulder affecting daily life?";
-  if (node.type === "diagnosis" && !node.handoff) return diagnosisTitle(node);
+  if (node.type === "diagnosis" && !node.handoff) return diagnosisTitle(node, locale);
   return ("patientTitle" in node && node.patientTitle ? node.patientTitle : node.title).replace(/^(?:Elbow |Wrist )?Safety Check \d+ of \d+:\s*/i, "");
 }
 function isFabq(
@@ -47,7 +52,8 @@ export function NodeScreen({
   savingExercises,
   exerciseSaveError,
   button,
-}: ScreenProps & { previousAnswer?: string | null }) {
+  locale = "en",
+}: ScreenProps & { previousAnswer?: string | null; locale?: ShoulderLocale }) {
   const { profile, flags } = draft;
   const actions = (action: ReactNode) => (
     <div className={`actions${(node.type === "diagnosis" && !node.handoff) || node.type === "info" ? "" : " assessment-action-bar"}`}>
@@ -82,7 +88,7 @@ export function NodeScreen({
             }}
           />
         ) : node.id === "0110" ? (
-          <ShoulderPicker node={node} disabled={busy} onSelect={(value) => submit({ value })} />
+          <ShoulderPicker node={node} disabled={busy} locale={locale} onSelect={(value) => submit({ value })} />
         ) : (
           node.hotspots.map((option) => (
             <div className="motion-option" key={option.value}>
@@ -117,7 +123,7 @@ export function NodeScreen({
     case "screening":
       content = (
         <>
-          {node.patientText && <p className="body question-subtext">{node.patientText}</p>}
+          {node.patientText && <p className="body question-subtext" lang={textLocale(node.patientText)} dir={textLocale(node.patientText) === "ur" ? "rtl" : "ltr"}>{node.patientText}</p>}
           {node.redFlags.map((flag) => (
             <div className="motion-option" key={flag.id}>
               {button(
@@ -155,7 +161,10 @@ export function NodeScreen({
     case "self_test":
       content = (
         <>
-          {node.patientText && <p className={`body question-subtext${node.type === "self_test" ? " movement-instructions" : ""}`}>{node.type === "self_test" ? formatMovementInstructions(node.patientText) : node.patientText}</p>}
+          {node.patientText && (() => {
+            const mixed = mixedPatientTextParts(node.id, locale, node.patientText);
+            return <p className={`body question-subtext${node.type === "self_test" ? " movement-instructions" : ""}`} lang={mixed ? undefined : textLocale(node.patientText)} dir={mixed ? undefined : textLocale(node.patientText) === "ur" ? "rtl" : "ltr"}>{mixed ? <><span lang="ur" dir="rtl">{mixed.before}</span><span lang="en" dir="ltr">{mixed.raw}</span></> : node.type === "self_test" ? formatMovementInstructions(node.patientText) : node.patientText}</p>;
+          })()}
           {node.options.map((option) => (
             <div className="motion-option" key={option.value}>
               {button(option.label, () =>
@@ -183,7 +192,7 @@ export function NodeScreen({
           ))}
           {!node.options?.length && (
             <>
-              <p>This step is unavailable. Please restart.</p>
+              <p>{shoulderUiText(locale, "This step is unavailable. Please restart.")}</p>
               {button("Start Over", restart)}
             </>
           )}
@@ -211,7 +220,7 @@ export function NodeScreen({
       break;
     case "diagnosis":
       content = (
-        <ResultStep
+          <ResultStep
           node={node}
           draft={draft}
           plan={plan}
@@ -229,13 +238,14 @@ export function NodeScreen({
           exerciseSaveError={exerciseSaveError}
           button={button}
           actions={actions}
+          locale={locale}
         />
       );
       break;
     case "info":
       content = (
         <>
-          {node.patientText && <p className="body">{node.patientText}</p>}
+          {node.patientText && <p className="body" lang={textLocale(node.patientText)} dir={textLocale(node.patientText) === "ur" ? "rtl" : "ltr"}>{node.patientText}</p>}
           {actions(button("Start Over", restart))}
         </>
       );
@@ -243,10 +253,10 @@ export function NodeScreen({
   }
   return (
     <section className={`section${node.type === "self_test" ? " movement-section" : ""}${node.type === "diagnosis" && !node.handoff ? " diagnosis-section" : ""}`} aria-labelledby="step-title">
-      <div className="assessment-heading"><h1 id="step-title" className="title" tabIndex={-1}>
-        {title(node)}
+      <div className="assessment-heading"><h1 id="step-title" className="title" lang={textLocale(title(node, locale))} dir={textLocale(title(node, locale)) === "ur" ? "rtl" : "ltr"} tabIndex={-1}>
+        {title(node, locale)}
       </h1></div>
-      {node.type === "self_test" ? <><div className="movement-content">{content}</div><Movement alt={node.media?.alt ?? "Follow the movement instructions above."} /></> : content}
+      {node.type === "self_test" ? <><div className="movement-content">{content}</div><Movement alt={node.media?.alt ?? "Follow the movement instructions above."} displayAlt={shoulderMovementAlt(locale, node.id, node.media?.alt ?? "Follow the movement instructions above.")} /></> : content}
       {node.type === "diagnosis" && !node.handoff && hasHistory && (
         <div className="actions assessment-action-bar">
           {button("Back", back, false, false, "button", false, true)}
