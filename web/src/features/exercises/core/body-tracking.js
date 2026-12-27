@@ -60,7 +60,7 @@ export function drawBody(ctx, body, connections, w, h, overlay) {
   ctx.save();ctx.lineWidth=Math.max(2,w/500);ctx.strokeStyle='rgba(255,255,255,.65)';ctx.setLineDash([12,8]);ctx.strokeRect(g.x,g.y,g.width,g.height);ctx.setLineDash([])
   if(body.box){const b=body.box;ctx.strokeStyle=body.ready?'#b8f36b':'#ffc66d';ctx.strokeRect(Math.max(0,b.x),Math.max(0,b.y),Math.min(w,b.right)-Math.max(0,b.x),Math.min(h,b.bottom)-Math.max(0,b.y))}
   const points = overlay === undefined ? body.points : overlay.points
-  ctx.save(); if (overlay !== undefined) ctx.globalAlpha *= overlay.opacity
+  ctx.save(); if (overlay !== undefined && !overlay.alphas) ctx.globalAlpha *= overlay.opacity
   if(points){ctx.strokeStyle='#b8f36b';ctx.fillStyle='#b8f36b';ctx.lineWidth=Math.max(2,w/400);for(const {start,end} of connections){const a=points[start],b=points[end];if(valid(a,w,h)&&valid(b,w,h)){ctx.save();ctx.globalAlpha *= Math.min(overlay?.alphas?.[start] ?? 1,overlay?.alphas?.[end] ?? 1);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore()}}for(const i of (body.indexes || points.map((_,index)=>index))){const p=points[i];if(valid(p,w,h)){ctx.save();ctx.globalAlpha *= overlay?.alphas?.[i] ?? 1;ctx.beginPath();ctx.arc(p[0],p[1],Math.max(2,w/450),0,Math.PI*2);ctx.fill();ctx.restore()}}}
   ctx.restore()
   ctx.restore()

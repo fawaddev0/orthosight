@@ -38,7 +38,12 @@ export class SkeletonOverlay {
       points[i] = this.points[i]
       alphas[i] = age <= HOLD_MS ? 1 : (EXPIRE_MS - age) / (EXPIRE_MS - HOLD_MS)
     }
-    const active = this.indexes.some(i => points[i])
-    return { points: active ? points : null, opacity: active ? 1 : 0, state: active ? 'visible' : 'empty', alphas }
+    const active = this.indexes.filter(i => points[i])
+    if (!active.length) return { points: null, opacity: 0, state: 'empty', alphas }
+    const newest = Math.max(...active.map(i => this.acceptedAt[i]))
+    const age = now - newest
+    const state = age === 0 ? 'visible' : age <= HOLD_MS ? 'held' : 'fading'
+    const opacity = Math.max(...active.map(i => alphas[i]))
+    return { points, opacity, state, alphas }
   }
 }

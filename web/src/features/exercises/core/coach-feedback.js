@@ -16,7 +16,7 @@ export class CoachFeedbackController {
       return this.display.text
     }
     if (!observed || tracking.issueUnknown || (this.lastObservation !== null && now - this.lastObservation > 800)) {
-      if (this.issue && !this.issue.confirmed) this.issue = null
+      if (this.issue) this.issue = null
       this.clearSince = null
     }
     if (observed) this.lastObservation = now
