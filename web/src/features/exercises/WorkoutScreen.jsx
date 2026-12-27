@@ -7,6 +7,7 @@ import { BodyTracker, drawBody } from './core/body-tracking.js'
 import { SkeletonOverlay } from './core/skeleton-overlay.js'
 import { crossoverLandmarks } from './core/exercise-landmarks.js'
 import { CoachFeedbackController } from './core/coach-feedback.js'
+import { createPostureSpeech } from './core/posture-speech'
 import { countingBodies, summarizeReps } from './core/session.js'
 import { HOLD_SECONDS, REST_SECONDS } from './core/tracking-policy.js'
 
@@ -15,6 +16,8 @@ const initial = { phase: 'READY', depth: '—', progress: 0, cue: 'Start a sessi
 export function WorkoutScreen({ onBack }) {
   const videoRef = useRef(null), canvasRef = useRef(null), landmarkerRef = useRef(null), streamRef = useRef(null), rafRef = useRef(0)
   const stateRef = useRef(null), generationRef = useRef(0), lastUiRef = useRef(0)
+  const [speech] = useState(createPostureSpeech)
+  const [voiceEnabled, setVoiceEnabled] = useState(false)
   const [arm, setArm] = useState('left')
   const [status, setStatus] = useState('ready')
   const [error, setError] = useState('')
@@ -27,6 +30,7 @@ export function WorkoutScreen({ onBack }) {
 
   const stopCamera = useCallback(() => {
     generationRef.current++
+    speech.reset()
     cancelAnimationFrame(rafRef.current)
     landmarkerRef.current?.close()
     landmarkerRef.current = null
@@ -39,16 +43,17 @@ export function WorkoutScreen({ onBack }) {
     const canvas = canvasRef.current
     if (canvas) canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height)
     setStatus('ready')
-  }, [])
+  }, [speech])
 
   useEffect(() => () => {
     generationRef.current++
+    speech.reset()
     cancelAnimationFrame(rafRef.current)
     stateRef.current?.overlay.reset('unmount')
     stateRef.current = null
     streamRef.current?.getTracks().forEach(t => t.stop())
     landmarkerRef.current?.close()
-  }, [])
+  }, [speech])
 
   const loop = useCallback(function runFrame() {
     const video = videoRef.current, canvas = canvasRef.current, state = stateRef.current, lm = landmarkerRef.current
@@ -64,6 +69,7 @@ export function WorkoutScreen({ onBack }) {
       if (state.lastFrame && now - state.lastFrame > 150) {
         const paused = state.tracker.pause(now / 1000, 'camera-gap', 'Waiting for camera frames', { unknown: true })
         state.feedback.update(paused, now, false)
+        speech.update({ now, reliable: false, phase: paused.phase, observedIssue: null, issue: state.feedback.issue, transition: false })
         if (!state.cameraPaused || now - lastUiRef.current > 150) {
           state.cameraPaused = true; lastUiRef.current = now
           setSnapshot(s => ({ ...s, phase: paused.phase, depth: paused.depth, progress: paused.progress, measurementStatus: 'paused', pauseReason: 'camera-gap' }))
@@ -89,6 +95,7 @@ export function WorkoutScreen({ onBack }) {
     const tracking = state.tracker.update(countingBodies(bodies, body.subjectChanged, body.continuity), w, h, now / 1000, body.subjectChanged ? 'discontinuity' : body.continuity)
     state.cameraPaused = false
     const cue = state.feedback.update(tracking, now)
+    speech.update({ now, reliable: !tracking.issueUnknown && tracking.pauseReason !== 'person-discontinuity', phase: tracking.phase, observedIssue: tracking.issueKey ?? null, issue: state.feedback.issue, transition: Boolean(tracking.transition) })
     const displayNow = performance.now()
     state.overlay.observe(body, displayNow, { frameId: ++state.frameId, width: w, height: h, bodyCount: bodies.length, subjectChanged: body.subjectChanged })
     const display = state.overlay.snapshot(displayNow)
@@ -106,7 +113,7 @@ export function WorkoutScreen({ onBack }) {
     state.lastFrame = now
     if (now - state.startedAt > 1000) setElapsed(Math.floor((now - state.startedAt) / 1000))
     rafRef.current = requestAnimationFrame(runFrame)
-  }, [arm, stopCamera])
+  }, [arm, stopCamera, speech])
 
   const start = async () => {
     const generation = ++generationRef.current
@@ -137,6 +144,7 @@ export function WorkoutScreen({ onBack }) {
       const startedAt = performance.now()
       lastUiRef.current = 0
       stateRef.current = { definition, tracker: new CrossoverTracker({ arm }), body: new BodyTracker(), overlay: new SkeletonOverlay(definition.connections, definition.indexes), feedback: new CoachFeedbackController(startedAt), bodyContext: null, cameraPaused: false, lastDraw: null, frameId: 0, lastVideoTime: -1, startedAt, lastFrame: 0, fps: 0 }
+      speech.update({ now: startedAt, reliable: false, phase: 'READY', observedIssue: null, issue: null, transition: false })
       setReps([]); setElapsed(0); setStatus('active'); loop()
     } catch (e) {
       if (generation !== generationRef.current) return
@@ -172,6 +180,7 @@ export function WorkoutScreen({ onBack }) {
           {status === 'active' && <p className="workout-readout-detail">{snapshot.measurementStatus === 'paused' ? pauseMessages[snapshot.pauseReason] || 'Measurement paused.' : snapshot.landmarksVisible ? 'Joints visible' : 'Show both shoulders, hips, and your selected elbow and wrist.'}</p>}
         </section>
         <section className="workout-panel"><p>Your video stays on this device. Frames are processed locally.</p>
+          <label><input type="checkbox" checked={voiceEnabled} onChange={e => { setVoiceEnabled(e.target.checked); speech.setEnabled(e.target.checked); if (e.target.checked && status === 'active') speech.update({ now: performance.now(), reliable: false, phase: 'READY', observedIssue: null, issue: null, transition: false }) }} /> Voice feedback</label>
           <label>Camera<select aria-label="Camera" value={cameraId} onChange={e => setCameraId(e.target.value)} disabled={status !== 'ready'}><option value="">Default camera</option>{cameraList.map(d => <option key={d.deviceId} value={d.deviceId}>{d.label || 'Camera'}</option>)}</select></label>
           <label>Moving arm<select aria-label="Moving arm" value={arm} disabled={status !== 'ready'} onChange={e => { reset(); setArm(e.target.value) }}><option value="left">Left arm</option><option value="right">Right arm</option></select></label>
           <p>Choose your own left or right arm, even in the mirrored preview. Changing arm starts a new set.</p>

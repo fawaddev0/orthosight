@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { WorkoutScreen } from './WorkoutScreen'
+import type { PostureSpeech } from './core/posture-speech'
 
 vi.mock('@mediapipe/tasks-vision', () => ({ FilesetResolver: { forVisionTasks: vi.fn() }, PoseLandmarker: { createFromOptions: vi.fn(), POSE_CONNECTIONS: [] } }))
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.clearAllMocks() })
@@ -12,6 +13,9 @@ test('shows crossover coaching inside the application with arm choice and an exp
   const { container } = render(<WorkoutScreen onBack={back} />)
   expect(screen.getByRole('heading', { name: 'Crossover Arm Stretch' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: /start session/i })).toBeInTheDocument()
+  expect(screen.getByLabelText('Voice feedback')).not.toBeChecked()
+  fireEvent.click(screen.getByLabelText('Voice feedback'))
+  expect(screen.getByLabelText('Voice feedback')).toBeChecked()
   expect(screen.getByLabelText('Moving arm')).toHaveValue('left')
   fireEvent.change(screen.getByLabelText('Moving arm'), { target: { value: 'right' } })
   expect(screen.getByLabelText('Moving arm')).toHaveValue('right')
@@ -88,4 +92,24 @@ test('closes a pose model that finishes loading after leaving', async () => {
   resolveModel({ close } as unknown as Landmarker)
   await waitFor(() => expect(close).toHaveBeenCalledOnce())
   expect(stop).toHaveBeenCalledOnce()
+})
+
+test.each(['Reset', 'Finish set'])('stops speech when the user chooses %s and on unmount', async (action) => {
+  const postureSpeech = await import('./core/posture-speech')
+  const speech = { reset: vi.fn(), setEnabled: vi.fn(), update: vi.fn() }
+  vi.spyOn(postureSpeech, 'createPostureSpeech').mockReturnValue(speech as unknown as PostureSpeech)
+  const stop = vi.fn(), close = vi.fn()
+  vi.stubGlobal('navigator', { mediaDevices: { enumerateDevices: vi.fn().mockResolvedValue([]), getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop }] }) } })
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
+  const { FilesetResolver, PoseLandmarker } = await import('@mediapipe/tasks-vision')
+  vi.mocked(FilesetResolver.forVisionTasks).mockResolvedValue({} as Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>)
+  vi.mocked(PoseLandmarker.createFromOptions).mockResolvedValue({ close } as unknown as Awaited<ReturnType<typeof PoseLandmarker.createFromOptions>>)
+  const { unmount } = render(<WorkoutScreen onBack={() => {}} />)
+  fireEvent.click(screen.getByLabelText('Voice feedback'))
+  expect(speech.setEnabled).toHaveBeenCalledWith(true)
+  fireEvent.click(screen.getByRole('button', { name: 'Start session' }))
+  fireEvent.click(await screen.findByRole('button', { name: action }))
+  expect(speech.reset).toHaveBeenCalledTimes(1)
+  unmount()
+  expect(speech.reset).toHaveBeenCalledTimes(2)
 })
