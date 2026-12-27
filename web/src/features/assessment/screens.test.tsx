@@ -352,3 +352,17 @@ test("recommendations preserve insufficient-evidence wording and dose formatting
     ),
   ).toBeInTheDocument();
 });
+
+test("selecting neck clears a previously selected side", () => {
+  const node: Extract<Node, { type: "body_map" }> = {
+    id: "0100", type: "body_map", title: "Where does it hurt?",
+    media: { asset: "body.svg", views: ["front"] }, saveTo: "primaryRegion",
+    hotspots: [{ value: "neck", label: "Neck", svgRegionId: "region_neck", enabled: true, nextNodeId: "0140" }],
+  };
+  const draft = { ...emptyDraft(), profile: { sex: "female", affectedSide: "left" }, bodyMapProfile: true };
+  const { setDraft, submit } = setup(node, draft);
+  fireEvent.click(screen.getByRole("radio", { name: "neck" }));
+  fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+  expect(setDraft).toHaveBeenCalledWith(expect.objectContaining({ profile: {}, bodyMapProfile: false }));
+  expect(submit).toHaveBeenCalledWith({ value: "neck" });
+});

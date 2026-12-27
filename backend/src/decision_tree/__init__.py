@@ -24,7 +24,6 @@ from .scoring import calculate_fabq_scores, calculate_quickdash_score
 
 __all__ = [
     "DecisionTree",
-    "evaluate_step",
     "DecisionTreeError",
     "DiagnosisNode",
     "InfoNode",
@@ -42,4 +41,5 @@ __all__ = [
     "ScreeningNode",
     "calculate_fabq_scores",
     "calculate_quickdash_score",
+    "evaluate_step",
 ]

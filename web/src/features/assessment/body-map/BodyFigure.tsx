@@ -1,17 +1,17 @@
 import { Fragment } from "react";
 type Sex = "male" | "female";
 type Side = "left" | "right";
-type Region = "shoulder" | "elbow" | "wrist";
+type Region = "shoulder" | "elbow" | "wrist" | "neck";
 type Props = {
   sex: Sex;
   view: "front" | "back";
   selected?: {
     region: string;
-    side: Side;
+    side?: Side;
   };
   enabled: string[];
   disabled: boolean;
-  onSelect: (region: Region, side: Side) => void;
+  onSelect: (region: Region, side?: Side) => void;
 };
 const figures = {
   male: {
@@ -25,6 +25,7 @@ const figures = {
         [328, 315],
         [130, 400],
         [325, 400],
+        [230, 165],
       ],
     },
     back: {
@@ -37,6 +38,7 @@ const figures = {
         [300, 315],
         [99, 400],
         [296, 400],
+        [191, 165],
       ],
     },
   },
@@ -51,6 +53,7 @@ const figures = {
         [289, 310],
         [118, 400],
         [297, 400],
+        [206, 165],
       ],
     },
     back: {
@@ -63,6 +66,7 @@ const figures = {
         [274, 310],
         [100, 400],
         [278, 400],
+        [189, 165],
       ],
     },
   },
@@ -74,6 +78,7 @@ const regions: Region[] = [
   "elbow",
   "wrist",
   "wrist",
+  "neck",
 ];
 export function BodyFigure({
   sex,
@@ -105,7 +110,7 @@ export function BodyFigure({
       {figure.points.map(([x, y], index) => {
         const region = regions[index];
         if (!region || !enabled.includes(region)) return null;
-        const side: Side =
+        const side: Side | undefined = region === "neck" ? undefined :
           (index % 2 === 0) === (view === "back") ? "left" : "right";
         const active = selected?.region === region && selected.side === side;
         return (
@@ -119,7 +124,7 @@ export function BodyFigure({
               aria-checked={active}
               aria-disabled={disabled}
               tabIndex={disabled ? -1 : 0}
-              aria-label={`${side} ${region}${active ? ", selected" : ""}`}
+              aria-label={`${side ? `${side} ` : ""}${region}${active ? ", selected" : ""}`}
               onClick={disabled ? undefined : () => onSelect(region, side)}
               onKeyDown={(event) => {
                 if (!disabled && (event.key === "Enter" || event.key === " ")) {

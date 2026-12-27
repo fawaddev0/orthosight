@@ -54,6 +54,7 @@ def test_full_graph_contracts() -> None:
         *root.glob("shoulder/*.json"),
         *root.glob("elbow/*.json"),
         *root.glob("wrist/*.json"),
+        *root.glob("neck/*.json"),
     ]
     nodes = {k: n for p in paths for k, n in json.loads(p.read_text())["nodes"].items()}
 
@@ -93,7 +94,7 @@ def test_full_graph_contracts() -> None:
             assert len({x["nextNodeId"] for x in node["options"]}) > 1, node["id"]
         if node["type"] == "diagnosis" and not node.get("handoff"):
             assert "nextSteps" in node and "clinicalDifferentials" in node, node["id"]
-        if node["type"] == "screening" and node["id"] not in {"E100", "W100"}:
+        if node["type"] == "screening" and node["id"] not in {"E100", "W100", "N100"}:
             assert not (
                 {x["nextNodeId"][-3:] for x in node["redFlags"]} >= {"998", "999"}
             ), node["id"]
@@ -136,6 +137,7 @@ def test_context_rules_use_live_intake_values_and_boolean_flags() -> None:
         *root.glob("shoulder/*.json"),
         *root.glob("elbow/*.json"),
         *root.glob("wrist/*.json"),
+        *root.glob("neck/*.json"),
     ]
     payloads = [json.loads(path.read_text()) for path in paths]
     intake = payloads[0]["nodes"]
@@ -190,6 +192,7 @@ def test_context_rules_can_match_before_later_rules() -> None:
         *root.glob("shoulder/*.json"),
         *root.glob("elbow/*.json"),
         *root.glob("wrist/*.json"),
+        *root.glob("neck/*.json"),
     ]
     for path in paths:
         for node in json.loads(path.read_text())["nodes"].values():

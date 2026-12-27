@@ -40,10 +40,10 @@
         },
         {
           "value": "neck",
-          "label": "Neck / Upper Back (Coming Soon)",
+          "label": "Neck",
           "svgRegionId": "region_neck",
-          "enabled": false,
-          "nextNodeId": "0900"
+          "enabled": true,
+          "nextNodeId": "0140"
         },
         {
           "value": "lower_back",
@@ -626,6 +626,10 @@
           "nextNodeId": "0820"
         },
         {
+          "condition": "primaryRegion == 'neck'",
+          "nextNodeId": "0830"
+        },
+        {
           "condition": "default",
           "nextNodeId": "0900"
         }
@@ -856,6 +860,124 @@
         }
       ],
       "nextNodeId": "0300"
+    },
+    "0140": {
+      "id": "0140",
+      "type": "body_map",
+      "title": "Where is your neck pain?",
+      "patientText": "Choose the area that best describes your symptoms.",
+      "media": {
+        "views": [
+          "front",
+          "back"
+        ],
+        "asset": "assets/body_map_full.svg"
+      },
+      "saveTo": "painSubRegion",
+      "hotspots": [
+        {
+          "value": "back_neck",
+          "label": "Back of neck",
+          "svgRegionId": "neck_back_neck",
+          "nextNodeId": "0200_neck"
+        },
+        {
+          "value": "side_neck",
+          "label": "Side of neck",
+          "svgRegionId": "neck_side_neck",
+          "nextNodeId": "0200_neck"
+        },
+        {
+          "value": "neck_arm",
+          "label": "Neck pain travels into my arm or hand",
+          "svgRegionId": "neck_neck_arm",
+          "nextNodeId": "0200_neck"
+        },
+        {
+          "value": "neck_head",
+          "label": "Neck pain with headache",
+          "svgRegionId": "neck_neck_head",
+          "nextNodeId": "0200_neck"
+        },
+        {
+          "value": "unclear_neck",
+          "label": "Another area or unsure",
+          "svgRegionId": "neck_unclear_neck",
+          "nextNodeId": "0200_neck"
+        }
+      ]
+    },
+    "0200_neck": {
+      "id": "0200_neck",
+      "type": "patient_profile",
+      "title": "Your Neck Symptoms",
+      "fields": [
+        {
+          "key": "ageGroup",
+          "label": "What is your age group?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_18",
+              "label": "Under 18"
+            },
+            {
+              "value": "adult",
+              "label": "18 or older"
+            }
+          ]
+        },
+        {
+          "key": "onsetType",
+          "label": "How did your neck pain start?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "sudden",
+              "label": "Sudden injury or flare-up"
+            },
+            {
+              "value": "gradual",
+              "label": "Started slowly over time"
+            }
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "How long has your neck hurt?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_6w",
+              "label": "Less than 6 weeks"
+            },
+            {
+              "value": "6_to_12w",
+              "label": "6 to 12 weeks"
+            },
+            {
+              "value": "over_12w",
+              "label": "More than 12 weeks"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "0300"
+    },
+    "0830": {
+      "id": "0830",
+      "type": "diagnosis",
+      "title": "Neck safety check",
+      "primaryDiagnosis": "Neck safety check",
+      "differentials": [],
+      "confidenceScore": 0,
+      "handoff": {
+        "nextLayer": "neck_1",
+        "nextNodeId": "N100"
+      }
     }
   }
 }

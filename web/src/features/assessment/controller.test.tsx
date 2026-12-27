@@ -457,3 +457,40 @@ test.each([
   act(() => result.current.back());
   expect(result.current.step?.node.id).toBe(triageId);
 });
+
+test.each([
+  [false, false, true],
+  [true, false, false],
+  [false, true, false],
+])("saved legacy root replay allows only the neck hotspot delta (title=%s, other hotspot=%s)", async (changeTitle, changeOther, allowed) => {
+  if (first.node.type !== "body_map") throw new Error("Expected body map fixture");
+  const legacy = first.node;
+  const live = {
+    ...legacy,
+    title: changeTitle ? "Changed assessment" : legacy.title,
+    hotspots: legacy.hotspots.map((spot) => spot.value === "neck"
+      ? { ...spot, label: "Neck", enabled: true, nextNodeId: "0140" }
+      : changeOther && spot.value === "shoulder" ? { ...spot, label: "Changed shoulder" } : spot),
+  };
+  const saved = {
+    version: 1 as const,
+    origin: "https://orthosight.vercel.app/api",
+    step: { node: legacy, context: first.patientContext, answers: [], questionnaires: [] },
+    history: [], draft: { profile: {}, flags: [], ratings: {} }, plan: null,
+  };
+  vi.mocked(loadSnapshot).mockResolvedValue(saved);
+  vi.mocked(decision)
+    .mockResolvedValueOnce({ ...first, node: live })
+    .mockResolvedValueOnce({ ...first, node: live, nextNode: { ...live, id: "0110" } });
+  const { result } = renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.saved).not.toBeNull());
+  await act(async () => result.current.resume());
+  await act(async () => result.current.advance({ value: "shoulder" }));
+  if (allowed) {
+    expect(result.current.step?.node.id).toBe("0110");
+    expect(result.current.error).toBeNull();
+  } else {
+    expect(result.current.step?.node.id).toBe("0100");
+    expect(result.current.error).toMatch(/verify saved progress/);
+  }
+});

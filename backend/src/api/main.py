@@ -4,7 +4,7 @@ import logging
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from api.exercise_video import router as exercise_video_router
@@ -17,6 +17,7 @@ from decision_tree import (
     NodeNotFoundError,
     evaluate_step,
 )
+from decision_tree.models import BodyMapNode
 from rag.phased_plan import (
     PhasedPlan,
     generate_phased_plan,
@@ -80,7 +81,10 @@ def health_check() -> dict[str, str]:
 
 
 @app.post("/api/decision-tree", response_model=DecisionTreeResponse)
-def get_decision_tree(request: DecisionTreeRequest) -> DecisionTreeResponse:
+def get_decision_tree(
+    request: DecisionTreeRequest,
+    include_neck: bool = Query(default=False, alias="includeNeck"),
+) -> DecisionTreeResponse:
     """Return a decision node and advance the tree when an answer is provided."""
     choices = [value for value in (request.answer, request.value, request.option) if value is not None]
     if len(choices) > 1:
@@ -95,6 +99,19 @@ def get_decision_tree(request: DecisionTreeRequest) -> DecisionTreeResponse:
             node = decision_tree.get_node(request.node_id)
         except NodeNotFoundError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    # Existing consumers receive the original root until they opt in. The tree
+    # itself stays unchanged so a request cannot mutate another user's view.
+    if node.id == "0100" and isinstance(node, BodyMapNode) and not include_neck:
+        hotspots = tuple(
+            hotspot.model_copy(update={
+                "label": "Neck / Upper Back (Coming Soon)",
+                "enabled": False,
+                "next_node_id": "0900",
+            }) if hotspot.value == "neck" else hotspot
+            for hotspot in node.hotspots
+        )
+        node = node.model_copy(update={"hotspots": hotspots})
 
     profile = request.profile
     fabq_answers = request.fabq_answers
@@ -125,6 +142,15 @@ def get_decision_tree(request: DecisionTreeRequest) -> DecisionTreeResponse:
             quickdash_answers=quickdash_answers, session_state=request.patient_context,
             profile=profile, selected_red_flags=request.selected_red_flags,
         )
+        if (
+            not include_neck
+            and node.id == "0100"
+            and isinstance(node, BodyMapNode)
+            and answer is not None
+        ):
+            hotspot = next((item for item in node.hotspots if item.value == answer), None)
+            if hotspot is not None:
+                next_node = decision_tree.get_node(hotspot.next_node_id)
     except (InvalidChoiceError, ValueError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 

@@ -90,3 +90,18 @@ test.each(["male", "female"] as const)(
     unmount();
   },
 );
+
+test("neck marker is side neutral and supports keyboard selection", () => {
+  const node = {
+    ...cases.cases[0]!.response.node,
+    hotspots: [{ value: "neck", label: "Neck", svgRegionId: "region_neck", enabled: true, nextNodeId: "0140" }],
+  } as Extract<Node, { type: "body_map" }>;
+  const select = vi.fn();
+  const { rerender } = render(<RegionPicker node={node} disabled={false} onSelect={select} />);
+  fireEvent.keyDown(screen.getByRole("radio", { name: "neck" }), { key: "Enter" });
+  expect(screen.getByText("Neck selected.")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+  expect(select).toHaveBeenCalledWith("neck", "male", undefined);
+  rerender(<RegionPicker node={{ ...node, hotspots: [{ ...node.hotspots[0]!, enabled: false }] }} disabled={false} onSelect={select} />);
+  expect(screen.queryByRole("radio", { name: /neck/i })).not.toBeInTheDocument();
+});

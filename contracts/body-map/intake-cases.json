@@ -143,6 +143,51 @@
         "0130",
         "0200_wrist"
       ]
+    },
+    {
+      "region": "neck",
+      "subregion": "back_neck",
+      "nodes": [
+        "0100",
+        "0140",
+        "0200_neck"
+      ]
+    },
+    {
+      "region": "neck",
+      "subregion": "side_neck",
+      "nodes": [
+        "0100",
+        "0140",
+        "0200_neck"
+      ]
+    },
+    {
+      "region": "neck",
+      "subregion": "neck_arm",
+      "nodes": [
+        "0100",
+        "0140",
+        "0200_neck"
+      ]
+    },
+    {
+      "region": "neck",
+      "subregion": "neck_head",
+      "nodes": [
+        "0100",
+        "0140",
+        "0200_neck"
+      ]
+    },
+    {
+      "region": "neck",
+      "subregion": "unclear_neck",
+      "nodes": [
+        "0100",
+        "0140",
+        "0200_neck"
+      ]
     }
   ],
   "invalidPairs": [

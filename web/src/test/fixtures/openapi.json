@@ -100,7 +100,19 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "includeNeck",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Includeneck"
+            }
+          }
+        ]
       }
     },
     "/api/exercise-plan": {
@@ -787,7 +799,7 @@
         "properties": {
           "nextLayer": {
             "type": "string",
-            "pattern": "^(?:[0-4]|(?:elbow|wrist)_[134])$",
+            "pattern": "^(?:[0-4]|(?:(?:elbow|wrist)_[134]|neck_[13]))$",
             "title": "Nextlayer"
           },
           "nextNodeId": {

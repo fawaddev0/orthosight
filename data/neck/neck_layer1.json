@@ -1,0 +1,98 @@
+{
+  "id": "neck_1",
+  "region": "neck",
+  "conditionScope": "Adult neck pain safety screening",
+  "version": "1.0.0",
+  "rootNodeId": "N100",
+  "nodes": {
+    "N100": {
+      "id": "N100",
+      "type": "screening",
+      "title": "Neck Safety Check",
+      "patientText": "Select every warning sign that applies. If unsure, seek medical advice.",
+      "redFlags": [
+        {
+          "id": "N101",
+          "text": "Neck pain after a major fall, road accident, or other serious injury.",
+          "nextNodeId": "N999"
+        },
+        {
+          "id": "N102",
+          "text": "Sudden severe or unusual headache, or sudden facial droop, trouble speaking, weakness, or vision changes.",
+          "nextNodeId": "N999"
+        },
+        {
+          "id": "N103",
+          "text": "New or rapidly worsening arm or leg weakness, trouble walking or balance, clumsy hands, or new bladder or bowel problems.",
+          "nextNodeId": "N999"
+        },
+        {
+          "id": "N104",
+          "text": "Fever with severe headache or neck stiffness, or feeling very unwell.",
+          "nextNodeId": "N999"
+        },
+        {
+          "id": "N105",
+          "text": "Unexplained weight loss, history of cancer, fever, or pain that is severe and constant at rest or at night.",
+          "nextNodeId": "N998"
+        },
+        {
+          "id": "N106",
+          "text": "Neck pain following a recent injury that has not been assessed by a clinician.",
+          "nextNodeId": "N998"
+        },
+        {
+          "id": "N107",
+          "text": "I am unsure whether any of these warning signs apply.",
+          "nextNodeId": "N998"
+        }
+      ],
+      "defaultNextNodeId": "N150"
+    },
+    "N150": {
+      "id": "N150",
+      "type": "router",
+      "title": "Age check",
+      "rules": [
+        {
+          "condition": "ageGroup == 'under_18'",
+          "nextNodeId": "N998"
+        },
+        {
+          "condition": "painSubRegion == 'unclear_neck'",
+          "nextNodeId": "N998"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "N200"
+        }
+      ]
+    },
+    "N200": {
+      "id": "N200",
+      "type": "diagnosis",
+      "title": "Continue neck assessment",
+      "primaryDiagnosis": "Continue neck assessment",
+      "differentials": [],
+      "confidenceScore": 0,
+      "handoff": {
+        "nextLayer": "neck_3",
+        "nextNodeId": "N300"
+      }
+    },
+    "N999": {
+      "id": "N999",
+      "type": "info",
+      "title": "Get emergency help now",
+      "patientTitle": "Get emergency help now",
+      "patientText": "These symptoms need emergency assessment. Call your local emergency number or go to an emergency department now. Avoid moving your neck after a serious injury."
+    },
+    "N998": {
+      "id": "N998",
+      "type": "info",
+      "title": "Arrange prompt medical assessment",
+      "patientTitle": "Arrange prompt medical assessment",
+      "patientText": "Your answers need an in-person medical assessment before using this assessment for guidance. Contact a doctor promptly. Seek emergency help if symptoms become sudden or severe."
+    }
+  }
+}

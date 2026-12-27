@@ -69,12 +69,8 @@ export function NodeScreen({
             onSelect={(value, sex, side) => {
               setDraft({
                 ...draft,
-                profile: {
-                  ...profile,
-                  sex,
-                  affectedSide: side,
-                },
-                bodyMapProfile: true,
+                profile: side ? { ...profile, sex, affectedSide: side } : {},
+                bodyMapProfile: Boolean(side),
               });
               submit({
                 value,

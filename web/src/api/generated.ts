@@ -592,7 +592,9 @@ export interface operations {
     };
     get_decision_tree_api_decision_tree_post: {
         parameters: {
-            query?: never;
+            query?: {
+                includeNeck?: boolean;
+            };
             header?: never;
             path?: never;
             cookie?: never;

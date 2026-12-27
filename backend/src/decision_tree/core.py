@@ -31,7 +31,7 @@ SILENT_SHOULDER_HANDOFFS = frozenset({
     "0800", "400", "2800", "2801", "2802", "3910", "3990", "3960", "3961", "3982", "3984",
 })
 SILENT_HANDOFFS = SILENT_SHOULDER_HANDOFFS | {
-    "0810", "E400", "E410",
+    "0810", "0830", "N200", "E400", "E410",
     "0820", "W410", "W450", "W451", "W452", "W453", "W454", "W455",
     "W3850", "W3851", "W3852", "W3853", "W3854", "W3855", "W3866", "W3960", "W3970", "W3990",
 }
@@ -49,6 +49,7 @@ class DecisionTree:
         paths.update({str(i): directory / "shoulder" / f"layer{i}.json" for i in range(1, 5)})
         paths.update({f"elbow_{i}": directory / "elbow" / f"elbow_layer{i}.json" for i in (1, 3, 4)})
         paths.update({f"wrist_{i}": directory / "wrist" / f"wrist_layer{i}.json" for i in (1, 3, 4)})
+        paths.update({f"neck_{i}": directory / "neck" / f"neck_layer{i}.json" for i in (1, 3)})
         for layer_id, path in paths.items():
             try:
                 layer = Layer.model_validate_json(path.read_text(encoding="utf-8"))
@@ -390,9 +391,10 @@ class DecisionTree:
                     if target not in self._nodes or self._node_layers[target] != node.handoff.next_layer:
                         raise InvalidTreeError(f"Node {node.id!r} has invalid handoff {target!r}")
                     allowed = {
-                        "0": {"1", "elbow_1", "wrist_1"},
+                        "0": {"1", "elbow_1", "wrist_1", "neck_1"},
                         "1": {"2"}, "2": {"3"}, "3": {"4"},
                         "elbow_1": {"elbow_3"}, "elbow_3": {"elbow_4"},
+                        "neck_1": {"neck_3"},
                         "wrist_1": {"wrist_3"}, "wrist_3": {"wrist_4"},
                     }
                     if node.handoff.next_layer not in allowed.get(layer_id, set()):

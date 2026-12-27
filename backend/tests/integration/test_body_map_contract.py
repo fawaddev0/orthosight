@@ -31,7 +31,7 @@ def test_intake_contract(api_post: Callable[[str, dict[str, object]], httpx.Resp
             assert isinstance(detail, BodyMapNode)
             expected.update((region.value, spot.value, detail.id, spot.next_node_id) for spot in detail.hotspots)
     cases = CONTRACT['cases']
-    assert len(cases) == 16
+    assert len(cases) == 21
     assert {(c['region'], c['subregion'], c['nodes'][1], c['nodes'][2]) for c in cases} == expected
     for case in cases:
         context: dict[str, str | list[str] | bool] = {'existing': True}
@@ -39,19 +39,24 @@ def test_intake_contract(api_post: Callable[[str, dict[str, object]], httpx.Resp
         assert detail is not None and detail.id == case['nodes'][1]
         profile = tree.get_next_node(detail.id, case['subregion'], patient_context=context)
         assert isinstance(profile, PatientProfileNode) and profile.id == case['nodes'][2]
-        first = api_post('/api/decision-tree', {'nodeId': case['nodes'][0], 'value': case['region'], 'patientContext': {'existing': True}})
+        query = '?includeNeck=true' if case['region'] == 'neck' else ''
+        first = api_post('/api/decision-tree' + query, {'nodeId': case['nodes'][0], 'value': case['region'], 'patientContext': {'existing': True}})
         assert first.status_code == 200
         assert first.json()['nextNode']['id'] == detail.id
         second = api_post('/api/decision-tree', {'nodeId': detail.id, 'value': case['subregion'], 'patientContext': first.json()['patientContext']})
         assert second.status_code == 200
         assert second.json()['nextNode']['id'] == profile.id
         assert second.json()['patientContext'] == context
-        if case['region'] in {'elbow', 'wrist'}:
-            assert {field.key for field in profile.fields} == {'ageGroup', 'onsetType', 'duration', 'healthHistory'}
-            compact_profile = {'ageGroup': 'adult', 'onsetType': 'gradual', 'duration': '6_to_12w', 'healthHistory': ['none']}
+        if case['region'] in {'elbow', 'wrist', 'neck'}:
+            expected_fields = {'ageGroup', 'onsetType', 'duration'}
+            compact_profile: dict[str, str | list[str]] = {'ageGroup': 'adult', 'onsetType': 'gradual', 'duration': '6_to_12w'}
+            if case['region'] != 'neck':
+                expected_fields.add('healthHistory')
+                compact_profile['healthHistory'] = ['none']
+            assert {field.key for field in profile.fields} == expected_fields
             response = api_post('/api/decision-tree', {'nodeId': profile.id, 'profile': compact_profile, 'patientContext': context})
             assert response.status_code == 200
-            assert response.json()['nextNode']['id'] == ('E100' if case['region'] == 'elbow' else 'W100')
+            assert response.json()['nextNode']['id'] == {'elbow': 'E100', 'wrist': 'W100', 'neck': 'N100'}[case['region']]
             assert 'affectedSide' not in response.json()['patientContext']
             continue
         side_field = next(field for field in profile.fields if field.key == 'affectedSide')

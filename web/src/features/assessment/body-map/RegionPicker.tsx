@@ -13,14 +13,14 @@ type Props = {
   onSelect: (
     value: string,
     sex: "male" | "female",
-    side: "left" | "right",
+    side?: "left" | "right",
   ) => void;
 };
 export function RegionPicker({ node, disabled, onSelect, actions = (action) => action }: Props) {
   const [sex, setSex] = useState<"male" | "female">("male");
   const [selected, setSelected] = useState<{
     region: string;
-    side: "left" | "right";
+    side?: "left" | "right";
   }>();
   const options = node.hotspots.filter((option) => option.enabled !== false);
   const label = options.find(
@@ -58,7 +58,7 @@ export function RegionPicker({ node, disabled, onSelect, actions = (action) => a
       />
       <p aria-live="polite">
         {label && selected
-          ? `${selected.side === "left" ? "Left" : "Right"} ${label} selected.`
+          ? `${selected.side ? `${selected.side === "left" ? "Left" : "Right"} ` : ""}${label} selected.`
           : "Tap a circle where it hurts."}
       </p>
       {actions(<button

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiBase, decision, exercisePlan } from "../../api/client";
-import type { DecisionRequest } from "../../api/contracts";
+import type { DecisionRequest, Node } from "../../api/contracts";
 import {
   deleteSnapshot,
   discardUnavailableSnapshot,
@@ -10,6 +10,21 @@ import {
 } from "../../storage/repository";
 import type { Draft, Snapshot, Step } from "../../storage/repository";
 import { contextForPath, recordsFor } from "./records";
+// Accept only the known legacy neck hotspot change when replaying a saved root.
+function sameSavedNode(live: Node, saved: Node): boolean {
+  if (JSON.stringify(live) === JSON.stringify(saved)) return true;
+  if (live.type !== "body_map" || saved.type !== "body_map" || live.id !== "0100" || saved.id !== "0100") return false;
+  const currentNeck = live.hotspots.filter((spot) => spot.value === "neck");
+  if (currentNeck.length !== 1 || currentNeck[0]?.label !== "Neck" || currentNeck[0]?.enabled !== true || currentNeck[0]?.nextNodeId !== "0140") return false;
+  const legacy = {
+    ...live,
+    hotspots: live.hotspots.map((spot) => spot.value === "neck"
+      ? { ...spot, label: "Neck / Upper Back (Coming Soon)", enabled: false, nextNodeId: "0900" }
+      : spot),
+  };
+  return JSON.stringify(legacy) === JSON.stringify(saved);
+}
+
 export function useAssessment(userId?: string) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [saved, setSaved] = useState<Snapshot | null>(null);
@@ -146,7 +161,7 @@ export function useAssessment(userId?: string) {
       const expected = steps[i];
       if (
         !expected ||
-        JSON.stringify(result.node) !== JSON.stringify(expected.node) ||
+        !sameSavedNode(result.node, expected.node) ||
         JSON.stringify(result.patientContext) !==
           JSON.stringify(expected.context)
       )

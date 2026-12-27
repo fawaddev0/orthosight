@@ -1,0 +1,66 @@
+{
+  "id": "0100",
+  "type": "body_map",
+  "title": "Where does it hurt?",
+  "patientText": "Tap the area on the body where you feel the most pain or stiffness.",
+  "media": {
+    "views": [
+      "front",
+      "back"
+    ],
+    "asset": "assets/body_map_full.svg",
+    "type": null,
+    "alt": null
+  },
+  "saveTo": "primaryRegion",
+  "hotspots": [
+    {
+      "value": "shoulder",
+      "label": "Shoulder",
+      "svgRegionId": "region_shoulder",
+      "enabled": true,
+      "clinicalHint": null,
+      "nextNodeId": "0110"
+    },
+    {
+      "value": "elbow",
+      "label": "Elbow",
+      "svgRegionId": "region_elbow",
+      "enabled": true,
+      "clinicalHint": null,
+      "nextNodeId": "0120"
+    },
+    {
+      "value": "wrist",
+      "label": "Wrist / Hand",
+      "svgRegionId": "region_wrist",
+      "enabled": true,
+      "clinicalHint": null,
+      "nextNodeId": "0130"
+    },
+    {
+      "value": "neck",
+      "label": "Neck / Upper Back (Coming Soon)",
+      "svgRegionId": "region_neck",
+      "enabled": false,
+      "clinicalHint": null,
+      "nextNodeId": "0900"
+    },
+    {
+      "value": "lower_back",
+      "label": "Lower Back (Coming Soon)",
+      "svgRegionId": "region_lower_back",
+      "enabled": false,
+      "clinicalHint": null,
+      "nextNodeId": "0900"
+    },
+    {
+      "value": "knee",
+      "label": "Knee (Coming Soon)",
+      "svgRegionId": "region_knee",
+      "enabled": false,
+      "clinicalHint": null,
+      "nextNodeId": "0900"
+    }
+  ]
+}
