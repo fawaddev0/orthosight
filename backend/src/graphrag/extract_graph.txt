@@ -1,0 +1,19 @@
+Extract all explicitly named shoulder conditions from this book section. The only
+entity type is {entity_types}. Include shoulder injuries, disorders, diagnoses,
+and named subtypes. Use uppercase names. Use one name for explicit synonyms in
+the section and mention the aliases in its description.
+
+For every relationship the section supports between two extracted conditions,
+describe the relationship in your own words and assign a strength from 1 to 10.
+Choose the relationship from the text. A shared mention alone does not establish
+a relationship. Preserve qualifications and use the exact entity names in edges.
+
+Return only records in these formats:
+("entity"<|>CONDITION NAME<|>SHOULDER_CONDITION<|>Source-grounded description)
+("relationship"<|>SOURCE CONDITION<|>TARGET CONDITION<|>Source-grounded relationship<|>8)
+
+Separate records with ##. Finish with <|COMPLETE|>. If there are no shoulder
+conditions, return <|COMPLETE|> alone.
+
+Book section:
+{input_text}

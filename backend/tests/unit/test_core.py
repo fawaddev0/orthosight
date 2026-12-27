@@ -14,10 +14,11 @@ from decision_tree.exceptions import (
 )
 from decision_tree.models import (
     DiagnosisNode,
-    QuestionnaireEvalNode,
     QuestionNode,
     ScreeningNode,
+    SelfTestNode,
 )
+from decision_tree.scoring import calculate_quickdash_score
 
 SOURCE_DATA_DIR = Path(__file__).resolve().parents[3] / "data"
 
@@ -102,21 +103,33 @@ def test_rejects_invalid_handoff(tmp_path: Path) -> None:
         DecisionTree(data_dir)
 
 
-def test_questionnaire_eval_node_routing() -> None:
+def test_elbow_registry_contains_only_active_layers() -> None:
     tree = DecisionTree()
+    assert tree.get_layer("elbow_1").root_node_id == "E100"
+    assert tree.get_layer("elbow_4").region == "elbow"
+    with pytest.raises(InvalidLayerError):
+        tree.get_layer("elbow_2")
+    layer = tree.get_layer("elbow_3")
+    assert {node.id for node in layer.nodes.values() if isinstance(node, SelfTestNode)} == {
+        "E3000", "E3100", "E3250", "E3400", "E3500", "E3650", "E3710",
+    }
 
-    assert isinstance(tree.get_node("E2410"), QuestionnaireEvalNode)
-    assert tree.get_next_node("E2410", eval_scores={"fabq_pa": 16, "fabq_w": 10}).id == "E2920"
-    assert tree.get_next_node("E2410", eval_scores={"fabq_pa": 5, "fabq_w": 10}).id == "E2910"
 
-
-def test_questionnaire_eval_raises_on_missing_or_invalid_scores() -> None:
+def test_wrist_registry_and_active_self_tests() -> None:
     tree = DecisionTree()
+    with pytest.raises(InvalidLayerError):
+        tree.get_layer("wrist_2")
+    layer = tree.get_layer("wrist_3")
+    assert {node.id for node in layer.nodes.values() if isinstance(node, SelfTestNode)} == {
+        "W3500", "W3650", "W3750", "W3805", "W3814",
+    }
 
-    with pytest.raises(InvalidChoiceError):
-        tree.get_next_node("E2410", eval_scores={})
-    with pytest.raises(InvalidChoiceError):
-        tree.get_next_node("E2410", answer="invalid")
+
+def test_legacy_quickdash_scoring() -> None:
+    assert calculate_quickdash_score(dict.fromkeys(range(1, 12), 1)) == {"score": 0}
+    assert calculate_quickdash_score(dict.fromkeys(range(1, 12), 5)) == {"score": 100}
+    with pytest.raises(ValueError, match="at least 10 valid responses"):
+        calculate_quickdash_score(dict.fromkeys(range(1, 10), 2))
 
 
 def test_intake_starts_with_body_map_and_saves_context() -> None:

@@ -23,3 +23,42 @@ test("diagnosis allows going back and retrying failed recommendations", () => {
   expect(back).toHaveBeenCalledOnce();
   expect(loadPlan).toHaveBeenCalledOnce();
 });
+
+test.each([
+  ["E4810", true],
+  ["E4820", true],
+  ["E4830", false],
+  ["E4920", false],
+  ["W4820", true],
+  ["W4850", true],
+  ["W4851", true],
+  ["W4852", true],
+  ["W4853", true],
+  ["W4854", true],
+  ["W4855", true],
+  ["W4830", false],
+  ["W4857", false],
+  ["W4920", false],
+  ["W4930", false],
+])("shows the written assessment plan for %s", (id, offersPlan) => {
+  const recorded = cases.cases.find(({ request }) => request.nodeId === id);
+  const node = parseDecisionResponse(recorded?.response).node;
+  if (node.type !== "diagnosis" || !node.patientTitle || !node.nextSteps) {
+    throw new Error("Missing complete result fixture");
+  }
+  const loadPlan = vi.fn();
+  render(<NodeScreen node={node} draft={emptyDraft()} plan={null} busy={false}
+    error={null} hasHistory setDraft={vi.fn()} submit={vi.fn()}
+    restart={vi.fn()} back={vi.fn()} loadPlan={loadPlan}
+    button={(label, onClick) => <button onClick={onClick}>{label}</button>} />);
+  expect(screen.getByRole("heading", { level: 1, name: node.patientTitle })).toBeInTheDocument();
+  for (const instruction of node.nextSteps) {
+    expect(screen.getByText(`✓ ${instruction}`)).toBeInTheDocument();
+  }
+  const action = screen.queryByRole("button", { name: "Generate rehabilitation plan" });
+  expect(Boolean(action)).toBe(offersPlan);
+  if (action) {
+    fireEvent.click(action);
+    expect(loadPlan).toHaveBeenCalledOnce();
+  }
+});

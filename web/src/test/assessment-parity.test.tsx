@@ -63,7 +63,7 @@ test.each(
     else expect(screen.queryByRole("img")).not.toBeInTheDocument();
   }
   if (node.type === "diagnosis" && !canGeneratePlan(node))
-    expect(screen.getByText(node.primaryDiagnosis)).toBeInTheDocument();
+    expect(screen.getByText(node.primaryDiagnosis, { selector: "p" })).toBeInTheDocument();
   if (node.type === "screening")
     for (const flag of node.redFlags)
       expect(

@@ -44,12 +44,10 @@ orthosight/
 │   │   └── layer4.json
 │   ├── elbow/
 │   │   ├── elbow_layer1.json
-│   │   ├── elbow_layer2.json
 │   │   ├── elbow_layer3.json
 │   │   └── elbow_layer4.json
 │   └── wrist/
 │       ├── wrist_layer1.json
-│       ├── wrist_layer2.json
 │       ├── wrist_layer3.json
 │       └── wrist_layer4.json
 ├── backend/                        # Python backend service & engine package

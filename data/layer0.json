@@ -136,38 +136,38 @@
       "hotspots": [
         {
           "value": "outer_elbow",
-          "label": "Outside bony bump of the elbow (thumb side)",
+          "label": "Outside bump of my elbow",
           "svgRegionId": "elbow_outer",
           "clinicalHint": "lateral_epicondylitis",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_elbow"
         },
         {
           "value": "inner_elbow",
-          "label": "Inside bony bump of the elbow (pinky side)",
+          "label": "Inside bump of my elbow",
           "svgRegionId": "elbow_inner",
           "clinicalHint": "medial_epicondylitis",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_elbow"
         },
         {
           "value": "front_elbow",
-          "label": "Front crease of the elbow",
+          "label": "Front crease of my elbow",
           "svgRegionId": "elbow_front",
           "clinicalHint": "distal_biceps_or_anterior",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_elbow"
         },
         {
           "value": "back_elbow",
-          "label": "Back bony tip of the elbow",
+          "label": "Bony tip behind my elbow",
           "svgRegionId": "elbow_back",
           "clinicalHint": "triceps_or_olecranon",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_elbow"
         },
         {
           "value": "elbow_to_fingers",
-          "label": "Starts in my neck or shoots tingling into my fingers",
+          "label": "Pain from neck or toward fingers",
           "svgRegionId": "elbow_nerve_referral",
           "clinicalHint": "cervical_or_nerve_entrapment",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_elbow"
         }
       ]
     },
@@ -187,38 +187,38 @@
       "hotspots": [
         {
           "value": "palm_wrist_fingers",
-          "label": "Palm side of wrist or tingling in thumb, index, or middle fingers",
+          "label": "Palm side or finger tingling",
           "svgRegionId": "wrist_palm_median",
           "clinicalHint": "carpal_tunnel",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_wrist"
         },
         {
           "value": "thumb_side_wrist",
-          "label": "Thumb-side bony edge of the wrist",
+          "label": "Thumb-side edge of my wrist",
           "svgRegionId": "wrist_radial_thumb",
           "clinicalHint": "de_quervains",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_wrist"
         },
         {
           "value": "pinky_side_wrist",
-          "label": "Pinky-side edge of the wrist",
+          "label": "Pinky-side edge of my wrist",
           "svgRegionId": "wrist_ulnar",
           "clinicalHint": "ecu_tendinopathy_or_ulnar_wrist",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_wrist"
         },
         {
           "value": "back_center_wrist",
-          "label": "Center back of the wrist",
+          "label": "Center back of my wrist",
           "svgRegionId": "wrist_dorsal_center",
           "clinicalHint": "wrist_tendinopathy_or_dorsal_wrist",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_wrist"
         },
         {
           "value": "wrist_neck_referral",
-          "label": "Starts in my neck or shoots tingling down my whole arm",
+          "label": "Starts in neck or shoots down arm",
           "svgRegionId": "wrist_neck_arm",
           "clinicalHint": "cervical_or_nerve_referral",
-          "nextNodeId": "0200"
+          "nextNodeId": "0200_wrist"
         }
       ]
     },
@@ -649,13 +649,10 @@
     "0810": {
       "id": "0810",
       "type": "diagnosis",
-      "title": "Elbow Assessment Ready",
-      "patientTitle": "Ready for Your Elbow Safety Check",
-      "primaryDiagnosis": "Thanks for sharing your details. Before trying any simple movements, we will run a quick safety check to make sure self-guided exercises are right for you.",
-      "clinicalName": "Elbow Intake Complete",
+      "title": "Elbow safety check",
+      "primaryDiagnosis": "Elbow safety check",
       "differentials": [],
-      "clinicalDifferentials": [],
-      "confidenceScore": 100,
+      "confidenceScore": 0,
       "handoff": {
         "nextLayer": "elbow_1",
         "nextNodeId": "E100"
@@ -664,13 +661,10 @@
     "0820": {
       "id": "0820",
       "type": "diagnosis",
-      "title": "Wrist Assessment Ready",
-      "patientTitle": "Ready for Your Wrist Safety Check",
-      "primaryDiagnosis": "Thanks for sharing your details. Before trying any simple hand or wrist checks, we will run a quick safety check to make sure self-guided exercises are right for you.",
-      "clinicalName": "Wrist Intake Complete",
+      "title": "Wrist safety check",
+      "primaryDiagnosis": "Wrist safety check",
       "differentials": [],
-      "clinicalDifferentials": [],
-      "confidenceScore": 100,
+      "confidenceScore": 0,
       "handoff": {
         "nextLayer": "wrist_1",
         "nextNodeId": "W100"
@@ -682,6 +676,186 @@
       "title": "Area Not Yet Supported",
       "patientTitle": "We Currently Support Shoulder, Elbow & Wrist Pain",
       "patientText": "Right now this app is designed for everyday shoulder, elbow, and wrist problems. More joints and muscle areas are coming soon. please check in with a local physiotherapist for this area."
+    },
+    "0200_elbow": {
+      "id": "0200_elbow",
+      "type": "patient_profile",
+      "title": "Your Elbow Symptoms",
+      "fields": [
+        {
+          "key": "ageGroup",
+          "label": "What is your age group?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_18",
+              "label": "Under 18"
+            },
+            {
+              "value": "adult",
+              "label": "18 or older"
+            }
+          ]
+        },
+        {
+          "key": "onsetType",
+          "label": "How did your elbow pain start?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "sudden",
+              "label": "Sudden injury or flare-up"
+            },
+            {
+              "value": "gradual",
+              "label": "Started slowly over time"
+            }
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "How long has your elbow hurt?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_6w",
+              "label": "Less than 6 weeks"
+            },
+            {
+              "value": "6_to_12w",
+              "label": "6 to 12 weeks"
+            },
+            {
+              "value": "over_12w",
+              "label": "More than 12 weeks"
+            }
+          ]
+        },
+        {
+          "key": "healthHistory",
+          "label": "Which apply to you? Select all that apply.",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "repetitive_grip",
+              "label": "Frequent gripping or twisting"
+            },
+            {
+              "value": "heavy_lifting_or_pushing",
+              "label": "Heavy lifting or pushing"
+            },
+            {
+              "value": "leaning_on_elbow",
+              "label": "Leaning on my elbow often"
+            },
+            {
+              "value": "smoking",
+              "label": "I have smoked before"
+            },
+            {
+              "value": "none",
+              "label": "None of these apply"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "0300"
+    },
+    "0200_wrist": {
+      "id": "0200_wrist",
+      "type": "patient_profile",
+      "title": "Your Wrist Symptoms",
+      "fields": [
+        {
+          "key": "ageGroup",
+          "label": "What is your age group?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_18",
+              "label": "Under 18"
+            },
+            {
+              "value": "adult",
+              "label": "18 or older"
+            }
+          ]
+        },
+        {
+          "key": "onsetType",
+          "label": "How did your wrist pain start?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "sudden",
+              "label": "Sudden injury or flare-up"
+            },
+            {
+              "value": "gradual",
+              "label": "Started slowly over time"
+            }
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "How long has your wrist hurt?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_6w",
+              "label": "Less than 6 weeks"
+            },
+            {
+              "value": "6_to_12w",
+              "label": "6 to 12 weeks"
+            },
+            {
+              "value": "over_12w",
+              "label": "More than 12 weeks"
+            }
+          ]
+        },
+        {
+          "key": "healthHistory",
+          "label": "Which apply to you? Select all that apply.",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "pregnancy_postpartum",
+              "label": "Pregnancy, recent birth, or baby lifting"
+            },
+            {
+              "value": "metabolic_or_thyroid",
+              "label": "Diabetes or thyroid condition"
+            },
+            {
+              "value": "prior_injury",
+              "label": "Past wrist fracture, fall, or surgery"
+            },
+            {
+              "value": "repetitive_grip",
+              "label": "Frequent gripping, twisting, or typing"
+            },
+            {
+              "value": "smoking",
+              "label": "I have smoked before"
+            },
+            {
+              "value": "none",
+              "label": "None of these apply"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "0300"
     }
   }
 }

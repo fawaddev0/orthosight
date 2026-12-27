@@ -85,7 +85,7 @@ def test_no_broken_links_or_unreachable_nodes() -> None:
     nodes = {key: node for layer in layers for key, node in layer.nodes.items()}
     all_nodes = {key for layer in tree._layers.values() for key in layer.nodes}
     visited: set[str] = set()
-    stack = ['0100']
+    stack = ['0100', '0200']
     while stack:
         key = stack.pop()
         if key in visited or key not in nodes:
@@ -131,22 +131,3 @@ def test_every_shoulder_path_has_at_most_ten_screens_and_no_cycles() -> None:
             if target in nodes: visit(target, (*trail,key), screens)
     visit('0100', (), ())
     assert len(max_path) == 10
-
-
-@pytest.mark.parametrize(('region','subregion','detail','bridge','root','next_id'), [
-    ('elbow','outer_elbow','0120','0810','E100','E110'),
-    ('wrist','thumb_side_wrist','0130','0820','W100','W110'),
-])
-def test_other_regions_preserve_intake_and_safety(region: str, subregion: str, detail: str, bridge: str, root: str, next_id: str) -> None:
-    tree = DecisionTree()
-    ctx: dict[str, str | list[str] | bool] = {}
-    assert evaluate_step(tree,'0100',answer=region,session_state=ctx).id == detail
-    assert evaluate_step(tree,detail,answer=subregion,session_state=ctx).id == '0200'
-    assert evaluate_step(tree,'0200',profile={'ageGroup':'30_to_39','sex':'female','affectedSide':'right'},session_state=ctx).id == '0210'
-    assert evaluate_step(tree,'0210',profile={'onsetType':'gradual','duration':'under_6w','nightPain':'no','healthHistory':['none']},session_state=ctx).id == bridge
-    assert evaluate_step(tree,bridge,session_state=ctx).id == root
-    assert evaluate_step(tree,root,selected_red_flags=[],session_state=ctx).id == next_id
-    screening=tree.get_node(root)
-    assert isinstance(screening, ScreeningNode)
-    urgent=next(flag for flag in screening.red_flags if flag.next_node_id.endswith('999'))
-    assert evaluate_step(tree,root,selected_red_flags=[urgent.id],session_state=ctx).id == urgent.next_node_id

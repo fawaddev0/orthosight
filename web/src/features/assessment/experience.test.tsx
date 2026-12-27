@@ -39,13 +39,15 @@ test("picker requires explicit choice and carries anatomical side and figure sex
   expect(select).toHaveBeenCalledWith("shoulder", "female", "left");
 });
 test("movement uses exact mobile mappings and unknown instructions have no substitute", () => {
-  expect(movementImages.size).toBe(32);
+  const alt = "Person gently pressing the inner elbow and resisting a wrist curl with the opposite hand";
+  const asset = "/assets/elbow/inner-elbow-wrist-curl.jpg";
+  expect(movementImages.get(alt)).toBe(asset);
   const { rerender } = render(
-    <Movement alt="Sustained Elbow Flexion Nerve Check" />,
+    <Movement alt={alt} />,
   );
   expect(screen.getByRole("img")).toHaveAttribute(
     "src",
-    "/assets/elbow/elbow-flexion-nerve.jpg",
+    asset,
   );
   rerender(<Movement alt="unmapped" />);
   expect(screen.queryByRole("img")).not.toBeInTheDocument();

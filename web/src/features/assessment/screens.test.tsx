@@ -190,7 +190,7 @@ test("screening shows instructions above options and offers None of these", () =
         nextNodeId: "E999",
       },
     ],
-    defaultNextNodeId: "E110",
+    defaultNextNodeId: "E150",
   };
   const { submit } = setup(node);
   expect(screen.getByText("Hidden text").compareDocumentPosition(screen.getByRole("checkbox", { name: "Severe injury" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -204,9 +204,9 @@ test("screening shows instructions above options and offers None of these", () =
   });
 });
 test("self-test orders instruction, safety, correct image then options, without visible alt caption", () => {
-  const alt = "Sustained Elbow Flexion Nerve Check";
+  const alt = "Person gently pressing the inner elbow and resisting a wrist curl with the opposite hand";
   setup({
-    id: "E3600",
+    id: "E3500",
     type: "self_test",
     title: "Nerve check",
     questionText: "Try gently",
@@ -220,7 +220,7 @@ test("self-test orders instruction, safety, correct image then options, without 
       {
         value: "1",
         label: "No symptoms",
-        nextNodeId: "E3700",
+        nextNodeId: "E3710",
       },
     ],
   });
@@ -230,7 +230,7 @@ test("self-test orders instruction, safety, correct image then options, without 
   );
   expect(screen.getByRole("img")).toHaveAttribute(
     "src",
-    "/assets/elbow/elbow-flexion-nerve.jpg",
+    "/assets/elbow/inner-elbow-wrist-curl.jpg",
   );
   expect(screen.queryByText(alt)).not.toBeInTheDocument();
 });

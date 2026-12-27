@@ -426,3 +426,34 @@ test("skips handoffs and restores screening selections when navigating back", as
   expect(result.current.step?.node.id).toBe("100");
   expect(result.current.draft.flags).toEqual(["101"]);
 });
+
+test.each([
+  ["E220", "1", "E3000"],
+  ["E240", "2", "E3500"],
+  ["W240", "2", "W3500"],
+  ["W212", "2", "W3814"],
+])("opens the self-test directly from %s", async (triageId, answer, testId) => {
+  const triage: DecisionResponse["node"] = {
+    id: triageId,
+    type: "question",
+    title: "Symptom check",
+    questionText: "What symptoms do you notice?",
+    options: [{ value: answer, label: "Continue to movement check", nextNodeId: testId }],
+  };
+  const selfTest: DecisionResponse["node"] = {
+    id: testId,
+    type: "self_test",
+    title: "Movement check",
+    questionText: "Does this cause pain?",
+    options: [],
+  };
+  vi.mocked(decision).mockResolvedValueOnce({ ...first, node: triage })
+    .mockResolvedValueOnce({ ...first, node: triage, nextNode: selfTest });
+  const { result } = await renderHook(() => useAssessment());
+  await waitFor(() => expect(result.current.step?.node.id).toBe(triageId));
+  await act(async () => { await result.current.advance({ value: answer }); });
+  expect(result.current.step?.node).toEqual(selfTest);
+  expect(decision).toHaveBeenCalledTimes(2);
+  act(() => result.current.back());
+  expect(result.current.step?.node.id).toBe(triageId);
+});

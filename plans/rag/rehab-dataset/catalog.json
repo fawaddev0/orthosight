@@ -220,8 +220,7 @@
       "id": "lateral_elbow_tendinopathy",
       "region": "elbow",
       "diagnosis_ids": [
-        "E4810",
-        "E4811"
+        "E4810"
       ],
       "search_terms": [
         "tennis elbow",
@@ -266,8 +265,7 @@
       "id": "medial_elbow_tendinopathy",
       "region": "elbow",
       "diagnosis_ids": [
-        "E4820",
-        "E4821"
+        "E4820"
       ],
       "search_terms": [
         "golfer s elbow",
@@ -287,10 +285,7 @@
       "id": "de_quervain",
       "region": "wrist",
       "diagnosis_ids": [
-        "W4820",
-        "W4825",
-        "W4828",
-        "W4829"
+        "W4820"
       ],
       "search_terms": [
         "de quervain",
@@ -446,8 +441,7 @@
       "id": "carpal_tunnel_syndrome",
       "region": "wrist",
       "diagnosis_ids": [
-        "W4854",
-        "W4858"
+        "W4854"
       ],
       "search_terms": [
         "carpal tunnel syndrome"
@@ -483,11 +477,9 @@
   ],
   "unmapped_diagnoses_do_not_select": {
     "wrist": {
-      "W4830": "Conservative Home Program - Recent Unspecified Mild Wrist Pain",
-      "W4856": "Clinical Evaluation Recommended - Unconfirmed Suspected Carpal Tunnel Syndrome (Interim Splinting)",
+      "W4830": "Unspecified Mild Wrist Pain",
       "W4857": "Clinical Evaluation Recommended - Unconfirmed Intermittent Hand Paresthesia",
       "W4920": "In-Person Clinical Evaluation Recommended - Persistent or High-Disability Wrist Pain",
-      "W4924": "Prompt Clinical / Hand Specialist Review - High-Disability Carpal Tunnel Syndrome (QuickDASH >= 45)",
       "W4930": "In-Person Clinical Evaluation Recommended - Radial Wrist Pain with Thumb Motor Give-Way or Superficial Radial Neuropathy"
     },
     "elbow": {

@@ -787,7 +787,7 @@
         "properties": {
           "nextLayer": {
             "type": "string",
-            "pattern": "^(?:[0-4]|(?:elbow|wrist)_[1-4])$",
+            "pattern": "^(?:[0-4]|(?:elbow|wrist)_[134])$",
             "title": "Nextlayer"
           },
           "nextNodeId": {

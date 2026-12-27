@@ -30,6 +30,11 @@ from .scoring import calculate_fabq_scores, calculate_quickdash_score
 SILENT_SHOULDER_HANDOFFS = frozenset({
     "0800", "400", "2800", "2801", "2802", "3910", "3990", "3960", "3961", "3982", "3984",
 })
+SILENT_HANDOFFS = SILENT_SHOULDER_HANDOFFS | {
+    "0810", "E400", "E410",
+    "0820", "W410", "W450", "W451", "W452", "W453", "W454", "W455",
+    "W3850", "W3851", "W3852", "W3853", "W3854", "W3855", "W3866", "W3960", "W3970", "W3990",
+}
 
 class DecisionTree:
     """Load and validate all layers without retaining patient state."""
@@ -42,8 +47,8 @@ class DecisionTree:
 
         paths = {"0": directory / "layer0.json"}
         paths.update({str(i): directory / "shoulder" / f"layer{i}.json" for i in range(1, 5)})
-        paths.update({f"elbow_{i}": directory / "elbow" / f"elbow_layer{i}.json" for i in range(1, 5)})
-        paths.update({f"wrist_{i}": directory / "wrist" / f"wrist_layer{i}.json" for i in range(1, 5)})
+        paths.update({f"elbow_{i}": directory / "elbow" / f"elbow_layer{i}.json" for i in (1, 3, 4)})
+        paths.update({f"wrist_{i}": directory / "wrist" / f"wrist_layer{i}.json" for i in (1, 3, 4)})
         for layer_id, path in paths.items():
             try:
                 layer = Layer.model_validate_json(path.read_text(encoding="utf-8"))
@@ -176,9 +181,6 @@ class DecisionTree:
                 target = self._resolve_questionnaire_rule(node, answer, eval_scores)
             else:
                 target = self._resolve_questionnaire_options(node, answer, eval_scores)
-            if node.id in {"E2410", "E2420", "E2430", "E2510", "E2520", "E2530"}:
-                high_fabq_targets = {"E2920", "E2940", "E2960", "E2971", "E2973", "E2975"}
-                context["highFABQ"] = target in high_fabq_targets
         elif isinstance(node, DiagnosisNode):
             if answer is not None or eval_scores is not None:
                 raise InvalidChoiceError(node_id, answer or "unexpected evaluation scores")
@@ -190,15 +192,6 @@ class DecisionTree:
                     context["acuteOverload"] = previous_acute or context["acuteOverload"] is True
                 if "elevatedRisk" in node.context_updates:
                     context["elevatedRisk"] = previous_risk or context["elevatedRisk"] is True
-                context_history = context.get("healthHistory")
-                if node.id == "W2920" and (
-                    context.get("affectedSide") == "both"
-                    or isinstance(context_history, list) and bool({"thyroid", "diabetes", "pregnancy_postpartum"}.intersection(context_history))
-                ):
-                    context["systemicCtsRisk"] = True
-                    context["higherPersistenceRisk"] = True
-                if node.id == "W2970" and isinstance(context_history, list) and {"diabetes", "prior_injury"}.intersection(context_history):
-                    context["higherPersistenceRisk"] = True
             target = node.handoff.next_node_id if node.handoff else None
         elif isinstance(node, InfoNode):
             return None
@@ -396,7 +389,12 @@ class DecisionTree:
                     target = node.handoff.next_node_id
                     if target not in self._nodes or self._node_layers[target] != node.handoff.next_layer:
                         raise InvalidTreeError(f"Node {node.id!r} has invalid handoff {target!r}")
-                    allowed = {"0": {"1", "elbow_1", "wrist_1"}, "1": {"2"}, "2": {"3"}, "3": {"4"}, "elbow_1": {"elbow_2"}, "elbow_2": {"elbow_3"}, "elbow_3": {"elbow_4"}, "wrist_1": {"wrist_2"}, "wrist_2": {"wrist_3"}, "wrist_3": {"wrist_4"}}
+                    allowed = {
+                        "0": {"1", "elbow_1", "wrist_1"},
+                        "1": {"2"}, "2": {"3"}, "3": {"4"},
+                        "elbow_1": {"elbow_3"}, "elbow_3": {"elbow_4"},
+                        "wrist_1": {"wrist_3"}, "wrist_3": {"wrist_4"},
+                    }
                     if node.handoff.next_layer not in allowed.get(layer_id, set()):
                         raise InvalidTreeError(f"Node {node.id!r} handoff skips a layer")
                 if len(choices) != len(set(choices)):
@@ -432,7 +430,7 @@ def evaluate_step(
     seen: set[str] = set()
     while isinstance(next_node, RouterNode) or (
         isinstance(next_node, DiagnosisNode)
-        and next_node.id in SILENT_SHOULDER_HANDOFFS
+        and next_node.id in SILENT_HANDOFFS
         and next_node.handoff is not None
     ):
         if next_node.id in seen:

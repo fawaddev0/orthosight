@@ -89,9 +89,28 @@ test('shows male front model by default and switches to female', async () => {
   expect(screen.getByText('female front model')).toBeTruthy();
 });
 test('shows movement instructions and safety cue after the question', async () => {
-  const node: Node = {id:'E3200', type:'self_test', title:'Movement check', questionText:'Does this hurt?', patientText:'1. Raise your arm.\n2. Stop if needed.', safetyCue:'Stop for sharp pain.', options:[{value:'1', label:'Yes', nextNodeId:'E3300'}, {value:'2', label:'No', nextNodeId:'E3400'}]};
+  const node: Node = {id:'E3250', type:'self_test', title:'Movement check', questionText:'Does this hurt?', patientText:'1. Raise your arm.\n2. Stop if needed.', safetyCue:'Stop for sharp pain.', options:[{value:'1', label:'Yes', nextNodeId:'E3950'}, {value:'2', label:'No', nextNodeId:'E3400'}]};
   jest.mocked(useAssessment).mockReturnValue({...initial, step:{...initial.step, node}});
   await render(<Index />);
   expect(screen.getByText('1. Raise your arm.\n2. Stop if needed.')).toBeTruthy();
   expect(screen.getByText('Stop for sharp pain.')).toBeTruthy();
+});
+
+test.each([
+  ['E4810', 'Outer Elbow Tendon Strain (Tennis Elbow)'],
+  ['E4820', "Inner Elbow Tendon Strain (Golfer's Elbow)"],
+  ['E4830', 'Mild General Elbow Strain'],
+  ['E4920', 'In-Person Physiotherapy Assessment Needed'],
+  ['W4820', "Thumb-Side Wrist Tendon Strain (De Quervain's)"],
+  ['W4854', 'Carpal Tunnel Syndrome (Mild Intermittent)'],
+  ['W4920', 'In-Person Wrist Physiotherapy Assessment Needed'],
+])('shows the written guidance for %s', async (id, title) => {
+  const node: Node = {
+    id, title, type: 'diagnosis', patientTitle: title, primaryDiagnosis: 'Your elbow assessment is complete.',
+    differentials: [], confidenceScore: 80, nextSteps: ['Follow these next steps.'],
+  };
+  jest.mocked(useAssessment).mockReturnValue({...initial, step:{...initial.step, node}});
+  await render(<Index />);
+  expect(screen.getByRole('header', {name: title})).toBeTruthy();
+  expect(screen.getByText('✓ Follow these next steps.')).toBeTruthy();
 });

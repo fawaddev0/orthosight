@@ -11,10 +11,10 @@ test("progress increases with each answer and resets within each layer", () => {
   expect(assessmentLayer(question("E100"))).toBe(1);
   expect(assessmentLayer(question("2000"))).toBe(2);
   expect(assessmentLayer(question("E3000"))).toBe(3);
-  const node = question("E3200");
+  const node = question("E3250");
   const first = assessmentProgress(node, [answered("E3000")]);
   const second = assessmentProgress(node, [answered("E3000"), answered("E3100")]);
   expect(first.fraction).toBeGreaterThan(0);
   expect(second.fraction).toBeGreaterThan(first.fraction);
-  expect(assessmentProgress(question("E4100"), [answered("E3100")])).toEqual({ layer: 4, fraction: 0 });
+  expect(assessmentProgress(question("E4110"), [answered("E3100")])).toEqual({ layer: 4, fraction: 0 });
 });

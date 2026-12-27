@@ -21,6 +21,16 @@ class PhasedPlan(BaseModel):
 
 DraftPlan = PhasedPlan
 
+WRIST_PLAN_CONDITIONS = {
+    "W4820": "De Quervain's Tenosynovitis",
+    "W4850": "Rheumatoid Arthritis (Wrist/Hand)",
+    "W4851": "Wrist or Hand Osteoarthritis",
+    "W4852": "Wrist or Hand Tendinopathy",
+    "W4853": "Simple Wrist or Hand Ligament Sprain",
+    "W4854": "Carpal Tunnel Syndrome",
+    "W4855": "Extensor Carpi Ulnaris Tendinopathy",
+}
+
 
 PROMPT = (
     "Return JSON with exactly three top-level lists of strings: exercises, precautions, and instructions. "
@@ -48,11 +58,15 @@ PROMPT = (
 
 def generate_phased_plan(request: AnswerRequest) -> PhasedPlan:
     empty = PhasedPlan(exercises=[], precautions=[], instructions=[])
-    clinical_name = request.diagnosis.clinical_name
-    if clinical_name and not clinical_name.strip().casefold().startswith("conservative"):
+    diagnosis = request.diagnosis
+    clinical_name = (diagnosis.clinical_name or "").strip()
+    if diagnosis.id.startswith("W"):
+        if diagnosis.handoff or WRIST_PLAN_CONDITIONS.get(diagnosis.id) != clinical_name:
+            return empty
+    elif clinical_name and not clinical_name.casefold().startswith("conservative"):
         return empty
-    condition = _retrieval_condition(request.diagnosis)
-    if request.diagnosis.id == "4870":
+    condition = _retrieval_condition(diagnosis)
+    if diagnosis.id == "4870":
         directions = {
             "Slips forward reaching overhead and back": "Anterior shoulder instability",
             "Back aches, clunks, or feels unsteady": "Posterior shoulder instability",

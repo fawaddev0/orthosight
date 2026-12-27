@@ -148,7 +148,7 @@ class QuestionnaireEvalNode(TreeModel):
 
 
 class Handoff(TreeModel):
-    next_layer: str = Field(alias="nextLayer", pattern=r"^(?:[0-4]|(?:elbow|wrist)_[1-4])$")
+    next_layer: str = Field(alias="nextLayer", pattern=r"^(?:[0-4]|(?:elbow|wrist)_[134])$")
     next_node_id: str = Field(alias="nextNodeId")
 
 
@@ -191,7 +191,7 @@ Node = Annotated[
 class Layer(TreeModel):
     region: str | None = None
     condition_scope: str | None = Field(default=None, alias="conditionScope")
-    id: str = Field(pattern=r"^(?:[0-4]|(?:elbow|wrist)_[1-4])$")
+    id: str = Field(pattern=r"^(?:[0-4]|(?:elbow|wrist)_[134])$")
     version: str = Field(min_length=1)
     root_node_id: str = Field(alias="rootNodeId", min_length=1)
     nodes: dict[str, Node]
