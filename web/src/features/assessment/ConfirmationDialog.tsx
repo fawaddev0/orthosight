@@ -1,10 +1,13 @@
 import { useEffect, useRef } from "react";
+import type { ShoulderLocale } from "./shoulder-copy";
 type Props = {
   discard: boolean;
   onCancel: () => void;
   onConfirm: () => void;
+  locale?: ShoulderLocale;
 };
-export function ConfirmationDialog({ discard, onCancel, onConfirm }: Props) {
+export function ConfirmationDialog({ discard, onCancel, onConfirm, locale = "en" }: Props) {
+  const urdu = locale === "ur";
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const previous = document.activeElement;
@@ -26,21 +29,21 @@ export function ConfirmationDialog({ discard, onCancel, onConfirm }: Props) {
         onCancel();
       }}
     >
-      <div className="section">
+      <div className="section" lang={urdu ? "ur" : undefined} dir={urdu ? "rtl" : undefined}>
         <h2 id="confirmation-title" className="label">
-          {discard ? "Discard saved assessment?" : "Start over?"}
+          {urdu ? (discard ? "محفوظ جانچ حذف کریں؟" : "جانچ دوبارہ شروع کریں؟") : discard ? "Discard saved assessment?" : "Start over?"}
         </h2>
         <p id="confirmation-description" className="body">
           {discard
-            ? "The unreadable assessment will be permanently removed."
-            : "Your current assessment will be discarded."}
+            ? urdu ? "محفوظ جانچ مستقل طور پر حذف ہو جائے گی۔" : "The unreadable assessment will be permanently removed."
+            : urdu ? "آپ کی موجودہ جانچ ختم ہو جائے گی۔" : "Your current assessment will be discarded."}
         </p>
         <div className="actions">
           <button className="assessment-button" autoFocus onClick={onCancel}>
-            Cancel
+            {urdu ? "منسوخ کریں" : "Cancel"}
           </button>
           <button className="assessment-button primary" onClick={onConfirm}>
-            {discard ? "Discard and start new" : "Start over"}
+            {urdu ? (discard ? "حذف کر کے نئی جانچ شروع کریں" : "دوبارہ شروع کریں") : discard ? "Discard and start new" : "Start over"}
           </button>
         </div>
       </div>

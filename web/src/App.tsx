@@ -16,6 +16,7 @@ import { savePlaylist } from "./features/dashboard/playlist";
 import { apiBase } from "./api/client";
 import { AppNavigation } from "./components/AppNavigation";
 import { ToastQueue } from "./components/ToastQueue";
+import { isShoulderNode, localizeShoulderNode, shoulderUiText, type ShoulderLocale } from "./features/assessment/shoulder-copy";
 import "./App.css";
 export default function App() {
   const [userId, setUserId] = useState<string | null>(null);
@@ -83,6 +84,7 @@ export default function App() {
 
 export function Assessment({ userId, onSaved }: { userId: string; onSaved: () => void }) {
   const assessment = useAssessment(userId);
+  const [locale, setLocale] = useState<ShoulderLocale>("en");
   const [savingExercises, setSavingExercises] = useState(false);
   const [exerciseSaveError, setExerciseSaveError] = useState<string | null>(null);
   const savingRef = useRef(false);
@@ -95,6 +97,9 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
   }
   const loading = assessment.busy || assessment.hydrating;
   const node = assessment.step?.node;
+  const shoulderStep = !!node && isShoulderNode(node.id);
+  const activeLocale: ShoulderLocale = shoulderStep ? locale : "en";
+  const displayNode = node ? localizeShoulderNode(node, activeLocale) : null;
   const progress = node ? assessmentProgress(node, assessment.history, assessment.draft.ratings) : null;
   const [video, setVideo] = useState<{status: "loading" | "ready" | "error"; url?: string} | null>(null);
   const videoRequest = useRef<AbortController | null>(null);
@@ -144,6 +149,7 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
     option = false,
   ) => (
     <AssessmentButton
+      lang={shoulderStep ? locale === "ur" && /[\u0600-\u06ff]/u.test(shoulderUiText(locale, label)) ? "ur" : "en" : undefined}
       selected={selected}
       disabled={disabled || loading}
       role={role}
@@ -156,12 +162,13 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
         pending.nodeId === node?.id
       }
       onClick={() => {
+        const displayOptionLabel = displayNode && "options" in displayNode ? displayNode.options?.some((option) => option.label === label) ?? false : false;
         if (role === "button")
           setPending({
             label,
             nodeId: node?.id,
           });
-        if (role === "button" && node && "options" in node && node.options?.some((option) => option.label === label) && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+        if (role === "button" && node && "options" in node && (node.options?.some((option) => option.label === label) || displayOptionLabel) && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
           outgoingMotion.current?.kill();
           const outgoing = motionRoot.current?.querySelectorAll(".motion-option") ?? [];
           outgoingMotion.current = gsap.to(outgoing, { opacity: 0, duration: 0.15, onComplete: () => gsap.set(outgoing, { clearProps: "opacity" }) });
@@ -169,7 +176,7 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
         onClick();
       }}
     >
-      {label}
+      {shoulderStep ? shoulderUiText(locale, label) : label}
     </AssessmentButton>
   );
   const motionRoot = useRef<HTMLDivElement>(null);
@@ -211,10 +218,14 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
     <div className="video-actions"><button className="assessment-button video-back" type="button" onClick={back}>Back</button><button className="assessment-button primary" type="button" disabled={video.status !== "ready"} onClick={() => navigation.openPresentation("workout")}>Continue</button></div>
   </main>;
   return (
-    <main className="assessment">
+    <main className="assessment" lang={shoulderStep ? locale : undefined} dir={shoulderStep && locale === "ur" ? "rtl" : undefined}>
       <div className="assessment-content" ref={motionRoot}>
+        {shoulderStep && <div className="shoulder-locale" role="group" aria-label={locale === "ur" ? "زبان منتخب کریں" : "Assessment language"}>
+          <button type="button" lang="en" dir="ltr" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>English</button>
+          <button type="button" lang="ur" dir="rtl" aria-pressed={locale === "ur"} onClick={() => setLocale("ur")}>اردو</button>
+        </div>}
         {node && node.type !== "info" && (
-          <div className="assessment-progress-row"><div className="assessment-progress" role="progressbar" aria-label="Assessment progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={node.type === "diagnosis" && !node.handoff ? 100 : progress ? Math.round((progress.layer + progress.fraction) * 20) : 0} aria-valuetext={node.type === "diagnosis" && !node.handoff ? "Assessment complete" : `${progress ? Math.round((progress.layer + progress.fraction) * 20) : 0}% estimated progress`}>
+          <div className="assessment-progress-row"><div className="assessment-progress" role="progressbar" aria-label={shoulderStep && locale === "ur" ? "جانچ میں پیش رفت" : "Assessment progress"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={node.type === "diagnosis" && !node.handoff ? 100 : progress ? Math.round((progress.layer + progress.fraction) * 20) : 0} aria-valuetext={node.type === "diagnosis" && !node.handoff ? shoulderStep && locale === "ur" ? "جانچ مکمل" : "Assessment complete" : shoulderStep && locale === "ur" ? `${progress ? Math.round((progress.layer + progress.fraction) * 20) : 0}% اندازاً پیش رفت` : `${progress ? Math.round((progress.layer + progress.fraction) * 20) : 0}% estimated progress`}>
             <span className="progress-fill" style={{ width: `${node.type === "diagnosis" && !node.handoff ? 100 : progress ? (progress.layer + progress.fraction) * 20 : 0}%` }} />
           </div><div className="progress-restart">{button("Start Over", restart)}</div></div>
         )}
@@ -250,9 +261,10 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
           button("Try again", () => {
             void assessment.start();
           })}
-        {node && (
+        {node && displayNode && (
           <NodeScreen
-            node={node}
+            node={displayNode}
+            locale={activeLocale}
             previousAnswer={assessment.step?.request?.value}
             saveExercises={() => { void saveExercises(); }}
             savingExercises={savingExercises}
@@ -288,6 +300,7 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
       {confirmation && (
         <ConfirmationDialog
           discard={confirmation === "discard"}
+          locale={activeLocale}
           onCancel={() => setConfirmation(null)}
           onConfirm={async () => {
             setConfirmation(null);

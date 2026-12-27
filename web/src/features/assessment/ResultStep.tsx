@@ -2,18 +2,52 @@ import type { ReactNode } from "react";
 import type { Node } from "../../api/contracts";
 import type { ScreenProps } from "./screen-contract";
 import { ExerciseList } from "./ExerciseList";
-const wristPlanIds = new Set(["W4820", "W4850", "W4851", "W4852", "W4853", "W4854", "W4855"]);
+import {
+  isRawEnglishDiagnosisText,
+  isShoulderNode,
+  mixedDiagnosisParts,
+  type ShoulderLocale,
+} from "./shoulder-copy";
+
+const wristPlanIds = new Set([
+  "W4820",
+  "W4850",
+  "W4851",
+  "W4852",
+  "W4853",
+  "W4854",
+  "W4855",
+]);
+
 export function canGeneratePlan(node: Extract<Node, { type: "diagnosis" }>): boolean {
   if (node.handoff) return false;
-  return wristPlanIds.has(node.id) || (
-    /^(?:E)?4\d{3}(?:_[a-z_]+)?$/.test(node.id) && /^conservative/i.test(node.clinicalName ?? "")
+  return (
+    wristPlanIds.has(node.id) ||
+    (/^(?:E)?4\d{3}(?:_[a-z_]+)?$/.test(node.id) &&
+      /^conservative/i.test(node.clinicalName ?? ""))
   );
 }
-export function diagnosisTitle(node: Extract<Node, { type: "diagnosis" }>): string {
-  if (node.id === "4870_posterior") return "Posterior Shoulder Instability";
-  if (node.id === "E4810" || node.id === "E4820" || wristPlanIds.has(node.id)) return node.patientTitle || node.title;
-  return canGeneratePlan(node) ? node.clinicalName!.replace(/^conservative.*? - /i, "").replace(/ \(.*\)$/, "") : node.patientTitle || node.title;
+
+export function diagnosisTitle(
+  node: Extract<Node, { type: "diagnosis" }>,
+  locale: ShoulderLocale = "en",
+): string {
+  if (node.id === "4870_posterior" && locale === "en") {
+    return "Posterior Shoulder Instability";
+  }
+  if (isShoulderNode(node.id) && node.patientTitle) return node.patientTitle;
+  if (
+    node.id === "E4810" ||
+    node.id === "E4820" ||
+    wristPlanIds.has(node.id)
+  ) {
+    return node.patientTitle || node.title;
+  }
+  return canGeneratePlan(node)
+    ? node.clinicalName!.replace(/^conservative.*? - /i, "").replace(/ \(.*\)$/, "")
+    : node.patientTitle || node.title;
 }
+
 export function ResultStep({
   node,
   plan,
@@ -25,22 +59,73 @@ export function ResultStep({
   submit,
   button,
   actions,
+  locale = "en",
 }: Omit<ScreenProps, "node"> & {
   node: Extract<Node, { type: "diagnosis" }>;
   actions: (action: ReactNode) => ReactNode;
+  locale?: ShoulderLocale;
 }) {
   const offersPlan = canGeneratePlan(node);
-  const showGuidance = !offersPlan || node.id === "E4810" || node.id === "E4820" || wristPlanIds.has(node.id);
+  const showGuidance =
+    !offersPlan ||
+    node.id === "E4810" ||
+    node.id === "E4820" ||
+    wristPlanIds.has(node.id);
+  const englishDirection = locale === "ur";
+  const mixedPrimary = mixedDiagnosisParts(node.id, locale, node.primaryDiagnosis);
+  const rawEnglishPrimary =
+    englishDirection &&
+    isRawEnglishDiagnosisText(node.id, "primaryDiagnosis");
+
   return (
     <>
-      {showGuidance ? <p className="body">{node.primaryDiagnosis}</p> : <p className="body">Your diagnosis is complete. Click the button below to generate a weekly plan.</p>}
-      {showGuidance && node.nextSteps?.map((item) => (
-        <p key={item} className="body">
-          ✓ {item}
+      {showGuidance ? (
+        <p
+          className="body"
+          lang={rawEnglishPrimary ? "en" : undefined}
+          dir={rawEnglishPrimary ? "ltr" : undefined}
+        >
+          {mixedPrimary ? (
+            <>
+              <span lang="ur" dir="rtl">{mixedPrimary.before}</span>
+              <span lang="en" dir="ltr">{mixedPrimary.raw}</span>
+              {mixedPrimary.after && (
+                <span lang="ur" dir="rtl">{mixedPrimary.after}</span>
+              )}
+            </>
+          ) : (
+            node.primaryDiagnosis
+          )}
         </p>
-      ))}
+      ) : (
+        <p
+          className="body"
+          lang={englishDirection ? "en" : undefined}
+          dir={englishDirection ? "ltr" : undefined}
+        >
+          Your diagnosis is complete. Click the button below to generate a weekly plan.
+        </p>
+      )}
+      {showGuidance && node.nextSteps?.map((item, index) => {
+        const rawEnglishNextStep =
+          englishDirection && isRawEnglishDiagnosisText(node.id, "nextStep", item);
+        return (
+          <p
+            key={`${index}-${item}`}
+            className="body"
+            lang={rawEnglishNextStep ? "en" : undefined}
+            dir={rawEnglishNextStep ? "ltr" : undefined}
+          >
+            ✓ {item}
+          </p>
+        );
+      })}
       {offersPlan && (
-        <div className="section">
+        <div
+          className="section"
+          lang={englishDirection ? "en" : undefined}
+          dir={englishDirection ? "ltr" : undefined}
+        >
           {plan && (
             <>
               <h2 className="exercise-recommendations-heading">

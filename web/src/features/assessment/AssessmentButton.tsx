@@ -9,6 +9,7 @@ type Props = {
   primary?: boolean;
   back?: boolean;
   option?: boolean;
+  lang?: "en" | "ur";
 };
 export function AssessmentButton({
   children,
@@ -20,6 +21,7 @@ export function AssessmentButton({
   primary = false,
   back = false,
   option = false,
+  lang,
 }: Props) {
   const choice = role !== "button" || option;
   const subtle = children === "Start Over" && !primary;
@@ -37,6 +39,7 @@ export function AssessmentButton({
     <button
       type="button"
       className={classes}
+      lang={lang}
       role={role}
       aria-checked={role !== "button" ? selected : undefined}
       aria-busy={busy || undefined}
