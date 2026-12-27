@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { Toast } from './Toast'
+import { ToastQueue } from './ToastQueue'
 
 afterEach(() => vi.useRealTimers())
 test('dismisses after five seconds and resets the timer for a new message', () => {
@@ -14,4 +15,12 @@ test('dismisses after five seconds and resets the timer for a new message', () =
   act(() => vi.advanceTimersByTime(1250))
   expect(screen.queryByText('Second')).not.toBeInTheDocument()
   expect(dismissed).toHaveBeenCalledTimes(1)
+})
+
+test('translates a queued notification without adding a duplicate', () => {
+  const { rerender } = render(<ToastQueue variant="error" message="Failed" translate={(value) => value} />)
+  expect(screen.getAllByText('Failed')).toHaveLength(1)
+  rerender(<ToastQueue variant="error" message="Failed" translate={(value) => value === 'Failed' ? 'ناکام' : value} />)
+  expect(screen.getAllByText('ناکام')).toHaveLength(1)
+  expect(screen.queryByText('Failed')).not.toBeInTheDocument()
 })

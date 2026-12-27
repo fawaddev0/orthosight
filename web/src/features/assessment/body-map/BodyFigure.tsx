@@ -1,3 +1,4 @@
+import { useLocale } from "../../../locale";
 import { Fragment } from "react";
 type Sex = "male" | "female";
 type Side = "left" | "right";
@@ -88,6 +89,9 @@ export function BodyFigure({
   disabled,
   onSelect,
 }: Props) {
+  const { locale } = useLocale();
+  const ur = locale === "ur";
+  const regionNames: Record<string, string> = { shoulder: "کندھا", elbow: "کہنی", wrist: "کلائی", neck: "گردن" };
   const figure = figures[sex][view];
   return (
     <svg
@@ -96,7 +100,7 @@ export function BodyFigure({
       width="100%"
       height={310}
       viewBox={`0 0 ${figure.width} 475`}
-      aria-label={`${sex} body, ${view} view`}
+      aria-label={ur ? `${sex === "male" ? "مرد" : "عورت"} کے جسم کا ${view === "front" ? "اگلا" : "پچھلا"} حصہ` : `${sex} body, ${view} view`}
     >
       <image
         key={`${sex}-${view}`}
@@ -124,7 +128,7 @@ export function BodyFigure({
               aria-checked={active}
               aria-disabled={disabled}
               tabIndex={disabled ? -1 : 0}
-              aria-label={`${side ? `${side} ` : ""}${region}${active ? ", selected" : ""}`}
+              aria-label={ur ? `${side ? (side === "left" ? "بایاں " : "دایاں ") : ""}${regionNames[region] ?? region}${active ? "، منتخب" : ""}` : `${side ? `${side} ` : ""}${region}${active ? ", selected" : ""}`}
               onClick={disabled ? undefined : () => onSelect(region, side)}
               onKeyDown={(event) => {
                 if (!disabled && (event.key === "Enter" || event.key === " ")) {

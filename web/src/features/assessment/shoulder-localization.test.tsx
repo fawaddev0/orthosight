@@ -1,3 +1,9 @@
+import wrist1 from "../../../../data/wrist/wrist_layer1.json";
+import wrist3 from "../../../../data/wrist/wrist_layer3.json";
+import elbow1 from "../../../../data/elbow/elbow_layer1.json";
+import elbow3 from "../../../../data/elbow/elbow_layer3.json";
+import neck1 from "../../../../data/neck/neck_layer1.json";
+import neck3 from "../../../../data/neck/neck_layer3.json";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import type { DecisionRequest, DecisionResponse, Node } from "../../api/contracts";
@@ -162,9 +168,33 @@ describe("shoulder English and Urdu display copy", () => {
     expect(exercisePlan).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "جاری رکھیں" }));
     await screen.findByRole("heading", { name: "فریزَن شولڈر: درد والا مرحلہ" });
-    fireEvent.click(screen.getByRole("button", { name: "Generate rehabilitation plan" }));
-    await screen.findByText("Could not find recommendations. Please try again.");
+    fireEvent.click(screen.getByRole("button", { name: "بحالی کا منصوبہ بنائیں" }));
+    await screen.findByText("تجاویز نہیں مل سکیں۔ دوبارہ کوشش کریں۔");
     expect(vi.mocked(exercisePlan)).toHaveBeenCalledTimes(1);
     expect(vi.mocked(exercisePlan).mock.calls[0]?.[0].diagnosis).toEqual(planDiagnosis);
   });
+});
+
+test.each([
+  { flag: 'W100', next: 'W3500', outcome: 'W999', flagText: /زور سے گرنے/, movement: 'آج ہی فوری طبی مدد لیں' },
+  { flag: 'E100', next: 'E3000', outcome: 'E999', flagText: /حال ہی میں گرنے/, movement: 'آج ہی فوری طبی مدد لیں' },
+  { flag: 'N100', next: 'N300', outcome: 'N999', flagText: /بڑے گرنے/, movement: 'ابھی ہنگامی مدد حاصل کریں' },
+])('retains $flag answers in Urdu and shows translated follow-up', async ({ flag, next, outcome, flagText, movement }) => {
+  const trees = [wrist1, wrist3, elbow1, elbow3, neck1, neck3] as unknown as { nodes: Record<string, Node> }[];
+  const find = (id: string) => trees.map((tree) => tree.nodes[id]).find(Boolean) as Node;
+  const screening = find(flag);
+  const followUp = find(next);
+  const emergency = find(outcome);
+  vi.mocked(decision).mockImplementation(async (request: DecisionRequest) => {
+    if (!request.nodeId) return response(screening);
+    if (request.nodeId === flag) return response(screening, emergency);
+    return response(followUp, emergency);
+  });
+  render(<Assessment userId="test-user" onSaved={vi.fn()} />);
+  await screen.findByRole('button', { name: 'اردو' });
+  fireEvent.click(screen.getByRole('button', { name: 'اردو' }));
+  fireEvent.click(await screen.findByRole('checkbox', { name: flagText }));
+  fireEvent.click(screen.getByRole('button', { name: 'جاری رکھیں' }));
+  await screen.findByRole('heading', { name: movement });
+  expect(vi.mocked(decision).mock.calls.find(([request]) => request.nodeId === flag)?.[0].selectedRedFlags).toEqual([`${flag[0]}101`]);
 });

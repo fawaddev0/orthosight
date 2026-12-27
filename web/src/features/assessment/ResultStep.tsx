@@ -1,3 +1,4 @@
+import { isNeckNode } from "./neck-copy";
 import type { ReactNode } from "react";
 import type { Node } from "../../api/contracts";
 import type { ScreenProps } from "./screen-contract";
@@ -35,7 +36,7 @@ export function diagnosisTitle(
   if (node.id === "4870_posterior" && locale === "en") {
     return "Posterior Shoulder Instability";
   }
-  if (isShoulderNode(node.id) && node.patientTitle) return node.patientTitle;
+  if ((isShoulderNode(node.id) || (locale === "ur" && isNeckNode(node.id))) && node.patientTitle) return node.patientTitle;
   if (
     node.id === "E4810" ||
     node.id === "E4820" ||
@@ -75,7 +76,7 @@ export function ResultStep({
   const mixedPrimary = mixedDiagnosisParts(node.id, locale, node.primaryDiagnosis);
   const rawEnglishPrimary =
     englishDirection &&
-    isRawEnglishDiagnosisText(node.id, "primaryDiagnosis");
+    isRawEnglishDiagnosisText(node.id, "primaryDiagnosis") && !/[\u0600-\u06ff]/u.test(node.primaryDiagnosis);
 
   return (
     <>
@@ -100,15 +101,15 @@ export function ResultStep({
       ) : (
         <p
           className="body"
-          lang={englishDirection ? "en" : undefined}
-          dir={englishDirection ? "ltr" : undefined}
+          lang={englishDirection ? "ur" : undefined}
+          dir={englishDirection ? "rtl" : undefined}
         >
-          Your diagnosis is complete. Click the button below to generate a weekly plan.
+          {englishDirection ? "آپ کی جانچ مکمل ہے۔ ہفتہ وار منصوبہ بنانے کے لیے نیچے بٹن دبائیں۔" : "Your diagnosis is complete. Click the button below to generate a weekly plan."}
         </p>
       )}
       {showGuidance && node.nextSteps?.map((item, index) => {
         const rawEnglishNextStep =
-          englishDirection && isRawEnglishDiagnosisText(node.id, "nextStep", item);
+          englishDirection && isRawEnglishDiagnosisText(node.id, "nextStep", item) && !/[\u0600-\u06ff]/u.test(item);
         return (
           <p
             key={`${index}-${item}`}

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 import { useAssessment } from "./features/assessment/useAssessment";
@@ -16,9 +16,17 @@ import { savePlaylist } from "./features/dashboard/playlist";
 import { apiBase } from "./api/client";
 import { AppNavigation } from "./components/AppNavigation";
 import { ToastQueue } from "./components/ToastQueue";
-import { isShoulderNode, localizeShoulderNode, shoulderUiText, type ShoulderLocale } from "./features/assessment/shoulder-copy";
+import { localizeShoulderNode, shoulderUiText, type ShoulderLocale } from "./features/assessment/shoulder-copy";
+import { LocaleContext, LanguageSelector, useLocale } from "./locale";
+import { localizeNeckNode } from "./features/assessment/neck-copy";
 import "./App.css";
 export default function App() {
+  const [locale, setLocale] = useState<ShoulderLocale>("en");
+  return <LocaleContext.Provider value={{ locale, setLocale }}><AppContent /></LocaleContext.Provider>;
+}
+
+function AppContent() {
+  const { locale } = useLocale();
   const [userId, setUserId] = useState<string | null>(null);
   const [fullName, setFullName] = useState("");
   const [notice, setNotice] = useState("");
@@ -77,14 +85,33 @@ export default function App() {
     if (window.location.pathname !== destination) window.history.pushState(null, "", destination);
     setPath(destination);
   }
-  if (authLoading) return <main className="auth-page"><p role="status" className="loading-label"><span className="spinner" aria-hidden="true" />Loading session…</p></main>;
-  if (!userId) return <AuthScreen signup={path === "/signup"} onNavigate={navigateAuth} />;
-  return <><AppNavigation page={page} onNavigate={navigate} onLogout={() => { void supabase?.auth.signOut({ scope: "local" }); }} />{page === "dashboard" ? <Dashboard key={userId} userId={userId} fullName={fullName} notice={notice} dismissNotice={() => setNotice("")} onStart={() => navigate("assessment")} /> : <Assessment key={userId} userId={userId} onSaved={() => { setNotice("Exercises saved to your dashboard."); navigate("dashboard"); }} />}</>;
+  if (authLoading) return <main className="auth-page"><p role="status" className="loading-label"><span className="spinner" aria-hidden="true" />{locale === "ur" ? "سیشن لوڈ ہو رہا ہے…" : "Loading session…"}</p></main>;
+  if (!userId) return <><LanguageSelector /><AuthScreen signup={path === "/signup"} onNavigate={navigateAuth} /></>;
+  return <><LanguageSelector /><AppNavigation page={page} onNavigate={navigate} onLogout={() => { void supabase?.auth.signOut({ scope: "local" }); }} />{page === "dashboard" ? <Dashboard key={userId} userId={userId} fullName={fullName} notice={notice} dismissNotice={() => setNotice("")} onStart={() => navigate("assessment")} /> : <Assessment key={userId} userId={userId} onSaved={() => { setNotice("Exercises saved to your dashboard."); navigate("dashboard"); }} />}</>;
 }
 
-export function Assessment({ userId, onSaved }: { userId: string; onSaved: () => void }) {
-  const assessment = useAssessment(userId);
+export function Assessment(props: { userId: string; onSaved: () => void }) {
+  const context = useContext(LocaleContext);
   const [locale, setLocale] = useState<ShoulderLocale>("en");
+  if (context) return <AssessmentContent {...props} />;
+  return <LocaleContext.Provider value={{ locale, setLocale }}><LanguageSelector /><AssessmentContent {...props} /></LocaleContext.Provider>;
+}
+
+function AssessmentContent({ userId, onSaved }: { userId: string; onSaved: () => void }) {
+  const assessment = useAssessment(userId);
+  const notices: Record<string, string> = {
+    "Retry": "دوبارہ کوشش کریں", "Retry saving": "دوبارہ محفوظ کریں",
+    "Could not save your assessment on this device. Keep the app open and try again.": "اس آلے پر جانچ محفوظ نہیں ہو سکی۔ ایپ کھلی رکھیں اور دوبارہ کوشش کریں۔",
+    "We could not start the assessment or clear saved progress. Please try again.": "جانچ شروع یا پچھلی پیش رفت صاف نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+    "Saved assessment could not be opened. You can discard it and start a new assessment.": "محفوظ جانچ کھل نہیں سکی۔ آپ اسے حذف کر کے نئی جانچ شروع کر سکتے ہیں۔",
+    "Could not discard the unreadable assessment. Check device storage and try again.": "ناقابلِ مطالعہ جانچ حذف نہیں ہو سکی۔ آلے کی جگہ چیک کریں اور دوبارہ کوشش کریں۔",
+    "Could not verify saved progress. Retry when online; if the assessment has changed, start over.": "محفوظ پیش رفت کی تصدیق نہیں ہو سکی۔ انٹرنیٹ آنے پر دوبارہ کوشش کریں؛ جانچ بدل گئی ہو تو دوبارہ شروع کریں۔",
+    "We could not load this step. Please try again.": "یہ مرحلہ لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+    "Could not verify saved progress. Retry when online or start over.": "محفوظ پیش رفت کی تصدیق نہیں ہو سکی۔ انٹرنیٹ آنے پر دوبارہ کوشش کریں یا دوبارہ شروع کریں۔",
+    "Could not find recommendations. Please try again.": "تجاویز نہیں مل سکیں۔ دوبارہ کوشش کریں۔",
+    "Could not save exercises. Please try again.": "ورزشیں محفوظ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔",
+  };
+  const { locale } = useLocale();
   const [savingExercises, setSavingExercises] = useState(false);
   const [exerciseSaveError, setExerciseSaveError] = useState<string | null>(null);
   const savingRef = useRef(false);
@@ -97,9 +124,9 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
   }
   const loading = assessment.busy || assessment.hydrating;
   const node = assessment.step?.node;
-  const shoulderStep = !!node && isShoulderNode(node.id);
+  const shoulderStep = true;
   const activeLocale: ShoulderLocale = shoulderStep ? locale : "en";
-  const displayNode = node ? localizeShoulderNode(node, activeLocale) : null;
+  const displayNode = node ? localizeNeckNode(localizeShoulderNode(node, activeLocale), activeLocale) : null;
   const progress = node ? assessmentProgress(node, assessment.history, assessment.draft.ratings) : null;
   const [video, setVideo] = useState<{status: "loading" | "ready" | "error"; url?: string} | null>(null);
   const videoRequest = useRef<AbortController | null>(null);
@@ -220,25 +247,21 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
   return (
     <main className="assessment" lang={shoulderStep ? locale : undefined} dir={shoulderStep && locale === "ur" ? "rtl" : undefined}>
       <div className="assessment-content" ref={motionRoot}>
-        {shoulderStep && <div className="shoulder-locale" role="group" aria-label={locale === "ur" ? "زبان منتخب کریں" : "Assessment language"}>
-          <button type="button" lang="en" dir="ltr" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>English</button>
-          <button type="button" lang="ur" dir="rtl" aria-pressed={locale === "ur"} onClick={() => setLocale("ur")}>اردو</button>
-        </div>}
         {node && node.type !== "info" && (
           <div className="assessment-progress-row"><div className="assessment-progress" role="progressbar" aria-label={shoulderStep && locale === "ur" ? "جانچ میں پیش رفت" : "Assessment progress"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={node.type === "diagnosis" && !node.handoff ? 100 : progress ? Math.round((progress.layer + progress.fraction) * 20) : 0} aria-valuetext={node.type === "diagnosis" && !node.handoff ? shoulderStep && locale === "ur" ? "جانچ مکمل" : "Assessment complete" : shoulderStep && locale === "ur" ? `${progress ? Math.round((progress.layer + progress.fraction) * 20) : 0}% اندازاً پیش رفت` : `${progress ? Math.round((progress.layer + progress.fraction) * 20) : 0}% estimated progress`}>
             <span className="progress-fill" style={{ width: `${node.type === "diagnosis" && !node.handoff ? 100 : progress ? (progress.layer + progress.fraction) * 20 : 0}%` }} />
           </div><div className="progress-restart">{button("Start Over", restart)}</div></div>
         )}
         <div className="toast-stack">
-          <ToastQueue variant="error" message={assessment.error} action={assessment.canRetry ? { label: "Retry", onClick: assessment.retry, disabled: loading } : node?.type === "diagnosis" && !assessment.plan ? { label: "Retry", onClick: () => void assessment.loadPlan(), disabled: loading } : undefined} />
-          <ToastQueue variant="error" message={assessment.saveError} action={{ label: "Retry saving", onClick: assessment.retrySave, disabled: loading }} />
-          <ToastQueue variant="error" message={exerciseSaveError} action={{ label: "Retry saving", onClick: () => void saveExercises(), disabled: savingExercises }} />
+          <ToastQueue variant="error" message={assessment.error} translate={(value) => locale === "ur" ? notices[value] ?? value : value} action={assessment.canRetry ? { label: "Retry", onClick: assessment.retry, disabled: loading } : node?.type === "diagnosis" && !assessment.plan ? { label: "Retry", onClick: () => void assessment.loadPlan(), disabled: loading } : undefined} />
+          <ToastQueue variant="error" message={assessment.saveError} translate={(value) => locale === "ur" ? notices[value] ?? value : value} action={{ label: "Retry saving", onClick: assessment.retrySave, disabled: loading }} />
+          <ToastQueue variant="error" message={exerciseSaveError} translate={(value) => locale === "ur" ? notices[value] ?? value : value} action={{ label: "Retry saving", onClick: () => void saveExercises(), disabled: savingExercises }} />
         </div>
         {assessment.saved && !node && (
           <section className="section saved-assessment">
-            <h1 className="title">Your saved assessment</h1>
+            <h1 className="title">{locale === "ur" ? "آپ کی محفوظ جانچ" : "Your saved assessment"}</h1>
             <p className="body">
-              Continue where you left off, or start a new assessment.
+              {locale === "ur" ? "جہاں رکے تھے وہاں سے جاری رکھیں، یا نئی جانچ شروع کریں۔" : "Continue where you left off, or start a new assessment."}
             </p>
             {createPortal(<div className="actions assessment-action-bar saved-assessment-actions">
               <div className="action-back">{button("Start new", restart)}</div>
@@ -292,7 +315,7 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
         <div
           className="loading-initial"
           role="status"
-          aria-label="Loading assessment"
+          aria-label={locale === "ur" ? "جانچ لوڈ ہو رہی ہے" : "Loading assessment"}
         >
           <span className="spinner" />
         </div>

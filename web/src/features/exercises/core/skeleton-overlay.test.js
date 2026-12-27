@@ -13,6 +13,20 @@ describe('SkeletonOverlay', () => {
     expect(overlay.snapshot(400)).toMatchObject({ state: 'fading', opacity: .5 })
     expect(overlay.snapshot(500)).toMatchObject({ state: 'empty', points: null })
   })
+  it('tracks mixed-age landmarks without renewing stale points', () => {
+    const overlay = new SkeletonOverlay([{ start: 11, end: 12 }, { start: 12, end: 13 }])
+    overlay.observe({ points: pose(10) }, 100, meta(1))
+    expect(overlay.snapshot(100)).toMatchObject({ state: 'visible', opacity: 1 })
+    const partial = pose(20); partial[13][2] = 0
+    overlay.observe({ points: partial }, 250, meta(2))
+    const fresh = overlay.snapshot(250)
+    expect(fresh).toMatchObject({ state: 'visible', opacity: 1 })
+    expect(fresh.alphas[13]).toBe(1)
+    const mixed = overlay.snapshot(400)
+    expect(mixed).toMatchObject({ state: 'held', opacity: 1 })
+    expect(mixed.alphas[13]).toBe(.5)
+    expect(overlay.snapshot(550)).toMatchObject({ state: 'fading', opacity: .5 })
+  })
   it('reanchors after missing results and resets on discontinuity', () => {
     const overlay = new SkeletonOverlay(connections)
     overlay.observe({ points: pose(10) }, 100, meta(1))
