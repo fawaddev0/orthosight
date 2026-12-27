@@ -83,7 +83,7 @@ export function NodeScreen({
               });
             }}
           />
-        ) : node.id === "0110" ? (
+        ) : ["0110", "0120", "0130", "0140"].includes(node.id) ? (
           <ShoulderPicker node={node} disabled={busy} locale={locale} onSelect={(value) => submit({ value })} />
         ) : (
           node.hotspots.map((option) => (
