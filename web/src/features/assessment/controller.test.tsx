@@ -462,15 +462,16 @@ test.each([
   [false, false, true],
   [true, false, false],
   [false, true, false],
-])("saved legacy root replay allows only the neck hotspot delta (title=%s, other hotspot=%s)", async (changeTitle, changeOther, allowed) => {
+])("saved legacy root replay allows only the neck and upper-back additions (title=%s, other hotspot=%s)", async (changeTitle, changeOther, allowed) => {
   if (first.node.type !== "body_map") throw new Error("Expected body map fixture");
   const legacy = first.node;
   const live = {
     ...legacy,
     title: changeTitle ? "Changed assessment" : legacy.title,
-    hotspots: legacy.hotspots.map((spot) => spot.value === "neck"
+    hotspots: [...legacy.hotspots.map((spot) => spot.value === "neck"
       ? { ...spot, label: "Neck", enabled: true, nextNodeId: "0140" }
       : changeOther && spot.value === "shoulder" ? { ...spot, label: "Changed shoulder" } : spot),
+      { value: "upper_back", label: "Upper Back", enabled: true, svgRegionId: "region_upper_back", nextNodeId: "UB100" }],
   };
   const saved = {
     version: 1 as const,

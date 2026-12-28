@@ -21,12 +21,16 @@ import wrist4 from "../../../../data/wrist/wrist_layer4.json";
 import elbow1 from "../../../../data/elbow/elbow_layer1.json";
 import elbow3 from "../../../../data/elbow/elbow_layer3.json";
 import elbow4 from "../../../../data/elbow/elbow_layer4.json";
+import upper1 from "../../../../data/upper-back/upper_back_layer1.json";
+import upper2 from "../../../../data/upper-back/upper_back_layer2.json";
+import upper3 from "../../../../data/upper-back/upper_back_layer3.json";
+import upper4 from "../../../../data/upper-back/upper_back_layer4.json";
 import neck1 from "../../../../data/neck/neck_layer1.json";
 import neck3 from "../../../../data/neck/neck_layer3.json";
 import shared from "../../../../data/layer0.json";
 
 test("translates each regional question, movement and safety-screening field while preserving values", () => {
-  const files = [wrist1, wrist3, wrist4, elbow1, elbow3, elbow4, neck1, neck3];
+  const files = [wrist1, wrist3, wrist4, elbow1, elbow3, elbow4, neck1, neck3, upper1, upper2, upper3, upper4];
   for (const file of files) {
     const tree = file as unknown as { nodes: Record<string, Node> };
     for (const node of Object.values(tree.nodes)) {
@@ -54,7 +58,7 @@ test("translates each regional question, movement and safety-screening field whi
 });
 
 test("translates each terminal regional result title and neck guidance", () => {
-  const files = [wrist1, wrist3, wrist4, elbow1, elbow3, elbow4, neck1, neck3];
+  const files = [wrist1, wrist3, wrist4, elbow1, elbow3, elbow4, neck1, neck3, upper1, upper2, upper3, upper4];
   for (const file of files) {
     const tree = file as unknown as { nodes: Record<string, Node> };
     for (const node of Object.values(tree.nodes)) {
@@ -130,5 +134,22 @@ test('translates referral summaries while preserving exercise plans and precauti
     if (node.type !== 'diagnosis' || localized.type !== 'diagnosis') throw new Error(`wrong node type: ${id}`);
     expect(localized.primaryDiagnosis, id).toBe(node.primaryDiagnosis);
     expect(localized.nextSteps, id).toEqual(node.nextSteps);
+  }
+});
+
+test("translates both upper-back profiles without changing submitted values", () => {
+  for (const source of [upper1.nodes.UB110, upper3.nodes.UB300]) {
+    const translated = localizeNeckNode(source as unknown as Node, "ur");
+    if (translated.type !== "patient_profile") throw new Error("Expected profile");
+    expect(translated.patientText).not.toBe(source.patientText);
+    translated.fields.forEach((field, i) => {
+      const original = source.fields[i];
+      expect(field.key).toBe(original.key);
+      expect(field.label).not.toBe(original.label);
+      field.options.forEach((opt, j) => {
+        expect(opt.value).toBe(original.options[j].value);
+        expect(opt.label).not.toBe(original.options[j].label);
+      });
+    });
   }
 });

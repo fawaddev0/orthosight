@@ -1,0 +1,149 @@
+{
+  "id": "upper_back_4",
+  "region": "upper_back",
+  "conditionScope": "Reported weakness, possible winging and provisional symptom guidance",
+  "version": "1.0.0",
+  "rootNodeId": "UB400",
+  "nodes": {
+    "UB400": {
+      "id": "UB400",
+      "type": "question",
+      "title": "Strength and shoulder-blade function",
+      "questionText": "Have you noticed weakness or a shoulder blade sticking out during everyday tasks?",
+      "patientText": "Choose the first that applies. Do not try push-ups, resistance tests or prolonged holds.",
+      "options": [
+        {
+          "value": "new_weakness",
+          "label": "I have new or worsening weakness",
+          "nextNodeId": "UB4999"
+        },
+        {
+          "value": "winging",
+          "label": "One shoulder blade sticks out clearly from my back",
+          "nextNodeId": "UB460"
+        },
+        {
+          "value": "weak",
+          "label": "My arm feels persistently weak or tires unusually quickly",
+          "nextNodeId": "UB470"
+        },
+        {
+          "value": "usual",
+          "label": "None of these apply",
+          "nextNodeId": "UB405"
+        },
+        {
+          "value": "unsure",
+          "label": "I am unsure",
+          "nextNodeId": "UB450"
+        }
+      ]
+    },
+    "UB405": {
+      "id": "UB405",
+      "type": "router",
+      "title": "Interpret symptoms with functional limits",
+      "rules": [
+        {
+          "condition": "missing(upperBackRange) || missing(upperBackPattern) || missing(duration) || missing(ageGroup) || missing(onsetType)",
+          "nextNodeId": "UB450"
+        },
+        {
+          "condition": "ageGroup != 'adult' || onsetType != 'gradual' || upperBackRange == 'unsure'",
+          "nextNodeId": "UB450"
+        },
+        {
+          "condition": "upperBackRange == 'unable'",
+          "nextNodeId": "UB480"
+        },
+        {
+          "condition": "upperBackPattern == 'snap'",
+          "nextNodeId": "UB410"
+        },
+        {
+          "condition": "upperBackPattern == 'uneven'",
+          "nextNodeId": "UB420"
+        },
+        {
+          "condition": "upperBackRange == 'limited' || duration == 'persistent'",
+          "nextNodeId": "UB480"
+        },
+        {
+          "condition": "upperBackPattern == 'sore'",
+          "nextNodeId": "UB430"
+        },
+        {
+          "condition": "upperBackPattern == 'sustained'",
+          "nextNodeId": "UB440"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "UB450"
+        }
+      ]
+    },
+    "UB410": {
+      "id": "UB410",
+      "type": "info",
+      "title": "Painful snapping near the shoulder blade",
+      "patientTitle": "Painful snapping near the shoulder blade",
+      "patientText": "Painful grinding or snapping may come from tissues between the shoulder blade and ribs. Arrange an examination to check movement and other causes. Noise alone cannot identify the cause. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB420": {
+      "id": "UB420",
+      "type": "info",
+      "title": "Pain with uneven shoulder-blade movement",
+      "patientTitle": "Pain with uneven shoulder-blade movement",
+      "patientText": "Uneven shoulder-blade movement is also common without pain. A clinician can check how the shoulder and shoulder blade move together and what limits your reach. Arrange an assessment. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB430": {
+      "id": "UB430",
+      "type": "info",
+      "title": "Localized muscle soreness",
+      "patientTitle": "Localized muscle soreness",
+      "patientText": "A sore area may involve the muscles around the shoulder blade. This pattern alone cannot confirm a trigger point. Arrange a routine appointment to assess the pain. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB440": {
+      "id": "UB440",
+      "type": "info",
+      "title": "Aching during sustained positions",
+      "patientTitle": "Aching during sustained positions",
+      "patientText": "Tell a clinician which activities bring on the ache and what relieves it. Arrange a routine assessment. This pattern alone cannot identify a posture disorder. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB450": {
+      "id": "UB450",
+      "type": "info",
+      "title": "Arrange an in-person assessment",
+      "patientTitle": "Arrange an in-person assessment",
+      "patientText": "These answers do not identify a clear pattern. A clinician can examine your neck, shoulder, upper back and arm strength. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB460": {
+      "id": "UB460",
+      "type": "info",
+      "title": "A shoulder blade that sticks out",
+      "patientTitle": "A shoulder blade that sticks out",
+      "patientText": "This can occur with changes in muscle or nerve function. Arrange a prompt in-person examination of your shoulder blade, strength and nerves. Avoid resisted self-tests. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB470": {
+      "id": "UB470",
+      "type": "info",
+      "title": "Persistent weakness or unusual fatigue",
+      "patientTitle": "Persistent weakness or unusual fatigue",
+      "patientText": "Arrange a prompt medical assessment of your shoulder, muscles and nerves. A home endurance test cannot establish the cause. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB480": {
+      "id": "UB480",
+      "type": "info",
+      "title": "Persistent pain or limited reach",
+      "patientTitle": "Persistent pain or limited reach",
+      "patientText": "Arrange an in-person assessment of your shoulder, neck and upper back. Tell the clinician how your reach or usual activities have changed. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB4999": {
+      "id": "UB4999",
+      "type": "info",
+      "title": "Get emergency help now",
+      "patientTitle": "Get emergency help now",
+      "patientText": "Call your local emergency number now. Do not drive yourself. After a serious injury, avoid moving unless you are in immediate danger."
+    }
+  }
+}

@@ -1,10 +1,12 @@
+import { upperBackCopy } from "./upper-back-copy";
 import type { Node } from "../../api/contracts";
 import type { ShoulderLocale } from "./shoulder-copy";
 
-type NeckCopy = { title: string; text?: string; question?: string; primary?: string; options?: Record<string, string>; flags?: Record<string, string>; hotspots?: Record<string, string>; fields?: Record<string, {label: string; helperText?: string; options: Record<string, string>}> };
+export type NeckCopy = { title: string; text?: string; question?: string; primary?: string; options?: Record<string, string>; flags?: Record<string, string>; hotspots?: Record<string, string>; fields?: Record<string, {label: string; helperText?: string; options: Record<string, string>}> };
 const copy: Record<string, NeckCopy> = {
+  ...upperBackCopy,
   "0900": { title: "یہ حصہ ابھی دستیاب نہیں", text: "فی الحال یہ ایپ کندھے، کہنی اور کلائی کے عام مسائل کے لیے ہے۔ مزید جوڑوں اور پٹھوں کے حصے جلد آئیں گے۔ اس حصے کے لیے اپنے علاقے کے فزیوتھراپسٹ سے رجوع کریں۔" },
-  "0100": { title: "کہاں درد ہے؟", text: "جسم پر وہ جگہ چنیں جہاں سب سے زیادہ درد یا اکڑاؤ ہے۔", hotspots: { shoulder: "کندھا", elbow: "کہنی", wrist: "کلائی یا ہاتھ", neck: "گردن", lower_back: "کمر کا نچلا حصہ (جلد آ رہا ہے)", knee: "گھٹنا (جلد آ رہا ہے)" } },
+  "0100": { title: "کہاں درد ہے؟", text: "جسم پر وہ جگہ چنیں جہاں سب سے زیادہ درد یا اکڑاؤ ہے۔", hotspots: { shoulder: "کندھا", elbow: "کہنی", wrist: "کلائی یا ہاتھ", neck: "گردن", upper_back: "کمر کا اوپری حصہ", lower_back: "کمر کا نچلا حصہ (جلد آ رہا ہے)", knee: "گھٹنا (جلد آ رہا ہے)" } },
   "0120": { title: "کہنی کے درد کی جگہ بتائیں", text: "کہنی پر وہ جگہ چنیں جہاں سب سے زیادہ تکلیف ہے۔", hotspots: { outer_elbow: "کہنی کا بیرونی ابھار", inner_elbow: "کہنی کا اندرونی ابھار", front_elbow: "کہنی کا اگلا موڑ", back_elbow: "کہنی کے پیچھے ہڈی کا سرا", elbow_to_fingers: "گردن سے یا انگلیوں کی طرف جاتا درد" } },
   "0130": { title: "کلائی کے درد کی جگہ بتائیں", text: "کلائی یا ہاتھ پر وہ جگہ چنیں جہاں سب سے زیادہ تکلیف ہے۔", hotspots: { palm_wrist_fingers: "ہتھیلی کی طرف یا انگلیوں میں سنسناہٹ", thumb_side_wrist: "کلائی کا انگوٹھے کی طرف کنارہ", pinky_side_wrist: "کلائی کا چھوٹی انگلی کی طرف کنارہ", back_center_wrist: "کلائی کی پشت کا درمیانی حصہ", wrist_neck_referral: "گردن سے شروع ہو کر بازو میں جاتا درد" } },
   "0140": { title: "گردن میں کہاں درد ہے؟", text: "وہ جگہ چنیں جو آپ کی علامات سے سب سے زیادہ ملتی ہے۔", hotspots: { back_neck: "گردن کا پچھلا حصہ", side_neck: "گردن کا پہلو", neck_arm: "گردن کا درد بازو یا ہاتھ تک جاتا ہے", neck_head: "گردن کے درد کے ساتھ سر درد", unclear_neck: "کوئی اور جگہ یا مجھے یقین نہیں" } },

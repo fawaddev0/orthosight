@@ -573,6 +573,7 @@ export interface operations {
         parameters: {
             query?: {
                 includeNeck?: boolean;
+                includeUpperBack?: boolean;
             };
             header?: never;
             path?: never;

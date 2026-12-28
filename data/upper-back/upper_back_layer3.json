@@ -1,0 +1,104 @@
+{
+  "id": "upper_back_3",
+  "region": "upper_back",
+  "conditionScope": "Reported active reach and shoulder-blade movement symptoms",
+  "version": "1.0.0",
+  "rootNodeId": "UB300",
+  "nodes": {
+    "UB300": {
+      "id": "UB300",
+      "type": "patient_profile",
+      "title": "Movement during daily activities",
+      "patientText": "Use only what you have already noticed. Do not force movement, press on sore spots or repeat a painful activity.",
+      "fields": [
+        {
+          "key": "upperBackRange",
+          "label": "How far can you normally reach with the affected arm compared with before?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "comfortable",
+              "label": "About as far as usual"
+            },
+            {
+              "value": "limited",
+              "label": "Less far because of pain or stiffness"
+            },
+            {
+              "value": "unable",
+              "label": "I cannot lift or use my arm"
+            },
+            {
+              "value": "unsure",
+              "label": "I am unsure"
+            }
+          ]
+        },
+        {
+          "key": "upperBackPattern",
+          "label": "Which description best fits your upper-back pain?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "snap",
+              "label": "A painful snap or grinding near the shoulder blade when I reach"
+            },
+            {
+              "value": "uneven",
+              "label": "My shoulder blades seem to move unevenly during painful reaching"
+            },
+            {
+              "value": "sore",
+              "label": "A particular muscle spot near my shoulder blade feels sore or tight"
+            },
+            {
+              "value": "sustained",
+              "label": "A broad ache builds during desk work or other sustained positions and eases when I change position"
+            },
+            {
+              "value": "mixed",
+              "label": "Several fit, none fit or I am unsure"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "UB350"
+    },
+    "UB350": {
+      "id": "UB350",
+      "type": "router",
+      "title": "Check for loss of arm use",
+      "rules": [
+        {
+          "condition": "upperBackRange == 'unable'",
+          "nextNodeId": "UB398"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "UB390"
+        }
+      ]
+    },
+    "UB398": {
+      "id": "UB398",
+      "type": "info",
+      "title": "Loss of arm use needs urgent care",
+      "patientTitle": "Loss of arm use needs urgent care",
+      "patientText": "If this is new weakness, call your local emergency number now. Otherwise, seek urgent medical assessment today. Do not force your arm to move."
+    },
+    "UB390": {
+      "id": "UB390",
+      "type": "diagnosis",
+      "title": "Continue upper-back assessment",
+      "primaryDiagnosis": "Continue upper-back assessment",
+      "differentials": [],
+      "confidenceScore": 0,
+      "handoff": {
+        "nextLayer": "upper_back_4",
+        "nextNodeId": "UB400"
+      }
+    }
+  }
+}

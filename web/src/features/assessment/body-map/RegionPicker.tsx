@@ -26,6 +26,8 @@ export function RegionPicker({ node, disabled, onSelect, actions = (action) => a
     side?: "left" | "right";
   }>();
   const options = node.hotspots.filter((option) => option.enabled !== false);
+  const upperBack = options.find((option) => option.value === "upper_back");
+  const views = upperBack ? (["front", "back"] as const) : (["front"] as const);
   const label = options.find(
     (option) => option.value === selected?.region,
   )?.label;
@@ -46,24 +48,37 @@ export function RegionPicker({ node, disabled, onSelect, actions = (action) => a
           </button>
         ))}
       </div>
-      <BodyFigure
-        sex={sex}
-        view="front"
-        selected={selected}
-        enabled={options.map((option) => option.value)}
-        disabled={disabled}
-        onSelect={(region, side) =>
-          setSelected({
-            region,
-            side,
-          })
-        }
-      />
-      <p aria-live="polite">
-        {label && selected
-          ? ur ? `${selected.side ? (selected.side === "left" ? "بایاں " : "دایاں ") : ""}${label} منتخب ہے۔` : `${selected.side ? `${selected.side === "left" ? "Left" : "Right"} ` : ""}${label} selected.`
-          : ur ? "جہاں درد ہے وہاں دائرہ چنیں۔" : "Tap a circle where it hurts."}
-      </p>
+      <div className="body-map-views">
+        {views.map((view) => (
+          <BodyFigure
+            key={view}
+            sex={sex}
+            view={view}
+            selected={selected}
+            enabled={options.map((option) => option.value)}
+            disabled={disabled}
+            onSelect={(region, side) => setSelected({ region, side })}
+          />
+        ))}
+      </div>
+      <div className="body-map-instructions">
+        <p aria-live="polite">
+          {label && selected
+            ? ur ? `${selected.side ? (selected.side === "left" ? "بایاں " : "دایاں ") : ""}${label} منتخب ہے۔` : `${selected.side ? `${selected.side === "left" ? "Left" : "Right"} ` : ""}${label} selected.`
+            : ur ? "جہاں درد ہے وہاں دائرہ چنیں۔" : "Tap a circle where it hurts."}
+        </p>
+        {upperBack && (
+          <button
+            type="button"
+            className="upper-back-choice"
+            aria-pressed={selected?.region === upperBack.value}
+            disabled={disabled}
+            onClick={() => setSelected({ region: upperBack.value })}
+          >
+            {upperBack.label}
+          </button>
+        )}
+      </div>
       {actions(<button
         className="assessment-button primary picker-continue"
         disabled={disabled || !selected}

@@ -3,6 +3,8 @@ import type { Step } from "../../storage/repository";
 
 export function assessmentLayer(node: Node): number {
   if (node.id.startsWith("0")) return 0;
+  const upperBackLayer = /^UB([1-4])/.exec(node.id);
+  if (upperBackLayer) return Number(upperBackLayer[1]);
   const numericId = Number(node.id.replace(/^[A-Za-z]+/, ""));
   return Number.isFinite(numericId) ? Math.min(4, Math.max(1, Math.floor(numericId / 1000))) : 0;
 }

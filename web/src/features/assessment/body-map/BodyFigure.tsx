@@ -2,7 +2,7 @@ import { useLocale } from "../../../locale";
 import { Fragment } from "react";
 type Sex = "male" | "female";
 type Side = "left" | "right";
-type Region = "shoulder" | "elbow" | "wrist" | "neck";
+type Region = "shoulder" | "elbow" | "wrist" | "neck" | "upper_back";
 type Props = {
   sex: Sex;
   view: "front" | "back";
@@ -40,6 +40,7 @@ const figures = {
         [99, 400],
         [296, 400],
         [191, 165],
+        [191, 246],
       ],
     },
   },
@@ -68,6 +69,7 @@ const figures = {
         [100, 400],
         [278, 400],
         [189, 165],
+        [189, 246],
       ],
     },
   },
@@ -80,6 +82,7 @@ const regions: Region[] = [
   "wrist",
   "wrist",
   "neck",
+  "upper_back",
 ];
 export function BodyFigure({
   sex,
@@ -91,7 +94,7 @@ export function BodyFigure({
 }: Props) {
   const { locale } = useLocale();
   const ur = locale === "ur";
-  const regionNames: Record<string, string> = { shoulder: "کندھا", elbow: "کہنی", wrist: "کلائی", neck: "گردن" };
+  const regionNames: Record<string, string> = { shoulder: "کندھا", elbow: "کہنی", wrist: "کلائی", neck: "گردن", upper_back: "کمر کا اوپری حصہ" };
   const figure = figures[sex][view];
   return (
     <svg
@@ -99,7 +102,7 @@ export function BodyFigure({
       role="radiogroup"
       width="100%"
       height={310}
-      viewBox={`0 0 ${figure.width} 475`}
+      viewBox={`${(figure.width - 376) / 2} 0 376 475`}
       aria-label={ur ? `${sex === "male" ? "مرد" : "عورت"} کے جسم کا ${view === "front" ? "اگلا" : "پچھلا"} حصہ` : `${sex} body, ${view} view`}
     >
       <image
@@ -114,7 +117,7 @@ export function BodyFigure({
       {figure.points.map(([x, y], index) => {
         const region = regions[index];
         if (!region || !enabled.includes(region)) return null;
-        const side: Side | undefined = region === "neck" ? undefined :
+        const side: Side | undefined = region === "neck" || region === "upper_back" ? undefined :
           (index % 2 === 0) === (view === "back") ? "left" : "right";
         const active = selected?.region === region && selected.side === side;
         return (
@@ -128,7 +131,7 @@ export function BodyFigure({
               aria-checked={active}
               aria-disabled={disabled}
               tabIndex={disabled ? -1 : 0}
-              aria-label={ur ? `${side ? (side === "left" ? "بایاں " : "دایاں ") : ""}${regionNames[region] ?? region}${active ? "، منتخب" : ""}` : `${side ? `${side} ` : ""}${region}${active ? ", selected" : ""}`}
+              aria-label={ur ? `${side ? (side === "left" ? "بایاں " : "دایاں ") : ""}${regionNames[region] ?? region}${active ? "، منتخب" : ""}` : `${side ? `${side} ` : ""}${region === "upper_back" ? "Upper Back" : region}${active ? ", selected" : ""}`}
               onClick={disabled ? undefined : () => onSelect(region, side)}
               onKeyDown={(event) => {
                 if (!disabled && (event.key === "Enter" || event.key === " ")) {

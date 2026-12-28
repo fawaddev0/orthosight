@@ -366,3 +366,20 @@ test("selecting neck clears a previously selected side", () => {
   expect(setDraft).toHaveBeenCalledWith(expect.objectContaining({ profile: {}, bodyMapProfile: false }));
   expect(submit).toHaveBeenCalledWith({ value: "neck" });
 });
+
+test.each(["Male", "Female"])("selects upper back on the %s rear figure without an arm side", (sex) => {
+  const node: Node = {
+    id: "0100", type: "body_map", title: "Where does it hurt?",
+    media: { asset: "body.svg", views: ["front", "back"] }, saveTo: "primaryRegion",
+    hotspots: [{ value: "upper_back", label: "Upper Back", svgRegionId: "region_upper_back", enabled: true, nextNodeId: "UB100" }],
+  };
+  const { submit, setDraft } = setup(node);
+  fireEvent.click(screen.getByRole("radio", { name: sex }));
+  const marker = screen.getByRole("radio", { name: "Upper Back" });
+  expect(marker.closest("svg")).toHaveAccessibleName(`${sex.toLowerCase()} body, back view`);
+  fireEvent.keyDown(marker, { key: "Enter" });
+  expect(marker).toHaveAttribute("aria-checked", "true");
+  fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+  expect(submit).toHaveBeenCalledWith({ value: "upper_back" });
+  expect(setDraft).toHaveBeenCalledWith(expect.objectContaining({ profile: {}, bodyMapProfile: false }));
+});

@@ -1,0 +1,95 @@
+{
+  "id": "upper_back_2",
+  "region": "upper_back",
+  "conditionScope": "Neck, arm, shoulder, thoracic and rib symptom differentiation",
+  "version": "1.0.0",
+  "rootNodeId": "UB200",
+  "nodes": {
+    "UB200": {
+      "id": "UB200",
+      "type": "question",
+      "title": "Where do you feel symptoms?",
+      "questionText": "Which description fits your symptoms?",
+      "patientText": "Choose the first that applies. Think about daily activities. Do not try to reproduce pain.",
+      "options": [
+        {
+          "value": "nerve",
+          "label": "Pain travels down my arm, or I have tingling or numbness in my arm or hand",
+          "nextNodeId": "UB210"
+        },
+        {
+          "value": "neck",
+          "label": "Pain starts in my neck or changes clearly with neck movement",
+          "nextNodeId": "UB220"
+        },
+        {
+          "value": "shoulder",
+          "label": "Pain is mainly in the shoulder joint or outer upper arm",
+          "nextNodeId": "UB230"
+        },
+        {
+          "value": "spine",
+          "label": "Pain is mainly over the spine, wraps around my ribs, or hurts with breathing",
+          "nextNodeId": "UB240"
+        },
+        {
+          "value": "local",
+          "label": "Pain stays in the muscles around or between my shoulder blades",
+          "nextNodeId": "UB290"
+        },
+        {
+          "value": "unsure",
+          "label": "I cannot tell where it comes from",
+          "nextNodeId": "UB250"
+        }
+      ]
+    },
+    "UB210": {
+      "id": "UB210",
+      "type": "info",
+      "title": "Arm or hand symptoms need assessment",
+      "patientTitle": "Arm or hand symptoms need assessment",
+      "patientText": "Symptoms around the shoulder blade and down the arm can involve a nerve. A clinician should check your neck, arm strength and sensation. Seek urgent medical assessment today. If symptoms become severe or you develop chest pain, difficulty breathing or new weakness, call your local emergency number."
+    },
+    "UB220": {
+      "id": "UB220",
+      "type": "info",
+      "title": "Your neck may be contributing",
+      "patientTitle": "Your neck may be contributing",
+      "patientText": "A clinician can assess your neck and shoulder together. Arrange an appointment to identify the source of the pain. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB230": {
+      "id": "UB230",
+      "type": "info",
+      "title": "Your shoulder needs assessment",
+      "patientTitle": "Your shoulder needs assessment",
+      "patientText": "Pain from the shoulder can overlap with shoulder-blade symptoms. Arrange a shoulder examination before choosing exercises. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB240": {
+      "id": "UB240",
+      "type": "info",
+      "title": "Spine, rib or breathing-related pain",
+      "patientTitle": "Spine, rib or breathing-related pain",
+      "patientText": "This assessment cannot identify the cause of these symptoms. Seek urgent medical assessment today. If symptoms become severe or you develop chest pain, difficulty breathing or new weakness, call your local emergency number."
+    },
+    "UB250": {
+      "id": "UB250",
+      "type": "info",
+      "title": "The pain source is unclear",
+      "patientTitle": "The pain source is unclear",
+      "patientText": "Arrange an in-person assessment to check your upper back and nearby areas. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+    },
+    "UB290": {
+      "id": "UB290",
+      "type": "diagnosis",
+      "title": "Continue upper-back assessment",
+      "primaryDiagnosis": "Continue upper-back assessment",
+      "differentials": [],
+      "confidenceScore": 0,
+      "handoff": {
+        "nextLayer": "upper_back_3",
+        "nextNodeId": "UB300"
+      }
+    }
+  }
+}

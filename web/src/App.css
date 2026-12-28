@@ -730,3 +730,35 @@
 .assessment-button:lang(ur), .shoulder-locale button:lang(ur), .shoulder-picker-card:lang(ur) { font-family: "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; font-size: 19px; line-height: 2; }
 p:lang(ur) > span:lang(ur) { font-size: 18px; }
 :is(input, select, textarea):lang(ur) { font-family: "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; font-size: 18px; }
+
+.body-map-views, .body-map-instructions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.body-map-views .body-figure {
+  min-width: 0;
+  max-width: 246px;
+  height: auto;
+  aspect-ratio: 376 / 475;
+  border-radius: var(--radius-lg);
+}
+.body-figure circle[role="radio"]:focus-visible {
+  outline: none;
+  stroke: var(--primary-active);
+  stroke-width: 3;
+}
+.body-map-instructions { flex-wrap: wrap; }
+.body-map-instructions p { margin: 0; }
+.upper-back-choice {
+  min-height: 44px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-full);
+  padding: 8px 18px;
+  background: white;
+  color: var(--primary-active);
+  font-weight: 600;
+  cursor: pointer;
+}
+.upper-back-choice:is(:hover, [aria-pressed="true"]) { background: var(--surface-strong); }
