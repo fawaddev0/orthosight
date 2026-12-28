@@ -23,11 +23,13 @@ dev = [
     "pytest>=8,<10",
     "ruff>=0.14,<1",
 ]
+graphrag = ["orthosight-graphrag"]
 
 [tool.uv]
 package = false
 
 [tool.uv.sources]
+orthosight-graphrag = { path = "src/graphrag", editable = true }
 torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
