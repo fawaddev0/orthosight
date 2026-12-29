@@ -18,11 +18,11 @@ from decision_tree import (
     evaluate_step,
 )
 from decision_tree.models import BodyMapNode, Hotspot
-from rag.phased_plan import (
+from graphrag.plan import (
+    AnswerRequest,
     PhasedPlan,
     generate_phased_plan,
 )
-from rag.response_generator import AnswerRequest
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 logger = logging.getLogger(__name__)

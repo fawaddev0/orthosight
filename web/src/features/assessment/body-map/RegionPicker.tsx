@@ -1,3 +1,4 @@
+import { RadioGroup } from "../RadioGroup";
 import { useLocale } from "../../../locale";
 import { useState, type ReactNode } from "react";
 import type { Node } from "../../../api/contracts";
@@ -22,18 +23,25 @@ export function RegionPicker({ node, disabled, onSelect, actions = (action) => a
   const ur = locale === "ur";
   const [sex, setSex] = useState<"male" | "female">("male");
   const [selected, setSelected] = useState<{
+    view: "front" | "back";
     region: string;
     side?: "left" | "right";
   }>();
   const options = node.hotspots.filter((option) => option.enabled !== false);
   const upperBack = options.find((option) => option.value === "upper_back");
   const views = upperBack ? (["front", "back"] as const) : (["front"] as const);
+  function sideLabel(region: string, side?: "left" | "right") {
+    if (!side) return "";
+    if (!ur) return side === "left" ? "Left " : "Right ";
+    if (region === "shoulder") return side === "left" ? "بایاں " : "دایاں ";
+    return side === "left" ? "بائیں " : "دائیں ";
+  }
   const label = options.find(
     (option) => option.value === selected?.region,
   )?.label;
   return (
     <div className="region-picker">
-      <div className="figure-toggle" role="radiogroup" aria-label={ur ? "جسم کی شکل" : "Body figure"}>
+      <RadioGroup className="figure-toggle" label={ur ? "جسم کی شکل" : "Body figure"}>
         {(["male", "female"] as const).map((item) => (
           <button
             key={item}
@@ -47,37 +55,35 @@ export function RegionPicker({ node, disabled, onSelect, actions = (action) => a
             {item === "male" ? (ur ? "مرد" : "Male") : (ur ? "عورت" : "Female")}
           </button>
         ))}
-      </div>
-      <div className="body-map-views">
-        {views.map((view) => (
-          <BodyFigure
-            key={view}
-            sex={sex}
-            view={view}
-            selected={selected}
-            enabled={options.map((option) => option.value)}
-            disabled={disabled}
-            onSelect={(region, side) => setSelected({ region, side })}
-          />
+      </RadioGroup>
+      <RadioGroup className="body-map-views" label={ur ? "درد کی جگہ" : "Pain location"} required>
+        {views.map(view => (
+          <figure key={view}>
+            <BodyFigure
+              sex={sex}
+              view={view}
+              selected={selected}
+              enabled={options.map(option => option.value)}
+              disabled={disabled}
+              markerLabel={(region, side) => {
+                const name = options.find(option => option.value === region)?.label ?? region;
+                const location = sideLabel(region, side) + name;
+                if (region === "upper_back") return location;
+                const suffix = view === "front" ? "" : ur ? "، پیچھے سے" : ", back view";
+                return (ur ? location : location.toLowerCase()) + suffix;
+              }}
+              onSelect={(region, side) => setSelected({ region, side, view })}
+            />
+            <figcaption>{view === "front" ? (ur ? "سامنے" : "Front") : (ur ? "پیچھے" : "Back")}</figcaption>
+          </figure>
         ))}
-      </div>
+      </RadioGroup>
       <div className="body-map-instructions">
         <p aria-live="polite">
           {label && selected
-            ? ur ? `${selected.side ? (selected.side === "left" ? "بایاں " : "دایاں ") : ""}${label} منتخب ہے۔` : `${selected.side ? `${selected.side === "left" ? "Left" : "Right"} ` : ""}${label} selected.`
-            : ur ? "جہاں درد ہے وہاں دائرہ چنیں۔" : "Tap a circle where it hurts."}
+            ? sideLabel(selected.region, selected.side) + label + (ur ? " منتخب ہے۔" : " selected.")
+            : ur ? "تصویر پر درد کی جگہ کا دائرہ چنیں۔" : "Select a circle where it hurts."}
         </p>
-        {upperBack && (
-          <button
-            type="button"
-            className="upper-back-choice"
-            aria-pressed={selected?.region === upperBack.value}
-            disabled={disabled}
-            onClick={() => setSelected({ region: upperBack.value })}
-          >
-            {upperBack.label}
-          </button>
-        )}
       </div>
       {actions(<button
         className="assessment-button primary picker-continue"

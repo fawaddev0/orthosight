@@ -1,3 +1,4 @@
+import { useLocale } from "../../locale";
 import { RadioGroup } from "./RadioGroup";
 import type { ReactNode } from "react";
 import type { Node } from "../../api/contracts";
@@ -16,10 +17,8 @@ export function PatientProfileStep({
   const { profile } = draft;
   const severityCheck = node.fields.some((field) => field.key === "irritabilityLevel");
   const severe = profile.irritabilityLevel === "severe_unable";
-  return (
-    <>
-      {node.patientText && <p className="body">{node.patientText}</p>}
-      {node.fields
+  const ur = useLocale().locale === "ur";
+  const fields = node.fields
         .filter(
           (field) =>
             !(severityCheck && severe && (field.key === "pacingTrack" || field.key === "escalation")) &&
@@ -31,18 +30,30 @@ export function PatientProfileStep({
                 (option) => option.value === profile[field.key],
               )
             ),
-        )
-        .map((field) => (
-          <fieldset className="section question-section" key={field.key}>
-            <legend className="label">
+        );
+  const required = (field: typeof fields[number]) => field.required ||
+    (severityCheck && !severe && (field.key === "pacingTrack" || field.key === "escalation"));
+  const missing = fields.filter(field => required(field) && !profile[field.key]?.length);
+  const first = missing[0];
+  return (
+    <>
+      {node.patientText && <p className="body">{node.patientText}</p>}
+      {fields.map((field) => (
+          <div className="section question-section" key={field.key} id={`question-${field.key}`} tabIndex={-1}>
+            <p className="label">
               {field.label}
-              {field.required ? " *" : ""}
-            </legend>
+              {required(field) ? " *" : ""}
+            </p>
+            {required(field) && field.inputType === "multi_select" && (
+              <p id={`minimum-${field.key}`}>{ur ? "کم از کم ایک جواب منتخب کریں۔" : "Choose at least one answer."}</p>
+            )}
             {field.key !== "healthHistory" && field.helperText && (
               <p>{field.helperText}</p>
             )}
             <RadioGroup
               label={field.label}
+              required={required(field)}
+              descriptionId={required(field) && field.inputType === "multi_select" ? `minimum-${field.key}` : undefined}
               checkbox={field.inputType === "multi_select"}
             >
               {field.options
@@ -98,8 +109,16 @@ export function PatientProfileStep({
                   );
                 })}
             </RadioGroup>
-          </fieldset>
+          </div>
         ))}
+      {first && <div className="missing-answers">
+        <span role="status">{ur ? `باقی لازمی سوالات: ${missing.length}` : `Required questions remaining: ${missing.length}`}</span>
+        <button type="button" onClick={() => {
+          const section = document.getElementById(`question-${first.key}`);
+          section?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+          section?.scrollIntoView?.({ block: "start" });
+        }}>{ur ? "پہلے نامکمل سوال پر جائیں" : "Go to first unanswered question"}</button>
+      </div>}
       {actions(
         button(
           "Continue",
@@ -108,13 +127,7 @@ export function PatientProfileStep({
               profile,
             }),
           false,
-          (severityCheck && !severe && (!profile.pacingTrack || !profile.escalation)) || node.fields.some(
-            (f) =>
-              f.required &&
-              (!profile[f.key] ||
-                (Array.isArray(profile[f.key]) &&
-                  profile[f.key]?.length === 0)),
-          ),
+          missing.length > 0,
           "button",
           true,
         ),

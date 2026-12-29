@@ -192,13 +192,25 @@ test("screening shows instructions above options and offers None of these", () =
     ],
     defaultNextNodeId: "E150",
   };
-  const { submit } = setup(node);
-  expect(screen.getByText("Hidden text").compareDocumentPosition(screen.getByRole("checkbox", { name: "Severe injury" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  fireEvent.click(
-    screen.getByRole("button", {
-      name: "None of these",
-    }),
-  );
+  const { submit, setDraft, props, rerender } = setup(node);
+  const next = screen.getByRole("button", { name: "Continue" });
+  const none = screen.getByRole("checkbox", { name: "None of these" });
+  const warning = screen.getByRole("checkbox", { name: "Severe injury" });
+  expect(screen.getByText("Hidden text").compareDocumentPosition(warning) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(warning.compareDocumentPosition(none) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(next).toBeDisabled();
+  fireEvent.click(none);
+  expect(submit).not.toHaveBeenCalled();
+  expect(setDraft).toHaveBeenCalledWith(expect.objectContaining({ noWarnings: true, flags: [] }));
+  rerender(<NodeScreen {...props} draft={{ ...emptyDraft(), noWarnings: true }} />);
+  expect(next).toBeEnabled();
+  fireEvent.click(warning);
+  expect(setDraft).toHaveBeenLastCalledWith(expect.objectContaining({ noWarnings: false, flags: ["E101"] }));
+  rerender(<NodeScreen {...props} draft={{ ...emptyDraft(), flags: ["E101"] }} />);
+  fireEvent.click(none);
+  expect(setDraft).toHaveBeenLastCalledWith(expect.objectContaining({ noWarnings: true, flags: [] }));
+  rerender(<NodeScreen {...props} draft={{ ...emptyDraft(), noWarnings: true }} />);
+  fireEvent.click(next);
   expect(submit).toHaveBeenCalledWith({
     selectedRedFlags: [],
   });
@@ -376,7 +388,8 @@ test.each(["Male", "Female"])("selects upper back on the %s rear figure without 
   const { submit, setDraft } = setup(node);
   fireEvent.click(screen.getByRole("radio", { name: sex }));
   const marker = screen.getByRole("radio", { name: "Upper Back" });
-  expect(marker.closest("svg")).toHaveAccessibleName(`${sex.toLowerCase()} body, back view`);
+  expect(screen.getByText("Back", { selector: "figcaption" })).toBeVisible();
+  expect(marker.closest("[role=radiogroup]")).toHaveAccessibleName("Pain location");
   fireEvent.keyDown(marker, { key: "Enter" });
   expect(marker).toHaveAttribute("aria-checked", "true");
   fireEvent.click(screen.getByRole("button", { name: "Continue" }));

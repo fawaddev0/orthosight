@@ -6,6 +6,7 @@ type RecordItem = components["schemas"]["QuestionnaireResponse"];
 export interface Draft {
   profile: Record<string, string | string[]>;
   flags: string[];
+  noWarnings?: boolean;
   ratings: Record<number, number>;
   bodyMapProfile?: boolean;
 }
@@ -127,6 +128,8 @@ export function parseSnapshot(value: unknown): Snapshot {
       (item) => typeof item === "string" || stringArray(item),
     ) ||
     !stringArray(d.flags) ||
+    (d.noWarnings !== undefined && typeof d.noWarnings !== "boolean") ||
+    (d.noWarnings === true && d.flags.length > 0) ||
     !object(d.ratings) ||
     !Object.values(d.ratings).every(
       (v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 6,

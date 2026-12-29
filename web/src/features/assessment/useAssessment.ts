@@ -293,6 +293,7 @@ export function useAssessment(userId?: string) {
     setError(null);
     const draft = emptyDraft();
     draft.flags = previous.request?.selectedRedFlags ?? [];
+    if (previous.node.type === "screening" && previous.request?.selectedRedFlags?.length === 0) draft.noWarnings = true;
     draft.ratings = previous.request?.fabqAnswers ?? previous.request?.quickdashAnswers ?? {};
     if (previous.node.type === "patient_profile" && previous.request?.profile) {
       draft.profile = previous.request.profile;

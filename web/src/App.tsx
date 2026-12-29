@@ -1,5 +1,5 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+
 import { gsap } from "gsap";
 import { useAssessment } from "./features/assessment/useAssessment";
 import { assessmentProgress } from "./features/assessment/progress";
@@ -87,7 +87,7 @@ function AppContent() {
   }
   if (authLoading) return <main className="auth-page"><p role="status" className="loading-label"><span className="spinner" aria-hidden="true" />{locale === "ur" ? "سیشن لوڈ ہو رہا ہے…" : "Loading session…"}</p></main>;
   if (!userId) return <><LanguageSelector /><AuthScreen signup={path === "/signup"} onNavigate={navigateAuth} /></>;
-  return <><LanguageSelector /><AppNavigation page={page} onNavigate={navigate} onLogout={() => { void supabase?.auth.signOut({ scope: "local" }); }} />{page === "dashboard" ? <Dashboard key={userId} userId={userId} fullName={fullName} notice={notice} dismissNotice={() => setNotice("")} onStart={() => navigate("assessment")} /> : <Assessment key={userId} userId={userId} onSaved={() => { setNotice("Exercises saved to your dashboard."); navigate("dashboard"); }} />}</>;
+  return <div className="app-layout" lang={locale} dir={locale === "ur" ? "rtl" : "ltr"}><AppNavigation page={page} onNavigate={navigate} onLogout={() => { void supabase?.auth.signOut({ scope: "local" }); }} />{page === "dashboard" ? <Dashboard key={userId} userId={userId} fullName={fullName} notice={notice} dismissNotice={() => setNotice("")} onStart={() => navigate("assessment")} /> : <Assessment key={userId} userId={userId} onSaved={() => { setNotice("Exercises saved to your dashboard."); navigate("dashboard"); }} />}</div>;
 }
 
 export function Assessment(props: { userId: string; onSaved: () => void }) {
@@ -128,6 +128,18 @@ function AssessmentContent({ userId, onSaved }: { userId: string; onSaved: () =>
   const activeLocale: ShoulderLocale = shoulderStep ? locale : "en";
   const displayNode = node ? localizeNeckNode(localizeShoulderNode(node, activeLocale), activeLocale) : null;
   const progress = node ? assessmentProgress(node, assessment.history, assessment.draft.ratings) : null;
+  const complete = node?.type === "diagnosis" && !node.handoff;
+  const percent = complete ? 100 : progress ? Math.round((progress.layer + progress.fraction) * 20) : 0;
+  const stages = {
+    body_map: ["Pain location", "درد کی جگہ"], patient_profile: ["Symptoms", "علامات"],
+    screening: ["Safety check", "حفاظتی جانچ"], questionnaire_eval: ["Questionnaire", "سوالنامہ"],
+    self_test: ["Movement check", "حرکت کی جانچ"], diagnosis: ["Results", "نتائج"],
+    question: ["Symptoms", "علامات"], router: ["Assessment", "جانچ"], context_eval: ["Assessment", "جانچ"],
+    info: ["Information", "معلومات"],
+  };
+  const stage = node ? stages[node.type][locale === "ur" ? 1 : 0] : "";
+  const estimate = locale === "ur" ? `${percent}% اندازاً پیش رفت` : `${percent}% estimated progress`;
+
   const [video, setVideo] = useState<{status: "loading" | "ready" | "error"; url?: string} | null>(null);
   const videoRequest = useRef<AbortController | null>(null);
   const [pending, setPending] = useState<{
@@ -198,7 +210,7 @@ function AssessmentContent({ userId, onSaved }: { userId: string; onSaved: () =>
         if (role === "button" && node && "options" in node && (node.options?.some((option) => option.label === label) || displayOptionLabel) && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
           outgoingMotion.current?.kill();
           const outgoing = motionRoot.current?.querySelectorAll(".motion-option") ?? [];
-          outgoingMotion.current = gsap.to(outgoing, { opacity: 0, duration: 0.15, onComplete: () => gsap.set(outgoing, { clearProps: "opacity" }) });
+          if (outgoing.length) outgoingMotion.current = gsap.to(outgoing, { opacity: 0, duration: 0.15, onComplete: () => gsap.set(outgoing, { clearProps: "opacity" }) });
         }
         onClick();
       }}
@@ -211,7 +223,7 @@ function AssessmentContent({ userId, onSaved }: { userId: string; onSaved: () =>
   useLayoutEffect(() => {
     outgoingMotion.current?.kill();
     outgoingMotion.current = null;
-    if (!nodeId || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (!nodeId || !motionRoot.current?.querySelector(".motion-option") || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const context = gsap.context(() => {
       gsap.fromTo(".motion-option", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.42, stagger: 0.06, clearProps: "opacity,transform" });
     }, motionRoot);
@@ -248,9 +260,18 @@ function AssessmentContent({ userId, onSaved }: { userId: string; onSaved: () =>
     <main className="assessment" lang={shoulderStep ? locale : undefined} dir={shoulderStep && locale === "ur" ? "rtl" : undefined}>
       <div className="assessment-content" ref={motionRoot}>
         {node && node.type !== "info" && (
-          <div className="assessment-progress-row"><div className="assessment-progress" role="progressbar" aria-label={shoulderStep && locale === "ur" ? "جانچ میں پیش رفت" : "Assessment progress"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={node.type === "diagnosis" && !node.handoff ? 100 : progress ? Math.round((progress.layer + progress.fraction) * 20) : 0} aria-valuetext={node.type === "diagnosis" && !node.handoff ? shoulderStep && locale === "ur" ? "جانچ مکمل" : "Assessment complete" : shoulderStep && locale === "ur" ? `${progress ? Math.round((progress.layer + progress.fraction) * 20) : 0}% اندازاً پیش رفت` : `${progress ? Math.round((progress.layer + progress.fraction) * 20) : 0}% estimated progress`}>
-            <span className="progress-fill" style={{ width: `${node.type === "diagnosis" && !node.handoff ? 100 : progress ? (progress.layer + progress.fraction) * 20 : 0}%` }} />
-          </div><div className="progress-restart">{button("Start Over", restart)}</div></div>
+          <div className="assessment-progress-row">
+            <div className="stage">
+              <span aria-hidden="true">{stage}</span>
+              <div className="assessment-progress" role="progressbar"
+                aria-label={locale === "ur" ? "جانچ میں پیش رفت" : "Assessment progress"}
+                aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}
+                aria-valuetext={complete ? (locale === "ur" ? "جانچ مکمل" : "Assessment complete") : `${stage} · ${estimate}`}>
+                <span className="progress-fill" style={{ width: `${percent}%` }} />
+              </div>
+            </div>
+            <div className="progress-restart">{button("Start Over", restart)}</div>
+          </div>
         )}
         <div className="toast-stack">
           <ToastQueue variant="error" message={assessment.error} translate={(value) => locale === "ur" ? notices[value] ?? value : value} action={assessment.canRetry ? { label: "Retry", onClick: assessment.retry, disabled: loading } : node?.type === "diagnosis" && !assessment.plan ? { label: "Retry", onClick: () => void assessment.loadPlan(), disabled: loading } : undefined} />
@@ -263,7 +284,7 @@ function AssessmentContent({ userId, onSaved }: { userId: string; onSaved: () =>
             <p className="body">
               {locale === "ur" ? "جہاں رکے تھے وہاں سے جاری رکھیں، یا نئی جانچ شروع کریں۔" : "Continue where you left off, or start a new assessment."}
             </p>
-            {createPortal(<div className="actions assessment-action-bar saved-assessment-actions">
+            <div className="actions assessment-action-bar saved-assessment-actions">
               <div className="action-back">{button("Start new", restart)}</div>
               <div className="action-main">{button(
                 assessment.saved.step.node.type === "diagnosis" &&
@@ -272,7 +293,7 @@ function AssessmentContent({ userId, onSaved }: { userId: string; onSaved: () =>
                   : "Resume",
                 () => { void assessment.resume(); }, false, false, "button", true,
               )}</div>
-            </div>, document.body)}
+            </div>
           </section>
         )}
         {assessment.storageError &&

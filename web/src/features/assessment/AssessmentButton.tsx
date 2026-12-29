@@ -52,7 +52,7 @@ export function AssessmentButton({
           )}
           {choice && <span className="choice-indicator" aria-hidden="true">{selected && <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" /></svg>}</span>}
           <span>{children}</span>
-          {(children === "Continue" || children === "Continue Assessment" || children === "Resume" || children === "View results") && <svg className="continue-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+          {(children === "جاری رکھیں" || children === "Continue" || children === "Continue Assessment" || children === "Resume" || children === "View results") && <svg className="continue-arrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
       </>}
     </button>
   );

@@ -1,3 +1,4 @@
+import { Brand } from "../../components/AppNavigation";
 import { useLocale } from '../../locale'
 import { useState, type FormEvent } from 'react'
 import { supabase } from './client'
@@ -31,7 +32,7 @@ export function AuthScreen({ signup, onNavigate }: { signup: boolean; onNavigate
     finally { setBusy(null) }
   }
   function submit(event: FormEvent) { event.preventDefault(); void authenticate(email, password, signup) }
-  return <main className="auth-page" lang={locale} dir={ur ? "rtl" : "ltr"}><section className="auth-card"><h1>{signup ? (ur ? 'اپنا اکاؤنٹ بنائیں' : 'Create your account') : (ur ? 'واپس خوش آمدید' : 'Welcome back')}</h1><p>{ur ? 'اپنی جانچ اور ورزش جاری رکھنے کے لیے لاگ اِن کریں۔' : 'Sign in to continue your assessment and workouts.'}</p>
+  return <main className="auth-page" lang={locale} dir={ur ? "rtl" : "ltr"}><section className="auth-card"><Brand /><h1>{signup ? (ur ? 'اپنا اکاؤنٹ بنائیں' : 'Create your account') : (ur ? 'واپس خوش آمدید' : 'Welcome back')}</h1><p>{ur ? 'اپنی جانچ اور ورزش جاری رکھنے کے لیے لاگ اِن کریں۔' : 'Sign in to continue your assessment and workouts.'}</p>
     <div className="toast-stack">{!supabase && <Toast variant="error" message={ur ? 'ایپ کی سیٹنگ مکمل نہیں ہے۔ اپنی سیٹنگ چیک کریں۔' : 'Supabase is not configured. Check your environment settings.'} />}<ToastQueue variant={success ? 'success' : 'error'} message={message || null} translate={(value) => ur ? messages[value] ?? value : value} onDismiss={() => setMessage('')} /></div>
     <form onSubmit={submit}>
       {signup && <label>{ur ? 'پورا نام' : 'Full name'}<input type="text" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required /></label>}
