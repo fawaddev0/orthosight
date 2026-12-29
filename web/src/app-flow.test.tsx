@@ -124,3 +124,23 @@ describe('authentication and playlist', () => {
     expect(mocks.auth.signUp).toHaveBeenCalledWith({ email: 'new@example.test', password: 'password123', options: { data: { full_name: 'Test Patient' } } })
   })
 })
+
+test('keeps the selected Urdu language through sign in and navigation without extra requests', async () => {
+  render(<App />)
+  await screen.findByRole('button', { name: 'Continue with mock account' })
+  const authCalls = mocks.auth.getUser.mock.calls.length
+  fireEvent.click(screen.getByRole('button', { name: 'اردو' }))
+  expect(screen.getByRole('heading', { name: 'واپس خوش آمدید' })).toBeInTheDocument()
+  expect(mocks.auth.getUser).toHaveBeenCalledTimes(authCalls)
+  fireEvent.click(screen.getByRole('button', { name: 'نمونہ اکاؤنٹ کے ساتھ جاری رکھیں' }))
+  expect(await screen.findByRole('heading', { name: 'آپ کا ڈیش بورڈ' })).toBeInTheDocument()
+  await waitFor(() => expect(mocks.load).toHaveBeenCalled())
+  const loads = mocks.load.mock.calls.length
+  fireEvent.click(screen.getByRole('button', { name: 'English' }))
+  fireEvent.click(screen.getByRole('button', { name: 'اردو' }))
+  expect(mocks.load).toHaveBeenCalledTimes(loads)
+  fireEvent.click(screen.getByRole('link', { name: 'جانچ شروع کریں' }))
+  expect(await screen.findByRole('heading', { name: 'کہنی کی بیرونی رگ کا کھنچاؤ' })).toBeInTheDocument()
+  expect(screen.getByText('Palm-down wrist lift')).toBeInTheDocument()
+  expect(screen.getByText('Move gently')).toBeInTheDocument()
+})

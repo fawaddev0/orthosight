@@ -4,7 +4,7 @@ import type { ScreenProps } from "./screen-contract";
 export type { Button } from "./screen-contract";
 import { PatientProfileStep } from "./PatientProfileStep";
 import { QuestionnaireStep } from "./QuestionnaireStep";
-import { ResultStep, diagnosisTitle } from "./ResultStep";
+import { ResultStep, conciseResultTitle, diagnosisTitle } from "./ResultStep";
 import { RegionPicker } from "./body-map/RegionPicker";
 import { Movement } from "./Movement";
 import { formatMovementInstructions } from "./movement-instructions";
@@ -15,6 +15,8 @@ function textLocale(text: string): "en" | "ur" {
   return /[\u0600-\u06ff]/u.test(text) ? "ur" : "en";
 }
 function title(node: Node, locale: ShoulderLocale): string {
+  const conciseTitle = conciseResultTitle(node, locale);
+  if (conciseTitle) return conciseTitle;
   if (node.type === "question" || node.type === "self_test") return node.questionText;
   if ((node.type === "router" || node.type === "context_eval") && node.questionText) return node.questionText;
   if (node.type === "questionnaire_eval") return isFabq(node) ? "How do you feel about movement?" : "How is your shoulder affecting daily life?";
@@ -127,6 +129,7 @@ export function NodeScreen({
                 () =>
                   setDraft({
                     ...draft,
+                    noWarnings: false,
                     flags: flags.includes(flag.id)
                       ? flags.filter((id) => id !== flag.id)
                       : [...flags, flag.id],
@@ -137,15 +140,19 @@ export function NodeScreen({
               )}
             </div>
           ))}
+          <div className="motion-option no-warnings">
+            {button("None of these", () => setDraft({ ...draft, flags: [], noWarnings: !draft.noWarnings }),
+              draft.noWarnings === true, false, "checkbox")}
+          </div>
           {actions(
             button(
-              flags.length ? "Continue" : "None of these",
+              "Continue",
               () =>
                 submit({
                   selectedRedFlags: flags,
                 }),
               false,
-              false,
+              !flags.length && !draft.noWarnings,
               "button",
               true,
             ),

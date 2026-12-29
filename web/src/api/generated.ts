@@ -239,13 +239,6 @@ export interface components {
             } | null;
             handoff?: components["schemas"]["Handoff"] | null;
         };
-        /** ExercisePhase */
-        ExercisePhase: {
-            /** Name */
-            name: string;
-            /** Exercises */
-            exercises: components["schemas"]["PhasedExercise"][];
-        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -327,27 +320,13 @@ export interface components {
             /** Nextnodeid */
             nextNodeId: string;
         };
-        /** PhasedExercise */
-        PhasedExercise: {
-            /** Name */
-            name: string;
-            /** Sets */
-            sets?: number | null;
-            /** Reps */
-            reps?: string | null;
-            /** Dosage */
-            dosage?: string | null;
-            /** Precautions */
-            precautions?: string[];
-            /** Source Section Id */
-            source_section_id: string;
-            /** Evidence Quote */
-            evidence_quote: string;
-        };
         /** PhasedPlan */
         PhasedPlan: {
+            /** Exercises */
             exercises: string[];
+            /** Precautions */
             precautions: string[];
+            /** Instructions */
             instructions: string[];
         };
         /** ProfileField */
@@ -594,6 +573,7 @@ export interface operations {
         parameters: {
             query?: {
                 includeNeck?: boolean;
+                includeUpperBack?: boolean;
             };
             header?: never;
             path?: never;

@@ -59,7 +59,7 @@ export async function decision(
   request: DecisionRequest,
   signal?: AbortSignal,
 ): Promise<DecisionResponse> {
-  return parseDecisionResponse(await post("/decision-tree?includeNeck=true", request, signal));
+  return parseDecisionResponse(await post("/decision-tree?includeNeck=true&includeUpperBack=true", request, signal));
 }
 export async function exercisePlan(
   request: components["schemas"]["AnswerRequest"],

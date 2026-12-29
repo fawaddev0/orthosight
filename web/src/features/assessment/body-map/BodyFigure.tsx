@@ -1,11 +1,12 @@
-import { Fragment } from "react";
 type Sex = "male" | "female";
 type Side = "left" | "right";
-type Region = "shoulder" | "elbow" | "wrist" | "neck";
+type Region = "shoulder" | "elbow" | "wrist" | "neck" | "upper_back";
 type Props = {
   sex: Sex;
   view: "front" | "back";
+  markerLabel: (region: Region, side?: Side) => string;
   selected?: {
+    view: "front" | "back";
     region: string;
     side?: Side;
   };
@@ -39,6 +40,7 @@ const figures = {
         [99, 400],
         [296, 400],
         [191, 165],
+        [191, 246],
       ],
     },
   },
@@ -67,6 +69,7 @@ const figures = {
         [100, 400],
         [278, 400],
         [189, 165],
+        [189, 246],
       ],
     },
   },
@@ -79,74 +82,58 @@ const regions: Region[] = [
   "wrist",
   "wrist",
   "neck",
+  "upper_back",
 ];
 export function BodyFigure({
   sex,
   view,
   selected,
   enabled,
+  markerLabel,
   disabled,
   onSelect,
 }: Props) {
   const figure = figures[sex][view];
+  const cropLeft = (figure.width - 376) / 2;
   return (
-    <svg
-      className="body-figure"
-      role="radiogroup"
-      width="100%"
-      height={310}
-      viewBox={`0 0 ${figure.width} 475`}
-      aria-label={`${sex} body, ${view} view`}
-    >
-      <image
-        key={`${sex}-${view}`}
-        className="body-figure-image"
-        href={figure.image}
-        x={0}
-        y={0}
-        width={figure.width}
-        height={768}
-      />
+    <div className="body-figure">
+      <svg aria-hidden="true" width="100%" height="100%" viewBox={`${cropLeft} 0 376 475`}>
+        <image
+          key={`${sex}-${view}`}
+          className="body-figure-image"
+          href={figure.image}
+          width={figure.width}
+          height={768}
+        />
+      </svg>
       {figure.points.map(([x, y], index) => {
         const region = regions[index];
         if (!region || !enabled.includes(region)) return null;
-        const side: Side | undefined = region === "neck" ? undefined :
+        const side: Side | undefined = region === "neck" || region === "upper_back" ? undefined :
           (index % 2 === 0) === (view === "back") ? "left" : "right";
-        const active = selected?.region === region && selected.side === side;
+        const label = markerLabel(region, side);
+        const active = selected?.view === view && selected.region === region && selected.side === side;
         return (
-          <Fragment key={`${region}-${side}`}>
-            <circle
-              cx={x}
-              cy={y}
-              r={31}
-              fill="transparent"
-              role="radio"
-              aria-checked={active}
-              aria-disabled={disabled}
-              tabIndex={disabled ? -1 : 0}
-              aria-label={`${side ? `${side} ` : ""}${region}${active ? ", selected" : ""}`}
-              onClick={disabled ? undefined : () => onSelect(region, side)}
-              onKeyDown={(event) => {
-                if (!disabled && (event.key === "Enter" || event.key === " ")) {
-                  event.preventDefault();
-                  onSelect(region, side);
-                }
-              }}
-            />
-            <circle
-              cx={x}
-              cy={y}
-              r={15}
-              fill={active ? "var(--primary)" : "#ffffff"}
-              fillOpacity={active ? 0.9 : 0.5}
-              stroke="var(--primary-active)"
-              strokeWidth={4}
-              pointerEvents="none"
-              aria-hidden="true"
-            />
-          </Fragment>
+          <button
+            key={`${region}-${side}`}
+            type="button"
+            className="hotspot"
+            style={{ left: `${((x - cropLeft) / 376) * 100}%`, top: `${(y / 475) * 100}%` }}
+            role="radio"
+            aria-label={label}
+            title={label}
+            aria-checked={active}
+            disabled={disabled}
+            onClick={() => onSelect(region, side)}
+            onKeyDown={event => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (!event.repeat) onSelect(region, side);
+              }
+            }}
+          />
         );
       })}
-    </svg>
+    </div>
   );
 }

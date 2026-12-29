@@ -18,3 +18,7 @@ test("progress increases with each answer and resets within each layer", () => {
   expect(second.fraction).toBeGreaterThan(first.fraction);
   expect(assessmentProgress(question("E4110"), [answered("E3100")])).toEqual({ layer: 4, fraction: 0 });
 });
+
+test("upper-back progress follows the four regional layers", () => {
+  expect(["UB100", "UB110", "UB200", "UB300", "UB400"].map(id => assessmentLayer(question(id)))).toEqual([1, 1, 2, 3, 4]);
+});

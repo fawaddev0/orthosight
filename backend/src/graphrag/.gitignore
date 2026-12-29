@@ -1,8 +1,0 @@
-/input/
-/output/
-/cache/
-/logs/
-/.venv/
-/.uv-cache/
-/__pycache__/
-/update_output/

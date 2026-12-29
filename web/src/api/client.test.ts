@@ -11,7 +11,7 @@ test("posts to the configured decision endpoint", async () => {
   const result = await decision({});
   expect(result.node.id).toBe("0100");
   expect(fetchMock).toHaveBeenCalledWith(
-    "/api/decision-tree?includeNeck=true",
+    "/api/decision-tree?includeNeck=true&includeUpperBack=true",
     expect.objectContaining({ method: "POST", body: "{}" }),
   );
 });
@@ -118,7 +118,7 @@ test.each([
       } as Response);
     await configuredClient.decision({});
     expect(fetchMock).toHaveBeenCalledWith(
-      `${expected}/decision-tree?includeNeck=true`,
+      `${expected}/decision-tree?includeNeck=true&includeUpperBack=true`,
       expect.objectContaining({ body: "{}" }),
     );
   } finally {

@@ -10,15 +10,22 @@ import {
 } from "../../storage/repository";
 import type { Draft, Snapshot, Step } from "../../storage/repository";
 import { contextForPath, recordsFor } from "./records";
-// Accept only the known legacy neck hotspot change when replaying a saved root.
+// Accept only the known neck and upper-back additions when replaying a saved root.
 function sameSavedNode(live: Node, saved: Node): boolean {
   if (JSON.stringify(live) === JSON.stringify(saved)) return true;
   if (live.type !== "body_map" || saved.type !== "body_map" || live.id !== "0100" || saved.id !== "0100") return false;
-  const currentNeck = live.hotspots.filter((spot) => spot.value === "neck");
+  const upperBack = live.hotspots.filter((spot) => spot.value === "upper_back");
+  const beforeUpperBack = upperBack.length === 1 && upperBack[0]?.enabled === true &&
+    upperBack[0].nextNodeId === "UB100" && upperBack[0].svgRegionId === "region_upper_back" &&
+    upperBack[0].label === "Upper Back" && !saved.hotspots.some((spot) => spot.value === "upper_back")
+    ? { ...live, hotspots: live.hotspots.filter((spot) => spot.value !== "upper_back") }
+    : live;
+  if (JSON.stringify(beforeUpperBack) === JSON.stringify(saved)) return true;
+  const currentNeck = beforeUpperBack.hotspots.filter((spot) => spot.value === "neck");
   if (currentNeck.length !== 1 || currentNeck[0]?.label !== "Neck" || currentNeck[0]?.enabled !== true || currentNeck[0]?.nextNodeId !== "0140") return false;
   const legacy = {
-    ...live,
-    hotspots: live.hotspots.map((spot) => spot.value === "neck"
+    ...beforeUpperBack,
+    hotspots: beforeUpperBack.hotspots.map((spot) => spot.value === "neck"
       ? { ...spot, label: "Neck / Upper Back (Coming Soon)", enabled: false, nextNodeId: "0900" }
       : spot),
   };
@@ -286,6 +293,7 @@ export function useAssessment(userId?: string) {
     setError(null);
     const draft = emptyDraft();
     draft.flags = previous.request?.selectedRedFlags ?? [];
+    if (previous.node.type === "screening" && previous.request?.selectedRedFlags?.length === 0) draft.noWarnings = true;
     draft.ratings = previous.request?.fabqAnswers ?? previous.request?.quickdashAnswers ?? {};
     if (previous.node.type === "patient_profile" && previous.request?.profile) {
       draft.profile = previous.request.profile;

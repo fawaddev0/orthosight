@@ -31,6 +31,7 @@ SILENT_SHOULDER_HANDOFFS = frozenset({
     "0800", "400", "2800", "2801", "2802", "3910", "3990", "3960", "3961", "3982", "3984",
 })
 SILENT_HANDOFFS = SILENT_SHOULDER_HANDOFFS | {
+    "UB190", "UB290", "UB390",
     "0810", "0830", "N200", "E400", "E410",
     "0820", "W410", "W450", "W451", "W452", "W453", "W454", "W455",
     "W3850", "W3851", "W3852", "W3853", "W3854", "W3855", "W3866", "W3960", "W3970", "W3990",
@@ -50,6 +51,10 @@ class DecisionTree:
         paths.update({f"elbow_{i}": directory / "elbow" / f"elbow_layer{i}.json" for i in (1, 3, 4)})
         paths.update({f"wrist_{i}": directory / "wrist" / f"wrist_layer{i}.json" for i in (1, 3, 4)})
         paths.update({f"neck_{i}": directory / "neck" / f"neck_layer{i}.json" for i in (1, 3)})
+        paths.update({
+            f"upper_back_{i}": directory / "upper-back" / f"upper_back_layer{i}.json"
+            for i in range(1, 5)
+        })
         for layer_id, path in paths.items():
             try:
                 layer = Layer.model_validate_json(path.read_text(encoding="utf-8"))
@@ -150,9 +155,14 @@ class DecisionTree:
                 context["elevatedRisk"] = isinstance(history, list) and bool(risks.intersection(history))
             target = node.next_node_id
         elif isinstance(node, ScreeningNode):
-            flags = selected_red_flags if selected_red_flags is not None else ([answer] if answer and answer != "none" else [])
-            if selected_red_flags is None and answer is None:
+            if selected_red_flags is not None and answer is not None:
+                raise InvalidChoiceError(node_id, "submit only one screening answer")
+            if selected_red_flags is not None:
+                flags = selected_red_flags
+            elif answer is None:
                 return None
+            else:
+                flags = [] if answer == "none" else [answer]
             lookup = {flag.id: flag.next_node_id for flag in node.red_flags}
             if any(flag not in lookup for flag in flags):
                 raise InvalidChoiceError(node_id, ", ".join(flags))
@@ -395,6 +405,9 @@ class DecisionTree:
                         "1": {"2"}, "2": {"3"}, "3": {"4"},
                         "elbow_1": {"elbow_3"}, "elbow_3": {"elbow_4"},
                         "neck_1": {"neck_3"},
+                        "upper_back_1": {"upper_back_2"},
+                        "upper_back_2": {"upper_back_3"},
+                        "upper_back_3": {"upper_back_4"},
                         "wrist_1": {"wrist_3"}, "wrist_3": {"wrist_4"},
                     }
                     if node.handoff.next_layer not in allowed.get(layer_id, set()):

@@ -105,3 +105,39 @@ test("neck marker is side neutral and supports keyboard selection", () => {
   rerender(<RegionPicker node={{ ...node, hotspots: [{ ...node.hotspots[0]!, enabled: false }] }} disabled={false} onSelect={select} />);
   expect(screen.queryByRole("radio", { name: /neck/i })).not.toBeInTheDocument();
 });
+
+test("body map has one tab stop per group and arrow keys change the anatomical side", () => {
+  const node = cases.cases[0]!.response.node as Extract<Node, { type: "body_map" }>;
+  render(<RegionPicker node={node} disabled={false} onSelect={vi.fn()} />);
+  const group = screen.getByRole("radiogroup", { name: "Pain location" });
+  expect(group.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+  const left = screen.getByRole("radio", { name: "left shoulder" });
+  const right = screen.getByRole("radio", { name: "right shoulder" });
+  expect(left.closest(".body-figure")).toBeInTheDocument();
+  left.focus();
+  fireEvent.keyDown(left, { key: "ArrowLeft" });
+  expect(right).toHaveFocus();
+  expect(right).toHaveAttribute("aria-checked", "true");
+  expect(group.querySelectorAll('[aria-checked="true"]')).toHaveLength(1);
+});
+
+test("front and back markers share one selection and retain the patient's side", () => {
+  const node = {
+    ...cases.cases[0]!.response.node,
+    hotspots: ["shoulder", "upper_back"].map(value => ({
+      value, label: value, svgRegionId: value, enabled: true, nextNodeId: "0110",
+    })),
+  } as Extract<Node, { type: "body_map" }>;
+  const select = vi.fn();
+  render(<RegionPicker node={node} disabled={false} onSelect={select} />);
+  const front = screen.getByRole("radio", { name: "right shoulder" });
+  const rear = screen.getByRole("radio", { name: "right shoulder, back view" });
+  fireEvent.click(front);
+  fireEvent.keyDown(rear, { key: " " });
+  expect(front).toHaveAttribute("aria-checked", "false");
+  expect(rear).toHaveAttribute("aria-checked", "true");
+  expect(rear).toHaveAttribute("tabindex", "0");
+  expect(screen.queryByText(/from the list/)).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+  expect(select).toHaveBeenCalledWith("shoulder", "male", "right");
+});

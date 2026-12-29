@@ -5,17 +5,17 @@
 @font-face { font-family: "Jameel Noori Nastaleeq"; src: url("/assets/fonts/JameelNooriNastaleeq-Regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
 
 :root {
-  --primary: #181d26; --primary-active: #0d1218; --ink: #181d26;
+  --brand-orange: #ff6800; --primary: #b64300; --primary-active: #863000; --ink: #181d26;
   --ink-secondary: #333840; --ink-muted: #41454d; --ink-faint: #41454d;
   --hairline: #ddd; --border-strong: #9297a0; --canvas: #fff; --canvas-soft: #fff;
-  --surface: #fff; --surface-soft: #f8fafc; --surface-strong: #e0e2e6;
+  --surface: #fff; --surface-soft: #fff9f4; --surface-strong: #ffeadb;
   --signature-cream: #f5e9d4; --signature-coral: #aa2d00; --signature-forest: #0a2e0e;
   --signature-peach: #fcab79; --signature-mint: #a8d8c4; --signature-yellow: #f4d35e; --signature-mustard: #d9a441;
-  --link: #1b61c9; --link-active: #1a3866; --info: #254fad; --info-border: #458fff;
+  --link: #a13900; --link-active: #782a00; --info: #943300; --info-border: #cf5100;
   --success: #006400; --success-border: #39bf45;
   --space-xxs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-xxl: 48px; --space-section: 96px;
   --radius-xs: 2px; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 12px; --radius-full: 9999px;
-  --shadow-soft: 0 2px 8px rgba(27, 97, 201, .12);
+  --shadow-soft: 0 2px 8px rgba(121, 51, 0, .12);
 }
 
 * {

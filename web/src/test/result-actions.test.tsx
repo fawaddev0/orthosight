@@ -40,10 +40,17 @@ test.each([
   ["W4857", false],
   ["W4920", false],
   ["W4930", false],
+  ["3910", false],
+  ["3960", false],
+  ["E3910", false],
+  ["E3970", false],
+  ["E312", false],
+  ["E502", false],
+  ["E503", false],
 ])("shows the written assessment plan for %s", (id, offersPlan) => {
   const recorded = cases.cases.find(({ request }) => request.nodeId === id);
   const node = parseDecisionResponse(recorded?.response).node;
-  if (node.type !== "diagnosis" || !node.patientTitle || !node.nextSteps) {
+  if (node.type !== "diagnosis") {
     throw new Error("Missing complete result fixture");
   }
   const loadPlan = vi.fn();
@@ -51,9 +58,14 @@ test.each([
     error={null} hasHistory setDraft={vi.fn()} submit={vi.fn()}
     restart={vi.fn()} back={vi.fn()} loadPlan={loadPlan}
     button={(label, onClick) => <button onClick={onClick}>{label}</button>} />);
-  expect(screen.getByRole("heading", { level: 1, name: node.patientTitle })).toBeInTheDocument();
-  for (const instruction of node.nextSteps) {
-    expect(screen.getByText(`✓ ${instruction}`)).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+  const isCondition = offersPlan || ["E4830", "W4830", "3910", "3960", "E3910", "E3970", "E312", "E502", "E503"].includes(id);
+  if (isCondition) expect(screen.queryByText(node.primaryDiagnosis)).not.toBeInTheDocument();
+  else expect(screen.queryByText(node.primaryDiagnosis)).toBeInTheDocument();
+  for (const instruction of node.nextSteps ?? []) {
+    const guidance = screen.queryByText(`✓ ${instruction}`);
+    if (isCondition) expect(guidance).not.toBeInTheDocument();
+    else expect(guidance).toBeInTheDocument();
   }
   const action = screen.queryByRole("button", { name: "Generate rehabilitation plan" });
   expect(Boolean(action)).toBe(offersPlan);

@@ -17,12 +17,12 @@ from decision_tree import (
     NodeNotFoundError,
     evaluate_step,
 )
-from decision_tree.models import BodyMapNode
-from rag.phased_plan import (
+from decision_tree.models import BodyMapNode, Hotspot
+from graphrag.plan import (
+    AnswerRequest,
     PhasedPlan,
     generate_phased_plan,
 )
-from rag.response_generator import AnswerRequest
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 logger = logging.getLogger(__name__)
@@ -84,6 +84,7 @@ def health_check() -> dict[str, str]:
 def get_decision_tree(
     request: DecisionTreeRequest,
     include_neck: bool = Query(default=False, alias="includeNeck"),
+    include_upper_back: bool = Query(default=False, alias="includeUpperBack"),
 ) -> DecisionTreeResponse:
     """Return a decision node and advance the tree when an answer is provided."""
     choices = [value for value in (request.answer, request.value, request.option) if value is not None]
@@ -105,13 +106,22 @@ def get_decision_tree(
     if node.id == "0100" and isinstance(node, BodyMapNode) and not include_neck:
         hotspots = tuple(
             hotspot.model_copy(update={
-                "label": "Neck / Upper Back (Coming Soon)",
+                "label": "Neck (Coming Soon)" if include_upper_back else "Neck / Upper Back (Coming Soon)",
                 "enabled": False,
                 "next_node_id": "0900",
             }) if hotspot.value == "neck" else hotspot
             for hotspot in node.hotspots
         )
         node = node.model_copy(update={"hotspots": hotspots})
+
+    # Layer 0 is immutable. Expose the regional entry only to clients that
+    # explicitly support its safety screen and movement profile.
+    if node.id == "0100" and isinstance(node, BodyMapNode) and include_upper_back:
+        upper_back = Hotspot(
+            value="upper_back", label="Upper Back", svgRegionId="region_upper_back",
+            enabled=True, nextNodeId=decision_tree.get_root_node("upper_back_1").id,
+        )
+        node = node.model_copy(update={"hotspots": (*node.hotspots, upper_back)})
 
     profile = request.profile
     fabq_answers = request.fabq_answers
@@ -137,20 +147,24 @@ def get_decision_tree(
         else:
             raise HTTPException(status_code=422, detail="answers is not valid for this node")
     try:
-        next_node = evaluate_step(
-            decision_tree, node.id, answer=answer, fabq_answers=fabq_answers,
-            quickdash_answers=quickdash_answers, session_state=request.patient_context,
-            profile=profile, selected_red_flags=request.selected_red_flags,
-        )
-        if (
-            not include_neck
-            and node.id == "0100"
-            and isinstance(node, BodyMapNode)
-            and answer is not None
-        ):
-            hotspot = next((item for item in node.hotspots if item.value == answer), None)
-            if hotspot is not None:
-                next_node = decision_tree.get_node(hotspot.next_node_id)
+        if include_upper_back and isinstance(node, BodyMapNode) and node.id == "0100" and answer == "upper_back":
+            request.patient_context[node.save_to] = answer
+            next_node: Node | None = decision_tree.get_root_node("upper_back_1")
+        else:
+            next_node = evaluate_step(
+                decision_tree, node.id, answer=answer, fabq_answers=fabq_answers,
+                quickdash_answers=quickdash_answers, session_state=request.patient_context,
+                profile=profile, selected_red_flags=request.selected_red_flags,
+            )
+            if (
+                not include_neck
+                and node.id == "0100"
+                and isinstance(node, BodyMapNode)
+                and answer is not None
+            ):
+                hotspot = next((item for item in node.hotspots if item.value == answer), None)
+                if hotspot is not None:
+                    next_node = decision_tree.get_node(hotspot.next_node_id)
     except (InvalidChoiceError, ValueError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 

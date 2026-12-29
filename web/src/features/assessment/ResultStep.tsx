@@ -1,3 +1,4 @@
+import { isNeckNode } from "./neck-copy";
 import type { ReactNode } from "react";
 import type { Node } from "../../api/contracts";
 import type { ScreenProps } from "./screen-contract";
@@ -19,6 +20,64 @@ const wristPlanIds = new Set([
   "W4855",
 ]);
 
+// Condition results can also appear before the treatment layer or without a plan.
+const conditionIds = new Set([
+  "3910", "3930", "3940", "3955", "3960", "3961", "3962", "3980", "3982", "3984", "3990",
+  "E300", "E312", "E315", "E3910", "E3970", "E4830", "E502", "E503",
+  "W4830",
+]);
+
+const conciseEnglishTitles: Record<string, string> = {
+  "4820": "Shoulder Tendon Strain",
+  "4835": "Shoulder Muscle Tension",
+  "4860": "Possible Shoulder Labral Irritation",
+  "4910": "Possible Shoulder Tendon Tear: Get an In-Person Check",
+  "4920": "Get an In-Person Check",
+  "3950": "Get an In-Person Check",
+  "3955": "Get an In-Person Check",
+  "3910": "Possible Frozen Shoulder",
+  "3960": "Possible Shoulder Joint Osteoarthritis",
+  "3961": "Possible Shoulder Joint Osteoarthritis",
+  "3982": "Possible Posterior Shoulder Instability",
+  "3984": "Possible Anterior Shoulder Instability",
+  "3990": "Possible Shoulder Osteoarthritis",
+  E320: "Get an In-Person Check",
+  E3940: "Get an In-Person Check",
+  E3990: "Get an In-Person Check",
+  E501: "Get an In-Person Check",
+  E4920: "Get an In-Person Check",
+  E998: "Get an In-Person Check",
+  W300: "Get an In-Person Check",
+  W315: "Get an In-Person Check",
+  W320: "Get an In-Person Check",
+  W330: "Get an In-Person Check",
+  W3890: "Get an In-Person Check",
+  W4857: "Get an In-Person Check",
+  W4920: "Get an In-Person Check",
+  W4930: "Get an In-Person Check",
+  W998: "Get an In-Person Check",
+  N350: "Get an In-Person Check",
+  UB160: "Get an In-Person Check",
+  UB450: "Get an In-Person Check",
+};
+
+const conciseUrduTitles: Record<string, string> = {
+  "3910": "فروزن شولڈر ہو سکتا ہے",
+  "3960": "کندھے کے جوڑ میں گھساؤ ہو سکتا ہے",
+  "3961": "کندھے کے جوڑ میں گھساؤ ہو سکتا ہے",
+  "3982": "کندھے کے پچھلے حصے میں عدم استحکام ہو سکتا ہے",
+  "3984": "کندھے کے اگلے حصے میں عدم استحکام ہو سکتا ہے",
+  "3990": "کندھے کے جوڑ میں گھساؤ ہو سکتا ہے",
+};
+
+export function conciseResultTitle(node: Node, locale: ShoulderLocale): string | undefined {
+  if (node.type !== "diagnosis" && node.type !== "info") return undefined;
+  const english = conciseEnglishTitles[node.id];
+  if (locale === "en" || !english) return english;
+  if (conciseUrduTitles[node.id]) return conciseUrduTitles[node.id];
+  return english === "Get an In-Person Check" ? "بالمشافہ معائنہ کروائیں" : undefined;
+}
+
 export function canGeneratePlan(node: Extract<Node, { type: "diagnosis" }>): boolean {
   if (node.handoff) return false;
   return (
@@ -28,14 +87,20 @@ export function canGeneratePlan(node: Extract<Node, { type: "diagnosis" }>): boo
   );
 }
 
+export function isConditionResult(node: Extract<Node, { type: "diagnosis" }>): boolean {
+  return conditionIds.has(node.id) || canGeneratePlan(node);
+}
+
 export function diagnosisTitle(
   node: Extract<Node, { type: "diagnosis" }>,
   locale: ShoulderLocale = "en",
 ): string {
+  const conciseTitle = conciseResultTitle(node, locale);
+  if (conciseTitle) return conciseTitle;
   if (node.id === "4870_posterior" && locale === "en") {
     return "Posterior Shoulder Instability";
   }
-  if (isShoulderNode(node.id) && node.patientTitle) return node.patientTitle;
+  if ((isShoulderNode(node.id) || (locale === "ur" && isNeckNode(node.id))) && node.patientTitle) return node.patientTitle;
   if (
     node.id === "E4810" ||
     node.id === "E4820" ||
@@ -66,16 +131,12 @@ export function ResultStep({
   locale?: ShoulderLocale;
 }) {
   const offersPlan = canGeneratePlan(node);
-  const showGuidance =
-    !offersPlan ||
-    node.id === "E4810" ||
-    node.id === "E4820" ||
-    wristPlanIds.has(node.id);
+  const showGuidance = !isConditionResult(node);
   const englishDirection = locale === "ur";
   const mixedPrimary = mixedDiagnosisParts(node.id, locale, node.primaryDiagnosis);
   const rawEnglishPrimary =
     englishDirection &&
-    isRawEnglishDiagnosisText(node.id, "primaryDiagnosis");
+    isRawEnglishDiagnosisText(node.id, "primaryDiagnosis") && !/[\u0600-\u06ff]/u.test(node.primaryDiagnosis);
 
   return (
     <>
@@ -97,18 +158,10 @@ export function ResultStep({
             node.primaryDiagnosis
           )}
         </p>
-      ) : (
-        <p
-          className="body"
-          lang={englishDirection ? "en" : undefined}
-          dir={englishDirection ? "ltr" : undefined}
-        >
-          Your diagnosis is complete. Click the button below to generate a weekly plan.
-        </p>
-      )}
+      ) : null}
       {showGuidance && node.nextSteps?.map((item, index) => {
         const rawEnglishNextStep =
-          englishDirection && isRawEnglishDiagnosisText(node.id, "nextStep", item);
+          englishDirection && isRawEnglishDiagnosisText(node.id, "nextStep", item) && !/[\u0600-\u06ff]/u.test(item);
         return (
           <p
             key={`${index}-${item}`}

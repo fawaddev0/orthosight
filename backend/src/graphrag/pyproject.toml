@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orthosight-graphrag"
+version = "0.1.0"
+requires-python = ">=3.15.2,<3.16"
+dependencies = [
+    "docling-core[chunking-openai]>=2.110.0",
+    "docling-slim[convert-core,format-html,format-markdown]>=2.159.0",
+    "neo4j>=6.4.1",
+    "neo4j-graphrag[openai]>=1.24.0",
+    "openai>=3.76.1",
+    "python-dotenv>=1,<2",
+    "rapidfuzz>=4.0.1",
+    "tiktoken>=0.14.0",
+]
+
+[project.scripts]
+graphrag = "graphrag.cli:main"
+
+[tool.setuptools]
+packages = ["graphrag"]
+package-dir = {graphrag = "."}
+include-package-data = false

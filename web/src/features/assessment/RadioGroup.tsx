@@ -6,11 +6,15 @@ export function RadioGroup({
   children,
   className = "section",
   checkbox = false,
+  required,
+  descriptionId,
 }: {
   label: string;
   children: ReactNode;
   className?: string;
   checkbox?: boolean;
+  required?: boolean;
+  descriptionId?: string;
 }) {
   const group = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -29,6 +33,8 @@ export function RadioGroup({
       ref={group}
       role={checkbox ? "group" : "radiogroup"}
       aria-label={label}
+      aria-required={checkbox ? undefined : required}
+      aria-describedby={descriptionId}
       className={className}
       onKeyDown={(event) => {
         if (
@@ -50,13 +56,14 @@ export function RadioGroup({
         const index = radios.indexOf(document.activeElement as HTMLElement);
         if (index < 0 || !radios.length) return;
         event.preventDefault();
+        const forwardKey = event.currentTarget.closest("[dir]")?.getAttribute("dir") === "rtl" ? "ArrowLeft" : "ArrowRight";
         const next =
           event.key === "Home"
             ? 0
             : event.key === "End"
               ? radios.length - 1
               : (index +
-                  (event.key === "ArrowRight" || event.key === "ArrowDown"
+                  (event.key === forwardKey || event.key === "ArrowDown"
                     ? 1
                     : -1) +
                   radios.length) %
