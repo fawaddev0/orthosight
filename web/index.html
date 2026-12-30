@@ -4,11 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="A guided shoulder assessment from OrthoSight." />
-    <title>Shoulder assessment · OrthoSight</title>
+    <meta name="description" content="Explore OrthoSight's guided assessments, personalized exercises, and motion tracking for shoulder, elbow, and wrist pain." />
+    <link rel="icon" type="image/svg+xml" href="/landing/mark.svg" />
+    <title>OrthoSight — Digital Physiotherapy</title>
+    <style>#root[data-intro]:empty { min-height: 100vh; background: #101010; } body:has(#root[data-intro]:empty) { margin: 0; }</style>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Paint the shutter before the application bundle arrives. Leave direct section links alone.
+      const entry = performance.getEntriesByType('navigation')[0]
+      if (location.pathname === '/' && (!location.hash || location.hash === '#overview' || entry?.type === 'reload')
+          && entry?.type !== 'back_forward') {
+        document.getElementById('root').setAttribute('data-intro', '')
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

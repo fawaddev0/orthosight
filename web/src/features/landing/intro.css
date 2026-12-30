@@ -1,0 +1,89 @@
+html:has(.os-loader) { overflow: hidden; overscroll-behavior: none; }
+.os-page:not([data-intro-phase=ready]) .os-hero * { animation-play-state: paused; }
+
+.os-loader {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  overflow: hidden;
+  color: white;
+  perspective: 150vh;
+  touch-action: pinch-zoom;
+  isolation: isolate;
+}
+.os-page[data-intro-phase=loading] .os-loader { background: var(--black); }
+
+/* Each panel clips the same word at its midline. They move as one with the letters. */
+.os-shutter {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--black);
+  backface-visibility: hidden;
+}
+.os-shutter-top { top: 0; transform-origin: center top; }
+.os-shutter-bottom { bottom: 0; transform-origin: center bottom; }
+.os-intro-name {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% -50%;
+  font-size: min(3rem, 12.5vw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.035em;
+  color: #dededc;
+  white-space: nowrap;
+  animation: os-name-in .62s var(--ease);
+}
+@keyframes os-name-in {
+  from { opacity: 0; letter-spacing: .10em; filter: blur(5px); }
+}
+.os-shutter-bottom .os-intro-name { top: 0; }
+
+.os-meter {
+  position: absolute;
+  width: clamp(175px, 19vw, 300px);
+  max-width: 66vw;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  text-align: center;
+}
+.os-meter svg { width: 100%; display: block; overflow: visible; }
+.os-meter > span {
+  position: absolute;
+  top: calc(100% + 1.25rem);
+  left: 0;
+  width: 100%;
+  font: 400 13px/1 Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  color: #aaa;
+}
+.os-meter-value { margin-right: .08em; }
+
+.os-page .os-enter {
+  position: absolute;
+  top: calc(50% + clamp(42px, 7svh, 60px));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  min-height: 52px;
+  padding: 0 1.65em;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--orange);
+  color: var(--black);
+  transition: background .3s;
+  animation: os-rise .5s .15s var(--ease) backwards;
+}
+.os-enter svg { transition: transform .35s var(--ease); }
+.os-page .os-enter:hover { background: #ff7029; }
+.os-enter:hover svg { transform: translateX(4px); }
+.os-page[data-intro-phase=opening] .os-enter { animation: none; pointer-events: none; }

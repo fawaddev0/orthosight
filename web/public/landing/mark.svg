@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <path id="blade" d="M65 2A62 62 0 0 0 14 27L33 59Z"/>
+  </defs>
+  <g fill="#ff6500">
+    <use href="#blade"/>
+    <use href="#blade" transform="rotate(120 64 64)"/>
+    <use href="#blade" transform="rotate(240 64 64)"/>
+  </g>
+  <g fill="#101010">
+    <use href="#blade" transform="rotate(60 64 64)"/>
+    <use href="#blade" transform="rotate(180 64 64)"/>
+    <use href="#blade" transform="rotate(300 64 64)"/>
+  </g>
+  <g stroke="#fff" stroke-linejoin="round" fill="#101010" paint-order="stroke" stroke-width="4">
+    <path d="M53 28Q52 20 61 20Q70 20 69 28L70 31L68 32Q68 37 64 36L64 39L74 43Q78 47 77 53L70 66L71 80L75 110L77 121L84 124L84 126H70L66 111L60 84L50 102L44 120L46 126H40Q36 124 38 118L42 99L49 80L51 68Q46 60 44 47Q43 41 55 39L56 35Z"/>
+    <path d="M49 43Q53 41 61 43L79 42L91 45L97 48L96 51L89 49L75 50L57 51Q47 52 49 43Z" stroke-width="2"/>
+    <path d="M72 59Q73 52 68 44L67 37L71 34L75 37L75 43L81 54Q83 62 76 64L59 60L56 54Z" stroke-width="2.2"/>
+  </g>
+</svg>

@@ -30,7 +30,7 @@ test('ready SLAP video opens the workout and keeps assessment intact on return',
   fireEvent.click(screen.getByRole('button', {name:'Play Crossover Arm Stretch'}))
   await waitFor(() => expect(screen.getByRole('button', {name:'Continue'})).toBeEnabled())
   fireEvent.click(screen.getByRole('button', {name:'Continue'}))
-  expect(screen.getByRole('button', {name:'Start session'})).toBeInTheDocument()
+  expect(await screen.findByRole('button', {name:'Start session'})).toBeInTheDocument()
   expect(screen.getByLabelText('Moving arm')).toHaveValue('left')
   expect(screen.queryByLabelText('Crossover Arm Stretch video')).not.toBeInTheDocument()
 })

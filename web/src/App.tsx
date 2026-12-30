@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 import { useAssessment } from "./features/assessment/useAssessment";
@@ -8,7 +8,7 @@ import { NodeScreen } from "./features/assessment/NodeScreen";
 import type { Button } from "./features/assessment/NodeScreen";
 import { ConfirmationDialog } from "./features/assessment/ConfirmationDialog";
 import { useAssessmentNavigation } from "./features/assessment/useAssessmentNavigation";
-import { WorkoutScreen } from "./features/exercises/WorkoutScreen";
+import { LandingPage } from "./features/landing/LandingPage";
 import { supabase } from "./features/auth/client";
 import { AuthScreen } from "./features/auth/AuthScreen";
 import { Dashboard } from "./features/dashboard/Dashboard";
@@ -18,6 +18,11 @@ import { AppNavigation } from "./components/AppNavigation";
 import { ToastQueue } from "./components/ToastQueue";
 import { isShoulderNode, localizeShoulderNode, shoulderUiText, type ShoulderLocale } from "./features/assessment/shoulder-copy";
 import "./App.css";
+
+const WorkoutScreen = lazy(async () => ({
+  default: (await import("./features/exercises/WorkoutScreen")).WorkoutScreen,
+}));
+
 export default function App() {
   const [userId, setUserId] = useState<string | null>(null);
   const [fullName, setFullName] = useState("");
@@ -70,13 +75,14 @@ export default function App() {
   const authPath = path === "/login" || path === "/signup";
   useEffect(() => {
     if (authLoading) return;
-    const destination = !userId && !authPath ? "/login" : userId && (authPath || (path !== "/dashboard" && path !== "/assessment")) ? "/dashboard" : null;
+    const destination = !userId && !authPath && path !== "/" ? "/login" : userId && (authPath || (path !== "/dashboard" && path !== "/assessment")) ? "/dashboard" : null;
     if (destination) { window.history.replaceState(null, "", destination); setPath(destination); }
   }, [authLoading, userId, authPath, path]);
   function navigateAuth(destination: "/login" | "/signup") {
     if (window.location.pathname !== destination) window.history.pushState(null, "", destination);
     setPath(destination);
   }
+  if (path === "/" && !userId) return <LandingPage onNavigate={navigateAuth} />;
   if (authLoading) return <main className="auth-page"><p role="status" className="loading-label"><span className="spinner" aria-hidden="true" />Loading session…</p></main>;
   if (!userId) return <AuthScreen signup={path === "/signup"} onNavigate={navigateAuth} />;
   return <><AppNavigation page={page} onNavigate={navigate} onLogout={() => { void supabase?.auth.signOut({ scope: "local" }); }} />{page === "dashboard" ? <Dashboard key={userId} userId={userId} fullName={fullName} notice={notice} dismissNotice={() => setNotice("")} onStart={() => navigate("assessment")} /> : <Assessment key={userId} userId={userId} onSaved={() => { setNotice("Exercises saved to your dashboard."); navigate("dashboard"); }} />}</>;
@@ -207,7 +213,11 @@ export function Assessment({ userId, onSaved }: { userId: string; onSaved: () =>
       if (!controller.signal.aborted && videoRequest.current === controller) setVideo({ status: "error" });
     }
   }
-  if (navigation.presentation === "workout" && video?.status === "ready" && node?.id === "4860") return <WorkoutScreen onBack={back} />;
+  if (navigation.presentation === "workout" && video?.status === "ready" && node?.id === "4860") return (
+    <Suspense fallback={<p role="status" className="loading-label">Loading workout…</p>}>
+      <WorkoutScreen onBack={back} />
+    </Suspense>
+  );
   if (navigation.presentation === "video" && video && node?.id === "4860") return <main className="video-screen">
     <h1 className="video-heading">Crossover Arm Stretch</h1>
     <div className="video-content">
