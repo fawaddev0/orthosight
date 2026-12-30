@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import App from './App'
 
@@ -29,11 +29,80 @@ vi.mock('./features/assessment/useAssessment', () => ({ useAssessment: () => ({
   draft: { profile: {}, flags: [], ratings: {} }, plan: { exercises: ['Palm-down wrist lift'], precautions: ['Move gently'], instructions: [] },
   back: vi.fn(), setDraft: vi.fn(), advance: vi.fn(), loadPlan: vi.fn(), retry: vi.fn(), retrySave: vi.fn(), start: vi.fn(), recoverStorage: vi.fn(),
 }) }))
-beforeEach(() => { window.history.replaceState(null, '', '/'); mocks.reset(); vi.clearAllMocks(); vi.stubEnv('VITE_DEMO_EMAIL', 'demo@example.test'); vi.stubEnv('VITE_DEMO_PASSWORD', 'test-password') })
+beforeEach(() => { window.history.replaceState(null, '', '/login'); mocks.reset(); vi.clearAllMocks(); vi.stubEnv('VITE_DEMO_EMAIL', 'demo@example.test'); vi.stubEnv('VITE_DEMO_PASSWORD', 'test-password') })
+
+describe('public landing page', () => {
+  test('keeps the page links in the menu and returns focus on Escape', async () => {
+    window.history.replaceState(null, '', '/')
+    render(<App />)
+    const toggle = await screen.findByRole('button', { name: 'Menu' })
+    expect(screen.queryByRole('link', { name: 'Log in' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Page navigation' })).not.toBeInTheDocument()
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    const links = screen.getByRole('navigation', { name: 'Page navigation' })
+    expect(within(links).getAllByRole('link')).toHaveLength(4)
+    expect(within(links).getByRole('link', { name: 'Body areas' })).toHaveFocus()
+    fireEvent.keyDown(links, { key: 'Escape' })
+    expect(toggle).toHaveFocus()
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('displays the joint explorer and opens registration for the assessment', async () => {
+    window.history.replaceState(null, '', '/')
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Move better. Feel better.' })).toBeInTheDocument()
+    const hero = within(screen.getByRole('region', { name: 'Move better. Feel better.' }))
+    expect(hero.getByRole('link', { name: 'Scroll to explore' })).toHaveAttribute('href', '#body-areas')
+    expect(hero.queryByText('Start assessment')).not.toBeInTheDocument()
+    expect(hero.queryByText('Watch demo')).not.toBeInTheDocument()
+    const mapTitle = screen.getByRole('heading', { name: 'What areas do we cover?' })
+    expect(window.location.pathname).toBe('/')
+    const map = within(screen.getByRole('region', { name: 'Body areas' }))
+    expect(mapTitle).toBeInTheDocument()
+    expect(map.getByRole('heading', { name: 'Shoulder' })).toBeInTheDocument()
+    expect(map.queryByRole('button')).not.toBeInTheDocument()
+    expect(map.getByRole('img')).toHaveAttribute('src', '/landing/body-4096.webp')
+    const conditions = within(map.getByRole('list', { name: 'Shoulder conditions' }))
+    expect(conditions.getAllByRole('listitem')).toHaveLength(5)
+    expect(conditions.getByText('Adhesive capsulitis')).toBeInTheDocument()
+    fireEvent.click(screen.getAllByRole('link', { name: 'Start assessment' })[0])
+    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument()
+    expect(window.location.pathname).toBe('/signup')
+  })
+
+  test('connects the five steps after the body tour and keeps the demo in workout monitoring', async () => {
+    window.history.replaceState(null, '', '/')
+    render(<App />)
+    const flow = await screen.findByRole('region', { name: 'How it works' })
+    expect(flow.previousElementSibling).toContainElement(screen.getByRole('region', { name: 'Body areas' }))
+    const items = within(flow).getAllByRole('listitem')
+    const labels = ['Decision tree', 'Complete your assessment', 'Exercise recommendations', 'Workout monitoring', 'Your workout report']
+    expect(items).toHaveLength(labels.length)
+    items.forEach((item, index) => {
+      expect(within(item).getByRole('heading', { level: 3, name: labels[index] })).toBeInTheDocument()
+    })
+    expect(within(items[3]).getByRole('button', { name: 'Watch demo' })).toHaveAttribute('aria-haspopup', 'dialog')
+    fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
+    expect(screen.getByRole('link', { name: 'How it works' })).toHaveAttribute('href', '#' + flow.id)
+  })
+
+  test('restores the dashboard for returning users', async () => {
+    window.history.replaceState(null, '', '/')
+    mocks.setUser('user-1')
+    render(<App />)
+    expect(await screen.findByText('Your Dashboard')).toBeInTheDocument()
+    await waitFor(() => expect(window.location.pathname).toBe('/dashboard'))
+  })
+})
 
 describe('authentication and playlist', () => {
   test('protects assessment, signs in a shared demo user, saves and reloads recommendations, then logs out', async () => {
+    window.history.replaceState(null, '', '/')
     render(<App />)
+    fireEvent.click(await screen.findByRole('link', { name: 'Get Started' }))
+    fireEvent.click(await screen.findByRole('link', { name: 'Already have an account? Log in' }))
+    expect(window.location.pathname).toBe('/login')
     expect(await screen.findByRole('button', { name: 'Continue with mock account' })).toBeInTheDocument()
     expect(screen.queryByText('Your Dashboard')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Continue with mock account' }))
@@ -95,7 +164,11 @@ describe('authentication and playlist', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not save exercises')
     fireEvent.click(screen.getByRole('button', { name: 'Save exercises' }))
     expect(await screen.findByText('Your Dashboard')).toBeInTheDocument()
+<<<<<<< Updated upstream
     expect(await screen.findByText('Palm-down wrist lift')).toBeInTheDocument()
+=======
+    expect(await screen.findByText('Arm stretch')).toBeInTheDocument()
+>>>>>>> Stashed changes
     expect(mocks.save).toHaveBeenCalledTimes(2)
   })
   test('does not submit a second save while the first is pending', async () => {
@@ -115,6 +188,7 @@ describe('authentication and playlist', () => {
   test('signup with email confirmation requests confirmation before login', async () => {
     render(<App />)
     fireEvent.click(await screen.findByRole('link', { name: 'New to OrthoSight? Sign up' }))
+<<<<<<< Updated upstream
     fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Test Patient' } })
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'new@example.test' } })
     fireEvent.change(screen.getByLabelText('Password', { exact: true }), { target: { value: 'password123' } })
@@ -122,5 +196,14 @@ describe('authentication and playlist', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sign up' }))
     expect(await screen.findByText(/Check your email/)).toBeInTheDocument()
     expect(mocks.auth.signUp).toHaveBeenCalledWith({ email: 'new@example.test', password: 'password123', options: { data: { full_name: 'Test Patient' } } })
+=======
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Alex' } })
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'new@example.test' } })
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password123' } })
+    fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'password123' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Sign up' }))
+    expect(await screen.findByText(/Check your email/)).toBeInTheDocument()
+    expect(mocks.auth.signUp).toHaveBeenCalledWith({ email: 'new@example.test', password: 'password123', options: { data: { full_name: 'Alex' } } })
+>>>>>>> Stashed changes
   })
 })
