@@ -147,7 +147,7 @@ class QuestionnaireEvalNode(TreeModel):
         return self
 
 
-LAYER_ID_PATTERN = r"^(?:[0-4]|(?:(?:elbow|wrist)_[134]|neck_[13]|upper_back_[1-4]))$"
+LAYER_ID_PATTERN = r"^(?:[0-4]|(?:(?:elbow|wrist)_[134]|neck_[1-4]|upper_back_[1-4]))$"
 
 
 class Handoff(TreeModel):

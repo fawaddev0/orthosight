@@ -1,65 +1,141 @@
 {
   "id": "upper_back_3",
   "region": "upper_back",
-  "conditionScope": "Reported active reach and shoulder-blade movement symptoms",
-  "version": "1.0.0",
+  "conditionScope": "Upper-back reach and symptom features",
+  "version": "2.0.0",
   "rootNodeId": "UB300",
   "nodes": {
     "UB300": {
       "id": "UB300",
       "type": "patient_profile",
-      "title": "Movement during daily activities",
-      "patientText": "Use only what you have already noticed. Do not force movement, press on sore spots or repeat a painful activity.",
+      "title": "Arm reach and shoulder blade symptoms",
+      "patientText": "Answer from what you have already noticed. Do not press a sore spot, force movement, or try a new test to answer.",
       "fields": [
         {
-          "key": "upperBackRange",
-          "label": "How far can you normally reach with the affected arm compared with before?",
+          "key": "activeArmReach",
+          "label": "How far can you comfortably reach with this arm?",
           "inputType": "single_select",
           "required": true,
           "options": [
             {
-              "value": "comfortable",
-              "label": "About as far as usual"
+              "value": "full",
+              "label": "About as high and far as usual"
             },
             {
-              "value": "limited",
-              "label": "Less far because of pain or stiffness"
+              "value": "limited_mild_mod",
+              "label": "Somewhat limited by soreness or tightness"
+            },
+            {
+              "value": "limited_overhead_drop",
+              "label": "Hard to lift past shoulder height"
             },
             {
               "value": "unable",
-              "label": "I cannot lift or use my arm"
-            },
-            {
-              "value": "unsure",
-              "label": "I am unsure"
+              "label": "I cannot lift or use my arm at all"
             }
           ]
         },
         {
-          "key": "upperBackPattern",
-          "label": "Which description best fits your upper-back pain?",
+          "key": "assistedArmReach",
+          "label": "What have you noticed when your other hand helps?",
           "inputType": "single_select",
           "required": true,
           "options": [
             {
-              "value": "snap",
-              "label": "A painful snap or grinding near the shoulder blade when I reach"
+              "value": "not_limited",
+              "label": "My arm movement is not limited"
             },
             {
-              "value": "uneven",
-              "label": "My shoulder blades seem to move unevenly during painful reaching"
+              "value": "easier_with_help",
+              "label": "Moves farther when my other hand gently helps lift it"
             },
             {
-              "value": "sore",
-              "label": "A particular muscle spot near my shoulder blade feels sore or tight"
+              "value": "stiff_even_with_help",
+              "label": "Just as stiff or blocked even when my other hand helps lift it"
             },
             {
-              "value": "sustained",
-              "label": "A broad ache builds during desk work or other sustained positions and eases when I change position"
+              "value": "unsure",
+              "label": "I have not tried this or I am unsure"
+            }
+          ]
+        },
+        {
+          "key": "scapularNoiseAndBorder",
+          "label": "What do you notice around your shoulder blade?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "painful_snap_or_grind",
+              "label": "Painful snapping, grinding, or crunching under the shoulder blade with movement"
             },
             {
-              "value": "mixed",
-              "label": "Several fit, none fit or I am unsure"
+              "value": "deep_border_pain_no_snap",
+              "label": "Deep sore spot along the inner corner of the shoulder blade with overhead use, with no snapping"
+            },
+            {
+              "value": "painless_noise",
+              "label": "Clicking or grinding sound, but it does not hurt"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
+            }
+          ]
+        },
+        {
+          "key": "triggerPointFeatures",
+          "label": "Which signs have you noticed around a sore muscle spot?",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "tight_knot",
+              "label": "A tight cord-like band or tender knot in the muscle"
+            },
+            {
+              "value": "pressure_reproduces_pain",
+              "label": "I have noticed that gentle pressure on that spot brings on my usual pain"
+            },
+            {
+              "value": "spreading_ache",
+              "label": "A dull, deep ache spreads from that spot toward my neck, head, or shoulder"
+            },
+            {
+              "value": "neck_stretch_pulls",
+              "label": "Tilting my head away from the sore side feels tight or pulls on the sore spot"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
+            }
+          ]
+        },
+        {
+          "key": "posturalFeatures",
+          "label": "What do you notice when sitting or standing?",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "slouched_forward_head",
+              "label": "My head pokes forward, shoulders round forward, or upper back hunches during screens or sitting"
+            },
+            {
+              "value": "wall_check_gap",
+              "label": "Standing with my back and heels against a wall, my head or shoulders do not comfortably touch the wall"
+            },
+            {
+              "value": "sustained_position_ache",
+              "label": "A broad ache builds during prolonged sitting or desk work and eases when I change position"
+            },
+            {
+              "value": "morning_late_day_headache",
+              "label": "Stiffness is worst in the morning or late in the day, sometimes with a headache at the base of my skull"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
             }
           ]
         }
@@ -69,11 +145,15 @@
     "UB350": {
       "id": "UB350",
       "type": "router",
-      "title": "Check for loss of arm use",
+      "title": "Check arm use and stiffness",
       "rules": [
         {
-          "condition": "upperBackRange == 'unable'",
+          "condition": "activeArmReach == 'unable'",
           "nextNodeId": "UB398"
+        },
+        {
+          "condition": "assistedArmReach == 'stiff_even_with_help' && activeArmReach != 'full'",
+          "nextNodeId": "UB395"
         },
         {
           "condition": "default",
@@ -84,15 +164,22 @@
     "UB398": {
       "id": "UB398",
       "type": "info",
-      "title": "Loss of arm use needs urgent care",
-      "patientTitle": "Loss of arm use needs urgent care",
-      "patientText": "If this is new weakness, call your local emergency number now. Otherwise, seek urgent medical assessment today. Do not force your arm to move."
+      "title": "Get urgent help if you cannot use your arm",
+      "patientTitle": "Get urgent help if you cannot use your arm",
+      "patientText": "Get urgent medical care today if you cannot lift or use your arm. If you have new or worsening weakness, call your local emergency number now. Avoid forcing the arm to move."
+    },
+    "UB395": {
+      "id": "UB395",
+      "type": "info",
+      "title": "Have your shoulder stiffness checked",
+      "patientTitle": "Have your shoulder stiffness checked",
+      "patientText": "If the arm stays stiff with help, the shoulder joint needs a check. Start the Shoulder assessment in the app or arrange an in-person exam. Do not force the arm farther."
     },
     "UB390": {
       "id": "UB390",
       "type": "diagnosis",
-      "title": "Continue upper-back assessment",
-      "primaryDiagnosis": "Continue upper-back assessment",
+      "title": "Continue to shoulder blade movement",
+      "primaryDiagnosis": "Continue to shoulder blade movement",
       "differentials": [],
       "confidenceScore": 0,
       "handoff": {

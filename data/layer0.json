@@ -46,6 +46,13 @@
           "nextNodeId": "0140"
         },
         {
+          "value": "upper_back",
+          "label": "Upper Back",
+          "svgRegionId": "region_upper_back",
+          "enabled": true,
+          "nextNodeId": "0150"
+        },
+        {
           "value": "lower_back",
           "label": "Lower Back (Coming Soon)",
           "svgRegionId": "region_lower_back",
@@ -630,6 +637,10 @@
           "nextNodeId": "0830"
         },
         {
+          "condition": "primaryRegion == 'upper_back'",
+          "nextNodeId": "0840"
+        },
+        {
           "condition": "default",
           "nextNodeId": "0900"
         }
@@ -678,8 +689,8 @@
       "id": "0900",
       "type": "info",
       "title": "Area Not Yet Supported",
-      "patientTitle": "We Currently Support Shoulder, Elbow & Wrist Pain",
-      "patientText": "Right now this app is designed for everyday shoulder, elbow, and wrist problems. More joints and muscle areas are coming soon. please check in with a local physiotherapist for this area."
+      "patientTitle": "We Support Shoulder, Elbow, Wrist, Neck, and Upper Back Pain",
+      "patientText": "This app covers shoulder, elbow, wrist, neck, and upper back pain. For pain in another area, contact a local health professional."
     },
     "0200_elbow": {
       "id": "0200_elbow",
@@ -879,31 +890,36 @@
           "value": "back_neck",
           "label": "Back of neck",
           "svgRegionId": "neck_back_neck",
-          "nextNodeId": "0200_neck"
+          "nextNodeId": "0200_neck",
+          "clinicalHint": "posterior_neck_pain"
         },
         {
           "value": "side_neck",
           "label": "Side of neck",
           "svgRegionId": "neck_side_neck",
-          "nextNodeId": "0200_neck"
+          "nextNodeId": "0200_neck",
+          "clinicalHint": "lateral_neck_pain"
         },
         {
           "value": "neck_arm",
-          "label": "Neck pain travels into my arm or hand",
+          "label": "Pain into arm or hand",
           "svgRegionId": "neck_neck_arm",
-          "nextNodeId": "0200_neck"
+          "nextNodeId": "0200_neck",
+          "clinicalHint": "cervical_arm_symptoms"
         },
         {
           "value": "neck_head",
           "label": "Neck pain with headache",
           "svgRegionId": "neck_neck_head",
-          "nextNodeId": "0200_neck"
+          "nextNodeId": "0200_neck",
+          "clinicalHint": "neck_pain_with_headache"
         },
         {
           "value": "unclear_neck",
           "label": "Another area or unsure",
           "svgRegionId": "neck_unclear_neck",
-          "nextNodeId": "0200_neck"
+          "nextNodeId": "0200_neck",
+          "clinicalHint": "unclear_neck_pattern"
         }
       ]
     },
@@ -923,8 +939,20 @@
               "label": "Under 18"
             },
             {
-              "value": "adult",
-              "label": "18 or older"
+              "value": "18_to_39",
+              "label": "18 to 39"
+            },
+            {
+              "value": "40_to_49",
+              "label": "40 to 49"
+            },
+            {
+              "value": "50_to_64",
+              "label": "50 to 64"
+            },
+            {
+              "value": "65_plus",
+              "label": "65 or older"
             }
           ]
         },
@@ -951,8 +979,12 @@
           "required": true,
           "options": [
             {
-              "value": "under_6w",
-              "label": "Less than 6 weeks"
+              "value": "under_3w",
+              "label": "Less than 3 weeks"
+            },
+            {
+              "value": "3_to_6w",
+              "label": "3 to 6 weeks"
             },
             {
               "value": "6_to_12w",
@@ -961,6 +993,42 @@
             {
               "value": "over_12w",
               "label": "More than 12 weeks"
+            }
+          ]
+        },
+        {
+          "key": "healthHistory",
+          "label": "Which of these apply to you?",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "smoking",
+              "label": "Current or past smoking"
+            },
+            {
+              "value": "diabetes",
+              "label": "Diabetes"
+            },
+            {
+              "value": "inflammatory_arthritis",
+              "label": "Rheumatoid arthritis or arthritis that stiffens the spine"
+            },
+            {
+              "value": "bone_fragility_or_steroids",
+              "label": "Weak bones or long-term steroid use"
+            },
+            {
+              "value": "prior_neck_surgery",
+              "label": "Past neck surgery"
+            },
+            {
+              "value": "prolonged_desk_or_screen",
+              "label": "Long hours at a desk or screen"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
             }
           ]
         }
@@ -977,6 +1045,181 @@
       "handoff": {
         "nextLayer": "neck_1",
         "nextNodeId": "N100"
+      }
+    },
+    "0150": {
+      "id": "0150",
+      "type": "body_map",
+      "title": "Where is your upper back pain?",
+      "patientText": "Choose the area that best describes your symptoms.",
+      "media": {
+        "views": [
+          "front",
+          "back"
+        ],
+        "asset": "assets/body_map_full.svg"
+      },
+      "saveTo": "painSubRegion",
+      "hotspots": [
+        {
+          "value": "medial_scapular",
+          "label": "Between or along the inner edge of my shoulder blades",
+          "svgRegionId": "upper_back_medial_scapular",
+          "nextNodeId": "0200_upper_back",
+          "clinicalHint": "snapping_scapula_or_rhomboid"
+        },
+        {
+          "value": "upper_trapezius_neck_base",
+          "label": "Top of my shoulders or base of my neck",
+          "svgRegionId": "upper_back_upper_trapezius_neck_base",
+          "nextNodeId": "0200_upper_back",
+          "clinicalHint": "upper_trapezius_mps"
+        },
+        {
+          "value": "broad_upper_back_postural",
+          "label": "Broad ache across my upper back with sitting or slouching",
+          "svgRegionId": "upper_back_broad_upper_back_postural",
+          "nextNodeId": "0200_upper_back",
+          "clinicalHint": "upper_crossed_syndrome"
+        },
+        {
+          "value": "scapular_overhead_or_winging",
+          "label": "Around my shoulder blade when reaching, or blade sticking out",
+          "svgRegionId": "upper_back_scapular_overhead_or_winging",
+          "nextNodeId": "0200_upper_back",
+          "clinicalHint": "scapular_dyskinesis_or_winging"
+        },
+        {
+          "value": "upper_back_referred_or_rib",
+          "label": "Starts in my neck, shoulder joint, or wraps around my ribs",
+          "svgRegionId": "upper_back_referred_or_rib",
+          "nextNodeId": "0200_upper_back",
+          "clinicalHint": "cervical_shoulder_or_thoracic_referral"
+        }
+      ]
+    },
+    "0200_upper_back": {
+      "id": "0200_upper_back",
+      "type": "patient_profile",
+      "title": "Your Upper Back Symptoms",
+      "fields": [
+        {
+          "key": "ageGroup",
+          "label": "What is your age group?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_18",
+              "label": "Under 18"
+            },
+            {
+              "value": "18_to_44",
+              "label": "18 to 44"
+            },
+            {
+              "value": "45_to_59",
+              "label": "45 to 59"
+            },
+            {
+              "value": "60_plus",
+              "label": "60 or older"
+            }
+          ]
+        },
+        {
+          "key": "onsetType",
+          "label": "How did this start?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "gradual",
+              "label": "Started slowly over time"
+            },
+            {
+              "value": "sudden_no_injury",
+              "label": "Started suddenly with no injury"
+            },
+            {
+              "value": "assessed_injury",
+              "label": "After an injury already checked by a clinician"
+            },
+            {
+              "value": "unassessed_injury",
+              "label": "After a recent injury not yet checked"
+            }
+          ]
+        },
+        {
+          "key": "duration",
+          "label": "How long have you had these symptoms?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "under_6w",
+              "label": "Less than 6 weeks"
+            },
+            {
+              "value": "6_to_12w",
+              "label": "6 to 12 weeks"
+            },
+            {
+              "value": "over_12w",
+              "label": "More than 12 weeks"
+            }
+          ]
+        },
+        {
+          "key": "healthHistory",
+          "label": "Which of these apply to you?",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "desk_or_screen_work",
+              "label": "Desk, computer, or phone use 4 or more hours a day"
+            },
+            {
+              "value": "overhead_sports_or_work",
+              "label": "Regular overhead sports, heavy lifting, or manual work"
+            },
+            {
+              "value": "prior_neck_chest_surgery",
+              "label": "Past neck, armpit, breast, or chest surgery"
+            },
+            {
+              "value": "prior_rib_scapula_fracture",
+              "label": "Past collarbone, shoulder blade, or rib fracture"
+            },
+            {
+              "value": "recent_viral_illness",
+              "label": "Recent viral illness or vaccine followed by severe shoulder pain"
+            },
+            {
+              "value": "fragile_bones_or_steroids",
+              "label": "Osteoporosis, fragile bones, or long-term steroid use"
+            },
+            {
+              "value": "none",
+              "label": "None of these apply"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "0300"
+    },
+    "0840": {
+      "id": "0840",
+      "type": "diagnosis",
+      "title": "Upper back safety check",
+      "primaryDiagnosis": "Upper back safety check",
+      "differentials": [],
+      "confidenceScore": 0,
+      "handoff": {
+        "nextLayer": "upper_back_1",
+        "nextNodeId": "UB100"
       }
     }
   }

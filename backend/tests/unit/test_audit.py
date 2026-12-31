@@ -55,6 +55,7 @@ def test_full_graph_contracts() -> None:
         *root.glob("elbow/*.json"),
         *root.glob("wrist/*.json"),
         *root.glob("neck/*.json"),
+        *root.glob("upper-back/upper_back_layer*.json"),
     ]
     nodes = {k: n for p in paths for k, n in json.loads(p.read_text())["nodes"].items()}
 
@@ -94,7 +95,7 @@ def test_full_graph_contracts() -> None:
             assert len({x["nextNodeId"] for x in node["options"]}) > 1, node["id"]
         if node["type"] == "diagnosis" and not node.get("handoff"):
             assert "nextSteps" in node and "clinicalDifferentials" in node, node["id"]
-        if node["type"] == "screening" and node["id"] not in {"E100", "W100", "N100"}:
+        if node["type"] == "screening" and node["id"] not in {"E100", "W100", "N100", "UB100"}:
             assert not (
                 {x["nextNodeId"][-3:] for x in node["redFlags"]} >= {"998", "999"}
             ), node["id"]
@@ -266,8 +267,9 @@ def test_elbow_safety_prioritizes_urgent_flags_and_minor_referral() -> None:
 
 
 def test_elbow_condition_routes_and_retrieval_labels() -> None:
-    from decision_tree.models import DiagnosisNode
     from rag.response_generator import _retrieval_condition
+
+    from decision_tree.models import DiagnosisNode
 
     tree = DecisionTree()
     assert evaluate_step(tree, "E310", answer="1").id == "E313"

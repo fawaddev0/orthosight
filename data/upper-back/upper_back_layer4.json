@@ -1,79 +1,178 @@
 {
   "id": "upper_back_4",
   "region": "upper_back",
-  "conditionScope": "Reported weakness, possible winging and provisional symptom guidance",
-  "version": "1.0.0",
+  "conditionScope": "Upper-back movement patterns and referral results",
+  "version": "2.0.0",
   "rootNodeId": "UB400",
   "nodes": {
     "UB400": {
       "id": "UB400",
-      "type": "question",
-      "title": "Strength and shoulder-blade function",
-      "questionText": "Have you noticed weakness or a shoulder blade sticking out during everyday tasks?",
-      "patientText": "Choose the first that applies. Do not try push-ups, resistance tests or prolonged holds.",
-      "options": [
+      "type": "patient_profile",
+      "title": "Shoulder blade movement and arm strength",
+      "patientText": "Answer from what you have already noticed. Do not try wall push-ups, heavy resistance, or long holds to test your strength.",
+      "fields": [
         {
-          "value": "new_weakness",
-          "label": "I have new or worsening weakness",
-          "nextNodeId": "UB4999"
+          "key": "wingingAndStrength",
+          "label": "Which change in strength or appearance fits best?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "new_weakness",
+              "label": "New or worsening arm weakness"
+            },
+            {
+              "value": "visible_winging_or_droop",
+              "label": "One shoulder blade clearly sticks out off my back, or one shoulder visibly droops lower"
+            },
+            {
+              "value": "arm_fatigue_or_weak",
+              "label": "My arm feels persistently weak or gives out during overhead lifting"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
+            }
+          ]
         },
         {
-          "value": "winging",
-          "label": "One shoulder blade sticks out clearly from my back",
-          "nextNodeId": "UB460"
+          "key": "wingingClues",
+          "label": "What else have you noticed during daily tasks?",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "hard_chair_discomfort",
+              "label": "My shoulder blade pokes painfully against firm chair backs"
+            },
+            {
+              "value": "overhead_flexion_blocked",
+              "label": "Hard to raise my arm straight forward above shoulder height"
+            },
+            {
+              "value": "side_abduction_droop",
+              "label": "Heavy ache on one shoulder with trouble lifting my arm out to the side"
+            },
+            {
+              "value": "none",
+              "label": "None of these apply"
+            }
+          ]
         },
         {
-          "value": "weak",
-          "label": "My arm feels persistently weak or tires unusually quickly",
-          "nextNodeId": "UB470"
-        },
-        {
-          "value": "usual",
-          "label": "None of these apply",
-          "nextNodeId": "UB405"
-        },
-        {
-          "value": "unsure",
-          "label": "I am unsure",
-          "nextNodeId": "UB450"
+          "key": "scapularAssistResponse",
+          "label": "What have you noticed when changing shoulder blade position?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "relieves_pain",
+              "label": "Gently pulling my shoulder blades slightly back and down makes reaching overhead feel easier or less painful"
+            },
+            {
+              "value": "no_change",
+              "label": "Changing my shoulder-blade position makes no clear difference"
+            },
+            {
+              "value": "not_applicable",
+              "label": "Reaching overhead does not bring on my pain"
+            }
+          ]
         }
-      ]
+      ],
+      "nextNodeId": "UB405"
     },
     "UB405": {
       "id": "UB405",
       "type": "router",
-      "title": "Interpret symptoms with functional limits",
+      "title": "Match symptoms and check referral needs",
       "rules": [
         {
-          "condition": "missing(upperBackRange) || missing(upperBackPattern) || missing(duration) || missing(ageGroup) || missing(onsetType)",
-          "nextNodeId": "UB450"
+          "condition": "wingingAndStrength == 'new_weakness'",
+          "nextNodeId": "UB4999"
         },
         {
-          "condition": "ageGroup != 'adult' || onsetType != 'gradual' || upperBackRange == 'unsure'",
-          "nextNodeId": "UB450"
+          "condition": "wingingAndStrength == 'visible_winging_or_droop'",
+          "nextNodeId": "UB460"
         },
         {
-          "condition": "upperBackRange == 'unable'",
-          "nextNodeId": "UB480"
+          "condition": "wingingAndStrength == 'arm_fatigue_or_weak' && 'prior_neck_chest_surgery' in healthHistory",
+          "nextNodeId": "UB460"
         },
         {
-          "condition": "upperBackPattern == 'snap'",
+          "condition": "wingingAndStrength == 'arm_fatigue_or_weak' && 'recent_viral_illness' in healthHistory",
+          "nextNodeId": "UB460"
+        },
+        {
+          "condition": "wingingAndStrength == 'arm_fatigue_or_weak' && 'hard_chair_discomfort' in wingingClues",
+          "nextNodeId": "UB460"
+        },
+        {
+          "condition": "wingingAndStrength == 'arm_fatigue_or_weak' && 'side_abduction_droop' in wingingClues",
+          "nextNodeId": "UB460"
+        },
+        {
+          "condition": "wingingAndStrength == 'arm_fatigue_or_weak' && 'overhead_flexion_blocked' in wingingClues",
+          "nextNodeId": "UB460"
+        },
+        {
+          "condition": "wingingAndStrength == 'arm_fatigue_or_weak'",
+          "nextNodeId": "UB470"
+        },
+        {
+          "condition": "scapularNoiseAndBorder == 'painful_snap_or_grind' && 'prior_rib_scapula_fracture' in healthHistory",
+          "nextNodeId": "UB415"
+        },
+        {
+          "condition": "scapularNoiseAndBorder == 'deep_border_pain_no_snap' && 'prior_rib_scapula_fracture' in healthHistory",
+          "nextNodeId": "UB415"
+        },
+        {
+          "condition": "scapularNoiseAndBorder == 'painful_snap_or_grind'",
           "nextNodeId": "UB410"
         },
         {
-          "condition": "upperBackPattern == 'uneven'",
-          "nextNodeId": "UB420"
+          "condition": "scapularNoiseAndBorder == 'deep_border_pain_no_snap'",
+          "nextNodeId": "UB410"
         },
         {
-          "condition": "upperBackRange == 'limited' || duration == 'persistent'",
-          "nextNodeId": "UB480"
-        },
-        {
-          "condition": "upperBackPattern == 'sore'",
+          "condition": "'tight_knot' in triggerPointFeatures && 'pressure_reproduces_pain' in triggerPointFeatures",
           "nextNodeId": "UB430"
         },
         {
-          "condition": "upperBackPattern == 'sustained'",
+          "condition": "'pressure_reproduces_pain' in triggerPointFeatures && 'spreading_ache' in triggerPointFeatures",
+          "nextNodeId": "UB430"
+        },
+        {
+          "condition": "'tight_knot' in triggerPointFeatures && 'spreading_ache' in triggerPointFeatures",
+          "nextNodeId": "UB430"
+        },
+        {
+          "condition": "scapularAssistResponse == 'relieves_pain'",
+          "nextNodeId": "UB420"
+        },
+        {
+          "condition": "painSubRegion == 'scapular_overhead_or_winging' && 'overhead_sports_or_work' in healthHistory",
+          "nextNodeId": "UB420"
+        },
+        {
+          "condition": "symptomRegion == 'overhead_shoulder_blade' && 'overhead_sports_or_work' in healthHistory",
+          "nextNodeId": "UB420"
+        },
+        {
+          "condition": "'slouched_forward_head' in posturalFeatures && 'sustained_position_ache' in posturalFeatures",
+          "nextNodeId": "UB440"
+        },
+        {
+          "condition": "'slouched_forward_head' in posturalFeatures && 'wall_check_gap' in posturalFeatures",
+          "nextNodeId": "UB440"
+        },
+        {
+          "condition": "'sustained_position_ache' in posturalFeatures && 'desk_or_screen_work' in healthHistory",
+          "nextNodeId": "UB440"
+        },
+        {
+          "condition": "'wall_check_gap' in posturalFeatures && 'morning_late_day_headache' in posturalFeatures",
           "nextNodeId": "UB440"
         },
         {
@@ -82,68 +181,209 @@
         }
       ]
     },
-    "UB410": {
-      "id": "UB410",
+    "UB4999": {
+      "id": "UB4999",
       "type": "info",
-      "title": "Painful snapping near the shoulder blade",
-      "patientTitle": "Painful snapping near the shoulder blade",
-      "patientText": "Painful grinding or snapping may come from tissues between the shoulder blade and ribs. Arrange an examination to check movement and other causes. Noise alone cannot identify the cause. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
-    },
-    "UB420": {
-      "id": "UB420",
-      "type": "info",
-      "title": "Pain with uneven shoulder-blade movement",
-      "patientTitle": "Pain with uneven shoulder-blade movement",
-      "patientText": "Uneven shoulder-blade movement is also common without pain. A clinician can check how the shoulder and shoulder blade move together and what limits your reach. Arrange an assessment. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
-    },
-    "UB430": {
-      "id": "UB430",
-      "type": "info",
-      "title": "Localized muscle soreness",
-      "patientTitle": "Localized muscle soreness",
-      "patientText": "A sore area may involve the muscles around the shoulder blade. This pattern alone cannot confirm a trigger point. Arrange a routine appointment to assess the pain. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
-    },
-    "UB440": {
-      "id": "UB440",
-      "type": "info",
-      "title": "Aching during sustained positions",
-      "patientTitle": "Aching during sustained positions",
-      "patientText": "Tell a clinician which activities bring on the ache and what relieves it. Arrange a routine assessment. This pattern alone cannot identify a posture disorder. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+      "title": "Get emergency help now",
+      "patientTitle": "Get emergency help now",
+      "patientText": "New or worsening arm weakness needs emergency care. Call your local emergency number now. Do not drive yourself."
     },
     "UB450": {
       "id": "UB450",
       "type": "info",
       "title": "Arrange an in-person assessment",
       "patientTitle": "Arrange an in-person assessment",
-      "patientText": "These answers do not identify a clear pattern. A clinician can examine your neck, shoulder, upper back and arm strength. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+      "patientText": "Your answers do not show one clear pattern. Ask a clinician to check your neck, shoulder, upper back, and arm strength. Call your local emergency number for new weakness, chest pain, or trouble breathing."
+    },
+    "UB410": {
+      "id": "UB410",
+      "type": "diagnosis",
+      "title": "Pain at the shoulder blade during movement",
+      "patientTitle": "Pain at the shoulder blade during movement",
+      "primaryDiagnosis": "Your answers fit a pattern of pain where the shoulder blade moves over the ribs. A physiotherapist can check the source of pain.",
+      "clinicalName": "Snapping Scapula Syndrome / Scapulothoracic Bursitis",
+      "differentials": [
+        "Changes in shoulder blade movement",
+        "Sore muscles around the shoulder blade",
+        "Pain around the shoulder tendons"
+      ],
+      "clinicalDifferentials": [
+        "Scapular Dyskinesis",
+        "Periscapular Myofascial Pain Syndrome",
+        "Rotator Cuff / Subacromial Pain"
+      ],
+      "confidenceScore": 70,
+      "nextSteps": [
+        "If the exam supports this pattern, physiotherapy without surgery is the first treatment, usually for 3 to 6 months.",
+        "Painless clicking or grinding alone does not need treatment."
+      ],
+      "contextUpdates": {
+        "conditionKey": "snapping_scapula_syndrome"
+      }
+    },
+    "UB415": {
+      "id": "UB415",
+      "type": "diagnosis",
+      "title": "Shoulder blade pain with a past fracture",
+      "patientTitle": "Shoulder blade pain with a past fracture",
+      "primaryDiagnosis": "A past collarbone, shoulder blade, or rib fracture matters when pain occurs as the shoulder blade moves.",
+      "clinicalName": "Snapping Scapula Syndrome / Scapulothoracic Bursitis with Structural Risk",
+      "differentials": [
+        "Painful snapping at the shoulder blade",
+        "Changes in shoulder blade movement",
+        "Pain around the shoulder tendons"
+      ],
+      "clinicalDifferentials": [
+        "Snapping Scapula Syndrome",
+        "Scapular Dyskinesis",
+        "Rotator Cuff / Subacromial Pain"
+      ],
+      "confidenceScore": 65,
+      "nextSteps": [
+        "Get an in-person exam before starting exercises.",
+        "The clinician can decide whether an X-ray, MRI, or 3D CT scan is needed to check the area."
+      ],
+      "contextUpdates": {
+        "conditionKey": "snapping_scapula_structural_referral",
+        "referralRequired": true
+      }
+    },
+    "UB420": {
+      "id": "UB420",
+      "type": "diagnosis",
+      "title": "Change in shoulder blade movement",
+      "patientTitle": "Change in shoulder blade movement",
+      "primaryDiagnosis": "This describes how your shoulder blade moves. By itself it does not show an injury. It can occur along with shoulder pain or strain from sustained positions.",
+      "clinicalName": "Scapular Dyskinesis (Movement Impairment Pattern)",
+      "differentials": [
+        "Pain around the shoulder tendons",
+        "Pain linked to sitting or posture",
+        "Painful snapping at the shoulder blade"
+      ],
+      "clinicalDifferentials": [
+        "Rotator Cuff / Subacromial Pain",
+        "Upper Crossed Syndrome",
+        "Snapping Scapula Syndrome"
+      ],
+      "confidenceScore": 65,
+      "nextSteps": [
+        "Ask a physiotherapist to check how your shoulder blade moves during reaching and whether your shoulder joint contributes to the pain."
+      ],
+      "contextUpdates": {
+        "conditionKey": "scapular_dyskinesis"
+      }
+    },
+    "UB430": {
+      "id": "UB430",
+      "type": "diagnosis",
+      "title": "Tender muscle spot in the upper back",
+      "patientTitle": "Tender muscle spot in the upper back",
+      "primaryDiagnosis": "Your answers fit a pattern of pain from a tender spot in the upper-back muscles.",
+      "clinicalName": "Upper-Back / Upper Trapezius Myofascial Pain Syndrome",
+      "differentials": [
+        "Pain linked to sitting or posture",
+        "Changes in shoulder blade movement",
+        "Pain spreading from the neck"
+      ],
+      "clinicalDifferentials": [
+        "Upper Crossed Syndrome",
+        "Scapular Dyskinesis",
+        "Cervical Referred Pain"
+      ],
+      "confidenceScore": 75,
+      "nextSteps": [
+        "A clinician can feel the muscle to check for a tender spot that brings on your familiar pain.",
+        "Tell the clinician about your general health, work setup, and tasks that affect the pain."
+      ],
+      "contextUpdates": {
+        "conditionKey": "myofascial_pain_syndrome_upper_back"
+      }
+    },
+    "UB440": {
+      "id": "UB440",
+      "type": "diagnosis",
+      "title": "Pain after staying in one position",
+      "patientTitle": "Pain after staying in one position",
+      "primaryDiagnosis": "Your answers fit a pattern of aching that builds in sustained positions. A clinician can check which changes help you.",
+      "clinicalName": "Upper Crossed Syndrome / Postural Muscle Imbalance Pattern",
+      "differentials": [
+        "Sore muscles at the top of the shoulder",
+        "Changes in shoulder blade movement",
+        "Headache linked to the neck"
+      ],
+      "clinicalDifferentials": [
+        "Upper Trapezius Myofascial Pain Syndrome",
+        "Scapular Dyskinesis",
+        "Cervicogenic Headache"
+      ],
+      "confidenceScore": 72,
+      "nextSteps": [
+        "Adjust your work setup so you can change positions easily. Take a brief movement break each hour.",
+        "Ask a physiotherapist which stretches and strengthening exercises fit your symptoms."
+      ],
+      "contextUpdates": {
+        "conditionKey": "upper_crossed_syndrome"
+      },
+      "icdCode": "R29.3"
     },
     "UB460": {
       "id": "UB460",
-      "type": "info",
-      "title": "A shoulder blade that sticks out",
-      "patientTitle": "A shoulder blade that sticks out",
-      "patientText": "This can occur with changes in muscle or nerve function. Arrange a prompt in-person examination of your shoulder blade, strength and nerves. Avoid resisted self-tests. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+      "type": "diagnosis",
+      "title": "Shoulder blade sticking out or shoulder drooping",
+      "patientTitle": "Shoulder blade sticking out or shoulder drooping",
+      "primaryDiagnosis": "A shoulder blade that sticks out or a shoulder that droops needs a prompt check of the muscles and nerves.",
+      "clinicalName": "Suspected Neurogenic Scapular Winging",
+      "differentials": [
+        "Changes in shoulder blade movement",
+        "Pain around the shoulder tendons",
+        "Nerve problem in the muscle along the ribs",
+        "Nerve problem in the muscle that lifts the shoulder",
+        "Nerve problem between the shoulder blades"
+      ],
+      "clinicalDifferentials": [
+        "Scapular Dyskinesis",
+        "Rotator Cuff / Subacromial Pain",
+        "Long Thoracic Nerve Palsy",
+        "Spinal Accessory Nerve Palsy",
+        "Dorsal Scapular Nerve Palsy"
+      ],
+      "confidenceScore": 70,
+      "nextSteps": [
+        "See a bone, joint, or nerve specialist promptly before starting exercises.",
+        "A clinician can check strength as you lift the arm forward against resistance and decide whether X-rays or muscle and nerve tests are needed to find which nerve is involved.",
+        "Avoid wall push-up tests, strong stretches of the muscles along your ribs, and forced overhead lifting before the exam."
+      ],
+      "contextUpdates": {
+        "conditionKey": "scapular_winging_referral",
+        "referralRequired": true
+      }
     },
     "UB470": {
       "id": "UB470",
-      "type": "info",
-      "title": "Persistent weakness or unusual fatigue",
-      "patientTitle": "Persistent weakness or unusual fatigue",
-      "patientText": "Arrange a prompt medical assessment of your shoulder, muscles and nerves. A home endurance test cannot establish the cause. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
-    },
-    "UB480": {
-      "id": "UB480",
-      "type": "info",
-      "title": "Persistent pain or limited reach",
-      "patientTitle": "Persistent pain or limited reach",
-      "patientText": "Arrange an in-person assessment of your shoulder, neck and upper back. Tell the clinician how your reach or usual activities have changed. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
-    },
-    "UB4999": {
-      "id": "UB4999",
-      "type": "info",
-      "title": "Get emergency help now",
-      "patientTitle": "Get emergency help now",
-      "patientText": "Call your local emergency number now. Do not drive yourself. After a serious injury, avoid moving unless you are in immediate danger."
+      "type": "diagnosis",
+      "title": "Arm weakness that needs a check",
+      "patientTitle": "Arm weakness that needs a check",
+      "primaryDiagnosis": "Ongoing arm weakness needs a prompt in-person exam to find out what is causing it.",
+      "clinicalName": "Persistent Unexplained Upper-Limb Weakness",
+      "differentials": [
+        "Pain around the shoulder tendons",
+        "Nerve irritation in the neck",
+        "Nerve irritation around the shoulder blade"
+      ],
+      "clinicalDifferentials": [
+        "Rotator Cuff / Subacromial Pain",
+        "Cervical Radiculopathy",
+        "Periscapular Nerve Disorder"
+      ],
+      "confidenceScore": 55,
+      "nextSteps": [
+        "Get an in-person exam before starting exercises. The clinician can check your neck, shoulder tendons, and the nerves around the shoulder blade.",
+        "Avoid heavy loads and repeated overhead lifting until you have been assessed."
+      ],
+      "contextUpdates": {
+        "conditionKey": "upper_back_weakness_referral",
+        "referralRequired": true
+      }
     }
   }
 }

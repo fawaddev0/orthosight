@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { RegionPicker } from "./body-map/RegionPicker";
+import { ShoulderPicker } from "./ShoulderPicker";
 import { Movement } from "./Movement";
 import { movementImages } from "./illustrations";
 import cases from "../../test/fixtures/decision-cases.json";
@@ -140,4 +141,26 @@ test("front and back markers share one selection and retain the patient's side",
   expect(screen.queryByText(/from the list/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Continue" }));
   expect(select).toHaveBeenCalledWith("shoulder", "male", "right");
+});
+
+test("all neck detail choices work without a neck zoom SVG", () => {
+  const select = vi.fn();
+  const options = [
+    ["back_neck", "Back of neck"],
+    ["side_neck", "Side of neck"],
+    ["neck_arm", "Pain into arm or hand"],
+    ["neck_head", "Neck pain with headache"],
+    ["unclear_neck", "Another area or unsure"],
+  ] as const;
+  render(<ShoulderPicker disabled={false} locale="en" onSelect={select} node={{
+    id: "0140", type: "body_map", title: "Where is your neck pain?",
+    media: { asset: "assets/body_map_full.svg" }, saveTo: "painSubRegion",
+    hotspots: options.map(([value, label]) => ({
+      value, label, svgRegionId: `neck_${value}`, nextNodeId: "0200_neck",
+    })),
+  }} />);
+  for (const [value, label] of options) {
+    fireEvent.click(screen.getByRole("button", { name: label }));
+    expect(select).toHaveBeenLastCalledWith(value);
+  }
 });

@@ -140,7 +140,14 @@ def test_intake_starts_with_body_map_and_saves_context() -> None:
 
 
 def test_graph_targets_exist_in_declared_layers() -> None:
-    paths = [SOURCE_DATA_DIR / "layer0.json", *sorted((SOURCE_DATA_DIR / "shoulder").glob("layer*.json")), *sorted((SOURCE_DATA_DIR / "elbow").glob("elbow_layer*.json")), *sorted((SOURCE_DATA_DIR / "wrist").glob("wrist_layer*.json")), *sorted((SOURCE_DATA_DIR / "neck").glob("neck_layer*.json"))]
+    paths = [
+        SOURCE_DATA_DIR / "layer0.json",
+        *sorted((SOURCE_DATA_DIR / "shoulder").glob("layer*.json")),
+        *sorted((SOURCE_DATA_DIR / "elbow").glob("elbow_layer*.json")),
+        *sorted((SOURCE_DATA_DIR / "wrist").glob("wrist_layer*.json")),
+        *sorted((SOURCE_DATA_DIR / "neck").glob("neck_layer*.json")),
+        *sorted((SOURCE_DATA_DIR / "upper-back").glob("upper_back_layer*.json")),
+    ]
     layers = {payload["id"]: payload for path in paths if (payload := json.loads(path.read_text()))}
     for layer_id, layer in layers.items():
         for node in layer["nodes"].values():

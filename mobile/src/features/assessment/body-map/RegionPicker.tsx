@@ -9,11 +9,11 @@ import { ChoiceControl } from '../../../components/ui/ChoiceControl';
 type BodyMapNode = Extract<Node, { type: 'body_map' }>;
 type Sex = 'male' | 'female';
 type Side = 'left' | 'right';
-type Props = { node: BodyMapNode; disabled: boolean; onSelect: (value: string, sex: Sex, side: Side) => void };
+type Props = { node: BodyMapNode; disabled: boolean; onSelect: (value: string, sex: Sex, side?: Side) => void };
 
 export function RegionPicker({ node, disabled, onSelect }: Props) {
   const [sex, setSex] = useState<Sex>('male');
-  const [selected, setSelected] = useState<{region: string; side: Side}>();
+  const [selected, setSelected] = useState<{region: string; side?: Side}>();
   const options = node.hotspots.filter(option => option.enabled !== false);
   const selectedLabel = options.find(option => option.value === selected?.region)?.label;
   return <View style={styles.container}>

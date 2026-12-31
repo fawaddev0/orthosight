@@ -79,7 +79,7 @@ test("translates each terminal regional result title and neck guidance", () => {
 
 test('translates shared body maps and regional intake without changing stored values', () => {
   const tree = shared as unknown as { nodes: Record<string, Node> };
-  for (const id of ['0100', '0120', '0130', '0140', '0200', '0210', '0200_elbow', '0200_wrist', '0200_neck']) {
+  for (const id of ['0100', '0120', '0130', '0140', '0150', '0200', '0210', '0200_elbow', '0200_wrist', '0200_neck', '0200_upper_back']) {
     const node = tree.nodes[id];
     const localized = localizeNeckNode(node, 'ur');
     expect(localized.title, id).not.toBe(node.title);
@@ -137,19 +137,59 @@ test('translates referral summaries while preserving exercise plans and precauti
   }
 });
 
-test("translates both upper-back profiles without changing submitted values", () => {
-  for (const source of [upper1.nodes.UB110, upper3.nodes.UB300]) {
-    const translated = localizeNeckNode(source as unknown as Node, "ur");
-    if (translated.type !== "patient_profile") throw new Error("Expected profile");
-    expect(translated.patientText).not.toBe(source.patientText);
-    translated.fields.forEach((field, i) => {
-      const original = source.fields[i];
-      expect(field.key).toBe(original.key);
-      expect(field.label).not.toBe(original.label);
-      field.options.forEach((opt, j) => {
-        expect(opt.value).toBe(original.options[j].value);
-        expect(opt.label).not.toBe(original.options[j].label);
-      });
+test.each([upper2.nodes.UB200, upper3.nodes.UB300, upper4.nodes.UB400])("translates the $id upper-back profile without changing submitted values", (source) => {
+  const translated = localizeNeckNode(source as unknown as Node, "ur");
+  if (translated.type !== "patient_profile") throw new Error("Expected profile");
+  expect(translated.patientText).not.toBe(source.patientText);
+  translated.fields.forEach((field, i) => {
+    const original = source.fields[i];
+    expect(field.key).toBe(original.key);
+    expect(field.label).not.toBe(original.label);
+    field.options.forEach((opt, j) => {
+      expect(opt.value).toBe(original.options[j].value);
+      expect(opt.label).not.toBe(original.options[j].label);
     });
+  });
+});
+
+test("translates upper-back result guidance while preserving clinical metadata", () => {
+  for (const source of Object.values(upper4.nodes)) {
+    const node = source as unknown as Node;
+    if (node.type !== "diagnosis") continue;
+    const translated = localizeNeckNode(node, "ur");
+    if (translated.type !== "diagnosis") throw new Error("Expected diagnosis");
+    expect(translated.primaryDiagnosis, node.id).not.toBe(node.primaryDiagnosis);
+    expect(translated.nextSteps?.length, node.id).toBe(node.nextSteps?.length);
+    translated.nextSteps?.forEach((step, index) => {
+      expect(step, node.id).not.toBe(node.nextSteps?.[index]);
+    });
+    expect(translated.clinicalName).toBe(node.clinicalName);
+    expect(translated.contextUpdates).toEqual(node.contextUpdates);
+  }
+});
+
+test("upper-back nodes have Urdu titles and patient copy keeps the agreed tone", () => {
+  const nodes = [
+    shared.nodes["0150"], shared.nodes["0200_upper_back"], shared.nodes["0840"],
+    ...[upper1, upper2, upper3, upper4].flatMap(layer => Object.values(layer.nodes)),
+  ] as unknown as Node[];
+  const forbidden = /—|\b(?:likely|probably|possibly)\b/i;
+  const checkPatientCopy = (node: Node) => {
+    const strings = [node.title];
+    if ("patientTitle" in node && node.patientTitle) strings.push(node.patientTitle);
+    if ("patientText" in node && node.patientText) strings.push(node.patientText);
+    if (node.type === "diagnosis") strings.push(node.primaryDiagnosis, ...node.nextSteps ?? []);
+    if (node.type === "screening") strings.push(...node.redFlags.map(flag => flag.text));
+    const labels = node.type === "body_map" ? node.hotspots.map(spot => spot.label)
+      : node.type === "patient_profile" ? node.fields.flatMap(field => field.options.map(option => option.label))
+      : [];
+    labels.forEach(label => expect(label, node.id).not.toMatch(/[\r\n]/));
+    [...strings, ...labels].forEach(line => expect(line, node.id).not.toMatch(forbidden));
+  };
+  for (const node of nodes) {
+    const localized = localizeNeckNode(node, "ur");
+    expect(localized.title, node.id).toMatch(/[\u0600-\u06ff]/u);
+    checkPatientCopy(node);
+    checkPatientCopy(localized);
   }
 });

@@ -1,89 +1,185 @@
 {
   "id": "upper_back_2",
   "region": "upper_back",
-  "conditionScope": "Neck, arm, shoulder, thoracic and rib symptom differentiation",
-  "version": "1.0.0",
+  "conditionScope": "Upper-back differential screening and recovery barriers",
+  "version": "2.0.0",
   "rootNodeId": "UB200",
   "nodes": {
     "UB200": {
       "id": "UB200",
-      "type": "question",
-      "title": "Where do you feel symptoms?",
-      "questionText": "Which description fits your symptoms?",
-      "patientText": "Choose the first that applies. Think about daily activities. Do not try to reproduce pain.",
-      "options": [
+      "type": "patient_profile",
+      "title": "Where and how you feel symptoms",
+      "patientText": "Choose what best matches your symptoms.",
+      "fields": [
         {
-          "value": "nerve",
-          "label": "Pain travels down my arm, or I have tingling or numbness in my arm or hand",
-          "nextNodeId": "UB210"
+          "key": "symptomRegion",
+          "label": "Where do you mainly feel symptoms?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "periscapular_local",
+              "label": "Around, between, or on top of my shoulder blades"
+            },
+            {
+              "value": "upper_trap_neck_overlap",
+              "label": "Upper back and top of shoulders, with neck tightness or late-day headache"
+            },
+            {
+              "value": "overhead_shoulder_blade",
+              "label": "Around my shoulder blade mainly when reaching or lifting overhead"
+            },
+            {
+              "value": "arm_nerve_symptoms",
+              "label": "Travels down my arm with tingling or numbness in my arm or hand"
+            },
+            {
+              "value": "neck_joint_dominant",
+              "label": "Mainly in my neck itself and changes sharply when I turn my neck"
+            },
+            {
+              "value": "shoulder_joint_dominant",
+              "label": "Mainly deep inside my shoulder joint or outer upper arm"
+            },
+            {
+              "value": "spine_rib_breathing",
+              "label": "Mainly over my spine, wraps around my ribs, or hurts when I breathe"
+            }
+          ]
         },
         {
-          "value": "neck",
-          "label": "Pain starts in my neck or changes clearly with neck movement",
-          "nextNodeId": "UB220"
+          "key": "spreadPattern",
+          "label": "How widely do the aches spread?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "regional",
+              "label": "Stays in the upper-back, shoulder-blade, or neck-shoulder area"
+            },
+            {
+              "value": "widespread_bilateral",
+              "label": "Aches on both sides of my body above and below my waist for over 3 months with fatigue"
+            }
+          ]
         },
         {
-          "value": "shoulder",
-          "label": "Pain is mainly in the shoulder joint or outer upper arm",
-          "nextNodeId": "UB230"
+          "key": "inflammatoryStiffness",
+          "label": "Do you have this pattern of back stiffness?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "yes",
+              "label": "Yes, back stiffness lasts over 30 minutes each morning, improves with movement, or wakes me early"
+            }
+          ]
         },
         {
-          "value": "spine",
-          "label": "Pain is mainly over the spine, wraps around my ribs, or hurts with breathing",
+          "key": "fearAvoidance",
+          "label": "How do you feel about normal movement?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "low",
+              "label": "I can stay gently active despite the discomfort"
+            },
+            {
+              "value": "high",
+              "label": "I avoid normal movement because I worry it will damage my back or shoulder"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "UB250"
+    },
+    "UB250": {
+      "id": "UB250",
+      "type": "router",
+      "title": "Check for symptoms needing separate assessment",
+      "rules": [
+        {
+          "condition": "symptomRegion == 'spine_rib_breathing'",
           "nextNodeId": "UB240"
         },
         {
-          "value": "local",
-          "label": "Pain stays in the muscles around or between my shoulder blades",
-          "nextNodeId": "UB290"
+          "condition": "spreadPattern == 'widespread_bilateral'",
+          "nextNodeId": "UB245"
         },
         {
-          "value": "unsure",
-          "label": "I cannot tell where it comes from",
-          "nextNodeId": "UB250"
+          "condition": "inflammatoryStiffness == 'yes' && ageGroup == '18_to_44'",
+          "nextNodeId": "UB246"
+        },
+        {
+          "condition": "symptomRegion == 'arm_nerve_symptoms'",
+          "nextNodeId": "UB210"
+        },
+        {
+          "condition": "symptomRegion == 'neck_joint_dominant'",
+          "nextNodeId": "UB220"
+        },
+        {
+          "condition": "symptomRegion == 'shoulder_joint_dominant'",
+          "nextNodeId": "UB230"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "UB290"
         }
       ]
-    },
-    "UB210": {
-      "id": "UB210",
-      "type": "info",
-      "title": "Arm or hand symptoms need assessment",
-      "patientTitle": "Arm or hand symptoms need assessment",
-      "patientText": "Symptoms around the shoulder blade and down the arm can involve a nerve. A clinician should check your neck, arm strength and sensation. Seek urgent medical assessment today. If symptoms become severe or you develop chest pain, difficulty breathing or new weakness, call your local emergency number."
-    },
-    "UB220": {
-      "id": "UB220",
-      "type": "info",
-      "title": "Your neck may be contributing",
-      "patientTitle": "Your neck may be contributing",
-      "patientText": "A clinician can assess your neck and shoulder together. Arrange an appointment to identify the source of the pain. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
-    },
-    "UB230": {
-      "id": "UB230",
-      "type": "info",
-      "title": "Your shoulder needs assessment",
-      "patientTitle": "Your shoulder needs assessment",
-      "patientText": "Pain from the shoulder can overlap with shoulder-blade symptoms. Arrange a shoulder examination before choosing exercises. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
     },
     "UB240": {
       "id": "UB240",
       "type": "info",
-      "title": "Spine, rib or breathing-related pain",
-      "patientTitle": "Spine, rib or breathing-related pain",
-      "patientText": "This assessment cannot identify the cause of these symptoms. Seek urgent medical assessment today. If symptoms become severe or you develop chest pain, difficulty breathing or new weakness, call your local emergency number."
+      "title": "Get medical advice today",
+      "patientTitle": "Get medical advice today",
+      "patientText": "Pain over the spine, around the ribs, or when breathing needs medical assessment today. This assessment cannot tell if the pain comes from a muscle. Call your local emergency number for new weakness, chest pain, or trouble breathing."
     },
-    "UB250": {
-      "id": "UB250",
+    "UB245": {
+      "id": "UB245",
       "type": "info",
-      "title": "The pain source is unclear",
-      "patientTitle": "The pain source is unclear",
-      "patientText": "Arrange an in-person assessment to check your upper back and nearby areas. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+      "title": "Book a medical visit for widespread aches",
+      "patientTitle": "Book a medical visit for widespread aches",
+      "patientText": "Tell your clinician about aches on both sides of your body and ongoing tiredness. They can check for causes of widespread pain before you start an upper-back exercise plan."
+    },
+    "UB246": {
+      "id": "UB246",
+      "type": "info",
+      "title": "Book a medical visit for back stiffness",
+      "patientTitle": "Book a medical visit for back stiffness",
+      "patientText": "Tell your clinician about early waking, morning stiffness, or stiffness that eases as you move. They can check whether swelling or irritation in the joints is involved."
+    },
+    "UB210": {
+      "id": "UB210",
+      "type": "info",
+      "title": "Get your arm symptoms checked soon",
+      "patientTitle": "Get your arm symptoms checked soon",
+      "patientText": "Pain that travels into your arm or hand can come from a pinched nerve in the neck, an irritated nerve around the shoulder, or pain spreading from tight muscles. Book a clinician visit to check feeling and strength. Call your local emergency number for new weakness, chest pain, or trouble breathing."
+    },
+    "UB220": {
+      "id": "UB220",
+      "type": "info",
+      "title": "Have your neck checked",
+      "patientTitle": "Have your neck checked",
+      "patientText": "Start the Neck assessment in the app or book an in-person clinician visit."
+    },
+    "UB230": {
+      "id": "UB230",
+      "type": "info",
+      "title": "Have your shoulder checked",
+      "patientTitle": "Have your shoulder checked",
+      "patientText": "Start the Shoulder assessment in the app or book an in-person clinician visit."
     },
     "UB290": {
       "id": "UB290",
       "type": "diagnosis",
-      "title": "Continue upper-back assessment",
-      "primaryDiagnosis": "Continue upper-back assessment",
+      "title": "Continue to upper back movement",
+      "primaryDiagnosis": "Continue to upper back movement",
       "differentials": [],
       "confidenceScore": 0,
       "handoff": {

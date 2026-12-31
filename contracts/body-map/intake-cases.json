@@ -188,6 +188,51 @@
         "0140",
         "0200_neck"
       ]
+    },
+    {
+      "region": "upper_back",
+      "subregion": "medial_scapular",
+      "nodes": [
+        "0100",
+        "0150",
+        "0200_upper_back"
+      ]
+    },
+    {
+      "region": "upper_back",
+      "subregion": "upper_trapezius_neck_base",
+      "nodes": [
+        "0100",
+        "0150",
+        "0200_upper_back"
+      ]
+    },
+    {
+      "region": "upper_back",
+      "subregion": "broad_upper_back_postural",
+      "nodes": [
+        "0100",
+        "0150",
+        "0200_upper_back"
+      ]
+    },
+    {
+      "region": "upper_back",
+      "subregion": "scapular_overhead_or_winging",
+      "nodes": [
+        "0100",
+        "0150",
+        "0200_upper_back"
+      ]
+    },
+    {
+      "region": "upper_back",
+      "subregion": "upper_back_referred_or_rib",
+      "nodes": [
+        "0100",
+        "0150",
+        "0200_upper_back"
+      ]
     }
   ],
   "invalidPairs": [

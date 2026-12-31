@@ -1,11 +1,15 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { test, expect, vi } from "vitest";
 import type { Node, Plan } from "../../api/contracts";
 import { NodeScreen } from "./NodeScreen";
 import { AssessmentButton } from "./AssessmentButton";
+import { upperBackPhysioSignOff } from "./upper-back-copy";
 import { emptyDraft } from "../../storage/repository";
 import type { Draft } from "../../storage/repository";
 import type { Button } from "./NodeScreen";
+import layer0 from "../../../../data/layer0.json";
+import upper3 from "../../../../data/upper-back/upper_back_layer3.json";
+import upper4 from "../../../../data/upper-back/upper_back_layer4.json";
 const button: Button = (
   label,
   click,
@@ -345,6 +349,78 @@ test("handoff offers Continue Assessment and no recommendation; router without o
     screen.getByText("This step is unavailable. Please restart."),
   ).toBeInTheDocument();
 });
+test.each([
+  { source: layer0.nodes["0200_upper_back"], key: "healthHistory" },
+  { source: upper3.nodes.UB300, key: "triggerPointFeatures" },
+  { source: upper3.nodes.UB300, key: "posturalFeatures" },
+  { source: upper4.nodes.UB400, key: "wingingClues" },
+])("$key keeps none exclusive and blocks contradictory saved answers", ({ source, key }) => {
+  const node = source as unknown as Extract<Node, { type: "patient_profile" }>;
+  const field = node.fields.find(item => item.key === key)!;
+  const clinical = field.options.find(option => option.value !== "none")!;
+  const none = field.options.find(option => option.value === "none")!;
+  const draft = {
+    ...emptyDraft(),
+    profile: Object.fromEntries(node.fields.map(item => [
+      item.key, item.inputType === "multi_select" ? ["none"] : item.options[0]!.value,
+    ])),
+  };
+  const { props, rerender, setDraft, submit } = setup(node, draft);
+  const group = within(screen.getByRole("group", { name: field.label }));
+  const clinicalChoice = group.getByRole("checkbox", { name: clinical.label });
+  const noneChoice = group.getByRole("checkbox", { name: none.label });
+  const next = screen.getByRole("button", { name: "Continue" });
+
+  fireEvent.click(clinicalChoice);
+  const clinicalDraft = { ...draft, profile: { ...draft.profile, [key]: [clinical.value] } };
+  expect(setDraft).toHaveBeenLastCalledWith(clinicalDraft);
+  rerender(<NodeScreen {...props} draft={clinicalDraft} />);
+  fireEvent.click(noneChoice);
+  expect(setDraft).toHaveBeenLastCalledWith(draft);
+  rerender(<NodeScreen {...props} draft={draft} />);
+  fireEvent.click(next);
+  expect(submit).toHaveBeenLastCalledWith({ profile: draft.profile });
+
+  submit.mockClear();
+  const contradictory = { ...draft, profile: { ...draft.profile, [key]: ["none", clinical.value] } };
+  rerender(<NodeScreen {...props} draft={contradictory} />);
+  expect(screen.getByText("Choose the none option on its own.")).toBeInTheDocument();
+  expect(next).toBeDisabled();
+  fireEvent.click(next);
+  expect(submit).not.toHaveBeenCalled();
+});
+
+test("upper-back referrals show clinical guidance and offer precautions", () => {
+  const { props, rerender } = setup({
+    id: "UB460",
+    type: "diagnosis",
+    title: "Have your shoulder blade checked",
+    primaryDiagnosis: "Book a prompt exam.",
+    differentials: [],
+    confidenceScore: 70,
+    nextSteps: ["Avoid wall push-up tests."],
+    contextUpdates: { conditionKey: "scapular_winging_referral", referralRequired: true },
+  });
+  expect(screen.getByText(/Avoid wall push-up tests/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "View precautions" }));
+  expect(props.loadPlan).toHaveBeenCalledOnce();
+  rerender(<NodeScreen {...props} plan={{
+    exercises: [],
+    precautions: ["Get a clinician exam before starting exercises."],
+    instructions: [upperBackPhysioSignOff.en],
+  }} />);
+  expect(screen.getByRole("heading", { name: "Precautions" })).toBeInTheDocument();
+  expect(screen.getByText(upperBackPhysioSignOff.en)).toBeInTheDocument();
+  expect(screen.queryByText("Exercise recommendations")).not.toBeInTheDocument();
+  rerender(<NodeScreen {...props} locale="ur" plan={{
+    exercises: [],
+    precautions: ["Get a clinician exam before starting exercises."],
+    instructions: [upperBackPhysioSignOff.en],
+  }} />);
+  expect(screen.getByRole("heading", { name: "احتیاطیں" })).toHaveAttribute("lang", "ur");
+  expect(screen.getByText(upperBackPhysioSignOff.ur)).toHaveAttribute("dir", "rtl");
+  expect(screen.getByText("Get a clinician exam before starting exercises.")).toBeInTheDocument();
+});
 test("recommendations preserve insufficient-evidence wording and dose formatting", () => {
   const node: Node = {
     id: "4810",
@@ -383,7 +459,7 @@ test.each(["Male", "Female"])("selects upper back on the %s rear figure without 
   const node: Node = {
     id: "0100", type: "body_map", title: "Where does it hurt?",
     media: { asset: "body.svg", views: ["front", "back"] }, saveTo: "primaryRegion",
-    hotspots: [{ value: "upper_back", label: "Upper Back", svgRegionId: "region_upper_back", enabled: true, nextNodeId: "UB100" }],
+    hotspots: [{ value: "upper_back", label: "Upper Back", svgRegionId: "region_upper_back", enabled: true, nextNodeId: "0150" }],
   };
   const { submit, setDraft } = setup(node);
   fireEvent.click(screen.getByRole("radio", { name: sex }));

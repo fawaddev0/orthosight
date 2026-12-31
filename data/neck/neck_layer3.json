@@ -1,78 +1,202 @@
 {
   "id": "neck_3",
   "region": "neck",
-  "conditionScope": "Adult neck symptom patterns",
-  "version": "1.0.0",
-  "rootNodeId": "N300",
+  "conditionScope": "Pain-limited active movement",
+  "version": "2.0.0",
+  "rootNodeId": "N301",
   "nodes": {
-    "N300": {
-      "id": "N300",
-      "type": "question",
-      "title": "Your Neck Symptoms",
-      "questionText": "Which best describes your symptoms?",
-      "patientText": "Choose the closest description. Do not test or force your neck.",
-      "options": [
+    "N301": {
+      "id": "N301",
+      "type": "patient_profile",
+      "title": "Easy neck movements",
+      "fields": [
         {
-          "value": "local",
-          "label": "Pain or stiffness stays around my neck",
-          "nextNodeId": "N310"
+          "key": "neckForward",
+          "label": "How was looking down?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "comfortable",
+              "label": "Comfortable"
+            },
+            {
+              "value": "limited",
+              "label": "Stiff or limited"
+            },
+            {
+              "value": "stopped",
+              "label": "Stopped or did not try"
+            }
+          ]
         },
         {
-          "value": "arm",
-          "label": "Pain, tingling, or numbness travels from my neck into an arm or hand",
-          "nextNodeId": "N320"
+          "key": "neckBack",
+          "label": "How was looking up?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "comfortable",
+              "label": "Comfortable"
+            },
+            {
+              "value": "limited",
+              "label": "Stiff or limited"
+            },
+            {
+              "value": "stopped",
+              "label": "Stopped or did not try"
+            }
+          ]
         },
         {
-          "value": "head",
-          "label": "Neck pain occurs with headache",
-          "nextNodeId": "N330"
+          "key": "neckTurnLeft",
+          "label": "How was turning left?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "comfortable",
+              "label": "Comfortable"
+            },
+            {
+              "value": "limited",
+              "label": "Stiff or limited"
+            },
+            {
+              "value": "stopped",
+              "label": "Stopped or did not try"
+            }
+          ]
         },
         {
-          "value": "injury",
-          "label": "Symptoms followed an injury already assessed by a clinician",
-          "nextNodeId": "N340"
+          "key": "neckTurnRight",
+          "label": "How was turning right?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "comfortable",
+              "label": "Comfortable"
+            },
+            {
+              "value": "limited",
+              "label": "Stiff or limited"
+            },
+            {
+              "value": "stopped",
+              "label": "Stopped or did not try"
+            }
+          ]
         },
         {
-          "value": "unclear",
-          "label": "None of these or I am unsure",
-          "nextNodeId": "N350"
+          "key": "neckBendLeft",
+          "label": "How was tipping your left ear toward your shoulder?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "comfortable",
+              "label": "Comfortable"
+            },
+            {
+              "value": "limited",
+              "label": "Stiff or limited"
+            },
+            {
+              "value": "stopped",
+              "label": "Stopped or did not try"
+            }
+          ]
+        },
+        {
+          "key": "neckBendRight",
+          "label": "How was tipping your right ear toward your shoulder?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "comfortable",
+              "label": "Comfortable"
+            },
+            {
+              "value": "limited",
+              "label": "Stiff or limited"
+            },
+            {
+              "value": "stopped",
+              "label": "Stopped or did not try"
+            }
+          ]
+        },
+        {
+          "key": "neckTurnRestriction",
+          "label": "Was turning toward the sore side noticeably limited?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "unsure",
+              "label": "Unsure"
+            }
+          ]
+        },
+        {
+          "key": "neckMotionPattern",
+          "label": "What did you notice during easy movement?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "local",
+              "label": "Stiffness or aching near my neck"
+            },
+            {
+              "value": "global",
+              "label": "Stiff in several directions, easier looking down"
+            },
+            {
+              "value": "arm",
+              "label": "Arm symptoms started or increased"
+            },
+            {
+              "value": "head",
+              "label": "Headache started or increased"
+            },
+            {
+              "value": "none",
+              "label": "No change"
+            },
+            {
+              "value": "unsure",
+              "label": "I stopped or am unsure"
+            }
+          ]
         }
-      ]
+      ],
+      "nextNodeId": "N390",
+      "patientText": "Move slowly and stop right at the first sign of pain or pulling. Never force your neck. Try each direction by itself. Stop the checks if arm symptoms, headache, or dizziness start or increase. You can skip any move."
     },
-    "N310": {
-      "id": "N310",
-      "type": "info",
-      "title": "Neck pain needs assessment if it persists",
-      "patientTitle": "Neck pain needs assessment if it persists",
-      "patientText": "Your answers fit a common neck pain pattern, but cannot identify a cause. Arrange an appointment if symptoms persist, worsen, or limit your activities. Seek urgent help if new weakness, balance, or bladder or bowel changes develop."
-    },
-    "N320": {
-      "id": "N320",
-      "type": "info",
-      "title": "Neck and arm symptoms",
-      "patientTitle": "Neck and arm symptoms",
-      "patientText": "Symptoms may involve a nerve, but this assessment cannot confirm the cause. Arrange an in-person assessment with a clinician. Seek urgent help for new or worsening weakness, walking or balance problems, or bladder or bowel changes."
-    },
-    "N330": {
-      "id": "N330",
-      "type": "info",
-      "title": "Neck pain with headache",
-      "patientTitle": "Neck pain with headache",
-      "patientText": "Headache and neck pain can have several causes. Arrange an in-person assessment, especially if the headache is new or changing. A sudden severe unusual headache or stroke-like symptoms need emergency help."
-    },
-    "N340": {
-      "id": "N340",
-      "type": "info",
-      "title": "Follow your clinician’s advice",
-      "patientTitle": "Follow your clinician’s advice",
-      "patientText": "Follow the advice from your previous injury assessment. Arrange another medical review if symptoms persist, change, or worsen. Seek urgent help for new weakness or balance problems."
-    },
-    "N350": {
-      "id": "N350",
-      "type": "info",
-      "title": "Arrange an assessment",
-      "patientTitle": "Arrange an assessment",
-      "patientText": "Your answers do not match the patterns covered here. Arrange an in-person assessment with a clinician."
+    "N390": {
+      "id": "N390",
+      "type": "diagnosis",
+      "title": "Continue neck assessment",
+      "primaryDiagnosis": "Continue neck assessment",
+      "differentials": [],
+      "confidenceScore": 0,
+      "handoff": {
+        "nextLayer": "neck_4",
+        "nextNodeId": "N401"
+      }
     }
   }
 }

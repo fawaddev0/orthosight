@@ -21,3 +21,10 @@ test('hotspot touch diameter stays at least 44 units on a narrow figure', async 
   const scale = 200 / 460;
   expect(Number(marker.props.r) * 2 * scale).toBeGreaterThanOrEqual(44);
 });
+
+test('the neck marker selects the neck without assigning an anatomical side', async () => {
+  const onSelect = jest.fn();
+  await render(<BodyFigure sex="male" view="front" enabled={['neck']} disabled={false} onSelect={onSelect} />);
+  await fireEvent.press(screen.getByLabelText('neck'));
+  expect(onSelect).toHaveBeenCalledWith('neck', undefined);
+});

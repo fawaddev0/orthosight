@@ -16,7 +16,7 @@ async function post(path: string, body: object, signal?: AbortSignal): Promise<u
     return await response.json() as unknown;
   } finally { clearTimeout(timer); signal?.removeEventListener('abort', cancel); }
 }
-export async function decision(request: DecisionRequest, signal?: AbortSignal): Promise<DecisionResponse> { return parseDecisionResponse(await post('/decision-tree', request, signal)); }
+export async function decision(request: DecisionRequest, signal?: AbortSignal): Promise<DecisionResponse> { return parseDecisionResponse(await post('/decision-tree?includeNeck=true', request, signal)); }
 export async function exercisePlan(request: components['schemas']['AnswerRequest'], signal?: AbortSignal): Promise<Plan> { return parsePlan(await post('/exercise-plan', request, signal)); }
 
 export async function crossoverVideo(signal?: AbortSignal): Promise<string> {

@@ -1,4 +1,5 @@
 import { isNeckNode } from "./neck-copy";
+import { upperBackPhysioSignOff } from "./upper-back-copy";
 import type { ReactNode } from "react";
 import type { Node } from "../../api/contracts";
 import type { ScreenProps } from "./screen-contract";
@@ -131,6 +132,11 @@ export function ResultStep({
   locale?: ShoulderLocale;
 }) {
   const offersPlan = canGeneratePlan(node);
+  const offersPrecautions = node.id.startsWith("UB4") && !node.handoff && Boolean(node.contextUpdates?.conditionKey);
+  const precautionsLabel = locale === "ur"
+    ? (error ? "احتیاطیں دوبارہ لوڈ کریں" : "احتیاطیں دیکھیں")
+    : (error ? "Retry precautions" : "View precautions");
+  const recommendationLabel = error ? "Retry recommendations" : "Generate rehabilitation plan";
   const showGuidance = !isConditionResult(node);
   const englishDirection = locale === "ur";
   const mixedPrimary = mixedDiagnosisParts(node.id, locale, node.primaryDiagnosis);
@@ -173,7 +179,7 @@ export function ResultStep({
           </p>
         );
       })}
-      {offersPlan && (
+      {(offersPlan || offersPrecautions) && (
         <div
           className="section"
           lang={englishDirection ? "en" : undefined}
@@ -181,18 +187,29 @@ export function ResultStep({
         >
           {plan && (
             <>
-              <h2 className="exercise-recommendations-heading">
-                Exercise recommendations
-              </h2>
-              {plan.exercises.length === 0 ? (
-                <p className="body">There is not enough evidence to recommend exercises at this time.</p>
-              ) : (
-                <ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />
+              {!offersPrecautions && (
+                <>
+                  <h2 className="exercise-recommendations-heading">Exercise recommendations</h2>
+                  {plan.exercises.length === 0 ? (
+                    <p className="body">There is not enough evidence to recommend exercises at this time.</p>
+                  ) : (
+                    <ExerciseList exercises={plan.exercises} onPlay={playCrossoverVideo} />
+                  )}
+                </>
               )}
               {(plan.precautions.length > 0 || plan.instructions.length > 0) && (
                 <section className="precautions-box" aria-labelledby="precautions-heading">
-                  <h3 id="precautions-heading">Precautions</h3>
-                  <ul>{[...plan.precautions, ...plan.instructions].map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul>
+                  <h3 id="precautions-heading" lang={offersPrecautions ? locale : undefined} dir={offersPrecautions && englishDirection ? "rtl" : undefined}>
+                    {offersPrecautions && englishDirection ? "احتیاطیں" : "Precautions"}
+                  </h3>
+                  <ul>{[...plan.precautions, ...plan.instructions].map((item, index) => {
+                    const localizedSignOff = offersPrecautions && englishDirection && item === upperBackPhysioSignOff.en;
+                    return (
+                      <li key={`${item}-${index}`} lang={localizedSignOff ? "ur" : undefined} dir={localizedSignOff ? "rtl" : undefined}>
+                        {localizedSignOff ? upperBackPhysioSignOff.ur : item}
+                      </li>
+                    );
+                  })}</ul>
                 </section>
               )}
             </>
@@ -201,9 +218,9 @@ export function ResultStep({
       )}
       {node.handoff ? actions(button("Continue", () => submit({}), false, false, "button", true)) : (
         <div className="diagnosis-action">
-          {offersPlan && !plan
-            ? button(error ? "Retry recommendations" : "Generate rehabilitation plan", loadPlan, false, false, "button", true)
-            : plan?.exercises.length && saveExercises
+          {(offersPlan || offersPrecautions) && !plan
+            ? button(offersPrecautions ? precautionsLabel : recommendationLabel, loadPlan, false, false, "button", true)
+            : !offersPrecautions && plan?.exercises.length && saveExercises
               ? button("Save exercises", saveExercises, false, savingExercises, "button", true)
               : null}
         </div>

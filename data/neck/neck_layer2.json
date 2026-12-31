@@ -1,0 +1,433 @@
+{
+  "id": "neck_2",
+  "region": "neck",
+  "conditionScope": "Baseline, recovery barriers, and regional differentials",
+  "version": "2.0.0",
+  "rootNodeId": "N201",
+  "nodes": {
+    "N201": {
+      "id": "N201",
+      "type": "patient_profile",
+      "title": "Pain and daily activities",
+      "fields": [
+        {
+          "key": "neckPainRating",
+          "label": "How much does your neck hurt now?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "0",
+              "label": "0, no pain"
+            },
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "5",
+              "label": "5"
+            },
+            {
+              "value": "6",
+              "label": "6"
+            },
+            {
+              "value": "7",
+              "label": "7"
+            },
+            {
+              "value": "8",
+              "label": "8"
+            },
+            {
+              "value": "9",
+              "label": "9"
+            },
+            {
+              "value": "10",
+              "label": "10, worst pain"
+            }
+          ]
+        },
+        {
+          "key": "neckDailyImpact",
+          "label": "How much does neck pain limit sleep, driving, reading, or daily work?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "none",
+              "label": "Not at all"
+            },
+            {
+              "value": "little",
+              "label": "A little"
+            },
+            {
+              "value": "some",
+              "label": "Somewhat"
+            },
+            {
+              "value": "lot",
+              "label": "A lot"
+            },
+            {
+              "value": "unable",
+              "label": "I cannot do some of these activities"
+            }
+          ]
+        },
+        {
+          "key": "neckRecoveryBarriers",
+          "label": "Which apply to you?",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "movement_fear",
+              "label": "Worry that moving will cause harm"
+            },
+            {
+              "value": "work_fear",
+              "label": "Worry that work will make pain worse"
+            },
+            {
+              "value": "poor_sleep",
+              "label": "Poor sleep"
+            },
+            {
+              "value": "stress_low_mood",
+              "label": "Stress or low mood"
+            },
+            {
+              "value": "low_expectations",
+              "label": "I do not expect to get better"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "N214"
+    },
+    "N214": {
+      "id": "N214",
+      "type": "context_eval",
+      "title": "Continue neck assessment",
+      "rules": [
+        {
+          "condition": "onsetType == 'sudden'",
+          "nextNodeId": "N215"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "N216"
+        }
+      ]
+    },
+    "N215": {
+      "id": "N215",
+      "type": "patient_profile",
+      "title": "Check a recent injury",
+      "fields": [
+        {
+          "key": "neckInjuryClearance",
+          "label": "Did a doctor check the injury and say gentle neck movement is safe?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "cleared",
+              "label": "Yes, gentle movement is safe"
+            },
+            {
+              "value": "no_injury",
+              "label": "There was no injury"
+            },
+            {
+              "value": "not_cleared",
+              "label": "No or unsure"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "N216",
+      "patientText": "Choose yes only if the doctor ruled out a broken or unsafe neck injury and found no injury-related loss of arm strength or normal arm responses."
+    },
+    "N216": {
+      "id": "N216",
+      "type": "context_eval",
+      "title": "Continue neck assessment",
+      "rules": [
+        {
+          "condition": "missing(neckInjuryClearance) && onsetType == 'sudden'",
+          "nextNodeId": "N219"
+        },
+        {
+          "condition": "onsetType == 'sudden' && neckInjuryClearance == 'not_cleared'",
+          "nextNodeId": "N219"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "N221"
+        }
+      ]
+    },
+    "N219": {
+      "id": "N219",
+      "type": "info",
+      "title": "Get your neck checked",
+      "patientTitle": "Get your neck checked",
+      "patientText": "See a doctor before trying neck movements after an injury. Get urgent medical help for new arm weakness, clumsy hands, trouble balancing, or loss of bladder or bowel control."
+    },
+    "N221": {
+      "id": "N221",
+      "type": "context_eval",
+      "title": "Continue neck assessment",
+      "rules": [
+        {
+          "condition": "painSubRegion == 'neck_head'",
+          "nextNodeId": "N220"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "N225"
+        }
+      ]
+    },
+    "N220": {
+      "id": "N220",
+      "type": "patient_profile",
+      "title": "Headache symptoms",
+      "fields": [
+        {
+          "key": "neckHeadacheFeatures",
+          "label": "Which go with your headache?",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "switches_sides",
+              "label": "Switches sides"
+            },
+            {
+              "value": "throbbing",
+              "label": "Throbbing"
+            },
+            {
+              "value": "visual_warning",
+              "label": "Flashes or zigzags before pain"
+            },
+            {
+              "value": "light_sound",
+              "label": "Light or sound bothers me"
+            },
+            {
+              "value": "nausea",
+              "label": "Feeling sick or throwing up"
+            },
+            {
+              "value": "early_signs",
+              "label": "Warning signs before pain"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
+            }
+          ]
+        },
+        {
+          "key": "neckHeadachePattern",
+          "label": "What have you noticed about your headache?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "same_side_forward",
+              "label": "It starts in my neck and spreads forward on one side"
+            },
+            {
+              "value": "other",
+              "label": "Something else or unsure"
+            }
+          ]
+        },
+        {
+          "key": "neckHeadacheTrigger",
+          "label": "Does normal neck movement or sitting at a screen bring it on?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "unsure",
+              "label": "Unsure"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "N222"
+    },
+    "N222": {
+      "id": "N222",
+      "type": "context_eval",
+      "title": "Continue neck assessment",
+      "rules": [
+        {
+          "condition": "'switches_sides' in neckHeadacheFeatures || 'throbbing' in neckHeadacheFeatures || 'visual_warning' in neckHeadacheFeatures || 'light_sound' in neckHeadacheFeatures || 'nausea' in neckHeadacheFeatures || 'early_signs' in neckHeadacheFeatures",
+          "nextNodeId": "N223"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "N225"
+        }
+      ]
+    },
+    "N223": {
+      "id": "N223",
+      "type": "info",
+      "title": "Get your headache checked",
+      "patientTitle": "Get your headache checked",
+      "patientText": "Arrange an in-person medical check. Get emergency help for a sudden, severe, unusual headache or sudden trouble speaking, seeing, or moving."
+    },
+    "N225": {
+      "id": "N225",
+      "type": "patient_profile",
+      "title": "Shoulder, arm, and jaw symptoms",
+      "fields": [
+        {
+          "key": "neckAssociatedSymptoms",
+          "label": "Which have you noticed?",
+          "inputType": "multi_select",
+          "required": true,
+          "options": [
+            {
+              "value": "shoulder_load",
+              "label": "Lifting my arm hurts with my neck still"
+            },
+            {
+              "value": "overhead_only",
+              "label": "Arm symptoms only with my arm overhead"
+            },
+            {
+              "value": "wrist_elbow_pressure",
+              "label": "Arm symptoms when I lean on my elbow or wrist"
+            },
+            {
+              "value": "jaw",
+              "label": "Jaw pain or trouble opening my mouth"
+            },
+            {
+              "value": "dizziness",
+              "label": "Dizziness or feeling unsteady"
+            },
+            {
+              "value": "none",
+              "label": "None of these"
+            }
+          ]
+        },
+        {
+          "key": "neckArmZone",
+          "label": "If symptoms reach your arm or hand, where do you feel them most?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "upper_arm",
+              "label": "Outside shoulder or upper arm"
+            },
+            {
+              "value": "thumb_index",
+              "label": "Thumb or index finger"
+            },
+            {
+              "value": "middle",
+              "label": "Middle finger"
+            },
+            {
+              "value": "ring_pinky",
+              "label": "Ring or little finger"
+            },
+            {
+              "value": "other",
+              "label": "Another area or both arms"
+            },
+            {
+              "value": "none",
+              "label": "No arm or hand symptoms"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "N226"
+    },
+    "N226": {
+      "id": "N226",
+      "type": "context_eval",
+      "title": "Continue neck assessment",
+      "rules": [
+        {
+          "condition": "'dizziness' in neckAssociatedSymptoms",
+          "nextNodeId": "N227"
+        },
+        {
+          "condition": "'shoulder_load' in neckAssociatedSymptoms || 'overhead_only' in neckAssociatedSymptoms || 'wrist_elbow_pressure' in neckAssociatedSymptoms",
+          "nextNodeId": "N228"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "N290"
+        }
+      ]
+    },
+    "N227": {
+      "id": "N227",
+      "type": "info",
+      "title": "Get dizziness or unsteadiness checked",
+      "patientTitle": "Get dizziness or unsteadiness checked",
+      "patientText": "Arrange a medical check before trying neck movements. Get urgent help if you suddenly have trouble walking or balancing."
+    },
+    "N228": {
+      "id": "N228",
+      "type": "info",
+      "title": "Get your shoulder or arm checked",
+      "patientTitle": "Get your shoulder or arm checked",
+      "patientText": "Arrange an in-person check of your neck, shoulder, and arm. If raising or loading the shoulder brings on pain by itself, you can also choose the shoulder assessment."
+    },
+    "N290": {
+      "id": "N290",
+      "type": "diagnosis",
+      "title": "Continue neck assessment",
+      "primaryDiagnosis": "Continue neck assessment",
+      "differentials": [],
+      "confidenceScore": 0,
+      "handoff": {
+        "nextLayer": "neck_3",
+        "nextNodeId": "N301"
+      }
+    }
+  }
+}

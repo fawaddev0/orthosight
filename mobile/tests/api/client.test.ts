@@ -6,7 +6,7 @@ test('posts to the configured decision endpoint', async () => {
   const fetchMock = jest.spyOn(globalThis, 'fetch').mockResolvedValue({ok: true, json: async () => cases.cases[0]?.response} as Response);
   const result = await decision({});
   expect(result.node.id).toBe('0100');
-  expect(fetchMock).toHaveBeenCalledWith('http://10.0.2.2:8000/api/decision-tree', expect.objectContaining({method: 'POST', body: '{}'}));
+  expect(fetchMock).toHaveBeenCalledWith('http://10.0.2.2:8000/api/decision-tree?includeNeck=true', expect.objectContaining({method: 'POST', body: '{}'}));
 });
 test('rejects server errors and invalid responses', async () => {
   jest.spyOn(globalThis, 'fetch').mockResolvedValueOnce({ok: false} as Response).mockResolvedValueOnce({ok: true, json: async () => ({})} as Response);

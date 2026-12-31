@@ -20,5 +20,5 @@ test("progress increases with each answer and resets within each layer", () => {
 });
 
 test("upper-back progress follows the four regional layers", () => {
-  expect(["UB100", "UB110", "UB200", "UB300", "UB400"].map(id => assessmentLayer(question(id)))).toEqual([1, 1, 2, 3, 4]);
+  expect(["0200_upper_back", "UB100", "UB200", "UB300", "UB400"].map(id => assessmentLayer(question(id)))).toEqual([0, 1, 2, 3, 4]);
 });

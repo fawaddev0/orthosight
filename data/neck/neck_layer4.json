@@ -1,0 +1,358 @@
+{
+  "id": "neck_4",
+  "region": "neck",
+  "conditionScope": "Provisional neck patterns and follow-up",
+  "version": "2.0.0",
+  "rootNodeId": "N401",
+  "nodes": {
+    "N401": {
+      "id": "N401",
+      "type": "patient_profile",
+      "title": "What you have noticed",
+      "fields": [
+        {
+          "key": "neckArmRelief",
+          "label": "Does resting your hand on top of your head ease your arm pain or tingling?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "unknown",
+              "label": "I have not tried or have no arm symptoms"
+            }
+          ]
+        },
+        {
+          "key": "neckArmCourse",
+          "label": "If you have arm symptoms, are they stable or getting better on one side?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "stable_one_side",
+              "label": "Yes, one side and stable or better"
+            },
+            {
+              "value": "other_or_none",
+              "label": "No, unsure, or no arm symptoms"
+            },
+            {
+              "value": "new_weakness",
+              "label": "New or worsening weakness"
+            }
+          ]
+        },
+        {
+          "key": "neckLocalTenderness",
+          "label": "Have you already noticed a sore spot at the side or back of your neck or at the top of your shoulder?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "unsure",
+              "label": "Unsure"
+            }
+          ]
+        },
+        {
+          "key": "neckInjurySensitivity",
+          "label": "Since an injury, have you noticed burning, pins and needles, or skin that hurts to touch?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "not_applicable",
+              "label": "No injury or unsure"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "N410",
+      "patientText": "For arm symptoms, answer from what you have already noticed. If sitting comfortably with your hand on your head eases symptoms, choose Yes. Skip it if lifting your arm hurts or is difficult. Do not try to bring on pain, press on your neck, or stretch an arm that tingles."
+    },
+    "N410": {
+      "id": "N410",
+      "type": "context_eval",
+      "title": "Continue neck assessment",
+      "rules": [
+        {
+          "condition": "neckArmCourse == 'new_weakness'",
+          "nextNodeId": "N498"
+        },
+        {
+          "condition": "missing(neckMotionPattern) || missing(neckArmZone) || missing(painSubRegion) || missing(ageGroup) || missing(duration)",
+          "nextNodeId": "N499"
+        },
+        {
+          "condition": "ageGroup == 'under_18' || neckMotionPattern == 'unsure' || neckArmZone == 'other'",
+          "nextNodeId": "N499"
+        },
+        {
+          "condition": "neckArmZone != 'none' && neckMotionPattern == 'arm' && neckArmRelief == 'yes' && neckTurnRestriction == 'yes' && neckArmCourse == 'stable_one_side'",
+          "nextNodeId": "N430"
+        },
+        {
+          "condition": "neckArmZone != 'none' || painSubRegion == 'neck_arm' || neckMotionPattern == 'arm'",
+          "nextNodeId": "N499"
+        },
+        {
+          "condition": "painSubRegion == 'neck_head' && missing(neckHeadachePattern)",
+          "nextNodeId": "N499"
+        },
+        {
+          "condition": "painSubRegion == 'neck_head' && neckHeadachePattern == 'same_side_forward' && neckHeadacheTrigger == 'yes' && neckBack == 'limited'",
+          "nextNodeId": "N440"
+        },
+        {
+          "condition": "painSubRegion == 'neck_head' || neckMotionPattern == 'head'",
+          "nextNodeId": "N499"
+        },
+        {
+          "condition": "missing(neckInjuryClearance)",
+          "nextNodeId": "N411"
+        },
+        {
+          "condition": "neckInjuryClearance == 'cleared' && neckInjurySensitivity == 'no'",
+          "nextNodeId": "N451"
+        },
+        {
+          "condition": "neckInjuryClearance == 'cleared'",
+          "nextNodeId": "N450"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "N411"
+        }
+      ]
+    },
+    "N411": {
+      "id": "N411",
+      "type": "context_eval",
+      "title": "Continue neck assessment",
+      "rules": [
+        {
+          "condition": "duration == 'over_12w' && neckMotionPattern == 'global' && ageGroup == '40_to_49' || duration == 'over_12w' && neckMotionPattern == 'global' && ageGroup == '50_to_64' || duration == 'over_12w' && neckMotionPattern == 'global' && ageGroup == '65_plus'",
+          "nextNodeId": "N420"
+        },
+        {
+          "condition": "neckMotionPattern == 'local' || neckMotionPattern == 'global' || neckMotionPattern == 'none' && painSubRegion != 'unclear_neck'",
+          "nextNodeId": "N415"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "N499"
+        }
+      ]
+    },
+    "N415": {
+      "id": "N415",
+      "type": "diagnosis",
+      "title": "Everyday Neck Strain or Stiffness",
+      "patientTitle": "Everyday Neck Strain or Stiffness",
+      "clinicalName": "Nonspecific Mechanical Neck Pain (Mobility Deficit)",
+      "primaryDiagnosis": "Your answers fit a pattern of neck stiffness or soreness. A check in person can help if it persists.",
+      "differentials": [],
+      "confidenceScore": 0,
+      "nextSteps": [
+        "A physiotherapist can check how your neck and upper back move, including movement that needs hands-on testing.",
+        "See a clinician if symptoms worsen or do not improve after 4 weeks.",
+        "Get your arm checked if arm symptoms last more than 6 weeks.",
+        "Get checked if neck pain without arm symptoms lasts more than 3 months.",
+        "Get urgent medical help for new arm weakness, clumsy hands, trouble balancing, or loss of bladder or bowel control."
+      ],
+      "contextUpdates": {
+        "conditionKey": "nonspecific_mechanical_neck_pain",
+        "avoidNeckCollar": true,
+        "avoidNeckCracking": true,
+        "avoidHomeNeckTraction": true,
+        "exerciseFocus": "gentle_mobility,neck_and_posture_endurance,shoulder_blade_control,pain_education"
+      }
+    },
+    "N420": {
+      "id": "N420",
+      "type": "diagnosis",
+      "title": "Age-Related Neck Stiffness",
+      "patientTitle": "Age-Related Neck Stiffness",
+      "clinicalName": "Provisional Axial Cervical Spondylosis (Non-Imaging Clinical Profile)",
+      "primaryDiagnosis": "Long-lasting stiffness can have several causes. A clinician can check whether normal changes with age play a part.",
+      "differentials": [],
+      "confidenceScore": 0,
+      "nextSteps": [
+        "A physiotherapist can check movement at individual neck joints and examine arm strength and feeling in person.",
+        "A scan is usually unnecessary when there are no warning signs. Ask a clinician if your symptoms change.",
+        "See a clinician if symptoms worsen or do not improve after 4 weeks.",
+        "Get your arm checked if arm symptoms last more than 6 weeks.",
+        "Get checked if neck pain without arm symptoms lasts more than 3 months.",
+        "Get urgent medical help for new arm weakness, clumsy hands, trouble balancing, or loss of bladder or bowel control."
+      ],
+      "contextUpdates": {
+        "conditionKey": "cervical_spondylosis_provisional",
+        "avoidNeckCollar": true,
+        "avoidNeckCracking": true,
+        "avoidHomeNeckTraction": true,
+        "exerciseFocus": "gentle_mobility,neck_and_posture_endurance,shoulder_blade_control,pain_education"
+      }
+    },
+    "N430": {
+      "id": "N430",
+      "type": "diagnosis",
+      "title": "Pinched Nerve in the Neck",
+      "patientTitle": "Pinched Nerve in the Neck",
+      "clinicalName": "Unilateral Cervical Radiculopathy (Non-Progressive, NAD Grade III)",
+      "primaryDiagnosis": "Your answers suggest that a nerve may be involved. An in-person check can confirm the cause and assess strength.",
+      "differentials": [],
+      "confidenceScore": 0,
+      "nextSteps": [
+        "A physiotherapist can check arm strength, feeling, and automatic muscle responses. They can also do tests that gently move the arm and neck to check the nerves.",
+        "Arrange an in-person check before starting neck exercises for arm symptoms.",
+        "See a clinician if symptoms worsen or do not improve after 4 weeks.",
+        "Get your arm checked if arm symptoms last more than 6 weeks.",
+        "Get checked if neck pain without arm symptoms lasts more than 3 months.",
+        "Get urgent medical help for new arm weakness, clumsy hands, trouble balancing, or loss of bladder or bowel control."
+      ],
+      "contextUpdates": {
+        "conditionKey": "cervical_radiculopathy_non_progressive",
+        "avoidNeckCollar": true,
+        "avoidNeckCracking": true,
+        "avoidHomeNeckTraction": true,
+        "exerciseFocus": "clinician_review,pain_education"
+      }
+    },
+    "N440": {
+      "id": "N440",
+      "type": "diagnosis",
+      "title": "Neck-Related Headache",
+      "patientTitle": "Neck-Related Headache",
+      "clinicalName": "Provisional Cervicogenic Headache (NPHA)",
+      "primaryDiagnosis": "Your answers suggest a link between neck movement and headache. Other causes can give similar symptoms.",
+      "differentials": [],
+      "confidenceScore": 0,
+      "nextSteps": [
+        "A physiotherapist can check how the top of your neck turns and moves using hands-on tests.",
+        "Have a health professional examine your headache and neck before starting exercises.",
+        "See a clinician if symptoms worsen or do not improve after 4 weeks.",
+        "Get your arm checked if arm symptoms last more than 6 weeks.",
+        "Get checked if neck pain without arm symptoms lasts more than 3 months.",
+        "Get urgent medical help for new arm weakness, clumsy hands, trouble balancing, or loss of bladder or bowel control."
+      ],
+      "contextUpdates": {
+        "conditionKey": "cervicogenic_headache_provisional",
+        "avoidNeckCollar": true,
+        "avoidNeckCracking": true,
+        "avoidHomeNeckTraction": true,
+        "exerciseFocus": "clinician_review,pain_education"
+      }
+    },
+    "N450": {
+      "id": "N450",
+      "type": "diagnosis",
+      "title": "Post-Injury Neck Strain",
+      "patientTitle": "Post-Injury Neck Strain",
+      "clinicalName": "Medically Cleared Whiplash-Associated Disorder (WAD Grade I-II / Movement Coordination Impairment)",
+      "primaryDiagnosis": "Your answers fit a neck pain pattern after an injury that your doctor checked. Follow your doctor’s advice.",
+      "differentials": [],
+      "confidenceScore": 0,
+      "nextSteps": [
+        "A physiotherapist can check how steadily you hold your head and how long your neck muscles work comfortably.",
+        "Tell your doctor or physiotherapist if you notice burning, pins and needles, or skin pain.",
+        "See a clinician if symptoms worsen or do not improve after 4 weeks.",
+        "Get your arm checked if arm symptoms last more than 6 weeks.",
+        "Get checked if neck pain without arm symptoms lasts more than 3 months.",
+        "Get urgent medical help for new arm weakness, clumsy hands, trouble balancing, or loss of bladder or bowel control."
+      ],
+      "contextUpdates": {
+        "conditionKey": "whiplash_associated_disorder_grade_1_2",
+        "avoidNeckCollar": true,
+        "avoidNeckCracking": true,
+        "avoidHomeNeckTraction": true,
+        "exerciseFocus": "gentle_mobility,neck_and_posture_endurance,shoulder_blade_control,pain_education"
+      }
+    },
+    "N499": {
+      "id": "N499",
+      "type": "info",
+      "title": "Get an in-person check",
+      "patientTitle": "Get an in-person check",
+      "patientText": "A clinician can check your neck and symptoms and help you decide which movements are safe. Get urgent medical help for new arm weakness, clumsy hands, trouble balancing, or loss of bladder or bowel control."
+    },
+    "N498": {
+      "id": "N498",
+      "type": "info",
+      "title": "Get urgent medical help",
+      "patientTitle": "Get urgent medical help",
+      "patientText": "New or worsening arm weakness needs urgent medical assessment. Stop the movement checks. Seek emergency help now if weakness started suddenly or is getting worse quickly."
+    },
+    "N451": {
+      "id": "N451",
+      "type": "patient_profile",
+      "title": "Gentle chin movement",
+      "patientText": "Only try this if your doctor cleared your injury for gentle neck movement and you are comfortable now. Lie on your back with your head supported. Make a tiny nod, keeping your head down. Hold briefly only if it feels easy. Stop immediately if you feel any pain, dizziness, or tingling. You can skip this check.",
+      "fields": [
+        {
+          "key": "neckChinTuckComfort",
+          "label": "How did the small nod feel?",
+          "inputType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "easy",
+              "label": "Easy and pain-free"
+            },
+            {
+              "value": "tired",
+              "label": "Pain-free but tired or shaky"
+            },
+            {
+              "value": "stopped",
+              "label": "I stopped because of symptoms"
+            },
+            {
+              "value": "skipped",
+              "label": "I skipped it"
+            }
+          ]
+        }
+      ],
+      "nextNodeId": "N452"
+    },
+    "N452": {
+      "id": "N452",
+      "type": "context_eval",
+      "title": "Continue neck assessment",
+      "rules": [
+        {
+          "condition": "neckChinTuckComfort == 'stopped'",
+          "nextNodeId": "N499"
+        },
+        {
+          "condition": "default",
+          "nextNodeId": "N450"
+        }
+      ]
+    }
+  }
+}

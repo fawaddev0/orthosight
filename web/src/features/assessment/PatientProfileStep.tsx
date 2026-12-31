@@ -34,6 +34,11 @@ export function PatientProfileStep({
   const required = (field: typeof fields[number]) => field.required ||
     (severityCheck && !severe && (field.key === "pacingTrack" || field.key === "escalation"));
   const missing = fields.filter(field => required(field) && !profile[field.key]?.length);
+  const conflictingFields = new Set(fields.filter(field => {
+    const selected = profile[field.key];
+    return field.inputType === "multi_select" && Array.isArray(selected) &&
+      selected.length > 1 && selected.includes("none");
+  }).map(field => field.key));
   const first = missing[0];
   return (
     <>
@@ -46,6 +51,9 @@ export function PatientProfileStep({
             </p>
             {required(field) && field.inputType === "multi_select" && (
               <p id={`minimum-${field.key}`}>{ur ? "کم از کم ایک جواب منتخب کریں۔" : "Choose at least one answer."}</p>
+            )}
+            {conflictingFields.has(field.key) && (
+              <p role="status">{ur ? "اگر کوئی جواب لاگو نہیں ہوتا تو صرف وہی اختیار چنیں۔" : "Choose the none option on its own."}</p>
             )}
             {field.key !== "healthHistory" && field.helperText && (
               <p>{field.helperText}</p>
@@ -127,7 +135,7 @@ export function PatientProfileStep({
               profile,
             }),
           false,
-          missing.length > 0,
+          missing.length > 0 || conflictingFields.size > 0,
           "button",
           true,
         ),

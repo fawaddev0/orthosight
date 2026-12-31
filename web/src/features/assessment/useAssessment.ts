@@ -15,12 +15,18 @@ function sameSavedNode(live: Node, saved: Node): boolean {
   if (JSON.stringify(live) === JSON.stringify(saved)) return true;
   if (live.type !== "body_map" || saved.type !== "body_map" || live.id !== "0100" || saved.id !== "0100") return false;
   const upperBack = live.hotspots.filter((spot) => spot.value === "upper_back");
+  const savedUpperBack = saved.hotspots.filter((spot) => spot.value === "upper_back");
+  const legacyUpperBack = savedUpperBack.length === 1 && savedUpperBack[0]?.nextNodeId === "UB100" &&
+    JSON.stringify({ ...savedUpperBack[0], nextNodeId: "0150" }) === JSON.stringify(upperBack[0]);
   const beforeUpperBack = upperBack.length === 1 && upperBack[0]?.enabled === true &&
-    upperBack[0].nextNodeId === "UB100" && upperBack[0].svgRegionId === "region_upper_back" &&
-    upperBack[0].label === "Upper Back" && !saved.hotspots.some((spot) => spot.value === "upper_back")
+    upperBack[0].nextNodeId === "0150" && upperBack[0].svgRegionId === "region_upper_back" &&
+    upperBack[0].label === "Upper Back" && (legacyUpperBack || savedUpperBack.length === 0)
     ? { ...live, hotspots: live.hotspots.filter((spot) => spot.value !== "upper_back") }
     : live;
-  if (JSON.stringify(beforeUpperBack) === JSON.stringify(saved)) return true;
+  const beforeSavedUpperBack = legacyUpperBack
+    ? { ...saved, hotspots: saved.hotspots.filter((spot) => spot.value !== "upper_back") }
+    : saved;
+  if (JSON.stringify(beforeUpperBack) === JSON.stringify(beforeSavedUpperBack)) return true;
   const currentNeck = beforeUpperBack.hotspots.filter((spot) => spot.value === "neck");
   if (currentNeck.length !== 1 || currentNeck[0]?.label !== "Neck" || currentNeck[0]?.enabled !== true || currentNeck[0]?.nextNodeId !== "0140") return false;
   const legacy = {
@@ -29,7 +35,7 @@ function sameSavedNode(live: Node, saved: Node): boolean {
       ? { ...spot, label: "Neck / Upper Back (Coming Soon)", enabled: false, nextNodeId: "0900" }
       : spot),
   };
-  return JSON.stringify(legacy) === JSON.stringify(saved);
+  return JSON.stringify(legacy) === JSON.stringify(beforeSavedUpperBack);
 }
 
 export function useAssessment(userId?: string) {

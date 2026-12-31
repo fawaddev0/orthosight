@@ -1,7 +1,7 @@
 {
   "id": "upper_back_1",
   "region": "upper_back",
-  "conditionScope": "Adult upper-back safety, onset and duration",
+  "conditionScope": "Upper-back safety screening and triage",
   "version": "1.0.0",
   "rootNodeId": "UB100",
   "nodes": {
@@ -13,119 +13,46 @@
       "redFlags": [
         {
           "id": "UB101",
-          "text": "Chest pain or pressure, trouble breathing, coughing up blood, fainting, or upper-back pain with cold sweats or nausea.",
+          "text": "Chest pain or pressure, trouble breathing, fainting, cold sweats, nausea, or coughing up blood.",
           "nextNodeId": "UB999"
         },
         {
           "id": "UB102",
-          "text": "Sudden, severe upper-back pain, especially if it feels like tearing or spreading into my chest or abdomen.",
+          "text": "Sudden severe tearing or ripping upper-back pain spreading to the chest or belly.",
           "nextNodeId": "UB999"
         },
         {
           "id": "UB103",
-          "text": "New or worsening arm or leg weakness, trouble walking, numbness around my genitals or bottom, symptoms in both legs, or new trouble controlling my bladder or bowels.",
+          "text": "New arm or leg weakness, clumsy hands, trouble walking, numb groin, or new loss of bladder or bowel control.",
           "nextNodeId": "UB999"
         },
         {
           "id": "UB104",
-          "text": "Pain after a serious fall, collision or other major injury.",
+          "text": "Pain after a hard fall, car crash, or major impact.",
           "nextNodeId": "UB999"
         },
         {
           "id": "UB105",
-          "text": "Fever, chills, feeling unwell, a recent serious infection or a weakened immune system.",
+          "text": "Fever, chills, feeling generally ill, a recent serious infection, or a weakened immune system.",
           "nextNodeId": "UB998"
         },
         {
           "id": "UB106",
-          "text": "Current or previous cancer, unexplained weight loss, a new lump, or pain that is constant at rest, worse at night or getting worse quickly.",
+          "text": "History of cancer, unexplained weight loss, or constant pain that never eases with rest or changing position.",
           "nextNodeId": "UB998"
         },
         {
           "id": "UB107",
-          "text": "A recent injury that has not been assessed, a history of fragile bones, or long-term steroid treatment.",
+          "text": "A new hard or growing lump under or near the shoulder blade.",
           "nextNodeId": "UB998"
         },
         {
           "id": "UB108",
-          "text": "I am unsure whether any of these warning signs apply.",
+          "text": "A painful rash or blisters wrapping around one side of the ribs or upper back.",
           "nextNodeId": "UB998"
         }
       ],
-      "defaultNextNodeId": "UB110"
-    },
-    "UB110": {
-      "id": "UB110",
-      "type": "patient_profile",
-      "title": "Your upper-back symptoms",
-      "patientText": "Answer from your experience. No movement tests are needed.",
-      "fields": [
-        {
-          "key": "ageGroup",
-          "label": "How old are you?",
-          "inputType": "single_select",
-          "required": true,
-          "options": [
-            {
-              "value": "adult",
-              "label": "18 or older"
-            },
-            {
-              "value": "under_18",
-              "label": "Under 18"
-            }
-          ]
-        },
-        {
-          "key": "onsetType",
-          "label": "How did this start?",
-          "inputType": "single_select",
-          "required": true,
-          "options": [
-            {
-              "value": "gradual",
-              "label": "Gradually, without an injury"
-            },
-            {
-              "value": "sudden",
-              "label": "Suddenly, without an injury"
-            },
-            {
-              "value": "assessed",
-              "label": "After an injury already assessed by a clinician"
-            },
-            {
-              "value": "injury",
-              "label": "After an injury that has not been assessed"
-            },
-            {
-              "value": "unclear",
-              "label": "I am unsure"
-            }
-          ]
-        },
-        {
-          "key": "duration",
-          "label": "How long have you had these symptoms?",
-          "inputType": "single_select",
-          "required": true,
-          "options": [
-            {
-              "value": "recent",
-              "label": "Less than six weeks"
-            },
-            {
-              "value": "persistent",
-              "label": "Six weeks or longer"
-            },
-            {
-              "value": "unclear",
-              "label": "I am unsure"
-            }
-          ]
-        }
-      ],
-      "nextNodeId": "UB150"
+      "defaultNextNodeId": "UB150"
     },
     "UB150": {
       "id": "UB150",
@@ -133,19 +60,15 @@
       "title": "Check age and injury history",
       "rules": [
         {
-          "condition": "onsetType == 'injury' || onsetType == 'sudden'",
+          "condition": "onsetType == 'unassessed_injury'",
           "nextNodeId": "UB998"
         },
         {
-          "condition": "ageGroup != 'adult'",
-          "nextNodeId": "UB160"
+          "condition": "onsetType == 'sudden_no_injury' && ageGroup == '60_plus' || onsetType == 'sudden_no_injury' && 'fragile_bones_or_steroids' in healthHistory",
+          "nextNodeId": "UB998"
         },
         {
-          "condition": "onsetType == 'assessed'",
-          "nextNodeId": "UB170"
-        },
-        {
-          "condition": "onsetType != 'gradual' || duration == 'unclear'",
+          "condition": "ageGroup == 'under_18'",
           "nextNodeId": "UB160"
         },
         {
@@ -159,14 +82,7 @@
       "type": "info",
       "title": "Arrange an in-person assessment",
       "patientTitle": "Arrange an in-person assessment",
-      "patientText": "This assessment covers adults with a clear history. Please see a clinician to discuss your symptoms. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
-    },
-    "UB170": {
-      "id": "UB170",
-      "type": "info",
-      "title": "Follow your injury care plan",
-      "patientTitle": "Follow your injury care plan",
-      "patientText": "Follow the advice from the clinician who assessed your injury. Contact them again if symptoms change or are not improving. Seek urgent help if symptoms worsen. Call your local emergency number for new weakness, chest pain or trouble breathing."
+      "patientText": "This assessment is for adults. Ask a parent or caregiver to help you book a visit with a clinician."
     },
     "UB190": {
       "id": "UB190",

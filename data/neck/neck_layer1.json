@@ -9,41 +9,61 @@
       "id": "N100",
       "type": "screening",
       "title": "Neck Safety Check",
-      "patientText": "Select every warning sign that applies. If unsure, seek medical advice.",
+      "patientText": "Select all warning signs that apply. If you are unsure about a warning sign, contact a doctor. After an injury, keep your neck still and avoid testing how far it turns.",
       "redFlags": [
         {
           "id": "N101",
-          "text": "Neck pain after a major fall, road accident, or other serious injury.",
+          "text": "Neck pain after a serious fall, road crash, or hard hit. Also select this for neck pain after an injury if you are 65 or older, have tingling or numbness in an arm or leg, have pain over the bones in the middle of your neck, or have already noticed that you cannot turn your head halfway toward either shoulder.",
           "nextNodeId": "N999"
         },
         {
           "id": "N102",
-          "text": "Sudden severe or unusual headache, or sudden facial droop, trouble speaking, weakness, or vision changes.",
+          "text": "Sudden severe or unusual headache, sudden tearing neck pain, face drooping, trouble speaking or slurred speech, sudden vision changes or double vision, trouble swallowing, suddenly falling, a new drooping eyelid, or one pupil suddenly larger than the other.",
           "nextNodeId": "N999"
         },
         {
           "id": "N103",
-          "text": "New or rapidly worsening arm or leg weakness, trouble walking or balance, clumsy hands, or new bladder or bowel problems.",
+          "text": "New or quickly worsening weakness in an arm or leg, sudden trouble using your hands, sudden trouble walking or balancing, or new trouble controlling pee or bowel movements.",
           "nextNodeId": "N999"
         },
         {
           "id": "N104",
-          "text": "Fever with severe headache or neck stiffness, or feeling very unwell.",
+          "text": "Fever with a severe headache, a stiff neck, or feeling very ill.",
           "nextNodeId": "N999"
         },
         {
           "id": "N105",
-          "text": "Unexplained weight loss, history of cancer, fever, or pain that is severe and constant at rest or at night.",
+          "text": "Weight loss without trying, past cancer, fever, a recent infection, trouble fighting infections, or severe pain that does not let up at rest or at night.",
           "nextNodeId": "N998"
         },
         {
           "id": "N106",
-          "text": "Neck pain following a recent injury that has not been assessed by a clinician.",
+          "text": "Neck pain after a recent injury that a doctor has not cleared.",
           "nextNodeId": "N998"
         },
         {
-          "id": "N107",
-          "text": "I am unsure whether any of these warning signs apply.",
+          "id": "N108",
+          "text": "Pain in your chest, jaw, or left arm when you are active, or sudden swelling or a color change in one arm.",
+          "nextNodeId": "N999"
+        },
+        {
+          "id": "N109",
+          "text": "Ongoing trouble with buttons, dropping things, numbness in both hands, unsteady walking, or an electric shock feeling down your back when you bend your head forward.",
+          "nextNodeId": "N998"
+        },
+        {
+          "id": "N110",
+          "text": "Weak bones, long-term steroid use, rheumatoid arthritis, arthritis that stiffens your spine, Down syndrome, or surgery that joined bones in your neck.",
+          "nextNodeId": "N998"
+        },
+        {
+          "id": "N111",
+          "text": "A history of heavy smoking along with new pain in one arm or a drooping eyelid.",
+          "nextNodeId": "N998"
+        },
+        {
+          "id": "N112",
+          "text": "New headache or dizziness after someone cracked your neck or after you used a device to stretch your neck.",
           "nextNodeId": "N998"
         }
       ],
@@ -56,10 +76,6 @@
       "rules": [
         {
           "condition": "ageGroup == 'under_18'",
-          "nextNodeId": "N998"
-        },
-        {
-          "condition": "painSubRegion == 'unclear_neck'",
           "nextNodeId": "N998"
         },
         {
@@ -76,8 +92,8 @@
       "differentials": [],
       "confidenceScore": 0,
       "handoff": {
-        "nextLayer": "neck_3",
-        "nextNodeId": "N300"
+        "nextLayer": "neck_2",
+        "nextNodeId": "N201"
       }
     },
     "N999": {

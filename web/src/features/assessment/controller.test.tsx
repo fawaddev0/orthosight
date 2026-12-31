@@ -459,24 +459,34 @@ test.each([
 });
 
 test.each([
-  [false, false, true],
-  [true, false, false],
-  [false, true, false],
-])("saved legacy root replay allows only the neck and upper-back additions (title=%s, other hotspot=%s)", async (changeTitle, changeOther, allowed) => {
+  [false, false, false, true],
+  [false, false, true, true],
+  [true, false, false, false],
+  [false, true, false, false],
+])("saved legacy root replay accepts known changes (title=%s, other hotspot=%s, old upper back=%s)", async (changeTitle, changeOther, oldUpperBack, allowed) => {
   if (first.node.type !== "body_map") throw new Error("Expected body map fixture");
   const legacy = first.node;
+  const upperBack = { value: "upper_back", label: "Upper Back", enabled: true, svgRegionId: "region_upper_back", nextNodeId: "0150" };
   const live = {
     ...legacy,
     title: changeTitle ? "Changed assessment" : legacy.title,
     hotspots: [...legacy.hotspots.map((spot) => spot.value === "neck"
       ? { ...spot, label: "Neck", enabled: true, nextNodeId: "0140" }
       : changeOther && spot.value === "shoulder" ? { ...spot, label: "Changed shoulder" } : spot),
-      { value: "upper_back", label: "Upper Back", enabled: true, svgRegionId: "region_upper_back", nextNodeId: "UB100" }],
+      upperBack],
   };
   const saved = {
     version: 1 as const,
     origin: "https://orthosight.vercel.app/api",
-    step: { node: legacy, context: first.patientContext, answers: [], questionnaires: [] },
+    step: {
+      node: oldUpperBack ? {
+        ...legacy,
+        hotspots: [...legacy.hotspots, { ...upperBack, nextNodeId: "UB100" }],
+      } : legacy,
+      context: first.patientContext,
+      answers: [],
+      questionnaires: [],
+    },
     history: [], draft: { profile: {}, flags: [], ratings: {} }, plan: null,
   };
   vi.mocked(loadSnapshot).mockResolvedValue(saved);
