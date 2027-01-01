@@ -1,7 +1,7 @@
 {
   "id": "wrist_1",
   "region": "wrist",
-  "conditionScope": "Carpal tunnel syndrome, De Quervain's tenosynovitis, rheumatoid arthritis, wrist or hand tendinopathy, simple wrist or hand ligament sprain, and osteoarthritis",
+  "conditionScope": "Carpal tunnel syndrome, De Quervain's tenosynovitis, extensor carpi ulnaris tendinopathy, and wrist or hand tendinopathy",
   "version": "2.2.0",
   "rootNodeId": "W100",
   "nodes": {
@@ -176,32 +176,17 @@
       "questionText": "Which best describes your wrist or hand problem?",
       "options": [
         {
-          "value": "1",
-          "label": "Doctor diagnosed immune-related arthritis",
-          "nextNodeId": "W450"
-        },
-        {
-          "value": "2",
-          "label": "Doctor diagnosed wear-and-tear arthritis",
-          "nextNodeId": "W451"
-        },
-        {
-          "value": "4",
-          "label": "Clinician checked a simple sprain",
-          "nextNodeId": "W453"
-        },
-        {
           "value": "5",
           "label": "Wrist aches when I use it",
           "nextNodeId": "W231"
         },
         {
           "value": "6",
-          "label": "New unchecked injury or unclear symptoms",
+          "label": "Injury, diagnosed joint condition, or unclear symptoms",
           "nextNodeId": "W998"
         }
       ],
-      "patientText": "Choose immune-related arthritis only if your clinician called it RA. Choose sprain only if they ruled out both a broken bone and a loose joint. For a new unchecked injury, choose the last option."
+      "patientText": "If you have an injury or a diagnosed joint condition, choose the second option even if using your wrist hurts."
     },
     "W240": {
       "id": "W240",
@@ -332,30 +317,6 @@
         "nextNodeId": "W3500"
       }
     },
-    "W450": {
-      "id": "W450",
-      "type": "diagnosis",
-      "title": "Movement check for wrist arthritis",
-      "primaryDiagnosis": "Movement check for wrist arthritis",
-      "differentials": [],
-      "confidenceScore": 0,
-      "handoff": {
-        "nextLayer": "wrist_3",
-        "nextNodeId": "W3800"
-      }
-    },
-    "W451": {
-      "id": "W451",
-      "type": "diagnosis",
-      "title": "Movement check for wrist arthritis",
-      "primaryDiagnosis": "Movement check for wrist arthritis",
-      "differentials": [],
-      "confidenceScore": 0,
-      "handoff": {
-        "nextLayer": "wrist_3",
-        "nextNodeId": "W3801"
-      }
-    },
     "W452": {
       "id": "W452",
       "type": "diagnosis",
@@ -366,18 +327,6 @@
       "handoff": {
         "nextLayer": "wrist_3",
         "nextNodeId": "W3802"
-      }
-    },
-    "W453": {
-      "id": "W453",
-      "type": "diagnosis",
-      "title": "Wrist sprain movement check",
-      "primaryDiagnosis": "Wrist sprain movement check",
-      "differentials": [],
-      "confidenceScore": 0,
-      "handoff": {
-        "nextLayer": "wrist_3",
-        "nextNodeId": "W3803"
       }
     },
     "W454": {

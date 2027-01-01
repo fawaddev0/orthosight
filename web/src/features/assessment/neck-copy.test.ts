@@ -128,7 +128,7 @@ test('translates referral summaries while preserving exercise plans and precauti
     expect(localized.primaryDiagnosis, id).not.toBe(node.primaryDiagnosis);
     expect(localized.clinicalName).toBe(node.clinicalName);
   }
-  for (const id of ['W4820','W4854','W4855','W4852','W4850','W4851','W4853','E4810','E4820']) {
+  for (const id of ['W4820','W4854','W4855','W4852','E4810','E4820']) {
     const node = byId(id);
     const localized = localizeNeckNode(node, 'ur');
     if (node.type !== 'diagnosis' || localized.type !== 'diagnosis') throw new Error(`wrong node type: ${id}`);

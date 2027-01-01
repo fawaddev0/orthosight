@@ -139,10 +139,7 @@ def test_wrist_terminal_metadata_and_plan_eligibility(
 
     eligible = {
         "W4820": "De Quervain's Tenosynovitis",
-        "W4850": "Rheumatoid Arthritis (Wrist/Hand)",
-        "W4851": "Wrist or Hand Osteoarthritis",
         "W4852": "Wrist or Hand Tendinopathy",
-        "W4853": "Simple Wrist or Hand Ligament Sprain",
         "W4854": "Carpal Tunnel Syndrome",
         "W4855": "Extensor Carpi Ulnaris Tendinopathy",
     }

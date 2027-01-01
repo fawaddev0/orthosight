@@ -119,6 +119,13 @@ def test_wrist_registry_and_active_self_tests() -> None:
     tree = DecisionTree()
     with pytest.raises(InvalidLayerError):
         tree.get_layer("wrist_2")
+    question = tree.get_node("W230")
+    assert isinstance(question, QuestionNode)
+    assert {option.value for option in question.options} == {"5", "6"}
+    for prefix in ("W45", "W380", "W385", "W485"):
+        for suffix in ("0", "1", "3"):
+            with pytest.raises(NodeNotFoundError):
+                tree.get_node(prefix + suffix)
     layer = tree.get_layer("wrist_3")
     assert {node.id for node in layer.nodes.values() if isinstance(node, SelfTestNode)} == {
         "W3500", "W3650", "W3750", "W3805", "W3814",

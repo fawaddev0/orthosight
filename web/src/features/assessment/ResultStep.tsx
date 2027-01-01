@@ -13,10 +13,7 @@ import {
 
 const wristPlanIds = new Set([
   "W4820",
-  "W4850",
-  "W4851",
   "W4852",
-  "W4853",
   "W4854",
   "W4855",
 ]);

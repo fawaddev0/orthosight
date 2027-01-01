@@ -1,7 +1,7 @@
 {
   "id": "wrist_3",
   "region": "wrist",
-  "conditionScope": "Carpal tunnel syndrome, De Quervain's tenosynovitis, rheumatoid arthritis, wrist or hand tendinopathy, simple wrist or hand ligament sprain, and osteoarthritis",
+  "conditionScope": "Carpal tunnel syndrome, De Quervain's tenosynovitis, extensor carpi ulnaris tendinopathy, and wrist or hand tendinopathy",
   "version": "2.2.0",
   "rootNodeId": "W3500",
   "nodes": {
@@ -128,68 +128,6 @@
         "nextNodeId": "W4930"
       }
     },
-    "W3800": {
-      "id": "W3800",
-      "type": "question",
-      "title": "Finger Movement with Arthritis",
-      "questionText": "Can you open and close your fingers comfortably?",
-      "options": [
-        {
-          "value": "1",
-          "label": "Usual symptoms and comfortable movement",
-          "nextNodeId": "W3850"
-        },
-        {
-          "value": "2",
-          "label": "Flaring, stiffer, painful, or unsure",
-          "nextNodeId": "W3890"
-        }
-      ],
-      "patientText": "1. Skip this movement if you have new swelling or more morning stiffness than usual.\n2. Otherwise, gently open and close your fingers."
-    },
-    "W3850": {
-      "id": "W3850",
-      "type": "diagnosis",
-      "title": "Care for steady joint symptoms",
-      "primaryDiagnosis": "Care for steady joint symptoms",
-      "differentials": [],
-      "confidenceScore": 0,
-      "handoff": {
-        "nextLayer": "wrist_4",
-        "nextNodeId": "W4850"
-      }
-    },
-    "W3801": {
-      "id": "W3801",
-      "type": "question",
-      "title": "Joint Movement with Arthritis",
-      "questionText": "Can you move the sore joint comfortably?",
-      "options": [
-        {
-          "value": "1",
-          "label": "Usual symptoms and comfortable movement",
-          "nextNodeId": "W3851"
-        },
-        {
-          "value": "2",
-          "label": "Worsening, locking, painful, or unsure",
-          "nextNodeId": "W3890"
-        }
-      ],
-      "patientText": "1. Check that your ache and stiffness feel usual and there is no sudden swelling or locking.\n2. If so, gently move the sore joint within a comfortable range."
-    },
-    "W3851": {
-      "id": "W3851",
-      "type": "diagnosis",
-      "title": "Care for usual joint stiffness",
-      "primaryDiagnosis": "Care for usual joint stiffness",
-      "differentials": [],
-      "confidenceScore": 0,
-      "handoff": {
-        "nextLayer": "wrist_4",
-        "nextNodeId": "W4851"
-      }
-    },
     "W3802": {
       "id": "W3802",
       "type": "question",
@@ -265,37 +203,6 @@
       "handoff": {
         "nextLayer": "wrist_4",
         "nextNodeId": "W4855"
-      }
-    },
-    "W3803": {
-      "id": "W3803",
-      "type": "question",
-      "title": "Movement After a Checked Sprain",
-      "questionText": "Can you comfortably move joints outside your support?",
-      "options": [
-        {
-          "value": "1",
-          "label": "Stable sprain and comfortable movement",
-          "nextNodeId": "W3853"
-        },
-        {
-          "value": "2",
-          "label": "New pain, clicking, or unsure",
-          "nextNodeId": "W3890"
-        }
-      ],
-      "patientText": "1. Start only if the sprain feels stable or better and there is no pain in the thumb hollow, clicking, or giving way.\n2. Keep your support in place and gently move only the joints it leaves free."
-    },
-    "W3853": {
-      "id": "W3853",
-      "type": "diagnosis",
-      "title": "Care for a checked sprain",
-      "primaryDiagnosis": "Care for a checked sprain",
-      "differentials": [],
-      "confidenceScore": 0,
-      "handoff": {
-        "nextLayer": "wrist_4",
-        "nextNodeId": "W4853"
       }
     },
     "W3814": {

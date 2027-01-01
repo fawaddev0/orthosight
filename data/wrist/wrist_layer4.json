@@ -1,7 +1,7 @@
 {
   "id": "wrist_4",
   "region": "wrist",
-  "conditionScope": "Carpal tunnel syndrome, De Quervain's tenosynovitis, rheumatoid arthritis, wrist or hand tendinopathy, simple wrist or hand ligament sprain, and osteoarthritis",
+  "conditionScope": "Carpal tunnel syndrome, De Quervain's tenosynovitis, extensor carpi ulnaris tendinopathy, and wrist or hand tendinopathy",
   "version": "2.2.0",
   "rootNodeId": "W4410",
   "nodes": {
@@ -138,68 +138,6 @@
         "Cut back on activities that flare pain and keep up comfortable movement.",
         "Start with gentle holds with your wrist straight. Add light resistance gradually and keep pain at 3 out of 10 or less.",
         "Book a review if you are not improving in 4 to 6 weeks."
-      ],
-      "confidenceScore": 85
-    },
-    "W4850": {
-      "id": "W4850",
-      "type": "diagnosis",
-      "title": "Stable Rheumatoid Arthritis (Hand & Wrist)",
-      "patientTitle": "Stable Rheumatoid Arthritis (Hand & Wrist)",
-      "primaryDiagnosis": "Keep your fingers and wrist moving comfortably while symptoms are steady.",
-      "clinicalName": "Rheumatoid Arthritis (Wrist/Hand)",
-      "differentials": [
-        "Stable rheumatoid arthritis of the wrist/hand"
-      ],
-      "clinicalDifferentials": [
-        "Established stable rheumatoid arthritis (adjunct hand therapy program)"
-      ],
-      "nextSteps": [
-        "Gently move your fingers and wrist each day within your comfortable range.",
-        "Lift with both hands and use wider grips to ease pressure on your joints.",
-        "Keep taking your medicines as prescribed.",
-        "Pause exercises and contact your rheumatology team for new swelling or longer morning stiffness."
-      ],
-      "confidenceScore": 85
-    },
-    "W4851": {
-      "id": "W4851",
-      "type": "diagnosis",
-      "title": "Stable Wrist or Hand Osteoarthritis",
-      "patientTitle": "Stable Wrist or Hand Osteoarthritis",
-      "primaryDiagnosis": "Keep your hand moving gently and reduce strain during daily tasks.",
-      "clinicalName": "Wrist or Hand Osteoarthritis",
-      "differentials": [
-        "Stable wrist or hand osteoarthritis"
-      ],
-      "clinicalDifferentials": [
-        "Established thumb CMC, interphalangeal, or radiocarpal osteoarthritis"
-      ],
-      "nextSteps": [
-        "Each day, gently curl your fingers into a hook and move your wrist within a comfortable range.",
-        "Use wider grips or a jar opener. Try a soft wrist support for tasks that flare your pain.",
-        "Book a review if stiffness or swelling gets worse."
-      ],
-      "confidenceScore": 85
-    },
-    "W4853": {
-      "id": "W4853",
-      "type": "diagnosis",
-      "title": "Recovering Simple Wrist Sprain",
-      "patientTitle": "Recovering Simple Wrist Sprain",
-      "primaryDiagnosis": "Follow your clinician's advice while your wrist heals.",
-      "clinicalName": "Simple Wrist or Hand Ligament Sprain",
-      "differentials": [
-        "Healing simple wrist or hand ligament sprain"
-      ],
-      "clinicalDifferentials": [
-        "Uncomplicated wrist/hand sprain (fracture and SL/DRUJ instability excluded)"
-      ],
-      "nextSteps": [
-        "Wear the support your clinician prescribed.",
-        "Gently move the fingers that your support leaves free.",
-        "Once cleared, smoothly move your wrist from a thumb-side lift toward a pinky-side dip, like throwing a dart.",
-        "Return promptly if you get pain in the hollow below your thumb, clicking, or giving way."
       ],
       "confidenceScore": 85
     },
