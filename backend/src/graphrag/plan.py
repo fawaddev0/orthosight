@@ -8,7 +8,16 @@ from decision_tree import DiagnosisNode
 from graphrag.ask import SYSTEM_PROMPT, ask
 
 INSUFFICIENT_EVIDENCE = "Not enough information found to recommend exercises or precautions."
-PLAN_PROMPT = SYSTEM_PROMPT
+PLAN_PROMPT = SYSTEM_PROMPT + """
+Select and rank exercises for the reported symptoms in patient_history and
+questionnaire answers. Consider pain location, severity, aggravating movements,
+functional limitations and rehab_phase when provided. Use the diagnosis to
+limit selection to relevant evidence. Do not infer symptoms from the diagnosis,
+unanswered questions or question wording. Exclude exercises that conflict with
+reported limitations, precautions or the rehab phase. Choose precautions that
+address the reported symptoms and risks. If no exercise is supported for this
+presentation, return an empty exercises array.
+"""
 
 UPPER_BACK_PRECAUTIONS = {
     "snapping_scapula_syndrome": "Avoid repeatedly raising your arm to make the shoulder blade snap or grind.",
