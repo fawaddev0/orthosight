@@ -15,6 +15,8 @@ from neo4j_graphrag.llm.openai_llm import OpenAILLM
 
 from .ontology import build_ontology
 
+EXTRACTION_MODEL = "gpt-6-luna"
+
 EXTRACTION_PROMPT = ERExtractionTemplate.DEFAULT_TEMPLATE.replace(
     "Examples:\n{examples}",
     "An ExerciseGroup is a family of exercises, such as Wand exercises. "
@@ -28,7 +30,7 @@ EXTRACTION_PROMPT = ERExtractionTemplate.DEFAULT_TEMPLATE.replace(
 async def ingest(paths: list[Path]) -> None:
     load_dotenv(Path(__file__).resolve().parents[2] / ".env", interpolate=False)
     database = os.environ.get("NEO4J_DATABASE", "neo4j")
-    llm = OpenAILLM(model_name="gpt-4.1-mini", model_params={"temperature": 0})
+    llm = OpenAILLM(model_name=EXTRACTION_MODEL)
     embedder = OpenAIEmbeddings(model="text-embedding-3-small")
     try:
         with GraphDatabase.driver(
